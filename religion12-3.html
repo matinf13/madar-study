@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بانک سوالات درس سوم (توحید عملی) – امتحانات نهایی ۱۳۹۸ تا ۱۴۰۴</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Vazirmatn', 'IRANSans', 'Segoe UI', Tahoma, sans-serif;
+            background: #fafaf9;
+            color: #1c1917;
+            padding: 2rem 1.5rem;
+            line-height: 1.8;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            color: #1c1917;
+        }
+        h1 {
+            font-size: 1.8rem;
+            text-align: center;
+            border-bottom: 3px solid #1c1917;
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        h2 {
+            font-size: 1.5rem;
+            border-right: 5px solid #1c1917;
+            padding-right: 0.75rem;
+            margin-top: 2.5rem;
+            background: #f0edea;
+            padding: 0.5rem 1rem;
+            border-radius: 0 6px 6px 0;
+        }
+        h3 {
+            font-size: 1.25rem;
+            border-right: 4px solid #78716c;
+            padding-right: 0.75rem;
+            margin-top: 2rem;
+            color: #2d2a26;
+        }
+        h4 {
+            font-size: 1.1rem;
+            border-right: 3px solid #a8a29e;
+            padding-right: 0.75rem;
+            margin-top: 1.5rem;
+            color: #44403c;
+        }
+        .book-text {
+            background: #f5f3f0;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-right: 4px solid #d6d3d1;
+        }
+        .book-text p {
+            margin-bottom: 0.5rem;
+        }
+        .book-text .verse {
+            font-family: 'Amiri', 'Vazirmatn', serif;
+            font-size: 1.1rem;
+            color: #1a4a3a;
+            background: #e6f0ea;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 0.25rem 0;
+        }
+        .book-text .hadith {
+            color: #5a3d2b;
+            background: #f0e8e0;
+            padding: 0.2rem 0.8rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 0.25rem 0;
+            font-style: italic;
+        }
+        .book-quote {
+            border-right: 3px solid #a8a29e;
+            padding-right: 1rem;
+            margin: 1rem 0;
+            font-style: italic;
+            color: #44403c;
+        }
+        .section-divider {
+            border: none;
+            border-top: 2px solid #e7e5e4;
+            margin: 2rem 0;
+        }
+        /* Question blocks */
+        .q-block {
+            position: relative;
+            margin: 1.5rem 0;
+            padding: 0.75rem 1.25rem;
+            background: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #e7e5e4;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            transition: background 0.2s;
+        }
+        .q-block.starred {
+            background: #fef9e7;
+            border-color: #f1c40f;
+        }
+        .q-block .q-label {
+            font-size: 0.8rem;
+            color: #78716c;
+            display: inline-block;
+            background: #f0edea;
+            padding: 0.1rem 0.6rem;
+            border-radius: 12px;
+            margin-left: 0.5rem;
+            font-weight: 600;
+        }
+        .q-block .q-text {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+        .q-block .q-meta {
+            font-size: 0.75rem;
+            color: #a8a29e;
+            margin-bottom: 0.3rem;
+        }
+        .q-block .q-meta .tested-badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 0.05rem 0.6rem;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-left: 0.4rem;
+        }
+        .q-block .q-meta .untested-badge {
+            background: #fff3cd;
+            color: #856404;
+            padding: 0.05rem 0.6rem;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-left: 0.4rem;
+        }
+        .q-block .answer {
+            margin-top: 0.5rem;
+            padding: 0.6rem 1rem;
+            background: #f8f6f4;
+            border-radius: 6px;
+            border-right: 3px solid #a8a29e;
+            filter: blur(4px);
+            transition: filter 0.3s ease, background 0.2s;
+            cursor: pointer;
+            user-select: none;
+            font-size: 0.95rem;
+        }
+        .q-block .answer.revealed {
+            filter: blur(0);
+            background: #edf7ed;
+            border-right-color: #2d6a2d;
+        }
+        .q-block .answer .kw-equiv {
+            color: #78716c;
+            font-size: 0.9rem;
+        }
+        /* Star button */
+        .star-btn {
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+            color: #d1ccc9;
+            transition: color 0.2s, transform 0.1s;
+            padding: 0.2rem;
+            border-radius: 50%;
+            width: 2.2rem;
+            height: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .star-btn:hover {
+            transform: scale(1.2);
+            color: #f1c40f;
+        }
+        .q-block.starred .star-btn {
+            color: #f1c40f;
+        }
+        .q-block.starred .star-btn:hover {
+            color: #d4a800;
+        }
+        /* Keyword styles */
+        .kw-tested {
+            font-weight: 700;
+            text-decoration: underline;
+            text-decoration-color: #a8a29e;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+        }
+        .kw-untested {
+            font-weight: 600;
+            text-decoration: underline dashed #b0a8a0;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+        }
+        /* Summary Card */
+        .section-summary {
+            background: #fdfaf2;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-right: 4px solid #f1c40f;
+        }
+        /* Responsive */
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem 0.75rem;
+            }
+            .container {
+                padding: 1rem;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            .q-block {
+                margin-right: 0;
+                padding: 0.6rem 0.8rem;
+                padding-top: 2rem;
+            }
+            .book-text {
+                padding: 0.3rem 0.6rem;
+            }
+            h2 {
+                font-size: 1.2rem;
+            }
+            h3 {
+                font-size: 1.05rem;
+            }
+            .star-btn {
+                font-size: 1.4rem;
+                top: 0.2rem;
+                left: 0.2rem;
+                width: 1.8rem;
+                height: 1.8rem;
+            }
+        }
+        /* Toggle all answers button */
+        .toggle-all {
+            display: inline-block;
+            background: #1c1917;
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin: 1rem 0 0.5rem;
+            font-family: inherit;
+            transition: background 0.2s;
+        }
+        .toggle-all:hover {
+            background: #3d3a37;
+        }
+        .stats-bar {
+            font-size: 0.85rem;
+            color: #57534e;
+            background: #f0edea;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        /* Header logo & channel */
+        .header-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.2rem;
+            background: #f0edea;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        .header-brand .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+            color: #1c1917;
+        }
+        .header-brand .channel-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #1c1917;
+            color: #fff;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        .header-brand .channel-link:hover {
+            background: #3d3a37;
+        }
+        .header-brand .channel-link svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1.5rem 0 1rem;
+            border-bottom: 2px solid #e7e5e4;
+            padding-bottom: 0.2rem;
+        }
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #78716c;
+            cursor: pointer;
+            border-radius: 30px 30px 0 0;
+            transition: background 0.2s, color 0.2s;
+            font-family: inherit;
+            position: relative;
+        }
+        .tab-btn:hover {
+            background: #f0edea;
+            color: #1c1917;
+        }
+        .tab-btn.active {
+            background: #1c1917;
+            color: #fff;
+        }
+        .tab-btn .badge {
+            background: #d4edda;
+            color: #155724;
+            font-size: 0.7rem;
+            padding: 0.05rem 0.5rem;
+            border-radius: 12px;
+            margin-right: 0.4rem;
+            font-weight: 700;
+        }
+        .tab-btn .badge.star-badge {
+            background: #fef9e7;
+            color: #b7950b;
+        }
+        /* Footer */
+        .footer-brand {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem 0;
+            border-top: 2px solid #e7e5e4;
+            font-size: 0.9rem;
+            color: #57534e;
+        }
+        .footer-brand .logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .footer-brand a {
+            color: #1c1917;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .footer-brand a:hover {
+            text-decoration: underline;
+        }
+        .q-block.hidden-by-filter {
+            display: none !important;
+        }
+    </style>
+<link rel="stylesheet" href="skin.css"><script defer src="skin.js"></script></head>
+<body>
+    <div class="container" id="app">
+<h1>📘 درس سوم: توحید عملی</h1>
+        <div style="text-align:center;margin-bottom:1.5rem;">
+            <span class="stats-bar">📚 بر اساس کتاب درسی + امتحانات نهایی ۱۳۹۸ تا ۱۴۰۴ (پایهٔ دوازدهم)</span>
+            <button class="toggle-all" onclick="toggleAllAnswers()">🔓 نمایش / پنهان کردن همهٔ پاسخ‌ها</button>
+        </div>
+
+        <!-- ===== TABS ===== -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="all" onclick="switchTab('all')">
+                📋 همه سوالات <span class="badge" id="allCount">0</span>
+            </button>
+            <button class="tab-btn" data-tab="starred" onclick="switchTab('starred')">
+                ⭐ ستاره‌دار <span class="badge star-badge" id="starredCount">0</span>
+            </button>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- بخش ۱: بازتاب توحید در زندگی                 -->
+        <!-- ============================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۱. بازتاب توحید در زندگی</h2>
+
+        <div class="book-text">
+            <p><span class="kw-tested">افکار و اعتقادات</span> هر فرد <span class="kw-tested">مهم‌ترین عامل در تعیین هدف‌ها و رفتارهای</span> اوست. اگر کسی پذیرفت که <span class="kw-tested">سعادت بشر در کسب ثروت</span> است، زندگی خود را صرف رسیدن به این هدف می‌کند. اگر کسی معتقد شد که <span class="kw-tested">دانش و آگاهی بزرگ‌ترین کمال انسان</span> است، عمر خود را به کسب علم می‌گذراند.</p>
+            <p><span class="kw-tested">هر فردی متناسب با اعتقادات خویش، مسیر زندگی خود را انتخاب</span> و بر همان اساس رفتار خواهد کرد.</p>
+        </div>
+
+        <div class="q-block" data-qid="1">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۱. مهم‌ترین عامل در تعیین هدف‌ها و رفتارهای انسان چیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">افکار و اعتقادات</span> هر فرد، <span class="kw-tested">مهم‌ترین عامل در تعیین هدف‌ها و رفتارهای</span> اوست.</div>
+        </div>
+
+        <div class="q-block" data-qid="2">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۲. اگر کسی پذیرفت که سعادت بشر در کسب ثروت است، چه پیامدی در زندگی او دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی‌شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-untested">زندگی خود را صرف رسیدن به همین هدف</span> (کسب ثروت) می‌کند.</div>
+        </div>
+
+        <div class="q-block" data-qid="3">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۳. اگر کسی معتقد شد که دانش و آگاهی بزرگ‌ترین کمال انسان است، چه مسیری را در زندگی انتخاب می‌کند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی‌شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-untested">عمر خود را به کسب علم</span> خواهد گذراند و در همین راه تلاش خواهد کرد.</div>
+        </div>
+
+        <div class="q-block" data-qid="4">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۴. بر اساس اصل مطرح‌شده در ابتدای درس، هر فردی مسیر زندگی خود را بر چه اساسی انتخاب می‌کند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی‌شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-untested">هر فردی متناسب با اعتقادات خویش، مسیر زندگی خود را انتخاب</span> و بر همان اساس رفتار خواهد کرد.</div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- بخش ۲: بازتاب توحید در زندگی – ادامه         -->
+        <!-- ============================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۲. بازتاب توحید در زندگی – ادامه</h2>
+
+        <div class="book-text">
+            <p>با توجه به اصل فوق، انسانی که <span class="kw-tested">خداوند را به‌عنوان تنها خالق جهان</span> پذیرفته است و ایمان دارد که او <span class="kw-tested">پروردگار هستی</span> است، رفتاری متناسب با این اعتقاد خواهد داشت و <span class="kw-tested">جهت زندگی خود را خدا</span> قرار خواهد داد. چنین انسانی در مسیر <span class="kw-tested">«توحید عملی»</span> حرکت می‌کند.</p>
+            <div class="book-quote">
+                <p>نمونهٔ بارز: <span class="kw-tested">جعفر بن ابی‌طالب</span> در حضور <span class="kw-tested">«نجاشی»</span>، پادشاه حبشه، اثرات پذیرش این اعتقاد را چنین توصیف کرد:</p>
+                <p>«ما قومی جاهل بودیم، <span class="kw-tested">بت می‌پرستیدیم</span>، <span class="kw-tested">مردار می‌خوردیم</span>، مرتکب زشتی‌ها می‌شدیم، پیوند خویشاوندی را قطع می‌کردیم، بی‌پناه را پناه نمی‌دادیم و قوی، ضعیف را می‌بلعید. این چنین بودیم تا اینکه خداوند از میان ما <span class="kw-tested">پیامبری</span> مبعوث فرمود که خانواده‌اش را می‌شناسیم و به <span class="kw-tested">صداقت و امانت‌داری و عفتش</span> ایمان داریم.</p>
+                <p>پیامبر، ما را به خدا فراخواند که <span class="kw-tested">او را یگانه بدانیم</span>، عبادت کنیم و آنچه را که خود و پدرانمان می‌پرستیدیم کنار بگذاریم، چیزی را شریک او قرار ندهیم. او ما را به <span class="kw-tested">عدل، احسان، راستی، درستی، امانت‌داری و نیکی نسبت به خویشان و همسایگان</span> دعوت کرد و از خوردن مال یتیم و ارتکاب فحشا و منکر و دروغ نهی کرد و دستور داد <span class="kw-tested">نماز</span> را به پا داریم، <span class="kw-tested">زکات</span> بپردازیم و <span class="kw-tested">ماه رمضان</span> را روزه بگیریم.»</p>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="5">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۵. انسانی که خداوند را به‌عنوان تنها خالق جهان پذیرفته است، چه رفتاری خواهد داشت؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">رفتاری متناسب با این اعتقاد خواهد داشت</span> و <span class="kw-tested">جهت زندگی خود را خدا</span> قرار خواهد داد. چنین انسانی در مسیر <span class="kw-tested">«توحید عملی»</span> حرکت می‌کند.</div>
+        </div>
+
+        <div class="q-block" data-qid="6">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۶. جعفر بن ابی‌طالب در حضور نجاشی، پادشاه حبشه، چه ویژگی‌هایی از پیامبر اسلام را برشمرد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی‌شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-untested">خانواده‌اش را می‌شناسیم و به صداقت و امانت‌داری و عفتش ایمان داریم.</span></div>
+        </div>
+
+        <div class="q-block" data-qid="7">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۷. پیامبر اسلام مردم جاهلیت را به چه چیزهایی دعوت کرد؟ (چهار مورد)</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی‌شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">به <span class="kw-untested">عدل، احسان، راستی، درستی، امانت‌داری و نیکی نسبت به خویشان و همسایگان</span> دعوت کرد و از خوردن مال یتیم و ارتکاب فحشا و منکر و دروغ نهی کرد و دستور داد <span class="kw-untested">نماز</span> را به پا داریم، <span class="kw-untested">زکات</span> بپردازیم و <span class="kw-untested">ماه رمضان</span> را روزه بگیریم.</div>
+        </div>
+
+        <div class="q-block" data-qid="8">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۸. بر اساس توصیف جعفر بن ابی‌طالب، مردم جاهلیت پیش از اسلام در چه وضعیتی به سر می‌بردند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی‌شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-untested">بت می‌پرستیدیم، مردار می‌خوردیم، مرتکب زشتی‌ها می‌شدیم، پیوند خویشاوندی را قطع می‌کردیم، بی‌پناه را پناه نمی‌دادیم و قوی، ضعیف را می‌بلعید.</span></div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- بخش ۳: بُعد فردی توحید عملی                  -->
+        <!-- ============================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۳. بُعد فردی توحید عملی</h2>
+
+        <div class="book-text">
+            <p><span class="kw-tested">انسان موحد، چون زندگی خود را براساس رضایت خداوند تنظیم کرده و پیرو فرمان‌های اوست</span>، <span class="kw-tested">شخصیتی ثابت و پایدار</span> دارد و <span class="kw-tested">برخوردار از آرامش روحی</span> است.</p>
+            <p><span class="kw-tested">انسان موحد موجودات جهان را مخلوق خدا</span> می‌بیند و می‌داند که <span class="kw-tested">خداوند او را در برابرشان مسئول</span> قرار داده است. امام علی (ع) فرمود:</p>
+            <div class="book-quote">
+                «<span class="kw-tested">تقوای الهی</span> پیشه کنید؛ هم در مورد <span class="kw-tested">بندگان خدا</span>، هم در مورد <span class="kw-tested">شهرها و آبادی‌ها</span>؛ چرا که شما در برابر همه اینها حتی سرزمین‌ها و چهارپایان مسئولید. <span class="kw-tested">خدا را اطاعت کنید</span> و از عصیان او بپرهیزید.»
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="9">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۹. چرا انسان موحد دارای شخصیتی ثابت و پایدار است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰، خرداد ۱۴۰۴، دی ۱۴۰۰، شهریور ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">زیرا زندگی خود را براساس رضایت خداوند تنظیم کرده و پیرو فرمان‌های اوست</span>. <span class="kw-tested">شخصیتی ثابت و پایدار</span> دارد و <span class="kw-tested">برخوردار از آرامش روحی</span> است.</div>
+        </div>
+
+        <div class="q-block" data-qid="10">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۱۰. انسان موحد موجودات جهان را چگونه می‌بیند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱، خرداد ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">انسان موحد موجودات جهان را مخلوق خدا</span> می‌بیند و می‌داند که <span class="kw-tested">خداوند او را در برابرشان مسئول</span> قرار داده است.</div>
+        </div>
+
+        <div class="q-block" data-qid="11">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۱۱. بر اساس فرمایش امام علی (ع)، انسان موحد در برابر چه چیزهایی مسئول است؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی‌شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">در برابر <span class="kw-untested">بندگان خدا</span>، <span class="kw-untested">شهرها و آبادی‌ها</span>، حتی سرزمین‌ها و چهارپایان مسئول است.</div>
+        </div>
+
+        <div class="q-block" data-qid="12">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۱۲. امام علی (ع) در توصیه‌ای به مردم چه فرمودند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی‌شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-untested">تقوای الهی</span> پیشه کنید؛ هم در مورد <span class="kw-untested">بندگان خدا</span>، هم در مورد <span class="kw-untested">شهرها و آبادی‌ها</span>؛ چرا که شما در برابر همه اینها حتی سرزمین‌ها و چهارپایان مسئولید. <span class="kw-untested">خدا را اطاعت کنید</span> و از عصیان او بپرهیزید.</div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- بخش ۴: شرک عملی – بت درون و بت بیرون         -->
+        <!-- ============================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۴. شرک عملی – بت درون و بت بیرون</h2>
+
+        <div class="book-text">
+            <p>در مقابل، اگر کسی <span class="kw-tested">دل به هوای نفس (بت درون) سپرده و او را معبود خود</span> قرار دهد و <span class="kw-tested">اوامرش را به فرمان‌های خداوند ترجیح</span> دهد یا در پی <span class="kw-tested">کسب رضایت قدرت‌های مادی و طاغوت‌ها (بت‌های بیرون)</span> برآید، چنین شخصی گرفتار <span class="kw-tested">شرک عملی</span> شده است.</p>
+            <div class="book-quote">
+                <p>«<span class="kw-tested">أَ رَأَيْتَ مَنِ اتَّخَذَ إِلَٰهَهُ هَوَاهُ</span>» — آیا دیدی آن کس را که هوای نفس خود را معبود خود گرفت؟ آیا تو ضامن او هستی؟</p>
+            </div>
+            <p><span class="kw-tested">تسلیم بودن در برابر امیال نفسانی و فرمان‌پذیری از طاغوت</span> باعث می‌شود شخص، <span class="kw-tested">درونی ناآرام و شخصیتی ناپایدار</span> داشته باشد؛ زیرا از یک سو <span class="kw-tested">هوای نفس وی هر روز خواستهٔ جدیدی</span> جلوی روی او قرار می‌دهد و از سوی دیگر، <span class="kw-tested">قدرت‌های مادی که هر روز رنگ عوض می‌کنند</span> او را به بردگی جدیدی می‌کشانند.</p>
+        </div>
+
+        <div class="q-block" data-qid="13">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۱۳. در چه صورت انسان دچار شرک عملی می‌شود?</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۱، شهریور ۱۴۰۳، دی ۱۴۰۱، شهریور ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">اگر کسی <span class="kw-tested">دل به هوای نفس (بت درون) سپرده و او را معبود خود</span> قرار دهد و <span class="kw-tested">اوامرش را به فرمان‌های خداوند ترجیح</span> دهد یا در پی <span class="kw-tested">کسب رضایت قدرت‌های مادی و طاغوت‌ها (بت‌های بیرون)</span> برآید، چنین شخصی گرفتار <span class="kw-tested">شرک عملی</span> شده است.</div>
+        </div>
+
+        <div class="q-block" data-qid="14">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۱۴. «دل به هوای نفس سپردن» مصداق کدام مورد است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۴)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">شرک عملی</span> (در بعد فردی)</div>
+        </div>
+
+        <div class="q-block" data-qid="15">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۱۵. تسلیم بودن در برابر امیال نفسانی و فرمان‌پذیری از طاغوت چه تأثیری بر شخصیت انسان دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۹۹، دی ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">تسلیم بودن در برابر امیال نفسانی و فرمان‌پذیری از طاغوت</span> باعث می‌شود شخص، <span class="kw-tested">درونی ناآرام و شخصیتی ناپایدار</span> داشته باشد؛ زیرا از یک سو <span class="kw-tested">هوای نفس وی هر روز خواستهٔ جدیدی</span> جلوی روی او قرار می‌دهد و از سوی دیگر، <span class="kw-tested">قدرت‌های مادی که هر روز رنگ عوض می‌کنند</span> او را به بردگی جدیدی می‌کشانند.</div>
+        </div>
+
+        <div class="q-block" data-qid="16">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۱۶. «شرک عملی» را تعریف کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱، شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">اگر کسی <span class="kw-tested">دل به هوای نفس (بت درون) سپرده و او را معبود خود</span> قرار دهد و <span class="kw-tested">اوامرش را به فرمان‌های خداوند ترجیح</span> دهد یا در پی <span class="kw-tested">کسب رضایت قدرت‌های مادی و طاغوت (بت‌های بیرون)</span> برآید، چنین شخصی گرفتار <span class="kw-tested">شرک عملی</span> شده است.</div>
+        </div>
+
+        <div class="q-block" data-qid="17">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۱۷. انسان مشرک چه ویژگی‌ای از نظر شخصیت و درون دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲، شهریور ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">انسان مشرک به علت <span class="kw-tested">تسلیم بودن در برابر امیال نفسانی و فرمان‌پذیری از طاغوت</span>، <span class="kw-tested">درونی ناآرام و شخصیتی ناپایدار</span> دارد.</div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- بخش ۵: آیهٔ شریفه – عبادت بر یک جانب          -->
+        <!-- ============================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۵. آیهٔ شریفه – عبادت بر یک جانب</h2>
+
+        <div class="book-text">
+            <p>با توجه به آیهٔ شریفه:</p>
+            <div class="book-quote" style="font-size:1.1rem;">
+                <p>«<span class="kw-tested">وَ مِنَ النَّاسِ مَنْ يَعْبُدُ اللَّهَ عَلَىٰ حَرْفٍ</span> <span class="kw-tested">فَإِنْ أَصَابَهُ خَيْرٌ اطْمَأَنَّ بِهِ</span> <span class="kw-tested">وَ إِنْ أَصَابَتْهُ فِتْنَةٌ انْقَلَبَ عَلَىٰ وَجْهِهِ</span> <span class="kw-tested">خَسِرَ الدُّنْيَا وَ الْآخِرَةَ</span> <span class="kw-tested">ذَٰلِكَ هُوَ الْخُسْرَانُ الْمُبِينُ</span>»</p>
+                <p style="font-size:0.9rem; color:#57534e;">(سورهٔ حج، آیهٔ ۱۱)</p>
+            </div>
+            <p><span class="kw-tested">«عَلَىٰ حَرْفٍ»</span> به معنای <span class="kw-tested">طرف، لبه، جانب و کناره</span> هر چیزی است. اشاره دارد که بعضی از مردم <span class="kw-tested">بر طرف و کنارهٔ دین و ایمان ایستاده‌اند</span> و در متن ایمان و اسلام قرار ندارند؛ <span class="kw-tested">با تکان مختصری از مسیر خارج می‌شوند</span>. عبادت این افراد <span class="kw-tested">مقطعی است، نه همیشگی</span>؛ وقتی خیری به آنها می‌رسد عابد هستند و وقتی شری به آنها می‌رسد، از خدا رویگردان می‌شوند.</p>
+        </div>
+
+        <div class="q-block" data-qid="18">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۱۸. منظور از «عبادت خدا بر یک جانب» (عَلَىٰ حَرْفٍ) در آیهٔ سورهٔ حج چیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲، شهریور ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">یعنی <span class="kw-tested">خدا را تنها به زبان و هنگام وسعت و آسودگی، پرستش و عبادت کردن</span> و در هنگام سختی و بلا و شر از خدا رویگردان شدن.</div>
+        </div>
+
+        <div class="q-block" data-qid="19">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۱۹. بر اساس آیهٔ شریفه، برخی انسان‌ها در برابر هر خیر و شری که به آنها می‌رسد چه روش‌هایی را در پیش می‌گیرند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">در صورتی که خیری به آنها برسد <span class="kw-tested">دلشان آرام می‌گیرد</span> و اگر بلایی به آنها برسد <span class="kw-tested">از خدا رویگردان می‌شوند</span>.</div>
+        </div>
+
+        <div class="q-block" data-qid="20">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۲۰. کلمهٔ «حَرْفٍ» در آیهٔ «وَ مِنَ النَّاسِ مَنْ يَعْبُدُ اللَّهَ عَلَىٰ حَرْفٍ» به چه معناست و چه اشاره‌ای دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی‌شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-untested">«عَلَىٰ حَرْفٍ»</span> به معنای <span class="kw-untested">طرف، لبه، جانب و کناره</span> هر چیزی است. اشاره دارد که بعضی از مردم <span class="kw-untested">بر طرف و کنارهٔ دین و ایمان ایستاده‌اند</span> و در متن ایمان و اسلام قرار ندارند؛ <span class="kw-untested">با تکان مختصری از مسیر خارج می‌شوند</span>.</div>
+        </div>
+
+        <div class="q-block" data-qid="21">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۲۱. عبادت کسانی که بر «حَرْفٍ» ایستاده‌اند، چه ویژگی‌ای دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی‌شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">عبادت این افراد <span class="kw-untested">مقطعی است، نه همیشگی</span>؛ وقتی خیری به آنها می‌رسد عابد هستند و وقتی شری به آنها می‌رسد، از خدا رویگردان می‌شوند.</div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- بخش ۶: بُعد اجتماعی توحید عملی               -->
+        <!-- ============================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۶. بُعد اجتماعی توحید عملی</h2>
+
+        <div class="book-text">
+            <p><span class="kw-tested">بُعد اجتماعی توحید</span> به معنای <span class="kw-tested">قرار گرفتن همهٔ ارکان یک جامعه در جهت خداوند و اطاعت همه‌جانبه از او</span> است. <span class="kw-tested">مهم‌ترین رکن یک جامعه، حکومت</span> آن است. وقتی یک جامعه توحیدی است که <span class="kw-tested">حاکم آن براساس قوانین الهی به حکومت رسیده باشد</span> و همان شرایطی را که خداوند برای حاکم تعیین کرده است دارا باشد و <span class="kw-tested">بکوشد قوانین الهی را در جامعه به اجرا درآورد</span>.</p>
+            <p>یک جامعه، علاوه بر رکن سیاسی، دارای ارکان دیگری مانند <span class="kw-tested">اقتصاد و فرهنگ</span> نیز هست. جامعه‌ای که در مسیر توحید اجتماعی حرکت می‌کند، اقتصاد و فرهنگ و سایر ابعاد و ارکان آن نیز به سوی اجرای فرمان‌های خدای یگانه پیش می‌رود و به‌صورت جامعه‌ای <span class="kw-tested">عدالت‌گستر</span> درمی‌آید.</p>
+            <p><span class="kw-tested">جامعهٔ توحیدی</span>، <span class="kw-tested">حکومت کسانی را که خداوند به آنها حق حکومت نداده است نمی‌پذیرد</span>، با آنان که نسبت به خداوند و مسلمانان دشمنی می‌ورزند، <span class="kw-tested">دوستی نمی‌کند</span>، با <span class="kw-tested">ظالمان مبارزه</span> می‌کند، بنابه فرمان خداوند، از <span class="kw-tested">محرومان و مستضعفان حمایت</span> می‌کند.</p>
+        </div>
+
+        <div class="q-block" data-qid="22">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۲۲. بُعد اجتماعی توحید به چه معناست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰، شهریور ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">بُعد اجتماعی توحید</span> به معنای <span class="kw-tested">قرار گرفتن همهٔ ارکان یک جامعه در جهت خداوند و اطاعت همه‌جانبه از او</span> است.</div>
+        </div>
+
+        <div class="q-block" data-qid="23">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۲۳. مهم‌ترین رکن یک جامعه چیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۳، دی ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">مهم‌ترین رکن یک جامعه، حکومت</span> آن است.</div>
+        </div>
+
+        <div class="q-block" data-qid="24">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۲۴. در چه صورتی یک جامعه توحیدی است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۰، شهریور ۹۹، دی ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">وقتی یک جامعه توحیدی است که <span class="kw-tested">حاکم آن براساس قوانین الهی به حکومت رسیده باشد</span> و همان شرایطی را که خداوند برای حاکم تعیین کرده است دارا باشد و <span class="kw-tested">بکوشد قوانین الهی را در جامعه به اجرا درآورد</span>.</div>
+        </div>
+
+        <div class="q-block" data-qid="25">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۲۵. جامعهٔ توحیدی در برابر حکومت کسانی که خداوند به آنها حق حکومت نداده است، چه موضعی دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">جامعهٔ توحیدی</span>، <span class="kw-tested">حکومت کسانی را که خداوند به آنها حق حکومت نداده است نمی‌پذیرد</span>.</div>
+        </div>
+
+        <div class="q-block" data-qid="26">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۲۶. جامعهٔ توحیدی با ظالمان و محرومان چگونه رفتار می‌کند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی‌شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">با <span class="kw-untested">ظالمان مبارزه</span> می‌کند و بنابه فرمان خداوند، از <span class="kw-untested">محرومان و مستضعفان حمایت</span> می‌کند.</div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- بخش ۷: ارتباط دوسویۀ توحید فردی و اجتماعی     -->
+        <!-- ============================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۷. ارتباط دوسویۀ توحید فردی و اجتماعی</h2>
+
+        <div class="book-text">
+            <p><span class="kw-tested">میان بُعد فردی و بُعد اجتماعی توحید رابطهٔ متقابل</span> وجود دارد. <span class="kw-tested">هر قدر که مردم یک جامعه به سوی توحید حرکت کنند</span> ارکان جامعه نیز بیشتر رنگ توحیدی به خود می‌گیرد; <span class="kw-tested">همان‌طور که هر قدر نهادهای اجتماعی در خدمت اجرای قوانین الهی باشد</span>، زمینه برای رشد انسان‌ها و حرکت به سوی خداوند و زندگی موحدانه آسان‌تر می‌گردد.</p>
+            <p>اگر قرار باشد همه فقط خواسته‌ها و تمایلات دنیوی خود را دنبال کنند و تنها منافع خود را محور فعالیت اجتماعی قرار دهند و اهل ایثار و تعاون و خیر رساندن به دیگران نباشند، <span class="kw-tested">تفرقه و تضاد</span> جامعه را فرا می‌گیرد و امکان رشد و تعالی از بین می‌رود. در چنین جامعه‌ای، روز به روز انسان‌های ستمگر قدرت بیشتری پیدا می‌کنند و دیگران را در خدمت امیال خود به‌کار می‌گویند. در نتیجه، دیگر سخنی از <span class="kw-tested">حاکمیت خداوند</span> و فرمان‌های او نیست، بلکه سخن از <span class="kw-tested">حاکمیت طاغوت</span> و دستورهای اوست.</p>
+        </div>
+
+        <div class="q-block" data-qid="27">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۲۷. میان بُعد فردی و بُعد اجتماعی توحید چه رابطه‌ای وجود دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۱، شهریور ۱۴۰۰، خرداد ۹۹)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">میان بُعد فردی و بُعد اجتماعی توحید رابطهٔ متقابل</span> (دوسویه) وجود دارد. <span class="kw-tested">هر قدر که مردم یک جامعه به سوی توحید حرکت کنند</span> ارکان جامعه نیز بیشتر رنگ توحیدی به خود می‌گیرد؛ <span class="kw-tested">همان‌طور که هر قدر نهادهای اجتماعی در خدمت اجرای قوانین الهی باشد</span>، زمینه برای رشد انسان‌ها و حرکت به سوی خداوند و زندگی موحدانه آسان‌تر می‌گردد.</div>
+        </div>
+
+        <div class="q-block" data-qid="28">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۲۸. اگر مردم فقط خواسته‌های دنیوی خود را دنبال کنند، چه پیامدی برای جامعه دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی‌شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-untested">تفرقه و تضاد</span> جامعه را فرا می‌گیرد و امکان رشد و تعالی از بین می‌رود. در چنین جامعه‌ای، روز به روز انسان‌های ستمگر قدرت بیشتری پیدا می‌کنند و دیگران را در خدمت امیال خود به‌کار می‌گیرند. در نتیجه، دیگر سخنی از <span class="kw-untested">حاکمیت خداوند</span> و فرمان‌های او نیست، بلکه سخن از <span class="kw-untested">حاکمیت طاغوت</span> و دستورهای اوست.</div>
+        </div>
+
+        <div class="q-block" data-qid="29">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۲۹. آیا می‌توان به عنوان یک مسلمان گفت که من موحد هستم ولی «بعد اجتماعی توحید» را قبول ندارم؟ توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">خیر. <span class="kw-tested">میان بعد فردی و بعد اجتماعی توحید رابطه متقابل</span> وجود دارد. هر قدر که مردم یک جامعه به سوی توحید حرکت کنند ارکان جامعه نیز بیشتر رنگ توحید به خود می‌گیرد، همان‌طور که هر قدر نهادهای اجتماعی در خدمت اجرای قوانین الهی باشد، زمینه برای رشد انسان‌ها و حرکت به سوی خداوند و زندگی موحدانه آسان‌تر می‌گردد.</div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- بخش ۸: توحید و شرک در جهان امروز             -->
+        <!-- ============================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۸. توحید و شرک در جهان امروز</h2>
+
+        <div class="book-text">
+            <p><span class="kw-tested">توحید، روح و محور زندگی دینی</span> و <span class="kw-tested">شرک روح و محور زندگی ضد دینی</span> است. امروزه جوامع بشری از نظر صنعت و فناوری پیشرفت فراوانی کرده‌اند. انسان امروز کمتر از بت‌پرستان پیش از اسلام که بیش از ۳۶۰ بت را می‌پرستیدند، به دنبال این قبیل بت‌پرستی‌هاست.</p>
+            <p>امّا واقعیت تلخ این است که گرچه شرک در قالب بت و مانند آن در میان بیشتر جوامع امروزی وجود ندارد، اما <span class="kw-tested">انواع دیگری از شرک که بسیار پیچیده‌تر از شرک قدیم</span> است، در میان بشر به چشم می‌خورد.</p>
+        </div>
+
+        <div class="q-block" data-qid="30">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۳۰. توحید و شرک به ترتیب روح و محور چه نوع زندگی‌هایی هستند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی‌شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-untested">توحید، روح و محور زندگی دینی</span> و <span class="kw-untested">شرک روح و محور زندگی ضد دینی</span> است.</div>
+        </div>
+
+        <div class="q-block" data-qid="31">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۳۱. چرا شرک در جهان امروز پیچیده‌تر از شرک قدیم است؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی‌شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">اگرچه شرک در قالب بت و مانند آن در میان بیشتر جوامع امروزی وجود ندارد، اما <span class="kw-untested">انواع دیگری از شرک که بسیار پیچیده‌تر از شرک قدیم</span> است، در میان بشر به چشم می‌خورد.</div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- بخش ۹: انواع شرک در دنیای امروز              -->
+        <!-- ============================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۹. انواع شرک در دنیای امروز</h2>
+
+        <div class="book-text">
+            <p><strong>۱.</strong> امروزه، بسیاری از انسان‌ها، <span class="kw-tested">جهان خلقت را ملک خود تلقی می‌کنند</span> و بدون توجه به نظر مالک حقیقی آن، یعنی خدا، هرگونه که بخواهند در این جهان تصرف می‌کنند. این افراد و جوامع، در واقع خود را <span class="kw-tested">مالک و ولی و پرورش‌دهنده (ربّ)</span> جهان می‌پندارند که از جمله پیامدهای آن <span class="kw-tested">تخریب محیط‌زیست، آلوده شدن طبیعت، پیدا شدن جوامع بسیار فقیر در کنار جوامع بسیار ثروتمند</span> و مانند آنهاست. برخی از این انسان‌ها، مانند فرعون که «<span class="kw-tested">أَنَا رَبُّكُمُ الْأَعْلَىٰ</span>» می‌گفت، خود را پروردگار بزرگ مردم معرفی می‌کردند.</p>
+            <p><strong>۲.</strong> بسیاری از انسان‌های امروزی <span class="kw-tested">چنان به امور دنیوی سرگرم شده‌اند که خدا را فراموش کرده</span> و خداوند در قلب آنها جایگاهی ندارد؛ <span class="kw-tested">زینت دنیا و لذات و شهوات</span> چنان در دلشان فزونی یافته که جایی برای خلوتِ انس با خدا و درک معنویت نیایش با پروردگار باقی نگذاشته است. گویی <span class="kw-tested">هوی و هوس و آنچه و آن کس که آنان را به هوس‌هایشان می‌رساند، بت و معبودشان</span> شده و آنها را همچون خدا می‌پرستند؛ و از ابزارهای جدید مانند <span class="kw-tested">سینما، تلویزیون، ماهواره، اینترنت</span> و سایر رسانه‌ها در این راه بهره می‌گیرند و یکسره از خدا و آخرت غافل شده‌اند.</p>
+        </div>
+
+        <div class="q-block" data-qid="32">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۳۲. یکی از مصادیق شرک پیچیده در دنیای امروز که موجب فراموش کردن خداوند می‌شود، چیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۴)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">سرگرمی برخی انسان‌ها به امور دنیوی که موجب فراموش کردن خداوند می‌شود</span>.</div>
+        </div>
+
+        <div class="q-block" data-qid="33">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۳۳. «فزونی یافتن زینت دنیا در دل‌ها که جایی برای خلوت انس با خدا نگذاشته است» مصداق چیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">شرک عملی پیچیده انسان امروزی</span></div>
+        </div>
+
+        <div class="q-block" data-qid="34">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۳۴. برخی از انسان‌های امروزی با وجود اعتقاد به خالقیت خداوند، از خدا و آخرت غافل شده‌اند. علت این غفلت چیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">زیرا <span class="kw-tested">چنان به امور دنیوی سرگرم شده‌اند که خدا را فراموش کرده</span> و خداوند در قلب آنها جایگاهی ندارد؛ <span class="kw-tested">زینت دنیا و لذات و شهوات</span> چنان در دلشان فزونی یافته که جایی برای خلوتِ انس با خدا و درک معنویت نیایش با پروردگار باقی نگذاشته است. گویی <span class="kw-tested">هوی و هوس و آنچه و آن کس که آنان را به هوس‌هایشان می‌رساند، بت و معبودشان</span> شده و آنها را همچون خدا می‌پرستند؛ و از ابزارهای جدید مانند <span class="kw-tested">سینما، تلویزیون، ماهواره، اینترنت</span> و سایر رسانه‌ها در این راه بهره می‌گیرند و یکسره از خدا و آخرت غافل شده‌اند.</div>
+        </div>
+
+        <div class="q-block" data-qid="35">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۳۵. فرعون با گفتن «أَنَا رَبُّكُمُ الْأَعْلَىٰ» بیانگر کدام مفهوم است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">شرک در ربوبیت</span> (خود را پروردگار بزرگ مردم معرفی کردن)</div>
+        </div>
+
+        <div class="q-block" data-qid="36">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۳۶. از پیامدهای «شرک عملی» در جهان امروز کدام گزینه است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">تخریب محیط زیست - جایگاه نداشتن خداوند در قلب افراد</span></div>
+        </div>
+
+        <div class="q-block" data-qid="37">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۳۷. افرادی که جهان خلقت را ملک خود تلقی می‌کنند و هرگونه که بخواهند در آن تصرف می‌کنند، در واقع خود را چه می‌پندارند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی‌شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">خود را <span class="kw-untested">مالک و ولی و پرورش‌دهنده (ربّ)</span> جهان می‌پندارند.</div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- بخش ۱۰: سوالات تکمیلی – تستی و تشریحی        -->
+        <!-- ============================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۱۰. سوالات تکمیلی (تستی و تشریحی)</h2>
+
+        <div class="q-block" data-qid="38">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۳۸. «زندگی توحیدی» شیوه‌ای از زندگی است که ریشه در جهان‌بینی توحیدی دارد. (درستی یا نادرستی)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳، شهریور ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">صحیح</span></div>
+        </div>
+
+        <div class="q-block" data-qid="39">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۳۹. انسان موحد در مقابل سختی‌ها و مشکلات چگونه عمل می‌کند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۴، خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">انسان موحد در مقابل سختی‌ها و مشکلات، صبور و استوار است</span> و آنها را زمینه موفقیت‌های آینده‌اش قرار می‌دهد. باور دارد که <span class="kw-tested">دشواری‌های زندگی، نشانه بی‌مهری خداوند نیست</span>، بلکه بستری برای رشد و شکوفایی اوست.</div>
+        </div>
+
+        <div class="q-block" data-qid="40">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۴۰. انسان موحد هیچ حادثه‌ای را در عالم بدون حکمت نمی‌داند. (درستی یا نادرستی)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">درست</span></div>
+        </div>
+
+        <div class="q-block" data-qid="41">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۴۱. «خواست و رضایت الهی را محور تمایلات درونی و تصمیم‌ها و فعالیت‌های زندگی خود قرار دادن» انسان را مشمول کدام نوع توحید خواهد کرد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">توحید عملی</span> (توحید عملی در بعد فردی)</div>
+        </div>
+
+        <div class="q-block" data-qid="42">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۴۲. بر اساس آیهٔ شریفه «إِنَّ اللَّهَ رَبِّي وَ رَبِّكُمْ فَاعْبُدُوهُ» چرا باید تنها، خدا را عبادت کرد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۳، شهریور ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">زیرا <span class="kw-tested">خداوند تنها رب (پرورش‌دهنده) جهان</span> است.</div>
+        </div>
+
+        <div class="q-block" data-qid="43">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۴۳. عبارت قرآنی «إِنَّ اللَّهَ رَبِّي وَ رَبِّكُمْ فَاعْبُدُوهُ هَذَا صِرَاطٌ مُسْتَقِيمٌ» را ترجمه کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">همانا خدا پروردگار من و پروردگار شماست، پس او را بپرستید این راه مستقیم (راست)</span> است.</div>
+        </div>
+
+        <div class="q-block" data-qid="44">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۴۴. عبارت «أَنَا رَبُّكُمُ الْأَعْلَىٰ» در آیهٔ ۲۴ سورهٔ نازعات، بیانگر کدام‌یک از مفاهیم زیر است؟ (الف) توحید در ربوبیت (ب) شرک در ربوبیت</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">شرک در ربوبیت</span></div>
+        </div>
+
+        <div class="q-block" data-qid="45">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۴۵. در جامعهٔ توحیدی حاکم باید بکوشد ...... را در جامعه به اجرا درآورد.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">قوانین الهی</span></div>
+        </div>
+
+        <div class="q-block" data-qid="46">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۴۶. میزان تأثیرگذاری اعتقاد به توحید در زندگی انسان به چه عاملی بستگی دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">درجهٔ ایمان افراد به توحید و یکتاپرستی</span></div>
+        </div>
+
+        <div class="q-block" data-qid="47">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۴۷. دلیل شخصیت ثابت و پایدار انسان موحد این است که او زندگی خود را براساس ...... تنظیم کرده است.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">رضایت خداوند</span></div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- بخش ۱۱: سوالات مرتبط با آیات و روایات         -->
+        <!-- ============================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۱۱. سوالات مرتبط با آیات و روایات</h2>
+
+        <div class="q-block" data-qid="48">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۴۸. بر اساس آیهٔ شریفه «وَ لِلَّهِ ما فِي الشَّمَاوَاتِ وَ ما فِي الْأَرْضِ ...» به کدام مرتبهٔ توحید اشاره می‌کند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۹۹)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">توحید در مالکیت</span></div>
+        </div>
+
+        <div class="q-block" data-qid="49">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۴۹. بر اساس آیهٔ شریفه «إِنَّ اللَّهَ رَبِّي وَ رَبِّكُمْ فَاعْبُدُوهُ هَذَا صِرَاطٌ مُسْتَقِيمٌ»، راه درست زندگی کدام است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۹۸)</div>
+            <div class="answer" onclick="reveal(this)">راه درست زندگی یا همان <span class="kw-tested">صراط مستقیم، عبادت و بندگی</span> است.</div>
+        </div>
+
+        <div class="q-block" data-qid="50">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۵۰. آیهٔ «یا أَیُّهَا الَّذِينَ آمَنُوا لَا تَتَّخِذُوا عَدُوِّی وَ عَدُوَّكُمْ أُولِيَاءَ ...» به مؤمنان دستور می‌دهد با چه کسانی دوستی نکنند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳، شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">با <span class="kw-tested">دشمنان خدا و دشمنان مسلمانان (مؤمنان)</span></div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- بخش ۱۲: سوالات مفهومی و کلیدی                -->
+        <!-- ============================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۱۲. سوالات مفهومی و کلیدی</h2>
+
+        <div class="q-block" data-qid="51">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۵۱. کدام اعتقاد دینی مانند روحی در پیکرهٔ احکام دین حضور دارد و به آن معنا می‌بخشد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۹۹)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">توحید</span></div>
+        </div>
+
+        <div class="q-block" data-qid="52">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۵۲. هر کسی مالک چیزی باشد حق تصرف و تغییر در آن چیز را دارد، به کدام مرتبهٔ توحید اشاره دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">توحید در ولایت</span></div>
+        </div>
+
+        <div class="q-block" data-qid="53">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۵۳. عقیده به توانایی پیامبر اکرم (ص) و اولیای دین (ع) در برآوردن حاجات انسان چه موقع موجب شرک است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۹۹)</div>
+            <div class="answer" onclick="reveal(this)">زمانی که <span class="kw-tested">این توانایی را از خود آن‌ها و مستقل از خدا بدانیم</span>.</div>
+        </div>
+
+        <div class="q-block" data-qid="54">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۵۴. توحید در ...... بدان معنا نیست که موجودات، به خصوص انسان، نقشی در پرورش و تدبیر سایر مخلوقات ندارند.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۹۹)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">ربوبیت</span></div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- خلاصه و جمع‌بندی                             -->
+        <!-- ============================================ -->
+        <hr class="section-divider">
+        <h2>🔹 خلاصه و جمع‌بندی درس</h2>
+
+        <div class="section-summary">
+            <p style="font-weight:700; margin-bottom:0.5rem; color:#7c2d12;">📌 جمع‌بندی کلیدی درس سوم:</p>
+            <ul style="list-style:none; padding-right:0.5rem; margin:0;">
+                <li style="margin:0.25rem 0;">• <span class="kw-tested">توحید عملی</span> = بازتاب عقیدهٔ توحیدی در زندگی عملی انسان.</li>
+                <li style="margin:0.25rem 0;">• <span class="kw-tested">بُعد فردی</span> = تنظیم زندگی بر اساس رضایت خدا → شخصیت ثابت، پایدار و آرامش عمیق روحی.</li>
+                <li style="margin:0.25rem 0;">• <span class="kw-tested">بُعد اجتماعی</span> = همهٔ ارکان جامعه در جهت فرمان خدا → حکومت بر اساس قوانین الهی و برپایی عدالت‌گستری.</li>
+                <li style="margin:0.25rem 0;">• <span class="kw-tested">شرک عملی</span> = دل به هوای نفس سپردن (بت درون) یا تبعیت و کسب رضایت طاغوت‌ها (بت بیرون).</li>
+                <li style="margin:0.25rem 0;">• <span class="kw-tested">ارتباط دوسویه</span> = هر قدر ایمان فردی بیشتر شود، توحید اجتماعی تقویت می‌شود و بالعکس.</li>
+                <li style="margin:0.25rem 0;">• <span class="kw-tested">شرک در جهان امروز</span> = بسیار پیچیده‌تر از شرک قدیم؛ غفلت همه‌جانبه از خدا، دنیازدگی و استفاده نادرست از ابزارهای رسانه‌ای نوظهور.</li>
+            </ul>
+        </div>
+
+        <div style="text-align:center; color:#a8a29e; font-size:0.8rem; padding:1rem 0 0;">
+            <span>📚 بانک سوالات درس سوم (توحید عملی) — پایهٔ دوازدهم</span><br />
+            <span style="font-size:0.7rem;">پوشش کامل امتحانات نهایی ۱۳۹۸–۱۴۰۴ &amp; سوالات بکر بر اساس متن کتاب</span><br />
+            <span style="font-size:0.7rem;">برای مشاهدهٔ پاسخ‌ها، روی هر پاسخ کلیک کنید.</span>
+        </div>
+</div>
+
+    <script>
+        function reveal(el) {
+            el.classList.toggle('revealed');
+        }
+
+        function toggleAllAnswers() {
+            const answers = document.querySelectorAll('.answer');
+            const allRevealed = Array.from(answers).every(a => a.classList.contains('revealed'));
+            answers.forEach(a => {
+                if (allRevealed) {
+                    a.classList.remove('revealed');
+                } else {
+                    a.classList.add('revealed');
+                }
+            });
+        }
+
+        // ----- Star functionality -----
+        function toggleStar(btn) {
+            const block = btn.closest('.q-block');
+            if (!block) return;
+            block.classList.toggle('starred');
+            // Save state to localStorage
+            const qid = block.dataset.qid;
+            if (qid) {
+                const starred = block.classList.contains('starred');
+                const storage = JSON.parse(localStorage.getItem('starredQuestions_lesson3') || '{}');
+                storage[qid] = starred;
+                localStorage.setItem('starredQuestions_lesson3', JSON.stringify(storage));
+            }
+            updateCounts();
+            // If we're in starred tab, re-filter
+            const activeTab = document.querySelector('.tab-btn.active');
+            if (activeTab && activeTab.dataset.tab === 'starred') {
+                filterQuestions('starred');
+            }
+        }
+
+        function loadStars() {
+            const storage = JSON.parse(localStorage.getItem('starredQuestions_lesson3') || '{}');
+            document.querySelectorAll('.q-block').forEach(block => {
+                const qid = block.dataset.qid;
+                if (qid && storage[qid]) {
+                    block.classList.add('starred');
+                } else {
+                    block.classList.remove('starred');
+                }
+            });
+            updateCounts();
+        }
+
+        function updateCounts() {
+            const all = document.querySelectorAll('.q-block');
+            const starred = document.querySelectorAll('.q-block.starred');
+            document.getElementById('allCount').textContent = all.length;
+            document.getElementById('starredCount').textContent = starred.length;
+        }
+
+        // ----- Tabs & Filtering -----
+        function switchTab(tab) {
+            // Update active tab button
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.tab === tab) {
+                    btn.classList.add('active');
+                }
+            });
+            filterQuestions(tab);
+        }
+
+        function filterQuestions(tab) {
+            const blocks = document.querySelectorAll('.q-block');
+            if (tab === 'all') {
+                blocks.forEach(b => b.classList.remove('hidden-by-filter'));
+            } else if (tab === 'starred') {
+                blocks.forEach(b => {
+                    if (b.classList.contains('starred')) {
+                        b.classList.remove('hidden-by-filter');
+                    } else {
+                        b.classList.add('hidden-by-filter');
+                    }
+                });
+            }
+        }
+
+        // ----- Initialize -----
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStars();
+            // Default tab: all
+            filterQuestions('all');
+        });
+    </script>
+</body>
+</html>

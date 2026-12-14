@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>فارسی دوازدهم | همراه مطالعه</title>
+<style>
+
+
+:root{
+  --radius-lg:22px;
+  --radius-md:16px;
+  --radius-sm:10px;
+  --fs-scale:1;
+}
+
+/* ===== Theme definitions ===== */
+/* هر تم برگرفته از فضای یکی از درس‌های کتاب است */
+.theme-golestan{
+  --bg:#faf6ef; --bg2:#f1e9da; --surface:rgba(255,255,255,.72); --surface-solid:#ffffff;
+  --text:#332a20; --muted:#8a7a63; --border:rgba(51,42,32,.1);
+  --primary:#6b7d4f; --primary-2:#8fa568; --accent:#c1553f; --accent-2:#e0876f;
+  --shadow:0 10px 30px rgba(107,125,79,.16); --ring:#6b7d4f; --mode:light;
+}
+.theme-kavir{
+  --bg:#1c140d; --bg2:#241a10; --surface:rgba(255,244,224,.06); --surface-solid:#2a1f14;
+  --text:#f4e9d8; --muted:#b79e7c; --border:rgba(244,233,216,.1);
+  --primary:#e0a458; --primary-2:#f2c07f; --accent:#c56a3e; --accent-2:#e08a52;
+  --shadow:0 10px 30px rgba(0,0,0,.4); --ring:#e0a458; --mode:dark;
+}
+.theme-damavand{
+  --bg:#171b22; --bg2:#1e232c; --surface:rgba(255,255,255,.05); --surface-solid:#212733;
+  --text:#e9edf5; --muted:#8d96a8; --border:rgba(233,237,245,.09);
+  --primary:#5f83b0; --primary-2:#7fa3cc; --accent:#c0392b; --accent-2:#e2685a;
+  --shadow:0 10px 30px rgba(0,0,0,.45); --ring:#5f83b0; --mode:dark;
+}
+.theme-neyestan{
+  --bg:#0f1f1c; --bg2:#132723; --surface:rgba(255,255,255,.05); --surface-solid:#16302b;
+  --text:#e6f2ee; --muted:#8fb0a8; --border:rgba(230,242,238,.09);
+  --primary:#3fa88a; --primary-2:#63c2a4; --accent:#d4a637; --accent-2:#e6c467;
+  --shadow:0 10px 30px rgba(0,0,0,.42); --ring:#3fa88a; --mode:dark;
+}
+.theme-simorgh{
+  --bg:#1a1526; --bg2:#211a30; --surface:rgba(255,255,255,.055); --surface-solid:#241d34;
+  --text:#efe9f7; --muted:#a999bf; --border:rgba(239,233,247,.09);
+  --primary:#9b6fd6; --primary-2:#b58fe6; --accent:#d4a637; --accent-2:#e6c467;
+  --shadow:0 10px 30px rgba(0,0,0,.45); --ring:#9b6fd6; --mode:dark;
+}
+.theme-baran{
+  --bg:#f2f7f9; --bg2:#e6f0f4; --surface:rgba(255,255,255,.7); --surface-solid:#ffffff;
+  --text:#20323a; --muted:#6e8891; --border:rgba(32,50,58,.1);
+  --primary:#2f7c8c; --primary-2:#4fa0b0; --accent:#e0985c; --accent-2:#eeb583;
+  --shadow:0 10px 30px rgba(47,124,140,.16); --ring:#2f7c8c; --mode:light;
+}
+.theme-yalda{
+  --bg:#120c11; --bg2:#1a1216; --surface:rgba(255,255,255,.05); --surface-solid:#1f1519;
+  --text:#f6e9ec; --muted:#b28c93; --border:rgba(246,233,236,.09);
+  --primary:#b23a52; --primary-2:#d6667c; --accent:#d4a637; --accent-2:#e6c467;
+  --shadow:0 10px 30px rgba(0,0,0,.5); --ring:#b23a52; --mode:dark;
+}
+.theme-azadi{
+  --bg:#f7f4ea; --bg2:#efe9d6; --surface:rgba(255,255,255,.72); --surface-solid:#ffffff;
+  --text:#2b2820; --muted:#847c62; --border:rgba(43,40,32,.1);
+  --primary:#2f5d4f; --primary-2:#4c8571; --accent:#a03b34; --accent-2:#c56a5c;
+  --shadow:0 10px 30px rgba(47,93,79,.16); --ring:#2f5d4f; --mode:light;
+}
+
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html{font-size:16px;}
+body{
+  margin:0; min-height:100vh;
+  font-family:'Noto Naskh Arabic', Tahoma, serif;
+  background:
+    radial-gradient(1200px 600px at 90% -10%, var(--bg2), transparent 60%),
+    radial-gradient(1000px 500px at -10% 110%, var(--bg2), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font-size:calc(1rem * var(--fs-scale));
+  transition:background .5s ease, color .4s ease;
+  padding-bottom:86px;
+}
+body.no-anim, body.no-anim *{ transition:none !important; animation:none !important; }
+
+a{color:inherit;}
+button{font-family:inherit; cursor:pointer;}
+
+/* ===== App shell ===== */
+.app{ max-width:640px; margin:0 auto; padding:14px 14px 0; }
+
+.topbar{
+  position:sticky; top:0; z-index:40;
+  padding:10px 12px; margin:0 -14px 12px; padding-inline:14px;
+  background:linear-gradient(180deg, var(--bg) 78%, transparent);
+  backdrop-filter:blur(12px);
+}
+.topbar-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.brand{ display:flex; align-items:center; gap:9px; }
+.brand-mark{
+  width:38px; height:38px; border-radius:12px; flex:0 0 auto;
+  background:linear-gradient(135deg, var(--primary), var(--accent));
+  display:flex; align-items:center; justify-content:center; font-size:19px; color:#fff;
+  box-shadow:var(--shadow);
+}
+.brand-text h1{ margin:0; font-size:1rem; font-weight:800; }
+.brand-text p{ margin:0; font-size:.72rem; color:var(--muted); }
+
+.timer-pill{
+  display:flex; align-items:center; gap:6px;
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:100px; padding:6px 8px 6px 6px; backdrop-filter:blur(16px);
+}
+.timer-num{ font-variant-numeric:tabular-nums; font-weight:700; font-size:.82rem; min-width:44px; text-align:center; }
+.timer-btn{
+  width:26px; height:26px; border-radius:50%; border:none; display:flex; align-items:center; justify-content:center;
+  background:var(--surface-solid); color:var(--text); font-size:.72rem; border:1px solid var(--border);
+}
+.timer-btn.primary{ background:var(--primary); color:#fff; border-color:transparent; }
+
+/* progress ring */
+.progress-strip{ display:flex; align-items:center; gap:12px; margin-top:12px; }
+.ring-wrap{ position:relative; width:58px; height:58px; flex:0 0 auto; }
+.ring-wrap svg{ transform:rotate(-90deg); }
+.ring-track{ fill:none; stroke:var(--border); stroke-width:6; }
+.ring-fill{ fill:none; stroke:url(#ringGrad); stroke-width:6; stroke-linecap:round; transition:stroke-dashoffset .6s ease; }
+.ring-label{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:800; }
+.stat-mini{ flex:1; display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+.stat-box{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); padding:6px 4px; text-align:center; }
+.stat-box b{ display:block; font-size:.95rem; }
+.stat-box span{ font-size:.62rem; color:var(--muted); }
+
+/* tabs */
+.tabbar{
+  position:fixed; bottom:0; inset-inline:0; z-index:50;
+  display:flex; justify-content:center;
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+  background:linear-gradient(0deg, var(--bg) 65%, transparent);
+}
+.tabbar-inner{
+  width:100%; max-width:640px; display:flex; gap:4px;
+  background:var(--surface-solid); border:1px solid var(--border);
+  border-radius:20px; padding:6px; box-shadow:var(--shadow);
+}
+.tab-btn{
+  flex:1; border:none; background:transparent; color:var(--muted);
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  padding:7px 2px; border-radius:14px; font-size:.63rem; font-weight:600;
+}
+.tab-btn .ic{ font-size:1.05rem; }
+.tab-btn.active{ background:linear-gradient(135deg, var(--primary), var(--primary-2)); color:#fff; }
+
+.view{ display:none; animation:fadeUp .35s ease; }
+.view.active{ display:block; }
+@keyframes fadeUp{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;} }
+
+.section-title{ font-size:.98rem; font-weight:800; margin:4px 2px 10px; display:flex; align-items:center; gap:8px; }
+.section-title small{ font-weight:500; color:var(--muted); font-size:.7rem; }
+
+/* breadcrumb */
+.crumb{
+  display:flex; align-items:center; flex-wrap:wrap; gap:6px;
+  font-size:.72rem; color:var(--muted); margin-bottom:10px;
+}
+.crumb b{ color:var(--text); font-weight:700; }
+.crumb .sep{ opacity:.5; }
+
+/* chip filter row */
+.chips{ display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; margin-bottom:10px; scrollbar-width:none;}
+.chips::-webkit-scrollbar{display:none;}
+.chip{
+  flex:0 0 auto; padding:6px 13px; border-radius:100px; font-size:.72rem; font-weight:600;
+  background:var(--surface); border:1px solid var(--border); color:var(--muted); white-space:nowrap;
+}
+.chip.active{ background:var(--text); color:var(--bg); border-color:transparent; }
+
+/* card */
+.card{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg);
+  padding:18px; backdrop-filter:blur(21px); box-shadow:var(--shadow);
+  position:relative; overflow:hidden;
+}
+.card::before{
+  content:''; position:absolute; inset-inline-start:0; top:0; bottom:0; width:4px;
+  background:linear-gradient(180deg, var(--primary), var(--accent));
+}
+.card-tag{
+  display:inline-flex; align-items:center; gap:5px; font-size:.66rem; font-weight:700;
+  background:var(--surface-solid); border:1px solid var(--border); color:var(--primary);
+  padding:4px 10px; border-radius:100px; margin-bottom:12px;
+}
+.card-text{ font-size:1.02rem; line-height:2.15; }
+.card-text mark{
+  background:transparent; color:var(--accent); font-weight:800; border-bottom:2px dashed var(--accent);
+  padding:0 1px;
+}
+.card-meta{ margin-top:14px; font-size:.72rem; color:var(--muted); display:flex; gap:10px; flex-wrap:wrap;}
+
+.study-nav{ display:flex; align-items:center; gap:8px; margin-top:14px; }
+.nav-btn{
+  flex:0 0 auto; width:44px; height:44px; border-radius:14px; border:1px solid var(--border);
+  background:var(--surface-solid); color:var(--text); font-size:1rem; display:flex; align-items:center; justify-content:center;
+}
+.nav-dots{ flex:1; text-align:center; font-size:.72rem; color:var(--muted); }
+
+.action-row{ display:flex; gap:10px; margin-top:14px; }
+.act-btn{
+  flex:1; padding:12px 8px; border-radius:14px; border:1px solid var(--border);
+  font-weight:700; font-size:.82rem; background:var(--surface-solid); color:var(--text);
+  display:flex; align-items:center; justify-content:center; gap:6px;
+}
+.act-btn.learn.on{ background:linear-gradient(135deg,var(--primary),var(--primary-2)); color:#fff; border-color:transparent; }
+.act-btn.review.on{ background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#fff; border-color:transparent; }
+
+/* heatmap */
+.heatmap{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:14px; }
+.heat-cell{
+  border-radius:14px; padding:10px 8px; text-align:center; border:1px solid var(--border);
+  background:var(--surface); font-size:.68rem; font-weight:700; cursor:pointer;
+}
+.heat-cell .pct{ display:block; font-size:.95rem; margin-bottom:2px; }
+
+/* review / search lists */
+.list-item{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md);
+  padding:13px; margin-bottom:10px; cursor:pointer;
+}
+.list-item .lp{ font-size:.66rem; color:var(--muted); margin-bottom:5px; }
+.list-item .lt{ font-size:.88rem; line-height:1.9; }
+.list-item .lt mark{ color:var(--accent); font-weight:800; }
+.empty-state{ text-align:center; padding:40px 16px; color:var(--muted); }
+.empty-state .em{ font-size:2rem; margin-bottom:8px; }
+
+/* search */
+.search-box{
+  display:flex; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--border);
+  border-radius:16px; padding:11px 14px; margin-bottom:14px;
+}
+.search-box input{
+  flex:1; border:none; background:transparent; color:var(--text); font-family:inherit; font-size:.92rem; outline:none;
+}
+.search-box input::placeholder{ color:var(--muted); }
+
+/* quiz */
+.quiz-setup{ text-align:center; }
+.quiz-setup .qicon{ font-size:2.6rem; margin-bottom:6px; }
+.quiz-scope{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin:16px 0; }
+.scope-btn{
+  padding:10px 6px; border-radius:14px; border:1px solid var(--border); background:var(--surface);
+  font-size:.75rem; font-weight:700;
+}
+.scope-btn.active{ background:var(--primary); color:#fff; border-color:transparent; }
+.big-btn{
+  width:100%; padding:14px; border-radius:16px; border:none; font-weight:800; font-size:.95rem;
+  background:linear-gradient(135deg, var(--primary), var(--accent)); color:#fff; box-shadow:var(--shadow);
+}
+.quiz-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; font-size:.75rem; color:var(--muted); }
+.quiz-timer{
+  width:34px; height:34px; border-radius:50%; border:3px solid var(--border); display:flex; align-items:center; justify-content:center;
+  font-size:.66rem; font-weight:800; color:var(--accent);
+}
+.quiz-q{ font-size:1.05rem; line-height:2.1; margin:14px 0 18px; }
+.quiz-q .blank{ display:inline-block; min-width:60px; border-bottom:2px dashed var(--primary); color:var(--primary); font-weight:800; text-align:center; }
+.quiz-opts{ display:flex; flex-direction:column; gap:9px; }
+.opt-btn{
+  padding:13px 14px; border-radius:14px; border:1px solid var(--border); background:var(--surface);
+  text-align:start; font-size:.88rem; font-weight:600;
+}
+.opt-btn.correct{ background:linear-gradient(135deg,var(--primary),var(--primary-2)); color:#fff; border-color:transparent; }
+.opt-btn.wrong{ background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#fff; border-color:transparent; }
+.opt-btn[disabled]{ opacity:.85; }
+.quiz-result{ text-align:center; padding:10px 0; }
+.quiz-result .score{ font-size:2.6rem; font-weight:800; margin:10px 0 2px; }
+.quiz-result .sub{ color:var(--muted); font-size:.82rem; margin-bottom:18px; }
+
+/* settings */
+.set-block{ margin-bottom:22px; }
+.set-label{ font-size:.82rem; font-weight:700; margin-bottom:10px; }
+.theme-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.theme-swatch{
+  border-radius:14px; overflow:hidden; border:2px solid transparent; cursor:pointer; position:relative;
+}
+.theme-swatch.active{ border-color:var(--primary); }
+.sw-top{ height:38px; display:flex; }
+.sw-top i{ flex:1; }
+.sw-name{ font-size:.62rem; text-align:center; padding:5px 2px; background:var(--surface-solid); font-weight:700; }
+.fs-row{ display:flex; gap:8px; }
+.fs-btn{ flex:1; padding:10px; border-radius:12px; border:1px solid var(--border); background:var(--surface); font-weight:700; }
+.fs-btn.active{ background:var(--text); color:var(--bg); border-color:transparent; }
+.toggle-row{ display:flex; align-items:center; justify-content:space-between; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:13px 15px; margin-bottom:10px; }
+.switch{ width:44px; height:26px; border-radius:100px; background:var(--border); position:relative; flex:0 0 auto; }
+.switch.on{ background:var(--primary); }
+.switch::after{ content:''; position:absolute; top:3px; inset-inline-start:3px; width:20px; height:20px; border-radius:50%; background:#fff; transition:inset-inline-start .25s ease; }
+.switch.on::after{ inset-inline-start:21px; }
+.mini-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.danger-btn{
+  width:100%; padding:13px; border-radius:14px; border:1px solid var(--accent); background:transparent; color:var(--accent);
+  font-weight:700; font-size:.85rem;
+}
+.toast{
+  position:fixed; bottom:96px; left:50%; transform:translateX(-50%) translateY(20px); opacity:0;
+  background:var(--text); color:var(--bg); padding:10px 20px; border-radius:100px; font-size:.8rem; font-weight:700;
+  z-index:80; transition:all .3s ease; pointer-events:none; white-space:nowrap;
+}
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ================= NIKAN GLASS BOOST ================= */
+button, .btn, [class*="btn-"], [class^="btn"] {
+  backdrop-filter: blur(24px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  border-width: 1px !important;
+  border-color: rgba(255,255,255,0.24) !important;
+  box-shadow: 0 8px 22px -10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.16) !important;
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, border-color .25s ease, filter .2s ease !important;
+}
+button:hover, .btn:hover, [class*="btn-"]:hover, [class^="btn"]:hover {
+  transform: translateY(-3px) scale(1.015) !important;
+  border-color: rgba(255,255,255,0.45) !important;
+  filter: brightness(1.14) saturate(1.2);
+  box-shadow: 0 16px 32px -10px rgba(0,0,0,0.55), 0 0 26px -4px var(--primary, rgba(120,190,255,.55)), inset 0 1px 0 rgba(255,255,255,0.28) !important;
+}
+button:active, .btn:active, [class*="btn-"]:active, [class^="btn"]:active {
+  transform: translateY(-1px) scale(0.975) !important;
+  filter: brightness(1.02);
+}
+[class*="card"], [class*="panel"], [class*="modal"], [class*="stats"],
+[class*="channel"], [class*="badge"], [class*="timer"], [class*="tab-"],
+[class*="filter"], .subject-card {
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+}
+input, select, textarea {
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+}
+/* ============== end NIKAN GLASS BOOST ============== */
+</style>
+<style>@font-face{font-family:Vazirmatn;src:url(fa.woff2);font-weight:100 900}body,button,input,select{font-family:Vazirmatn,Arial,sans-serif!important}button:focus-visible{outline:3px solid #899aff}</style><script>onkeydown=e=>{if(e.key==='Escape'&&!e.defaultPrevented&&parent!==window)parent.location.hash=''}</script><style>button:active{transform:scale(.97)}@media(prefers-reduced-motion:no-preference){button{transition:background-color .18s,transform .14s}body{animation:enterLesson .22s ease-out}@keyframes enterLesson{from{opacity:.45}}}</style><link rel="stylesheet" href="skin.css"><script defer src="skin.js"></script></head>
+<body class="theme-golestan">
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="var(--primary)"/>
+      <stop offset="100%" stop-color="var(--accent)"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="app">
+
+  <div class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <div class="brand-mark">📖</div>
+        <div class="brand-text">
+          <h1>فارسی دوازدهم</h1>
+          <p>همراه مطالعه و تمرین</p>
+        </div>
+      </div>
+      <div class="timer-pill">
+        <button class="timer-btn" id="timerReset" title="ریست">↺</button>
+        <span class="timer-num" id="timerNum">۰۰:۰۰</span>
+        <button class="timer-btn primary" id="timerToggle">▶</button>
+      </div>
+    </div>
+
+    <div class="progress-strip">
+      <div class="ring-wrap">
+        <svg width="58" height="58" viewBox="0 0 58 58">
+          <circle class="ring-track" cx="29" cy="29" r="24"></circle>
+          <circle class="ring-fill" id="ringFill" cx="29" cy="29" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8"></circle>
+        </svg>
+        <div class="ring-label" id="ringLabel">۰٪</div>
+      </div>
+      <div class="stat-mini">
+        <div class="stat-box"><b id="statRemain">۰</b><span>باقی‌مانده</span></div>
+        <div class="stat-box"><b id="statReview">۰</b><span>نیاز به مرور</span></div>
+        <div class="stat-box"><b id="statDone">۰</b><span>یاد گرفته</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STUDY ================= -->
+  <div class="view active" id="view-study">
+    <div class="crumb" id="studyCrumb"></div>
+    <div class="chips" id="studyFilterChips"></div>
+    <div class="card" id="studyCard"></div>
+    <div class="study-nav">
+      <button class="nav-btn" id="prevBtn">▶</button>
+      <div class="nav-dots" id="navDots"></div>
+      <button class="nav-btn" id="nextBtn">◀</button>
+    </div>
+    <div class="action-row">
+      <button class="act-btn learn" id="learnBtn">✅ یاد گرفتم</button>
+      <button class="act-btn review" id="reviewBtn">🔁 نیاز به مرور</button>
+    </div>
+
+    <div class="section-title" style="margin-top:26px">🗂️ نمای کلی فصل‌ها <small>برای رفتن به فصل ضربه بزنید</small></div>
+    <div class="heatmap" id="heatmap"></div>
+  </div>
+
+  <!-- ================= REVIEW ================= -->
+  <div class="view" id="view-review">
+    <div class="section-title">🔁 مرور <small id="reviewCount"></small></div>
+    <div id="reviewList"></div>
+  </div>
+
+  <!-- ================= SEARCH ================= -->
+  <div class="view" id="view-search">
+    <div class="section-title">🔍 جستجو در کتاب</div>
+    <div class="search-box">
+      <span>🔎</span>
+      <input id="searchInput" type="text" placeholder="نام درس، نویسنده یا واژه را بنویسید…">
+    </div>
+    <div id="searchResults"></div>
+  </div>
+
+  <!-- ================= QUIZ ================= -->
+  <div class="view" id="view-quiz">
+    <div id="quizArea"></div>
+  </div>
+
+  <!-- ================= SETTINGS ================= -->
+  <div class="view" id="view-settings">
+    <div class="section-title">⚙️ تنظیمات</div>
+
+    <div class="set-block">
+      <div class="set-label">🎨 تم رنگی</div>
+      <div class="theme-grid" id="themeGrid"></div>
+    </div>
+
+    <div class="set-block">
+      <div class="set-label">🔤 اندازهٔ فونت</div>
+      <div class="fs-row" id="fsRow">
+        <button class="fs-btn" data-fs=".88">کوچک</button>
+        <button class="fs-btn" data-fs="1">معمولی</button>
+        <button class="fs-btn" data-fs="1.14">بزرگ</button>
+        <button class="fs-btn" data-fs="1.3">خیلی بزرگ</button>
+      </div>
+    </div>
+
+    <div class="set-block">
+      <div class="set-label">✨ نمایش</div>
+      <div class="toggle-row">
+        <span>انیمیشن‌های ورود و گذار</span>
+        <div class="switch on" id="animSwitch"></div>
+      </div>
+    </div>
+
+    <div class="set-block">
+      <div class="set-label">📊 آمار من</div>
+      <div class="mini-stats">
+        <div class="stat-box"><b id="setTotal">۰</b><span>کل آیتم‌ها</span></div>
+        <div class="stat-box"><b id="setQuiz">۰</b><span>کوییز انجام‌شده</span></div>
+        <div class="stat-box"><b id="setTime">۰</b><span>دقیقه مطالعه</span></div>
+      </div>
+    </div>
+
+    <div class="set-block">
+      <div class="set-label">⚠️ بازنشانی</div>
+      <button class="danger-btn" id="clearBtn">پاک‌کردن کامل پیشرفت</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="tabbar">
+  <div class="tabbar-inner">
+    <button class="tab-btn active" data-view="study"><span class="ic">📖</span>مطالعه</button>
+    <button class="tab-btn" data-view="review"><span class="ic">🔁</span>مرور</button>
+    <button class="tab-btn" data-view="search"><span class="ic">🔍</span>جستجو</button>
+    <button class="tab-btn" data-view="quiz"><span class="ic">🎮</span>کوییز</button>
+    <button class="tab-btn" data-view="settings"><span class="ic">⚙️</span>تنظیمات</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   داده‌های کتاب — بر اساس فهرست و متن «فارسی (۳)، پایهٔ دوازدهم»
+   هر آیتم شامل متن با کلیدواژهٔ هایلایت‌شده به‌صورت [[کلیدواژه]] است
+   ========================================================= */
+const BOOK = [
+{ id:'f1', title:'فصل ۱: ادبیات تعلیمی', lessons:[
+  { id:'l1', title:'درس ۱: شکر نعمت', sub:'سعدی · گلستان', items:[
+    {c:'معرفی', t:`«شکر نعمت» آغاز دیباچهٔ گلستانِ [[سعدی]] است؛ نویسنده‌ای که در قرن هفتم می‌زیست.`},
+    {c:'ادبی', t:`زبان این متن، [[نثر مسجّع]] است؛ نثری آهنگین که جمله‌هایش با واژه‌های هم‌وزن و هم‌حرفِ پایانی به هم پیوند می‌خورَند.`},
+    {c:'زبانی', t:`در متن، واژهٔ «مُمِدّ» به معنای [[یاری‌دهنده]] و واژهٔ «مُفَرِّح» به معنای شادی‌بخش به کار رفته است.`},
+    {c:'فکری', t:`پیام اصلی متن این است که در هر نَفَس دو نعمت نهفته و لازم است انسان همواره [[شکرگزار]] باشد.`}
+  ]},
+  { id:'l2', title:'درس ۲: مست و هُشیار', sub:'پروین اعتصامی · دیوان اشعار', items:[
+    {c:'معرفی', t:`«مست و هشیار» سرودهٔ [[پروین اعتصامی]] است، از معدود شاعران زن برجستهٔ شعر تعلیمی فارسی.`},
+    {c:'ادبی', t:`شعر در قالب گفت‌وگومحور و به شیوهٔ [[مناظره]] سروده شده؛ سنّتی دیرینه در شعر تعلیمی و اخلاقی فارسی.`},
+    {c:'فکری', t:`شاعر از خلال یک گفت‌وگوی نمادین، تفاوت میان [[غرور کاذب]] و بینشِ راستین را نشان می‌دهد.`}
+  ]},
+  { id:'l1v', title:'واژگان و املا · فصل ۱', sub:'شکر نعمت، مست و هشیار', items:[
+    {c:'واژه', t:`«حَمْد» در ادبیات کهن به معنای [[ستایش]] است و در آغاز بسیاری از متون دینی و ادبی به کار می‌رود.`},
+    {c:'واژه', t:`واژهٔ «مِنَّت» در متن گلستان به معنای [[سپاس با منت‌گذاری]] نزدیک است، هرچند در فارسیِ امروز بار معنایی متفاوتی دارد.`},
+    {c:'واژه', t:`«دَم» در «شکر نعمت» به معنای [[نَفَس]] است، نه وسیلهٔ موسیقی یا زمانِ کوتاه.`},
+    {c:'واژه', t:`واژهٔ «مُتَواتِر» در متون کهن به معنای [[پیاپی و پشت‌سرهم]] است.`},
+    {c:'واژه', t:`«اِستِبداد» در زبان فارسی به معنای [[خودکامگی و حکومت بر پایهٔ رأی شخصی]] است.`},
+    {c:'واژه', t:`واژهٔ «تنعّم» از ریشهٔ «نعمت» به معنای [[برخورداری و رفاه]] است.`},
+    {c:'املا', t:`نگارش درستِ واژهٔ «مُفَرِّح» با دو حرف [[راء مشدّد]] است، نه با یک راء ساده.`},
+    {c:'املا', t:`واژهٔ «هوشیار» با «واو معدوله‌نما»ی صامت نوشته می‌شود، اما تلفظ آن بدون [[واو]] است؛ در برابر آن «هشیار» بدون واو نیز رایج است.`},
+    {c:'املا', t:`«غرور» با «غین» نوشته می‌شود، در حالی‌که همخانوادهٔ آن «مغرور» نیز با همین حرفِ [[غین]] نوشته می‌شود.`},
+    {c:'املا', t:`واژهٔ «نعمت» در پایان با «ت» نوشته می‌شود نه «ة»، زیرا در فارسیِ معیار [[تای گرد]] به تای معمولی تبدیل می‌شود.`}
+  ]},
+  { id:'l1a', title:'آرایه‌های ادبی · فصل ۱', sub:'شکر نعمت، مست و هشیار', items:[
+    {c:'آرایه', t:`تکرار واژه‌های هم‌وزن در پایان جمله‌های گلستان نمونهٔ [[سجع]] است.`},
+    {c:'آرایه', t:`در عبارتِ «دو نعمت موجود است و در هر نفسی دو شکر واجب»، میان «نعمت» و «نفس» و «شکر» گونه‌ای توازنِ آوایی به نام [[موازنه]] دیده می‌شود.`},
+    {c:'آرایه', t:`گفت‌وگوی نمادین میان «مست» و «هشیار» در شعر پروین، نوعی [[تمثیل]] برای دو نگرش متفاوت به زندگی است.`},
+    {c:'آرایه', t:`کاربرد پرسش‌های پیاپی در شعر «مست و هشیار» برای برانگیختن تفکر خواننده، آرایهٔ [[پرسش انکاری]] را می‌سازد.`},
+    {c:'آرایه', t:`اشاره به عناصر طبیعت مانند نان و آب برای بیان نعمت‌های الهی، نمونه‌ای از [[نماد]] در ادبیات تعلیمی است.`},
+    {c:'آرایه', t:`در توصیفِ نفس آدمی، نویسنده انسان را به گیرندهٔ نعمتی پیوسته تشبیه می‌کند؛ این آرایه [[تشبیه]] نام دارد.`},
+    {c:'آرایه', t:`ردیف و قافیهٔ منظم در ابیات پروین اعتصامی، موسیقی کناری شعر را که [[قافیه]] نام دارد، پدید می‌آورد.`},
+    {c:'آرایه', t:`مخاطب قرار دادن غیرمستقیم خواننده در پایان حکایت‌های اخلاقی، آرایهٔ [[التفات]] است.`}
+  ]},
+  { id:'l1d', title:'دستور زبان · فصل ۱', sub:'گروه اسمی و نقش‌های دستوری', items:[
+    {c:'دستور', t:`در جملهٔ «سعدی گلستان را نوشت»، «گلستان را» نقش [[مفعول]] دارد.`},
+    {c:'دستور', t:`«نویسنده‌ای که در قرن هفتم می‌زیست» یک بندِ وابسته با نقش [[صفت بیانی]] برای هسته است.`},
+    {c:'دستور', t:`در گروه اسمی «نثر مسجّعِ آهنگین»، واژهٔ «آهنگین» نقش [[صفت]] برای هستهٔ «نثر» را دارد.`},
+    {c:'دستور', t:`فعل «می‌زیست» از نظر زمان، فعل [[ماضی استمراری]] است.`},
+    {c:'دستور', t:`در عبارت «انسان همواره شکرگزار باشد»، «باشد» فعل اسنادی و «شکرگزار» نقش [[مسند]] دارد.`},
+    {c:'دستور', t:`«همواره» در جملهٔ بالا نقش [[قید]] دارد و مفهوم استمرار را می‌رساند.`},
+    {c:'دستور', t:`جملهٔ «در هر نفس دو نعمت نهفته است» از نظر ساختار، جملهٔ [[ساده]] با یک فعل است.`},
+    {c:'دستور', t:`در ترکیبِ «شکرِ نعمت»، نشانهٔ میان دو اسم [[کسرهٔ اضافه]] است که رابطهٔ مالکیت را نشان می‌دهد.`},
+    {c:'دستور', t:`«دیوان اشعار» گروهی اسمی است که در آن «اشعار» نقش [[مضاف‌الیه]] برای «دیوان» دارد.`},
+    {c:'دستور', t:`فعل‌های به‌کاررفته در دیباچهٔ گلستان بیشتر به صیغهٔ [[سوم‌شخص مفرد]] هستند.`}
+  ]},
+  { id:'l1t', title:'تاریخ ادبیات · فصل ۱', sub:'سبک‌شناسی نثر و شعر تعلیمی', items:[
+    {c:'تاریخ ادبیات', t:`سعدی از نویسندگان و شاعران بزرگ قرن [[هفتم هجری]] و اهل شیراز است.`},
+    {c:'تاریخ ادبیات', t:`گلستان سعدی نمونهٔ برجستهٔ [[نثر مسجّع و آمیخته به شعر]] در ادب فارسی است.`},
+    {c:'تاریخ ادبیات', t:`ادبیات تعلیمی گونه‌ای از ادبیات است که هدف اصلی آن، [[آموزش اخلاق و حکمت زندگی]] است.`},
+    {c:'تاریخ ادبیات', t:`پروین اعتصامی در سدهٔ [[چهاردهم خورشیدی]] می‌زیست و از شاعران معاصر به شمار می‌رود.`},
+    {c:'تاریخ ادبیات', t:`قالب مناظره در ادب فارسی، گفت‌وگویی نمادین میان دو شخصیت یا دو مفهوم است که هدف آن [[بیان یک نکتهٔ اخلاقی]] است.`},
+    {c:'تاریخ ادبیات', t:`از دیگر آثار مشهور سعدی می‌توان به [[بوستان]] اشاره کرد که در قالب مثنوی سروده شده است.`},
+    {c:'تاریخ ادبیات', t:`دیوان پروین اعتصامی بیشتر شامل قطعات و [[مناظره‌های اخلاقی]] است.`},
+    {c:'تاریخ ادبیات', t:`ادبیات تعلیمی از دیرباز در کنار حکمت، به [[پند و اندرز]] نیز پرداخته است.`}
+  ]}
+]},
+{ id:'f2', title:'فصل ۲: ادبیات پایداری', lessons:[
+  { id:'l3', title:'درس ۳: آزادی', sub:'ابوالقاسم عارف قزوینی · دیوان اشعار', items:[
+    {c:'معرفی', t:`«آزادی» یکی از تصنیف‌های وطنیِ [[عارف قزوینی]] است که در فضای دورهٔ مشروطه اعتراض به بیگانگان را بیان می‌کند.`},
+    {c:'زبانی', t:`در بیت‌های این درس، واژهٔ «هِمّت» به معنای [[عزم و ارادهٔ استوار]] بررسی شده است.`},
+    {c:'ادبی', t:`این شعر در قالب [[تصنیف]] سروده شده؛ گونه‌ای آهنگین از شعر که برای اجرای آوازی مناسب است.`},
+    {c:'فکری', t:`مضمون اصلی شعر، دعوت به [[بیداری ملی]] و رهایی از سلطهٔ بیگانگان است.`},
+    {c:'حکمت', t:`در گنج حکمتِ «خاکریز» از [[فرخی یزدی]]، اهمیتِ داشتن قلمی آزاد برای هر ملت یادآوری می‌شود.`}
+  ]},
+  { id:'l4', title:'درس ۴: درس آزاد (ادبیات بومی ۱)', sub:'ویژهٔ فرهنگ و زبان هر منطقه', items:[
+    {c:'معرفی', t:`این درس به معرفی [[ادبیات بومی]] و محلی اختصاص دارد و محتوای آن بسته به هر منطقهٔ آموزشی متفاوت است.`}
+  ]},
+  { id:'l2v', title:'واژگان و املا · فصل ۲', sub:'آزادی و ادبیات پایداری', items:[
+    {c:'واژه', t:`«اسارت» در متون پایداری به معنای [[در بند و اسیر بودن]] است، در برابر آزادی.`},
+    {c:'واژه', t:`واژهٔ «طَرَب» به معنای [[شادی و نشاط]] است و بارها در تصنیف‌های وطنی به کار رفته.`},
+    {c:'واژه', t:`«مشروطه» در تاریخ ایران به نهضتی اشاره دارد که خواهان [[حکومت مبتنی بر قانون]] بود.`},
+    {c:'واژه', t:`«خاکریز» در ادبیات پایداری به‌مجاز به معنای [[سنگر و خط دفاعی]] به کار می‌رود.`},
+    {c:'واژه', t:`واژهٔ «بیداد» در برابر «داد» به معنای [[ستم و ناحقی]] است.`},
+    {c:'واژه', t:`«همّت» در فرهنگ لغت به معنای [[ارادهٔ قوی برای رسیدن به هدف]] تعریف شده است.`},
+    {c:'املا', t:`واژهٔ «آزادی» با «ز» نوشته می‌شود نه «ذ»، چون از ریشهٔ فارسیِ [[آزاد]] است.`},
+    {c:'املا', t:`«وطن» با «واو» و «طای» ساده نوشته می‌شود؛ شکل نادرست آن با حرف [[ط تشدیددار]] نیست.`},
+    {c:'املا', t:`واژهٔ «استبداد» با دو «د» نوشته می‌شود و نباید آن را با یک [[دال]] نوشت.`},
+    {c:'املا', t:`«تصنیف» با «ص» نوشته می‌شود، در حالی‌که «تصنیف‌ساز» نیز با همان [[صاد]] نگاشته می‌شود.`}
+  ]},
+  { id:'l2a', title:'آرایه‌های ادبی · فصل ۲', sub:'آزادی و ادبیات پایداری', items:[
+    {c:'آرایه', t:`در «آزادی» عارف، خطاب مستقیم به وطن یا مردم برای برانگیختن احساسات را [[ندا]] می‌گویند.`},
+    {c:'آرایه', t:`تشبیه وطن به معشوقی گرامی در شعرهای پایداری، نمونهٔ [[تشبیه]] است.`},
+    {c:'آرایه', t:`تکرار ردیف در بیت‌های تصنیف، موسیقی درونیِ شعر را که به آن [[ردیف]] می‌گویند، تقویت می‌کند.`},
+    {c:'آرایه', t:`به‌کاربردن واژهٔ «خاکریز» برای اشاره به کل جبهه و دفاع از میهن، نمونهٔ [[مجاز]] است.`},
+    {c:'آرایه', t:`مقایسهٔ ضمنی میان گذشتهٔ پرشکوه و اکنونِ ستم‌دیده در شعرهای وطنی، آرایهٔ [[تضاد]] را می‌سازد.`},
+    {c:'آرایه', t:`فراخوانی مردم برای قیام با افعال امر پیاپی، در شعر پایداری آرایهٔ [[تکرار]] پدید می‌آورد.`},
+    {c:'آرایه', t:`اشاره به آزادی به‌عنوان گوهری گران‌بها، نمونه‌ای از [[استعاره]] است.`},
+    {c:'آرایه', t:`آهنگ تند و کوبنده در وزن تصنیف‌های وطنی با هدف برانگیختنِ [[حس ملی]] انتخاب می‌شود.`}
+  ]},
+  { id:'l2d', title:'دستور زبان · فصل ۲', sub:'جملهٔ ساده و مرکب', items:[
+    {c:'دستور', t:`جملهٔ «آزادی حقی است که هر ملتی باید داشته باشد» از دو جملهٔ پایه و پیرو تشکیل شده و [[جملهٔ مرکب]] نام دارد.`},
+    {c:'دستور', t:`در جملهٔ مرکب، بندی که معنای کامل ندارد و به بند دیگر وابسته است، [[بند پیرو]] نام دارد.`},
+    {c:'دستور', t:`«که» در آغاز بند وابسته معمولاً نقش [[حرف ربط وابسته‌ساز]] دارد.`},
+    {c:'دستور', t:`در جملهٔ «مردم برای آزادی قیام کردند»، «برای آزادی» نقش [[متمم]] دارد.`},
+    {c:'دستور', t:`فعل «قیام کردند» از نظر ساخت، فعل [[مرکب]] است.`},
+    {c:'دستور', t:`در ترکیب «تصنیف‌های وطنی»، واژهٔ «وطنی» نقش [[صفت]] برای «تصنیف‌ها» دارد.`},
+    {c:'دستور', t:`جملهٔ «باید ملتی آزاد بود» فعل آن به‌صورت [[وجه التزامی/ضرورت]] بیان شده است.`},
+    {c:'دستور', t:`در گروه اسمی «دیوان اشعار عارف»، «عارف» نقش [[مضاف‌الیه]] دارد.`}
+  ]},
+  { id:'l2t', title:'تاریخ ادبیات · فصل ۲', sub:'ادبیات پایداری و مشروطه', items:[
+    {c:'تاریخ ادبیات', t:`عارف قزوینی از شاعران و تصنیف‌سازان دورهٔ [[مشروطه]] است.`},
+    {c:'تاریخ ادبیات', t:`ادبیات پایداری به آثاری گفته می‌شود که دربارهٔ [[مقاومت در برابر ظلم و بیگانگان]] سروده یا نوشته شده‌اند.`},
+    {c:'تاریخ ادبیات', t:`فرخی یزدی از دیگر شاعران آزادی‌خواه دورهٔ [[مشروطه و پهلوی اول]] بود.`},
+    {c:'تاریخ ادبیات', t:`تصنیف در دورهٔ مشروطه ابزار مهمی برای [[بیان اعتراض اجتماعی]] به شمار می‌رفت.`},
+    {c:'تاریخ ادبیات', t:`ادبیات دفاع مقدس در ایران معاصر، دنبالهٔ همان جریان [[ادبیات پایداری]] در دوره‌ای دیگر است.`},
+    {c:'تاریخ ادبیات', t:`بسیاری از شاعران پایداری در دوران خود به دلیل اشعارشان با [[سانسور یا زندان]] روبه‌رو می‌شدند.`}
+  ]}
+]},
+{ id:'f3', title:'فصل ۳: ادبیات غنایی', lessons:[
+  { id:'l5', title:'درس ۵: دماوندیه', sub:'محمدتقی بهار (ملک‌الشعرا) · دیوان اشعار', items:[
+    {c:'معرفی', t:`«دماوندیه» قصیده‌ای از [[ملک‌الشعرای بهار]] است که در سال ۱۳۰۱ خورشیدی سروده شده است.`},
+    {c:'ادبی', t:`قالب این شعر، [[قصیده]] است؛ شاعر با خطاب به کوه دماوند، خشمِ فروخوردهٔ خود را بیان می‌کند.`},
+    {c:'فکری', t:`دماوند در این قصیده، [[نماد]] نیرویی خفته و آمادهٔ فوران در برابر بی‌عدالتی است.`}
+  ]},
+  { id:'l6', title:'درس ۶: نی‌نامه', sub:'مولوی · مثنوی معنوی', items:[
+    {c:'معرفی', t:`«نی‌نامه» آغاز دفتر اول مثنوی معنویِ [[مولوی]] است و به «نیستان» نیز شهرت دارد.`},
+    {c:'ادبی', t:`قالب شعر [[مثنوی]] است و نی در آن، نمادِ انسانِ جدامانده از اصل و ریشهٔ خویش است.`},
+    {c:'فکری', t:`درون‌مایهٔ اصلی این ابیات، حکایتِ [[هجران]] و اشتیاق بازگشت به حقیقتِ ازلی است.`},
+    {c:'حکمت', t:`گنج حکمتِ «آفتاب جمال حق» برگرفته از کتاب [[فیه ما فیه]] مولوی است.`}
+  ]},
+  { id:'l7', title:'درس ۷: در حقیقت عشق', sub:'شهاب‌الدین سهروردی · رسالة فی حقیقة العشق', items:[
+    {c:'معرفی', t:`«در حقیقت عشق» برگرفته از رساله‌ای فلسفی-عرفانی از [[سهروردی]] است، به نثری مسجّع و استدلالی.`},
+    {c:'فکری', t:`نویسنده مراتب حُسن، محبت، عشق و معرفت را به‌ترتیب توضیح می‌دهد و برترین مرتبه را [[عشق]] می‌داند.`}
+  ]},
+  { id:'l3v', title:'واژگان و املا · فصل ۳', sub:'دماوندیه، نی‌نامه، در حقیقت عشق', items:[
+    {c:'واژه', t:`«فِسانه» در متون کهن به معنای [[افسانه و داستان]] است.`},
+    {c:'واژه', t:`واژهٔ «نیستان» در نی‌نامه به معنای [[بیشهٔ نی]] است، جایگاهی که نی از آن جدا شده.`},
+    {c:'واژه', t:`«هجران» به معنای [[دوری و جدایی]] است، در برابر وصال.`},
+    {c:'واژه', t:`واژهٔ «قهر» در ادب کهن گاه به معنای [[چیرگی و غلبه]] نیز به کار رفته است.`},
+    {c:'واژه', t:`«ناله» در نی‌نامه اشاره به [[صدای اندوهبار نی]] دارد که نمادِ ناله‌های عارف است.`},
+    {c:'واژه', t:`واژهٔ «مراتب» در رسالهٔ سهروردی به معنای [[درجه‌ها و پایه‌ها]] به کار رفته است.`},
+    {c:'واژه', t:`«آتشفشان» به‌کنایه در دماوندیه، اشاره به [[خشم فروخوردهٔ ملت]] دارد.`},
+    {c:'املا', t:`واژهٔ «دماوند» با «د» و بدون «ذ» نوشته می‌شود؛ نام این کوه از دیرباز به همین [[صورت]] رایج بوده است.`},
+    {c:'املا', t:`«مثنوی» با «ث» نوشته می‌شود، نه «س»؛ چون از ریشهٔ عربیِ [[اثنان]] به معنای دو می‌آید.`},
+    {c:'املا', t:`واژهٔ «حقیقت» با «ق» نوشته می‌شود و «حغیقت» نگارشی [[نادرست]] است.`}
+  ]},
+  { id:'l3a', title:'آرایه‌های ادبی · فصل ۳', sub:'دماوندیه، نی‌نامه، در حقیقت عشق', items:[
+    {c:'آرایه', t:`خطاب مستقیم شاعر به کوه دماوند در آغاز قصیده، آرایهٔ [[ندا]] است.`},
+    {c:'آرایه', t:`تشبیه دماوند به آتشفشانی نیمه‌خاموش که آمادهٔ فوران است، نمونهٔ [[تشبیه]] است.`},
+    {c:'آرایه', t:`نالهٔ نی برای بازگشت به نیستان، در نی‌نامه [[نماد]] اشتیاق انسان برای بازگشت به اصل خویش است.`},
+    {c:'آرایه', t:`در «نی‌نامه»، نی به انسانی جدامانده از یار تشبیه شده که این آرایه [[تشخیص]] نیز نامیده می‌شود.`},
+    {c:'آرایه', t:`ردیف «آتشفشانی» و کلمات هم‌خانواده در دماوندیه، موسیقی درونی شعر را که [[ردیف]] نام دارد، می‌سازد.`},
+    {c:'آرایه', t:`مقایسهٔ حُسن، عشق و معرفت در رسالهٔ سهروردی برای نشان‌دادن مراتب، آرایهٔ [[تدریج یا ترتیب منطقی]] پدید می‌آورد.`},
+    {c:'آرایه', t:`کاربرد فعل‌های امر پیاپی خطاب به دماوند، آرایهٔ [[تکرار]] در قصیده را برجسته می‌کند.`}
+  ]},
+  { id:'l3d', title:'دستور زبان · فصل ۳', sub:'وابسته‌های اسم و نقش‌های دستوری', items:[
+    {c:'دستور', t:`در ترکیب «دیو سپید»، واژهٔ «سپید» نقش [[صفت بیانی]] دارد.`},
+    {c:'دستور', t:`در مصراع «بشنو از نی چون حکایت می‌کند»، «حکایت» نقش [[مفعول]] برای فعل «می‌کند» دارد.`},
+    {c:'دستور', t:`فعل «می‌کند» در این مصراع، فعل [[مضارع اخباری]] است.`},
+    {c:'دستور', t:`در عبارت «از نیستان تا مرا ببریده‌اند»، «مرا» نقش [[مفعول]] برای فعل «ببریده‌اند» دارد.`},
+    {c:'دستور', t:`در گروه اسمیِ «رسالة فی حقیقة العشق»، ساختار اضافه از نوع [[اضافهٔ عربی]] است.`},
+    {c:'دستور', t:`«حُسن، محبت و عشق» در جملهٔ سهروردی با حرف ربط «و» به هم پیوند خورده‌اند و [[گروه هم‌پایه]] می‌سازند.`},
+    {c:'دستور', t:`در جملهٔ «دماوند نمادی از خشم ملت است»، «نمادی» نقش [[مسند]] دارد.`},
+    {c:'دستور', t:`فعل «سروده است» در توصیف دماوندیه، فعل [[ماضی نقلی]] است.`}
+  ]},
+  { id:'l3t', title:'تاریخ ادبیات · فصل ۳', sub:'شعر غنایی و عرفانی', items:[
+    {c:'تاریخ ادبیات', t:`محمدتقی بهار ملقب به [[ملک‌الشعرا]]، از شاعران و پژوهشگران برجستهٔ سدهٔ اخیر ایران است.`},
+    {c:'تاریخ ادبیات', t:`مولوی در سدهٔ [[هفتم هجری]] می‌زیست و مثنوی معنوی را در قالب مثنوی سرود.`},
+    {c:'تاریخ ادبیات', t:`مثنوی معنوی یکی از مهم‌ترین آثار [[عرفانی]] ادب فارسی است.`},
+    {c:'تاریخ ادبیات', t:`شهاب‌الدین سهروردی از فیلسوفانِ [[حکمت اشراق]] در ایران بود.`},
+    {c:'تاریخ ادبیات', t:`ادبیات غنایی به آثاری گفته می‌شود که موضوع اصلی آن‌ها [[عشق و احساسات فردی]] است.`},
+    {c:'تاریخ ادبیات', t:`قصیده قالبی است که معمولاً برای [[مدح، وصف یا بیان اندیشه‌ای بزرگ]] به کار می‌رود.`},
+    {c:'تاریخ ادبیات', t:`فیه ما فیه اثری منثور و شاملِ [[سخنان و مجالس مولوی]] است.`}
+  ]}
+]},
+{ id:'f4', title:'فصل ۴: ادبیات سفر و زندگی', lessons:[
+  { id:'l8', title:'درس ۸: از پاریز تا پاریس', sub:'زندگی‌نامهٔ دکتر محمود حسابی', items:[
+    {c:'معرفی', t:`این درس دربارهٔ زندگیِ [[محمود حسابی]]، دانشمند برجستهٔ ایرانی، از زادگاهش پاریز تا تحصیل در پاریس است.`},
+    {c:'فکری', t:`پیام اصلی درس، اهمیتِ [[پشتکار]] و عشق به دانش برای دستیابی به قله‌های علم است.`}
+  ]},
+  { id:'l9', title:'درس ۹: کویر', sub:'دکتر علی شریعتی · کتاب کویر (با تلخیص)', items:[
+    {c:'معرفی', t:`«کویر» برگرفته از کتابِ هم‌نامِ [[علی شریعتی]] است، با نثری شاعرانه و تأمّلی.`},
+    {c:'ادبی', t:`نثر این اثر، آهنگین و تصویری است؛ کویر در آن [[نماد]] تنهایی و تأمل درونی انسان است.`}
+  ]},
+  { id:'l4v', title:'واژگان و املا · فصل ۴', sub:'از پاریز تا پاریس، کویر', items:[
+    {c:'واژه', t:`«پشتکار» به معنای [[پایداری و استقامت در انجام کار]] است.`},
+    {c:'واژه', t:`واژهٔ «تلخیص» به معنای [[خلاصه‌کردن]] یک متن است.`},
+    {c:'واژه', t:`«کویر» به‌کنایه در متن شریعتی نمادِ [[تنهایی و خلوت درونی]] است.`},
+    {c:'واژه', t:`واژهٔ «رنج» در متن‌های زندگی‌نامه‌ای اغلب هم‌نشین با [[تلاش]] به کار می‌رود.`},
+    {c:'واژه', t:`«استظهار» در زبان کهن به معنای [[پشتیبانی‌جستن]] است.`},
+    {c:'واژه', t:`واژهٔ «زادگاه» به معنای [[محل تولد]] است.`},
+    {c:'املا', t:`«پاریز» نام روستایی در کرمان است و با «پ» و «ز» نوشته می‌شود، نه با [[ذ]].`},
+    {c:'املا', t:`واژهٔ «دانشمند» به‌صورت یک کلمه و بدون فاصله نوشته می‌شود، نه [[دانش مند]].`},
+    {c:'املا', t:`«شریعتی» با «ش» و «ع» نوشته می‌شود؛ نگارش «شریآتی» [[نادرست]] است.`},
+    {c:'املا', t:`واژهٔ «تأمل» با همزهٔ روی «ا» نوشته می‌شود که نشانهٔ [[وقفهٔ کوتاه صدا]] است.`}
+  ]},
+  { id:'l4a', title:'آرایه‌های ادبی · فصل ۴', sub:'از پاریز تا پاریس، کویر', items:[
+    {c:'آرایه', t:`توصیف کویر به‌عنوان مکانی برای گفت‌وگوی درونی انسان با خود، نمونهٔ [[تشخیص]] است.`},
+    {c:'آرایه', t:`مقایسهٔ ضمنی میان روستای کوچک پاریز و شهر بزرگ پاریس، آرایهٔ [[تضاد]] را می‌سازد.`},
+    {c:'آرایه', t:`توصیف مسیر علمی حسابی به‌مثابهٔ یک سفر پرفراز و نشیب، نمونه‌ای از [[استعاره]] است.`},
+    {c:'آرایه', t:`تکرار جمله‌های کوتاه و ضربی در نثر شریعتی، سبک ویژه‌ای به نام [[نثر آهنگین معاصر]] پدید می‌آورد.`},
+    {c:'آرایه', t:`اشاره به «قله‌های علم» برای نشان‌دادن اوج موفقیت علمی، آرایهٔ [[استعاره]] است.`},
+    {c:'آرایه', t:`سکوت و خلوت کویر برای بیان تنهایی انسان معاصر، کاربردی [[نمادین]] دارد.`}
+  ]},
+  { id:'l4d', title:'دستور زبان · فصل ۴', sub:'جمله‌واره و ساخت فعل', items:[
+    {c:'دستور', t:`در جملهٔ «حسابی از پاریز تا پاریس را طی کرد»، عبارت «از پاریز تا پاریس» نقش [[متمم]] دارد.`},
+    {c:'دستور', t:`فعل «طی کرد» از نظر ساختمان، فعل [[مرکب]] است.`},
+    {c:'دستور', t:`در جملهٔ «او دانشمندی برجسته بود»، «دانشمندی برجسته» نقش [[مسند]] دارد.`},
+    {c:'دستور', t:`جملهٔ «کویر نماد تنهایی انسان است» از نوع جملهٔ [[اسنادی]] است، زیرا فعل آن اسنادی است.`},
+    {c:'دستور', t:`در گروه اسمی «کتابِ کویر»، نشانهٔ اضافه [[کسره]] رابطهٔ مالکیت یا معرفی را نشان می‌دهد.`},
+    {c:'دستور', t:`«شریعتی با نثری شاعرانه نوشت» ساختاری دارد که «با نثری شاعرانه» نقش [[متمم قیدی]] ایفا می‌کند.`},
+    {c:'دستور', t:`فعل «می‌زیست» برای بیان کنشی تکرارشونده در گذشته به کار می‌رود و [[ماضی استمراری]] نام دارد.`}
+  ]},
+  { id:'l4t', title:'تاریخ ادبیات · فصل ۴', sub:'زندگی‌نامه‌نویسی و نثر معاصر', items:[
+    {c:'تاریخ ادبیات', t:`محمود حسابی دانشمند و از پیشگامان [[علم فیزیک و مهندسی]] در ایران معاصر بود.`},
+    {c:'تاریخ ادبیات', t:`علی شریعتی از نویسندگان و اندیشمندان تأثیرگذارِ [[سدهٔ چهاردهم خورشیدی]] است.`},
+    {c:'تاریخ ادبیات', t:`زندگی‌نامه‌نویسی گونه‌ای از نثر است که به [[شرح زندگی و دستاوردهای یک شخصیت]] می‌پردازد.`},
+    {c:'تاریخ ادبیات', t:`نثر شریعتی در کتاب کویر آمیزه‌ای از [[نثر شاعرانه و تأمل فلسفی]] است.`},
+    {c:'تاریخ ادبیات', t:`ادبیات سفر و زندگی در کتاب فارسی ۳ به روایتِ [[مسیر رشد و تلاش شخصیت‌های واقعی]] می‌پردازد.`}
+  ]}
+]},
+{ id:'f5', title:'فصل ۵: ادبیات انقلاب اسلامی', lessons:[
+  { id:'l10', title:'درس ۱۰: فصل شکوفایی', sub:'سلمان هراتی · «دری به خانهٔ خورشید»', items:[
+    {c:'معرفی', t:`این شعر سرودهٔ [[سلمان هراتی]] است، از شاعران شناخته‌شدهٔ ادبیات انقلاب و دفاع مقدس.`},
+    {c:'فکری', t:`شاعر با مقایسهٔ دیروز و امروزِ خود، از تحول درونی و [[امیدواری]] پس از دورانی سخت سخن می‌گوید.`}
+  ]},
+  { id:'l11', title:'درس ۱۱: آن شب عزیز', sub:'سید مهدی شجاعی · «سانتاماریا»', items:[
+    {c:'معرفی', t:`«آن شب عزیز» داستانی کوتاه از [[سید مهدی شجاعی]] است، در قالب نامه‌ای خطاب به فرماندهی شهید.`},
+    {c:'فکری', t:`راوی خاطرهٔ شبی را بازمی‌گوید که [[ایثار]] و معنویتِ فرمانده‌اش را از نزدیک دیده است.`}
+  ]},
+  { id:'l5v', title:'واژگان و املا · فصل ۵', sub:'فصل شکوفایی، آن شب عزیز', items:[
+    {c:'واژه', t:`«شکوفایی» به معنای [[رشد و بارور شدن]] است، هم برای گیاه و هم برای روح انسان.`},
+    {c:'واژه', t:`واژهٔ «ایثار» به معنای [[از خودگذشتگی و بخشیدن از داشته‌های خود به دیگران]] است.`},
+    {c:'واژه', t:`«فرمانده» به کسی گفته می‌شود که [[هدایت و رهبری یک گروه نظامی]] را بر عهده دارد.`},
+    {c:'واژه', t:`واژهٔ «خاکریز» در ادبیات دفاع مقدس به معنای [[سنگر خاکی در جبهه]] است.`},
+    {c:'واژه', t:`«شهادت» در فرهنگ دفاع مقدس به معنای [[جان‌باختن در راه یک آرمان مقدس]] است.`},
+    {c:'واژه', t:`واژهٔ «معنویت» به معنای [[گرایش و پیوند درونی با ارزش‌های الهی و اخلاقی]] است.`},
+    {c:'املا', t:`«شکوفایی» با «ش» و «ک» جدا نوشته نمی‌شود؛ این واژه یک [[کلمهٔ یکپارچه]] است.`},
+    {c:'املا', t:`واژهٔ «ایثار» با «ث» نوشته می‌شود، نه «س»، چون از ریشهٔ [[عربی اثر و آثار]] است.`},
+    {c:'املا', t:`«سانتاماریا» نام رمانی است که به همان صورت [[بدون تغییر گویش]] نوشته می‌شود.`}
+  ]},
+  { id:'l5a', title:'آرایه‌های ادبی · فصل ۵', sub:'فصل شکوفایی، آن شب عزیز', items:[
+    {c:'آرایه', t:`تشبیه دگرگونی روحی شاعر به بازشدن دری به‌سوی روشنایی، در عنوان «دری به خانهٔ خورشید» آرایهٔ [[استعاره]] است.`},
+    {c:'آرایه', t:`مقایسهٔ ضمنی میان خودِ گذشته و خودِ اکنون در شعر هراتی، آرایهٔ [[تضاد]] را می‌سازد.`},
+    {c:'آرایه', t:`«خورشید» در عنوان شعر نماد [[روشنی، امید و بیداری]] است.`},
+    {c:'آرایه', t:`فرم نامه‌گونهٔ روایت در «آن شب عزیز» برای صمیمیت بیشتر با مخاطب، سبکی [[نامه‌نگارانه]] به داستان می‌دهد.`},
+    {c:'آرایه', t:`توصیف شب جبهه با جزئیات حسی، آرایهٔ [[توصیف تصویری/حسی]] را در داستان برجسته می‌کند.`},
+    {c:'آرایه', t:`اشاره به فرمانده به‌عنوان الگویی از ایثار، نوعی [[نماد]] برای ارزش‌های دفاع مقدس است.`}
+  ]},
+  { id:'l5d', title:'دستور زبان · فصل ۵', sub:'فعل و زمان دستوری', items:[
+    {c:'دستور', t:`در جملهٔ «آن شب هرگز از یادم نمی‌رود»، فعل «نمی‌رود» از نوع [[مضارع اخباری منفی]] است.`},
+    {c:'دستور', t:`«فرمانده‌ای که شهید شد» یک بند وابسته با نقش [[صفت بیانی]] برای هستهٔ «فرمانده» است.`},
+    {c:'دستور', t:`فعل «شهید شد» از نظر ساخت، فعل [[مرکب]] است.`},
+    {c:'دستور', t:`در جملهٔ «راوی خاطره‌ای عزیز را بازمی‌گوید»، «خاطره‌ای عزیز را» نقش [[مفعول]] دارد.`},
+    {c:'دستور', t:`جملهٔ «دیروز با امروز فرق دارد» ساختار [[جملهٔ ساده]] دارد؛ زیرا تنها یک فعل در آن هست.`},
+    {c:'دستور', t:`در ترکیب «دری به خانهٔ خورشید»، «به خانهٔ خورشید» نقش [[متمم]] برای واژهٔ «دری» دارد.`},
+    {c:'دستور', t:`فعل «دیده است» در توصیف راوی از فرمانده، فعل [[ماضی نقلی]] است.`}
+  ]},
+  { id:'l5t', title:'تاریخ ادبیات · فصل ۵', sub:'ادبیات دفاع مقدس و انقلاب', items:[
+    {c:'تاریخ ادبیات', t:`سلمان هراتی از شاعرانِ نسل اول شعر [[انقلاب و دفاع مقدس]] است که در دههٔ شصت درگذشت.`},
+    {c:'تاریخ ادبیات', t:`سید مهدی شجاعی از داستان‌نویسانِ معاصر است که آثارش بیشتر با مضامین [[دینی و انقلابی]] شناخته می‌شود.`},
+    {c:'تاریخ ادبیات', t:`ادبیات انقلاب اسلامی به آثاری گفته می‌شود که پس از سال [[۱۳۵۷]] با محوریت آرمان‌های انقلاب شکل گرفتند.`},
+    {c:'تاریخ ادبیات', t:`ادبیات دفاع مقدس بخشی از ادبیات انقلاب است که به روایتِ [[رویدادهای دوران جنگ تحمیلی]] می‌پردازد.`},
+    {c:'تاریخ ادبیات', t:`«سانتاماریا» عنوان مجموعه‌داستانی از شجاعی است که «آن شب عزیز» یکی از [[داستان‌های آن]] است.`}
+  ]}
+]},
+{ id:'f6', title:'فصل ۶: ادبیات حماسی', lessons:[
+  { id:'l12', title:'درس ۱۲: گذر سیاوش از آتش', sub:'فردوسی · شاهنامه', items:[
+    {c:'معرفی', t:`این بخش از شاهنامهٔ [[فردوسی]]، داستان گذشتن سیاوش از آتش برای اثبات پاکی خویش را روایت می‌کند.`},
+    {c:'ادبی', t:`وزن حماسی شاهنامه، [[وزن متقارب]] نام دارد و ویژهٔ سرایش داستان‌های پهلوانی است.`},
+    {c:'فکری', t:`آزمون آتش در این داستان، نمادِ داوری الهی و اثبات حقیقت از راه [[پاکدامنی]] است.`}
+  ]},
+  { id:'l13', title:'درس ۱۳: خوان هشتم', sub:'فردوسی · شاهنامه (رستم و اسفندیار)', items:[
+    {c:'معرفی', t:`«خوان هشتم» بخشی از داستان [[رستم و اسفندیار]] در شاهنامهٔ فردوسی است.`},
+    {c:'فکری', t:`این بخش، اوج [[تراژدی]] نبرد میان دو پهلوان بزرگ ایران‌زمین را به تصویر می‌کشد.`}
+  ]},
+  { id:'l6v', title:'واژگان و املا · فصل ۶', sub:'گذر سیاوش از آتش، خوان هشتم', items:[
+    {c:'واژه', t:`«پاکدامنی» به معنای [[بی‌گناهی و پاکی از هر خطا]] است.`},
+    {c:'واژه', t:`واژهٔ «خوان» در شاهنامه به معنای [[مرحله یا آزمونی که پهلوان باید از آن بگذرد]] است.`},
+    {c:'واژه', t:`«پهلوان» به معنای [[جنگاور دلاور و نیرومند]] است.`},
+    {c:'واژه', t:`واژهٔ «تراژدی» در اصطلاح ادبی به معنای [[رویداد غم‌انگیز و اندوهبار داستانی]] است.`},
+    {c:'واژه', t:`«سوگند» به معنای [[قسم و پیمانی استوار]] است.`},
+    {c:'واژه', t:`واژهٔ «داوری» در متن حماسی به معنای [[قضاوت و تشخیص حق از باطل]] است.`},
+    {c:'املا', t:`واژهٔ «سیاوش» با «س» و بدون «ث» نوشته می‌شود؛ نامی [[اساطیری]] در شاهنامه است.`},
+    {c:'املا', t:`«اسفندیار» با «اس» آغاز می‌شود، نه «اص»؛ نامی [[ایرانی]] و اساطیری است.`},
+    {c:'املا', t:`واژهٔ «متقارب» با «ق» نوشته می‌شود که نامِ یکی از بحرهای [[عروضی]] است.`}
+  ]},
+  { id:'l6a', title:'آرایه‌های ادبی · فصل ۶', sub:'گذر سیاوش از آتش، خوان هشتم', items:[
+    {c:'آرایه', t:`آتش در داستان سیاوش، نمادِ [[پاکی و راستی]] است که دروغ و ناپاکی را نمی‌سوزاند.`},
+    {c:'آرایه', t:`توصیف حماسی رزم رستم و اسفندیار با افعال پرتحرک، آرایهٔ [[توصیف حماسی]] را می‌سازد.`},
+    {c:'آرایه', t:`تشبیه پهلوانان به شیر یا اژدها در نبرد، از رایج‌ترین [[تشبیه‌های حماسی]] شاهنامه است.`},
+    {c:'آرایه', t:`مویه و اندوه رستم پس از کشتنِ اسفندیار، اوج [[تراژدی]] در این داستان است.`},
+    {c:'آرایه', t:`وزن متقارب با هجاهای کوبنده، حس [[حماسی و رزمی]] داستان را تقویت می‌کند.`},
+    {c:'آرایه', t:`مبالغه در توصیف نیروی پهلوانان برای بزرگ‌نمایی توان آن‌ها، آرایهٔ [[اغراق]] است.`},
+    {c:'آرایه', t:`آوردن سوگند و پیمان از زبان قهرمانان، بخشی از سنّتِ [[روایت‌های حماسی]] است.`}
+  ]},
+  { id:'l6d', title:'دستور زبان · فصل ۶', sub:'فعل‌های حماسی و ساخت جمله', items:[
+    {c:'دستور', t:`در مصراع «سیاوش ز آتش برون آمد»، فعل «برون آمد» فعل [[ماضی ساده]] است.`},
+    {c:'دستور', t:`«ز آتش» در این مصراع نقش [[متمم]] برای فعل «برون آمد» دارد.`},
+    {c:'دستور', t:`در جملهٔ «رستم اسفندیار را با تیر دو شاخه از پای درآورد»، «اسفندیار را» نقش [[مفعول]] دارد.`},
+    {c:'دستور', t:`فعل «از پای درآورد» فعلی [[مرکب]] است که از اسم و فعل ساخته شده.`},
+    {c:'دستور', t:`در ترکیب «خوان هشتم»، «هشتم» نقش [[صفت شمارشی ترتیبی]] برای «خوان» دارد.`},
+    {c:'دستور', t:`جملهٔ «آتش، پاکی سیاوش را آشکار کرد» از نظر ساختار، جملهٔ [[ساده]] با یک فعل اصلی است.`},
+    {c:'دستور', t:`در گروه اسمی «شاهنامهٔ فردوسی»، «فردوسی» نقش [[مضاف‌الیه]] دارد.`}
+  ]},
+  { id:'l6t', title:'تاریخ ادبیات · فصل ۶', sub:'حماسه و شاهنامه', items:[
+    {c:'تاریخ ادبیات', t:`فردوسی شاعر بزرگ حماسه‌سرای ایران در سدهٔ [[چهارم هجری]] شاهنامه را سرود.`},
+    {c:'تاریخ ادبیات', t:`شاهنامه در قالب [[مثنوی]] و در بحر متقارب سروده شده است.`},
+    {c:'تاریخ ادبیات', t:`ادبیات حماسی به آثاری گفته می‌شود که موضوع اصلی آن‌ها [[جنگ، دلاوری و افتخارات قومی]] است.`},
+    {c:'تاریخ ادبیات', t:`فردوسی سرایش شاهنامه را طی حدود [[سی سال]] به پایان رساند.`},
+    {c:'تاریخ ادبیات', t:`داستان رستم و اسفندیار یکی از تراژیک‌ترین بخش‌های شاهنامه دربارهٔ کشمکش [[وظیفهٔ ملی و پیوند خانوادگی]] است.`},
+    {c:'تاریخ ادبیات', t:`هدف فردوسی از سرودن شاهنامه، زنده‌نگه‌داشتنِ [[زبان و هویت فرهنگی ایران]] بود.`}
+  ]}
+]},
+{ id:'f7', title:'فصل ۷: ادبیات داستانی', lessons:[
+  { id:'l14', title:'درس ۱۴: سی مرغ و سیمرغ', sub:'عطار نیشابوری · منطق‌الطیر', items:[
+    {c:'معرفی', t:`این حکایت برگرفته از منظومهٔ «منطق‌الطیر»، اثر [[عطار نیشابوری]] است.`},
+    {c:'ادبی', t:`پرندگان در این منظومه، [[تمثیل]] سالکانِ راهِ حقیقت‌اند که در جست‌وجوی سیمرغ به سفر می‌روند.`},
+    {c:'فکری', t:`پیام حکایت این است که سالک، سرانجام حقیقت را در وجود خویش می‌یابد؛ یعنی [[خودشناسی]].`}
+  ]},
+  { id:'l15', title:'درس ۱۵: درس آزاد (ادبیات بومی ۲)', sub:'ویژهٔ فرهنگ و زبان هر منطقه', items:[
+    {c:'معرفی', t:`دومین درسِ آزادِ کتاب نیز به معرفی [[ادبیات بومی]] هر منطقه اختصاص دارد.`}
+  ]},
+  { id:'l16', title:'درس ۱۶: کباب غاز', sub:'محمدعلی جمالزاده', items:[
+    {c:'معرفی', t:`«کباب غاز» داستانی طنزآمیز از [[جمالزاده]] است، که او را پدر داستان‌نویسی نوین فارسی می‌دانند.`},
+    {c:'ادبی', t:`زبان داستان ساده و محاوره‌ای است و [[طنز موقعیت]] عنصر اصلی روایت را می‌سازد.`},
+    {c:'فکری', t:`داستان به‌طنز، برخورد آدم‌های گوناگون با یک هدیهٔ کوچک و [[سوءتفاهم]]‌های پیرامون آن را نشان می‌دهد.`},
+    {c:'روان‌خوانی', t:`در روان‌خوانیِ «ارمیا»، اثر [[رضا امیرخانی]]، به روایتِ نوجوانی در دوران دفاع مقدس پرداخته می‌شود.`}
+  ]},
+  { id:'l7v', title:'واژگان و املا · فصل ۷', sub:'سی مرغ و سیمرغ، کباب غاز', items:[
+    {c:'واژه', t:`«سالک» به معنای [[رونده در راه معرفت و حقیقت]] است.`},
+    {c:'واژه', t:`واژهٔ «منطق‌الطیر» به معنای [[زبان پرندگان]] است.`},
+    {c:'واژه', t:`«تمثیل» در اصطلاح ادبی به معنای [[داستانی نمادین برای بیان یک مفهوم انتزاعی]] است.`},
+    {c:'واژه', t:`واژهٔ «طنز» به معنای [[سخن یا نوشتهٔ خنده‌آور همراه با نیشِ انتقادی]] است.`},
+    {c:'واژه', t:`«سوءتفاهم» به معنای [[برداشت نادرست از سخن یا رفتار دیگری]] است.`},
+    {c:'واژه', t:`واژهٔ «محاوره» به معنای [[زبان گفت‌وگوی روزمره]] است.`},
+    {c:'املا', t:`واژهٔ «سیمرغ» یک کلمه است و نباید آن را [[سی‌مرغ]] با فاصله نوشت، هرچند در عنوان اثر به شکل بازی با کلمات به کار رفته است.`},
+    {c:'املا', t:`«جمالزاده» با «ز» نوشته می‌شود؛ نام خانوادگی این نویسندهٔ معاصر [[بدون تغییر]] در همه‌جا یکسان است.`},
+    {c:'املا', t:`واژهٔ «طنز» با «ط» نوشته می‌شود، نه «ت»، چون از ریشهٔ عربیِ [[طنز]] است.`}
+  ]},
+  { id:'l7a', title:'آرایه‌های ادبی · فصل ۷', sub:'سی مرغ و سیمرغ، کباب غاز', items:[
+    {c:'آرایه', t:`بازیِ زبانیِ میان «سی مرغ» و «سیمرغ» در پایان منظومهٔ عطار، آرایهٔ [[جناس]] نام دارد.`},
+    {c:'آرایه', t:`سفر پرندگان به‌سوی سیمرغ، در کل منظومه یک [[تمثیل]] بزرگ از سیر و سلوک عرفانی است.`},
+    {c:'آرایه', t:`توصیف طنزآمیز رفتار شخصیت‌ها در «کباب غاز»، آرایهٔ [[طنز موقعیت]] را می‌سازد.`},
+    {c:'آرایه', t:`گفت‌وگوهای محاوره‌ای و پرتضاد شخصیت‌ها دربارهٔ غاز، حس [[کمدی]] داستان جمالزاده را تقویت می‌کند.`},
+    {c:'آرایه', t:`اشاره به سیمرغ به‌عنوان کمال مطلق در پایان سفر پرندگان، نمونه‌ای از [[نماد]] عرفانی است.`},
+    {c:'آرایه', t:`بزرگ‌نمایی دعوا و هیاهو بر سر یک غاز کوچک، آرایهٔ [[اغراق طنزآمیز]] پدید می‌آورد.`}
+  ]},
+  { id:'l7d', title:'دستور زبان · فصل ۷', sub:'حذف به قرینه و گفت‌وگو در روایت', items:[
+    {c:'دستور', t:`در جملهٔ «هر پرنده‌ای راهی جدا برگزید»، فعل «برگزید» فعل [[ماضی ساده]] است.`},
+    {c:'دستور', t:`«سی مرغ به دیدار سیمرغ رسیدند» جمله‌ای [[ساده]] با یک فعل اصلی است.`},
+    {c:'دستور', t:`در جملهٔ «او غاز را برای مهمانان کباب کرد»، «غاز را» نقش [[مفعول]] دارد.`},
+    {c:'دستور', t:`فعل «کباب کرد» از نظر ساختمان، فعل [[مرکب]] است.`},
+    {c:'دستور', t:`در گفت‌وگوهای داستان کباب غاز، حذف فعل تکراری با تکیه بر جملهٔ پیشین را [[حذف به قرینه]] می‌گویند.`},
+    {c:'دستور', t:`در جملهٔ «این هدیه سرچشمهٔ دردسر شد»، «سرچشمهٔ دردسر» نقش [[مسند]] دارد.`},
+    {c:'دستور', t:`«جمالزاده به سادگی و طنز می‌نویسد» ساختاری دارد که «به سادگی و طنز» نقش [[متمم قیدی]] ایفا می‌کند.`}
+  ]},
+  { id:'l7t', title:'تاریخ ادبیات · فصل ۷', sub:'ادبیات داستانی و عرفانی', items:[
+    {c:'تاریخ ادبیات', t:`عطار نیشابوری از عارفان و شاعرانِ سدهٔ [[ششم هجری]] است.`},
+    {c:'تاریخ ادبیات', t:`منطق‌الطیر یکی از مهم‌ترین منظومه‌های [[تمثیلی و عرفانی]] ادب فارسی است.`},
+    {c:'تاریخ ادبیات', t:`محمدعلی جمالزاده را به دلیل کتاب «یکی بود یکی نبود» [[پدر داستان‌نویسی نوین فارسی]] می‌نامند.`},
+    {c:'تاریخ ادبیات', t:`ادبیات داستانی نوین فارسی از اوایل سدهٔ [[چهاردهم خورشیدی]] شکل گرفت.`},
+    {c:'تاریخ ادبیات', t:`«ارمیا» رمانی از رضا امیرخانی است که در ادبیات معاصر با موضوع [[نوجوانی و دفاع مقدس]] شناخته می‌شود.`}
+  ]}
+]},
+{ id:'f8', title:'فصل ۸: ادبیات جهان', lessons:[
+  { id:'l17', title:'درس ۱۷: خندهٔ تو', sub:'پابلو نرودا (شاعر شیلیایی)', items:[
+    {c:'معرفی', t:`«خندهٔ تو» سرودهٔ [[پابلو نرودا]]، شاعر نامدار شیلیایی است که به فارسی ترجمه شده.`},
+    {c:'فکری', t:`شاعر خنده و شادیِ معشوق را از هر چیز دیگری، حتی نان و هوا، برای خود [[ارزشمندتر]] می‌داند.`}
+  ]},
+  { id:'l18', title:'درس ۱۸: عشق جاودانی', sub:'ویلیام شکسپیر (ترجمه)', items:[
+    {c:'معرفی', t:`«عشق جاودانی» ترجمه‌ای از یکی از سونت‌های [[ویلیام شکسپیر]]، شاعر و نمایشنامه‌نویس انگلیسی است.`},
+    {c:'ادبی', t:`قالب اصلی این شعر در زبان انگلیسی [[سونت]] نام دارد؛ قطعه‌ای چهارده‌سطری با آرایش قافیهٔ خاص.`},
+    {c:'فکری', t:`شاعر ادعا می‌کند شعرش زیبایی و عشق معشوق را تا ابد [[جاودان]] نگاه می‌دارد.`},
+    {c:'روان‌خوانی', t:`«آخرین درس»، اثر [[آلفونس دوده]] نویسندهٔ فرانسوی، دربارهٔ ارزشِ آموختن زبان مادری است.`}
+  ]},
+  { id:'l8v', title:'واژگان و املا · فصل ۸', sub:'خندهٔ تو، عشق جاودانی', items:[
+    {c:'واژه', t:`«جاودان» به معنای [[همیشگی و ابدی]] است.`},
+    {c:'واژه', t:`واژهٔ «سونت» اصطلاحی است برای [[قالب شعری چهارده‌سطری اروپایی]].`},
+    {c:'واژه', t:`«ترجمه» به معنای [[برگرداندن متن از زبانی به زبان دیگر]] است.`},
+    {c:'واژه', t:`واژهٔ «معشوق» به معنای [[کسی که مورد عشق و دلبستگی قرار می‌گیرد]] است.`},
+    {c:'واژه', t:`«زبان مادری» به معنای [[نخستین زبانی که هر فرد در خانواده می‌آموزد]] است.`},
+    {c:'واژه', t:`واژهٔ «نمایشنامه‌نویس» به کسی گفته می‌شود که [[متن‌های نمایشی برای اجرای تئاتر می‌نویسد]].`},
+    {c:'املا', t:`واژهٔ «نرودا» نام خانوادگیِ شاعر است و در فارسی به همان [[صورت لاتین‌نویسی‌شده]] نوشته می‌شود.`},
+    {c:'املا', t:`«شکسپیر» با «ش» و «ک» نوشته می‌شود، شکلی که در فارسیِ معیار [[رایج و ثابت]] شده است.`},
+    {c:'املا', t:`واژهٔ «جاودان» با «ژ» نوشته نمی‌شود؛ نگارش درست آن با [[ج]] است.`}
+  ]},
+  { id:'l8a', title:'آرایه‌های ادبی · فصل ۸', sub:'خندهٔ تو، عشق جاودانی', items:[
+    {c:'آرایه', t:`مقایسهٔ خندهٔ معشوق با نان و آب و هوا برای نشان‌دادن اهمیت آن، آرایهٔ [[تشبیه]] است.`},
+    {c:'آرایه', t:`تکرار خطاب به معشوق در بندهای شعر نرودا، آرایهٔ [[ندا]] را در شعر برجسته می‌کند.`},
+    {c:'آرایه', t:`ادعای جاودانه‌شدنِ زیبایی معشوق از طریق شعر، در سونت شکسپیر، آرایهٔ [[مبالغه/اغراق]] است.`},
+    {c:'آرایه', t:`مقایسهٔ ضمنی میان فناپذیریِ طبیعت و جاودانگیِ شعر، آرایهٔ [[تضاد]] را می‌سازد.`},
+    {c:'آرایه', t:`ساختار منظم چهارده‌سطری با قافیه‌بندی خاص در سونت، ویژگیِ [[فرم کلاسیک اروپایی]] است.`},
+    {c:'آرایه', t:`اشاره به زبان مادری به‌عنوان کلید هویت یک ملت در «آخرین درس»، کاربردی [[نمادین]] دارد.`}
+  ]},
+  { id:'l8d', title:'دستور زبان · فصل ۸', sub:'زمان فعل در متن‌های ترجمه‌ای', items:[
+    {c:'دستور', t:`در جملهٔ «خندهٔ تو برایم از نان عزیزتر است»، «عزیزتر» نقش [[مسند]] دارد.`},
+    {c:'دستور', t:`فعل «است» در این جمله، فعل [[اسنادی]] است.`},
+    {c:'دستور', t:`در جملهٔ «این شعر زیبایی تو را جاودان می‌کند»، «زیبایی تو را» نقش [[مفعول]] دارد.`},
+    {c:'دستور', t:`فعل «می‌کند» در این جمله، فعل [[مضارع اخباری]] است.`},
+    {c:'دستور', t:`در ترکیب «شعرهای پابلو نرودا»، «پابلو نرودا» نقش [[مضاف‌الیه]] دارد.`},
+    {c:'دستور', t:`جملهٔ «زبان مادری هویت یک ملت را می‌سازد» جمله‌ای [[ساده]] با یک فعل اصلی است.`},
+    {c:'دستور', t:`در برگردانِ فارسیِ سونت شکسپیر، فعل‌ها اغلب به شکل [[مضارع اخباری یا التزامی]] ترجمه شده‌اند.`}
+  ]},
+  { id:'l8t', title:'تاریخ ادبیات · فصل ۸', sub:'ادبیات جهان و ترجمه', items:[
+    {c:'تاریخ ادبیات', t:`پابلو نرودا شاعر [[شیلیایی]] و برندهٔ جایزهٔ نوبل ادبیات بود.`},
+    {c:'تاریخ ادبیات', t:`ویلیام شکسپیر از بزرگ‌ترین نمایشنامه‌نویسان و شاعران [[انگلیسی]] در سدهٔ شانزدهم و هفدهم میلادی است.`},
+    {c:'تاریخ ادبیات', t:`سونت قالبی شعری ریشه‌گرفته از ادبیات [[ایتالیا و سپس انگلستان]] است.`},
+    {c:'تاریخ ادبیات', t:`آلفونس دوده نویسندهٔ [[فرانسوی]] سدهٔ نوزدهم میلادی است.`},
+    {c:'تاریخ ادبیات', t:`گنجاندن ادبیات جهان در کتاب فارسی، هدفِ آشناییِ دانش‌آموزان با [[آثار برجستهٔ ادبیات دیگر ملت‌ها]] را دنبال می‌کند.`}
+  ]}
+]}
+];
+
+/* ================= flatten helpers ================= */
+let ALL_ITEMS = [];
+BOOK.forEach(ch=>{
+  ch.lessons.forEach(ls=>{
+    ls.items.forEach((it,idx)=>{
+      const id = ch.id+'_'+ls.id+'_'+idx;
+      const {plain, keyword} = parseItem(it.t);
+      ALL_ITEMS.push({
+        id, chId:ch.id, chTitle:ch.title, lsId:ls.id, lsTitle:ls.title, lsSub:ls.sub,
+        cat:it.c, raw:it.t, plain, keyword
+      });
+    });
+  });
+});
+
+function parseItem(t){
+  const m = t.match(/\[\[(.+?)\]\]/);
+  const keyword = m ? m[1] : null;
+  const plain = t.replace(/\[\[(.+?)\]\]/g, '$1');
+  return {plain, keyword};
+}
+function renderHighlight(t){
+  return t.replace(/\[\[(.+?)\]\]/g, '<mark>$1</mark>');
+}
+function renderBlank(t, keyword){
+  return t.replace('[['+keyword+']]', '<span class="blank">______</span>');
+}
+
+const toFa = n => String(n).replace(/[0-9]/g, d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+
+/* ================= storage ================= */
+const LS_PROGRESS = 'f12_progress_v1';
+const LS_SETTINGS = 'f12_settings_v1';
+const LS_STATS = 'f12_stats_v1';
+
+let progress = JSON.parse(localStorage.getItem(LS_PROGRESS) || '{}');
+let settings = Object.assign({theme:'theme-golestan', fs:'1', anim:true, studySeconds:0}, JSON.parse(localStorage.getItem(LS_SETTINGS) || '{}'));
+let stats = Object.assign({quizzesDone:0}, JSON.parse(localStorage.getItem(LS_STATS) || '{}'));
+
+function saveProgress(){ localStorage.setItem(LS_PROGRESS, JSON.stringify(progress)); }
+function saveSettings(){ localStorage.setItem(LS_SETTINGS, JSON.stringify(settings)); }
+function saveStats(){ localStorage.setItem(LS_STATS, JSON.stringify(stats)); }
+
+/* ================= toast ================= */
+let toastTimer;
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 1600);
+}
+
+/* ================= tabs ================= */
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('view-'+btn.dataset.view).classList.add('active');
+    if(btn.dataset.view==='review') renderReview();
+    if(btn.dataset.view==='settings') renderSettings();
+    if(btn.dataset.view==='quiz') renderQuizSetup();
+  });
+});
+
+/* ================= global stats / ring ================= */
+function computeStats(){
+  let done=0, review=0, total=ALL_ITEMS.length;
+  ALL_ITEMS.forEach(it=>{
+    const st = progress[it.id];
+    if(st==='learned') done++;
+    else if(st==='review') review++;
+  });
+  return {done, review, remain: total-done-review, total};
+}
+function refreshGlobalStats(){
+  const s = computeStats();
+  const pct = s.total ? Math.round((s.done/s.total)*100) : 0;
+  document.getElementById('statRemain').textContent = toFa(s.remain);
+  document.getElementById('statReview').textContent = toFa(s.review);
+  document.getElementById('statDone').textContent = toFa(s.done);
+  document.getElementById('ringLabel').textContent = toFa(pct)+'٪';
+  const circumference = 150.8;
+  const offset = circumference - (pct/100)*circumference;
+  document.getElementById('ringFill').style.strokeDashoffset = offset;
+  document.getElementById('setTotal').textContent = toFa(s.total);
+}
+
+/* ================= STUDY VIEW ================= */
+let studyFilter = 'همه';
+let studyIndex = 0; // index within ALL_ITEMS (filtered)
+
+function filteredItems(){
+  if(studyFilter==='همه') return ALL_ITEMS;
+  return ALL_ITEMS.filter(i=>i.cat===studyFilter);
+}
+
+const CATS = ['همه','معرفی','واژه','املا','آرایه','دستور','تاریخ ادبیات','فکری','حکمت','روان‌خوانی'];
+function renderFilterChips(){
+  const wrap = document.getElementById('studyFilterChips');
+  wrap.innerHTML = '';
+  CATS.forEach(c=>{
+    const b = document.createElement('button');
+    b.className = 'chip'+(c===studyFilter?' active':'');
+    b.textContent = c;
+    b.onclick = ()=>{ studyFilter=c; studyIndex=0; renderFilterChips(); renderStudy(); };
+    wrap.appendChild(b);
+  });
+}
+
+function renderStudy(){
+  const items = filteredItems();
+  if(items.length===0){
+    document.getElementById('studyCard').innerHTML = '<div class="empty-state"><div class="em">🌱</div>هنوز آیتمی در این دسته نیست.</div>';
+    document.getElementById('studyCrumb').textContent = '';
+    document.getElementById('navDots').textContent = '';
+    return;
+  }
+  if(studyIndex >= items.length) studyIndex = items.length-1;
+  if(studyIndex < 0) studyIndex = 0;
+  const it = items[studyIndex];
+
+  document.getElementById('studyCrumb').innerHTML =
+    `<b>${it.chTitle.split(':')[0]}</b><span class="sep">›</span><b>${it.lsTitle.split(':')[1]||it.lsTitle}</b><span class="sep">›</span>${it.lsSub}`;
+
+  const card = document.getElementById('studyCard');
+  card.innerHTML = `
+    <span class="card-tag">${catIcon(it.cat)} ${it.cat}</span>
+    <div class="card-text">${renderHighlight(it.raw)}</div>
+    <div class="card-meta"><span>📘 ${it.lsTitle}</span></div>
+  `;
+  document.getElementById('navDots').textContent = `آیتم ${toFa(studyIndex+1)} از ${toFa(items.length)}`;
+
+  const st = progress[it.id];
+  const learnBtn = document.getElementById('learnBtn');
+  const reviewBtn = document.getElementById('reviewBtn');
+  learnBtn.classList.toggle('on', st==='learned');
+  reviewBtn.classList.toggle('on', st==='review');
+
+  learnBtn.onclick = ()=>{
+    progress[it.id] = (st==='learned') ? undefined : 'learned';
+    if(progress[it.id]===undefined) delete progress[it.id];
+    saveProgress(); refreshGlobalStats(); renderStudy(); renderHeatmap();
+    if(progress[it.id]==='learned') toast('✅ به‌عنوان یادگرفته‌شده ثبت شد');
+  };
+  reviewBtn.onclick = ()=>{
+    progress[it.id] = (st==='review') ? undefined : 'review';
+    if(progress[it.id]===undefined) delete progress[it.id];
+    saveProgress(); refreshGlobalStats(); renderStudy(); renderHeatmap();
+    if(progress[it.id]==='review') toast('🔁 برای مرور علامت خورد');
+  };
+}
+
+document.getElementById('prevBtn').onclick = ()=>{
+  const items = filteredItems();
+  studyIndex = (studyIndex-1+items.length)%items.length;
+  renderStudy();
+};
+document.getElementById('nextBtn').onclick = ()=>{
+  const items = filteredItems();
+  studyIndex = (studyIndex+1)%items.length;
+  renderStudy();
+};
+
+function catIcon(c){
+  return {'معرفی':'🪶','زبانی':'🔤','ادبی':'🎭','فکری':'💭','حکمت':'💎','روان‌خوانی':'📗','واژه':'📚','املا':'✏️','آرایه':'🎨','دستور':'📐','تاریخ ادبیات':'🏛️'}[c] || '📌';
+}
+
+/* ================= HEATMAP ================= */
+function renderHeatmap(){
+  const wrap = document.getElementById('heatmap');
+  wrap.innerHTML = '';
+  BOOK.forEach(ch=>{
+    const chItems = ALL_ITEMS.filter(i=>i.chId===ch.id);
+    const done = chItems.filter(i=>progress[i.id]==='learned').length;
+    const pct = chItems.length ? Math.round((done/chItems.length)*100) : 0;
+    const cell = document.createElement('div');
+    cell.className = 'heat-cell';
+    const hue = pct===0 ? 'var(--muted)' : pct<50 ? 'var(--accent)' : pct<100 ? 'var(--primary-2)' : 'var(--primary)';
+    cell.innerHTML = `<span class="pct" style="color:${hue}">${toFa(pct)}٪</span>${ch.title.split(':')[0]}`;
+    cell.onclick = ()=>{
+      studyFilter='همه'; renderFilterChips();
+      const idx = ALL_ITEMS.findIndex(i=>i.chId===ch.id);
+      studyIndex = idx>=0?idx:0;
+      renderStudy();
+      document.querySelector('[data-view="study"]').click();
+      window.scrollTo({top:0, behavior: settings.anim?'smooth':'auto'});
+    };
+    wrap.appendChild(cell);
+  });
+}
+
+/* ================= REVIEW VIEW ================= */
+function renderReview(){
+  const list = ALL_ITEMS.filter(i=>progress[i.id]==='review');
+  document.getElementById('reviewCount').textContent = `(${toFa(list.length)} مورد)`;
+  const wrap = document.getElementById('reviewList');
+  if(list.length===0){
+    wrap.innerHTML = '<div class="empty-state"><div class="em">🎉</div>چیزی برای مرور نداری. عالی پیش می‌روی!</div>';
+    return;
+  }
+  wrap.innerHTML='';
+  list.forEach(it=>{
+    const d = document.createElement('div');
+    d.className = 'list-item';
+    d.innerHTML = `<div class="lp">${catIcon(it.cat)} ${it.cat} · ${it.lsTitle}</div><div class="lt">${renderHighlight(it.raw)}</div>`;
+    d.onclick = ()=>{
+      studyFilter='همه'; renderFilterChips();
+      studyIndex = ALL_ITEMS.findIndex(x=>x.id===it.id);
+      renderStudy();
+      document.querySelector('[data-view="study"]').click();
+    };
+    wrap.appendChild(d);
+  });
+}
+
+/* ================= SEARCH VIEW ================= */
+const searchInput = document.getElementById('searchInput');
+searchInput.addEventListener('input', renderSearch);
+function renderSearch(){
+  const q = searchInput.value.trim();
+  const wrap = document.getElementById('searchResults');
+  if(!q){ wrap.innerHTML=''; return; }
+  const results = ALL_ITEMS.filter(it=>
+    it.plain.includes(q) || it.lsTitle.includes(q) || it.lsSub.includes(q) || it.chTitle.includes(q)
+  );
+  if(results.length===0){
+    wrap.innerHTML = '<div class="empty-state"><div class="em">🔍</div>نتیجه‌ای پیدا نشد.</div>';
+    return;
+  }
+  wrap.innerHTML='';
+  results.forEach(it=>{
+    const d = document.createElement('div');
+    d.className='list-item';
+    d.innerHTML = `<div class="lp">${catIcon(it.cat)} ${it.cat} · ${it.lsTitle} — ${it.lsSub}</div><div class="lt">${renderHighlight(it.raw)}</div>`;
+    d.onclick = ()=>{
+      studyFilter='همه'; renderFilterChips();
+      studyIndex = ALL_ITEMS.findIndex(x=>x.id===it.id);
+      renderStudy();
+      document.querySelector('[data-view="study"]').click();
+    };
+    wrap.appendChild(d);
+  });
+}
+
+/* ================= QUIZ ================= */
+let quizState = null;
+function renderQuizSetup(){
+  const wrap = document.getElementById('quizArea');
+  const scopes = [{k:'all', t:'همهٔ کتاب'}].concat(BOOK.map(ch=>({k:ch.id, t:ch.title.split(':')[0]})));
+  wrap.innerHTML = `
+    <div class="card quiz-setup">
+      <div class="qicon">🎮</div>
+      <div class="card-text" style="font-weight:800">آمادهٔ کوییز فارسی ۱۲؟</div>
+      <div class="card-meta" style="justify-content:center" id="quizModeDesc">۸ سؤال چهارگزینه‌ای، تایمردار</div>
+      <div class="quiz-scope" id="quizModeWrap" style="grid-template-columns:repeat(2,1fr)"></div>
+      <div class="quiz-scope" id="quizScope"></div>
+      <button class="big-btn" id="startQuizBtn">شروع کوییز 🚀</button>
+    </div>
+  `;
+  let scope = 'all';
+  let mode = 'quick';
+  const modeWrap = document.getElementById('quizModeWrap');
+  const modeDesc = document.getElementById('quizModeDesc');
+  const modes = [
+    {k:'quick', t:'⚡ کوییز سریع', d:'۸ سؤال چهارگزینه‌ای، ۱۸ ثانیه برای هر سؤال'},
+    {k:'full', t:'🏆 آزمون جامع', d:'همهٔ سؤال‌های این محدوده، ۲۵ ثانیه برای هر سؤال'}
+  ];
+  modes.forEach(m=>{
+    const b = document.createElement('button');
+    b.className = 'scope-btn'+(m.k==='quick'?' active':'');
+    b.textContent = m.t;
+    b.onclick = ()=>{ mode=m.k; modeWrap.querySelectorAll('.scope-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); modeDesc.textContent = m.d; };
+    modeWrap.appendChild(b);
+  });
+  const scopeWrap = document.getElementById('quizScope');
+  scopes.forEach(s=>{
+    const b = document.createElement('button');
+    b.className = 'scope-btn'+(s.k==='all'?' active':'');
+    b.textContent = s.t;
+    b.onclick = ()=>{ scope=s.k; scopeWrap.querySelectorAll('.scope-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); };
+    scopeWrap.appendChild(b);
+  });
+  document.getElementById('startQuizBtn').onclick = ()=> startQuiz(scope, mode);
+}
+
+function startQuiz(scope, mode){
+  let pool = ALL_ITEMS.filter(i=>i.keyword);
+  if(scope!=='all') pool = pool.filter(i=>i.chId===scope);
+  pool = shuffle(pool.slice());
+  const qCount = mode==='full' ? Math.min(60, pool.length) : Math.min(8, pool.length);
+  const startTime = mode==='full' ? 25 : 18;
+  const questions = pool.slice(0, qCount).map(it=>{
+    let distractors = shuffle(ALL_ITEMS.filter(x=>x.keyword && x.keyword!==it.keyword)).slice(0,3).map(x=>x.keyword);
+    const opts = shuffle([it.keyword, ...distractors]);
+    return {item:it, opts, answer:it.keyword};
+  });
+  quizState = {questions, idx:0, score:0, correctCount:0, timer:null, timeLeft:startTime, startTime, mode};
+  renderQuizQuestion();
+}
+
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+  return arr;
+}
+
+function renderQuizQuestion(){
+  clearInterval(quizState.timer);
+  if(quizState.idx >= quizState.questions.length){ return renderQuizResult(); }
+  const q = quizState.questions[quizState.idx];
+  quizState.timeLeft = quizState.startTime || 18;
+  const wrap = document.getElementById('quizArea');
+  wrap.innerHTML = `
+    <div class="card">
+      <div class="quiz-head">
+        <span>سؤال ${toFa(quizState.idx+1)} از ${toFa(quizState.questions.length)}</span>
+        <div class="quiz-timer" id="qTimer">${toFa(quizState.timeLeft)}</div>
+      </div>
+      <span class="card-tag">${catIcon(q.item.cat)} ${q.item.lsTitle}</span>
+      <div class="quiz-q">${renderBlank(q.item.raw, q.answer)}</div>
+      <div class="quiz-opts" id="qOpts"></div>
+    </div>
+  `;
+  const optsWrap = document.getElementById('qOpts');
+  q.opts.forEach(op=>{
+    const b = document.createElement('button');
+    b.className = 'opt-btn';
+    b.textContent = op;
+    b.onclick = ()=> answerQuiz(op, b);
+    optsWrap.appendChild(b);
+  });
+  quizState.timer = setInterval(()=>{
+    quizState.timeLeft--;
+    const t = document.getElementById('qTimer');
+    if(t) t.textContent = toFa(Math.max(quizState.timeLeft,0));
+    if(quizState.timeLeft<=0){ clearInterval(quizState.timer); answerQuiz(null, null); }
+  },1000);
+}
+
+function answerQuiz(chosen, btnEl){
+  clearInterval(quizState.timer);
+  const q = quizState.questions[quizState.idx];
+  const buttons = document.querySelectorAll('#qOpts .opt-btn');
+  buttons.forEach(b=>{
+    b.disabled = true;
+    if(b.textContent === q.answer) b.classList.add('correct');
+    else if(b===btnEl) b.classList.add('wrong');
+  });
+  if(chosen === q.answer){
+    quizState.score += 10 + Math.max(quizState.timeLeft,0);
+    quizState.correctCount++;
+  }
+  setTimeout(()=>{
+    quizState.idx++;
+    renderQuizQuestion();
+  }, 1100);
+}
+
+function renderQuizResult(){
+  stats.quizzesDone = (stats.quizzesDone||0)+1;
+  saveStats();
+  const total = quizState.questions.length;
+  const pct = Math.round((quizState.correctCount/total)*100);
+  const wrap = document.getElementById('quizArea');
+  wrap.innerHTML = `
+    <div class="card quiz-result">
+      <div style="font-size:2.2rem">${pct>=80?'🏆':pct>=50?'👏':'🌱'}</div>
+      <div class="score">${toFa(quizState.score)}</div>
+      <div class="sub">${toFa(quizState.correctCount)} پاسخ درست از ${toFa(total)} — ${toFa(pct)}٪</div>
+      <button class="big-btn" id="againBtn">کوییز دیگر 🔁</button>
+    </div>
+  `;
+  document.getElementById('againBtn').onclick = renderQuizSetup;
+  refreshGlobalStats();
+}
+
+/* ================= SETTINGS ================= */
+const THEMES = [
+  {k:'theme-golestan', n:'گلستان', c1:'#faf6ef', c2:'#6b7d4f', c3:'#c1553f'},
+  {k:'theme-baran', n:'باران رحمت', c1:'#f2f7f9', c2:'#2f7c8c', c3:'#e0985c'},
+  {k:'theme-azadi', n:'آزادی', c1:'#f7f4ea', c2:'#2f5d4f', c3:'#a03b34'},
+  {k:'theme-kavir', n:'کویر', c1:'#1c140d', c2:'#e0a458', c3:'#c56a3e'},
+  {k:'theme-damavand', n:'دماوند', c1:'#171b22', c2:'#5f83b0', c3:'#c0392b'},
+  {k:'theme-neyestan', n:'نیستان', c1:'#0f1f1c', c2:'#3fa88a', c3:'#d4a637'},
+  {k:'theme-simorgh', n:'سیمرغ', c1:'#1a1526', c2:'#9b6fd6', c3:'#d4a637'},
+  {k:'theme-yalda', n:'شب یلدا', c1:'#120c11', c2:'#b23a52', c3:'#d4a637'}
+];
+
+function renderSettings(){
+  const grid = document.getElementById('themeGrid');
+  grid.innerHTML='';
+  THEMES.forEach(th=>{
+    const el = document.createElement('div');
+    el.className = 'theme-swatch'+(settings.theme===th.k?' active':'');
+    el.innerHTML = `<div class="sw-top"><i style="background:${th.c1}"></i><i style="background:${th.c2}"></i><i style="background:${th.c3}"></i></div><div class="sw-name">${th.n}</div>`;
+    el.onclick = ()=>{ applyTheme(th.k); renderSettings(); };
+    grid.appendChild(el);
+  });
+
+  document.querySelectorAll('.fs-btn').forEach(b=>{
+    b.classList.toggle('active', b.dataset.fs===settings.fs);
+    b.onclick = ()=>{ settings.fs=b.dataset.fs; document.documentElement.style.setProperty('--fs-scale', settings.fs); saveSettings(); renderSettings(); };
+  });
+
+  const animSwitch = document.getElementById('animSwitch');
+  animSwitch.classList.toggle('on', settings.anim);
+  animSwitch.onclick = ()=>{
+    settings.anim = !settings.anim;
+    document.body.classList.toggle('no-anim', !settings.anim);
+    saveSettings(); renderSettings();
+  };
+
+  document.getElementById('setQuiz').textContent = toFa(stats.quizzesDone||0);
+  document.getElementById('setTime').textContent = toFa(Math.floor((settings.studySeconds||0)/60));
+}
+
+function applyTheme(key){
+  settings.theme = key;
+  document.body.className = key + (settings.anim?'':' no-anim');
+  saveSettings();
+}
+
+document.getElementById('clearBtn').onclick = ()=>{
+  if(confirm('همهٔ پیشرفت (یادگرفته‌ها، مرورها و آمار) پاک شود؟')){
+    progress = {}; stats = {quizzesDone:0};
+    saveProgress(); saveStats();
+    refreshGlobalStats(); renderStudy(); renderHeatmap(); renderSettings();
+    toast('پیشرفت پاک شد');
+  }
+};
+
+/* ================= STUDY TIMER (stopwatch) ================= */
+let timerRunning = false;
+let timerInterval = null;
+function formatTime(sec){
+  const m = Math.floor(sec/60), s = sec%60;
+  return toFa(String(m).padStart(2,'0'))+':'+toFa(String(s).padStart(2,'0'));
+}
+function refreshTimerDisplay(){
+  document.getElementById('timerNum').textContent = formatTime(settings.studySeconds||0);
+}
+document.getElementById('timerToggle').onclick = function(){
+  timerRunning = !timerRunning;
+  this.textContent = timerRunning ? '⏸' : '▶';
+  if(timerRunning){
+    timerInterval = setInterval(()=>{
+      settings.studySeconds = (settings.studySeconds||0)+1;
+      refreshTimerDisplay();
+      if(settings.studySeconds % 10 === 0) saveSettings();
+    },1000);
+  } else {
+    clearInterval(timerInterval);
+    saveSettings();
+  }
+};
+document.getElementById('timerReset').onclick = ()=>{
+  settings.studySeconds = 0;
+  refreshTimerDisplay();
+  saveSettings();
+};
+
+/* ================= INIT ================= */
+function init(){
+  document.documentElement.style.setProperty('--fs-scale', settings.fs);
+  document.body.className = settings.theme + (settings.anim?'':' no-anim');
+  refreshTimerDisplay();
+  renderFilterChips();
+  renderStudy();
+  renderHeatmap();
+  refreshGlobalStats();
+  renderQuizSetup();
+}
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover">
+<title>زمین‌لرزه | مطالعه و تمرین</title>
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+:root{
+  --bg:#12161b; --bg2:#0d1013;
+  --surface:#1b2129; --surface2:#222a33;
+  --border:rgba(255, 255, 255, 0.18);
+  --text:#eef1f5; --text-muted:#8f9aa8;
+  --accent:#e8823c; --accent-ink:#1a1108;
+  --accent2:#3d8fc9;
+  --danger:#c94f3d; --success:#5a9e6f; --warn:#caa53d;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 30px -12px rgba(0, 0, 0, 0.55);
+  --grid-line: rgba(255, 255, 255, 0.1);
+  --font-scale:1;
+  --anim-speed:1;
+}
+[data-light="1"]{
+  --bg:#f3ede2; --bg2:#ece4d4;
+  --surface:#fffdf8; --surface2:#f7f1e4;
+  --border:rgba(30,20,10,.1);
+  --text:#221a10; --text-muted:#726352;
+  --accent-ink:#fff8ee;
+  --grid-line: rgba(30,20,10,.05);
+  --shadow:0 10px 26px -14px rgba(60,40,10,.25);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  margin:0; background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/100% 34px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/34px 100%,
+    radial-gradient(1200px 600px at 50% -10%, color-mix(in srgb, var(--accent) 10%, transparent), transparent), var(--bg);
+  color:var(--text);
+  font-family:'Vazirmatn',system-ui,sans-serif;
+  font-size:calc(15.5px * var(--font-scale));
+  line-height:1.75;
+  min-height:100%;
+  transition:background-color .3s, color .3s;
+}
+.mono{font-family:'Space Mono','Vazirmatn',monospace;}
+button{font-family:inherit; font-size:inherit;}
+::selection{background:color-mix(in srgb, var(--accent) 35%, transparent);}
+
+/* ---------- App shell ---------- */
+#app{max-width:560px; margin:0 auto; min-height:100vh; display:flex; flex-direction:column; position:relative; padding-bottom:78px;}
+
+/* ---------- Top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:40;
+  backdrop-filter:blur(21px);
+  background:color-mix(in srgb, var(--bg) 80%, transparent);
+  border-bottom:1px solid var(--border);
+  padding:12px 16px 10px;
+}
+.topbar-row{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+.brand{display:flex; align-items:center; gap:10px; min-width:0;}
+.brand-mark{
+  width:38px; height:38px; border-radius:11px; flex:none;
+  background:linear-gradient(145deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--accent2)));
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 6px 16px -6px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.brand-mark svg{width:22px; height:22px;}
+.brand-text{min-width:0;}
+.brand-text h1{font-size:16px; margin:0; font-weight:800; letter-spacing:.2px; white-space:nowrap;}
+.brand-text span{font-size:11.5px; color:var(--text-muted); font-weight:500;}
+
+.timer-chip{
+  display:flex; align-items:center; gap:8px;
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:999px; padding:6px 8px 6px 14px; flex:none;
+}
+.timer-chip .t{font-family:'Space Mono',monospace; font-size:13.5px; font-weight:700; min-width:52px; text-align:center;}
+.timer-btn{
+  width:26px; height:26px; border-radius:50%; border:none; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--accent); color:var(--accent-ink);
+}
+.timer-btn.pause{background:var(--surface2); color:var(--text);}
+.timer-btn svg{width:13px; height:13px;}
+
+/* Seismograph trace strip — signature element */
+.trace-wrap{margin-top:10px; height:34px; border-radius:10px; overflow:hidden; position:relative; background:var(--surface); border:1px solid var(--border);}
+.trace-wrap svg{width:100%; height:100%; display:block;}
+.trace-line{fill:none; stroke:var(--accent); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;}
+.trace-line.dim{stroke:var(--accent2); opacity:.55;}
+
+/* ---------- Progress ring ---------- */
+.progress-ring-wrap{position:relative; width:56px; height:56px; flex:none;}
+.progress-ring-wrap svg{transform:rotate(-90deg); width:56px; height:56px;}
+.progress-ring-wrap circle{fill:none; stroke-width:5;}
+.pr-bg{stroke:var(--border);}
+.pr-fg{stroke:var(--accent); stroke-linecap:round; transition:stroke-dashoffset .5s ease;}
+.pr-label{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; font-family:'Space Mono',monospace;}
+
+/* ---------- Main scroll area ---------- */
+main{flex:1; padding:16px; padding-bottom:8px;}
+.view{display:none; animation:fadein calc(.35s * var(--anim-speed)) ease;}
+.view.active{display:block;}
+@keyframes fadein{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+[data-anim="0"] .view{animation:none !important;}
+[data-anim="0"] *{transition-duration:0s !important; animation-duration:0s !important;}
+
+/* ---------- Cards ---------- */
+.card{
+  background:color-mix(in srgb, var(--surface) 92%, transparent);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(12px);
+}
+.card-pad{padding:20px;}
+
+/* Breadcrumb */
+.crumb{display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--text-muted); margin-bottom:12px; font-weight:600;}
+.crumb b{color:var(--text); font-weight:700;}
+.crumb .sep{opacity:.5;}
+
+/* Study item card */
+.item-card{padding:26px 22px 22px; position:relative; overflow:hidden;}
+.item-tagrow{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
+.chip{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:11.5px; font-weight:700; padding:5px 11px; border-radius:999px;
+  background:color-mix(in srgb, var(--chipcolor,var(--accent)) 18%, transparent);
+  color:var(--chipcolor,var(--accent));
+  border:1px solid color-mix(in srgb, var(--chipcolor,var(--accent)) 35%, transparent);
+}
+.chip.formula{--chipcolor:var(--accent2);}
+.item-index{font-size:11.5px; color:var(--text-muted); font-family:'Space Mono',monospace; font-weight:700;}
+.item-text{font-size:calc(18px * var(--font-scale)); line-height:1.95; font-weight:500;}
+.item-text mark{
+  background:none; color:var(--accent); font-weight:800;
+  border-bottom:2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  padding:0 2px;
+}
+.item-actions{display:flex; gap:10px; margin-top:22px;}
+.act-btn{
+  flex:1; display:flex; align-items:center; justify-content:center; gap:8px;
+  padding:13px 10px; border-radius:var(--radius-sm); border:1px solid var(--border);
+  background:var(--surface2); color:var(--text); font-weight:700; font-size:13.5px;
+  cursor:pointer; transition:transform .15s, background .2s, border-color .2s, color .2s;
+}
+.act-btn:active{transform:scale(.96);}
+.act-btn svg{width:17px; height:17px;}
+.act-btn.learned.on{background:color-mix(in srgb, var(--success) 22%, var(--surface2)); border-color:var(--success); color:var(--success);}
+.act-btn.review.on{background:color-mix(in srgb, var(--warn) 22%, var(--surface2)); border-color:var(--warn); color:var(--warn);}
+
+.nav-row{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:16px;}
+.nav-btn{
+  display:flex; align-items:center; gap:6px; padding:11px 16px; border-radius:999px;
+  background:var(--surface); border:1px solid var(--border); color:var(--text);
+  font-weight:700; font-size:13px; cursor:pointer;
+}
+.nav-btn:disabled{opacity:.35; cursor:default;}
+.nav-btn svg{width:15px; height:15px;}
+.nav-dots{font-size:12px; color:var(--text-muted); font-family:'Space Mono',monospace; font-weight:700;}
+
+/* Stats row */
+.stats-row{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin:16px 0;}
+.stat-box{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm);
+  padding:12px 8px; text-align:center;
+}
+.stat-box b{display:block; font-size:19px; font-family:'Space Mono',monospace; font-weight:700;}
+.stat-box span{font-size:11px; color:var(--text-muted); font-weight:600;}
+
+/* Section heading */
+.sec-title{display:flex; align-items:center; gap:8px; font-size:15px; font-weight:800; margin:22px 0 12px;}
+.sec-title .line{flex:1; height:1px; background:var(--border);}
+
+/* Chapter overview / heatmap */
+.chapter-grid{display:flex; flex-direction:column; gap:10px;}
+.chapter-row{
+  display:flex; align-items:center; gap:12px; padding:13px 14px; border-radius:14px;
+  background:var(--surface); border:1px solid var(--border); cursor:pointer;
+  transition:border-color .2s;
+}
+.chapter-row:active{transform:scale(.99);}
+.chapter-dot{width:10px; height:38px; border-radius:6px; flex:none; background:var(--dotcolor);}
+.chapter-info{flex:1; min-width:0;}
+.chapter-info b{display:block; font-size:14px; font-weight:700;}
+.chapter-info span{font-size:11.5px; color:var(--text-muted);}
+.chapter-bar{height:6px; border-radius:4px; background:var(--border); margin-top:7px; overflow:hidden;}
+.chapter-bar i{display:block; height:100%; background:var(--dotcolor); border-radius:4px; transition:width .4s;}
+.chapter-pct{font-family:'Space Mono',monospace; font-size:12.5px; font-weight:700; color:var(--text-muted); flex:none;}
+
+/* Search */
+.search-box{position:relative; margin-bottom:16px;}
+.search-box input{
+  width:100%; padding:14px 44px 14px 16px; border-radius:14px; border:1px solid var(--border);
+  background:var(--surface); color:var(--text); font-size:14.5px; font-family:inherit;
+}
+.search-box input:focus{outline:none; border-color:var(--accent);}
+.search-box svg{position:absolute; right:15px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:var(--text-muted);}
+.search-result{padding:15px 16px; margin-bottom:9px;}
+.search-result .crumb{margin-bottom:8px;}
+.search-result .txt{font-size:14px; line-height:1.85;}
+.search-result mark{background:color-mix(in srgb, var(--accent) 30%, transparent); color:var(--text); border-radius:3px; padding:0 2px;}
+.empty-state{text-align:center; padding:50px 20px; color:var(--text-muted);}
+.empty-state svg{width:52px; height:52px; margin-bottom:14px; opacity:.5;}
+.empty-state p{font-size:14px; margin:0;}
+
+/* Review list */
+.review-item{padding:16px; margin-bottom:10px; cursor:pointer;}
+.review-item .txt{font-size:14px; margin-top:6px;}
+
+/* Quiz */
+.quiz-setup .opt-group{display:flex; flex-direction:column; gap:9px; margin-bottom:18px;}
+.radio-card{
+  display:flex; align-items:center; gap:12px; padding:14px 15px; border-radius:14px;
+  border:1.5px solid var(--border); background:var(--surface); cursor:pointer;
+}
+.radio-card.selected{border-color:var(--accent); background:color-mix(in srgb, var(--accent) 10%, var(--surface));}
+.radio-card .rc-dot{width:19px; height:19px; border-radius:50%; border:2px solid var(--border); flex:none; position:relative;}
+.radio-card.selected .rc-dot{border-color:var(--accent);}
+.radio-card.selected .rc-dot::after{content:''; position:absolute; inset:3px; border-radius:50%; background:var(--accent);}
+.radio-card .rc-body b{display:block; font-size:14px; font-weight:700;}
+.radio-card .rc-body span{font-size:12px; color:var(--text-muted);}
+
+.select-field{
+  width:100%; padding:13px 14px; border-radius:14px; border:1px solid var(--border);
+  background:var(--surface); color:var(--text); font-family:inherit; font-size:14px; font-weight:600;
+  appearance:none; -webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238f9aa8' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:left 14px center;
+}
+.big-btn{
+  width:100%; padding:16px; border-radius:16px; border:none; cursor:pointer;
+  background:linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 60%, var(--accent2)));
+  color:var(--accent-ink); font-weight:800; font-size:15px;
+  box-shadow:0 10px 24px -10px color-mix(in srgb, var(--accent) 70%, transparent);
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.big-btn:active{transform:scale(.98);}
+.big-btn.ghost{background:var(--surface); color:var(--text); border:1px solid var(--border); box-shadow:none;}
+
+.quiz-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
+.quiz-progress-bar{flex:1; height:7px; background:var(--border); border-radius:4px; overflow:hidden; margin:0 12px;}
+.quiz-progress-bar i{display:block; height:100%; background:var(--accent); border-radius:4px; transition:width .3s;}
+.quiz-timer{
+  width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-family:'Space Mono',monospace; font-weight:800; font-size:13px; flex:none;
+  border:3px solid var(--accent); position:relative;
+}
+.quiz-timer.low{border-color:var(--danger); color:var(--danger); animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);} 50%{transform:scale(1.08);}}
+.quiz-score-chip{font-family:'Space Mono',monospace; font-weight:800; font-size:13px; color:var(--text-muted);}
+
+.q-text{font-size:calc(17px * var(--font-scale)); font-weight:600; line-height:1.9; margin-bottom:20px;}
+.q-text .blank{
+  display:inline-block; min-width:64px; border-bottom:2.5px dashed var(--accent);
+  color:var(--accent); font-weight:800; text-align:center; margin:0 2px;
+}
+.q-options{display:flex; flex-direction:column; gap:10px;}
+.q-opt{
+  padding:14px 16px; border-radius:14px; border:1.5px solid var(--border); background:var(--surface);
+  cursor:pointer; font-size:14.5px; font-weight:600; text-align:right; transition:all .15s;
+  display:flex; align-items:center; gap:10px;
+}
+.q-opt .letter{
+  width:26px; height:26px; border-radius:8px; background:var(--surface2); flex:none;
+  display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; font-family:'Space Mono',monospace;
+}
+.q-opt.correct{border-color:var(--success); background:color-mix(in srgb, var(--success) 16%, var(--surface)); color:var(--success);}
+.q-opt.correct .letter{background:var(--success); color:#fff;}
+.q-opt.wrong{border-color:var(--danger); background:color-mix(in srgb, var(--danger) 16%, var(--surface)); color:var(--danger);}
+.q-opt.wrong .letter{background:var(--danger); color:#fff;}
+.q-opt.disabled{pointer-events:none;}
+
+.quiz-result{text-align:center; padding:10px 6px;}
+.quiz-result .score-circle{
+  width:140px; height:140px; margin:6px auto 20px; position:relative;
+}
+.quiz-result .score-circle svg{width:140px; height:140px; transform:rotate(-90deg);}
+.quiz-result .score-circle circle{fill:none; stroke-width:9;}
+.quiz-result .score-num{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;}
+.quiz-result .score-num b{font-size:30px; font-family:'Space Mono',monospace; font-weight:800;}
+.quiz-result .score-num span{font-size:11px; color:var(--text-muted); font-weight:700;}
+.quiz-result h2{font-size:19px; margin:0 0 6px;}
+.quiz-result p{color:var(--text-muted); font-size:13.5px; margin:0 0 20px;}
+.result-actions{display:flex; gap:10px;}
+
+/* Settings */
+.settings-block{margin-bottom:24px;}
+.settings-block h3{font-size:13.5px; font-weight:800; color:var(--text-muted); margin:0 0 12px; letter-spacing:.3px;}
+.theme-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px;}
+.theme-swatch{
+  aspect-ratio:1; border-radius:14px; cursor:pointer; position:relative; border:2px solid transparent;
+  display:flex; align-items:flex-end; padding:8px; overflow:hidden;
+}
+.theme-swatch.selected{border-color:var(--accent);}
+.theme-swatch .ts-dot{width:16px; height:16px; border-radius:50%; box-shadow:0 0 0 2px rgba(255,255,255,.2);}
+.theme-swatch .ts-check{position:absolute; top:6px; left:6px; width:18px; height:18px; border-radius:50%; background:var(--accent); display:none; align-items:center; justify-content:center;}
+.theme-swatch.selected .ts-check{display:flex;}
+.theme-swatch .ts-check svg{width:11px; height:11px; color:var(--accent-ink);}
+.theme-swatch span{font-size:10.5px; font-weight:700;}
+
+.setting-row{
+  display:flex; align-items:center; justify-content:space-between; padding:13px 15px;
+  background:var(--surface); border:1px solid var(--border); border-radius:14px; margin-bottom:9px;
+}
+.setting-row b{font-size:13.5px; font-weight:700;}
+.setting-row span{font-size:11.5px; color:var(--text-muted); display:block; margin-top:2px;}
+
+.switch{position:relative; width:46px; height:26px; flex:none;}
+.switch input{opacity:0; width:0; height:0;}
+.switch .track{position:absolute; inset:0; background:var(--border); border-radius:999px; cursor:pointer; transition:.2s;}
+.switch .track::after{content:''; position:absolute; width:20px; height:20px; border-radius:50%; background:#fff; top:3px; right:3px; transition:.2s; box-shadow:0 2px 4px rgba(0,0,0,.3);}
+.switch input:checked + .track{background:var(--accent);}
+.switch input:checked + .track::after{transform:translateX(-20px);}
+
+.font-controls{display:flex; align-items:center; gap:12px;}
+.fbtn{width:34px; height:34px; border-radius:10px; border:1px solid var(--border); background:var(--surface2); color:var(--text); font-weight:800; font-size:15px; cursor:pointer;}
+.fsize-label{font-family:'Space Mono',monospace; font-weight:700; font-size:13px; min-width:34px; text-align:center;}
+
+.danger-btn{
+  width:100%; padding:14px; border-radius:14px; border:1.5px solid color-mix(in srgb, var(--danger) 45%, transparent);
+  background:color-mix(in srgb, var(--danger) 10%, var(--surface)); color:var(--danger); font-weight:700; font-size:13.5px; cursor:pointer;
+}
+
+/* Bottom tab bar */
+.tabbar{
+  position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:560px;
+  display:flex; z-index:50;
+  background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(24px);
+  border-top:1px solid var(--border); padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+}
+.tab-btn{
+  flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 2px;
+  background:none; border:none; color:var(--text-muted); cursor:pointer; border-radius:12px; position:relative;
+}
+.tab-btn svg{width:21px; height:21px;}
+.tab-btn span{font-size:10.5px; font-weight:700;}
+.tab-btn.active{color:var(--accent);}
+.tab-btn .badge{
+  position:absolute; top:0; left:calc(50% + 6px); min-width:15px; height:15px; padding:0 3px; border-radius:999px;
+  background:var(--warn); color:#1a1108; font-size:9px; font-weight:800; display:flex; align-items:center; justify-content:center;
+}
+
+/* misc */
+.hidden{display:none !important;}
+.toast{
+  position:fixed; bottom:92px; left:50%; transform:translateX(-50%) translateY(20px); z-index:60;
+  background:var(--surface2); border:1px solid var(--border); color:var(--text); padding:11px 20px;
+  border-radius:999px; font-size:13px; font-weight:700; opacity:0; transition:all .3s; box-shadow:var(--shadow);
+  pointer-events:none; white-space:nowrap;
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+[data-anim="0"] .toast{transition:none;}
+
+.welcome-hero{padding:26px 22px; text-align:center; margin-bottom:16px;}
+.welcome-hero h2{font-size:19px; margin:14px 0 6px;}
+.welcome-hero p{font-size:13px; color:var(--text-muted); margin:0 0 4px; line-height:1.8;}
+
+::-webkit-scrollbar{width:0; height:0;}
+
+/* ================= NIKAN GLASS BOOST ================= */
+button, .btn, [class*="btn-"], [class^="btn"] {
+  backdrop-filter: blur(24px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  border-width: 1px !important;
+  border-color: rgba(255,255,255,0.24) !important;
+  box-shadow: 0 8px 22px -10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.16) !important;
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, border-color .25s ease, filter .2s ease !important;
+}
+button:hover, .btn:hover, [class*="btn-"]:hover, [class^="btn"]:hover {
+  transform: translateY(-3px) scale(1.015) !important;
+  border-color: rgba(255,255,255,0.45) !important;
+  filter: brightness(1.14) saturate(1.2);
+  box-shadow: 0 16px 32px -10px rgba(0,0,0,0.55), 0 0 26px -4px var(--primary, rgba(120,190,255,.55)), inset 0 1px 0 rgba(255,255,255,0.28) !important;
+}
+button:active, .btn:active, [class*="btn-"]:active, [class^="btn"]:active {
+  transform: translateY(-1px) scale(0.975) !important;
+  filter: brightness(1.02);
+}
+[class*="card"], [class*="panel"], [class*="modal"], [class*="stats"],
+[class*="channel"], [class*="badge"], [class*="timer"], [class*="tab-"],
+[class*="filter"], .subject-card {
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+}
+input, select, textarea {
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+}
+/* ============== end NIKAN GLASS BOOST ============== */
+</style>
+<style>@font-face{font-family:Vazirmatn;src:url(fa.woff2);font-weight:100 900}body,button,input,select{font-family:Vazirmatn,Arial,sans-serif!important}button:focus-visible{outline:3px solid #899aff}</style><script>onkeydown=e=>{if(e.key==='Escape'&&!e.defaultPrevented&&parent!==window)parent.location.hash=''}</script><style>button:active{transform:scale(.97)}@media(prefers-reduced-motion:no-preference){button{transition:background-color .18s,transform .14s}body{animation:enterLesson .22s ease-out}@keyframes enterLesson{from{opacity:.45}}}</style><link rel="stylesheet" href="skin.css"><script defer src="skin.js"></script></head>
+<body data-light="0" data-anim="1">
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script id="itemsData" type="application/json">
+{"chapters": [{"id": "c1", "title": "علت و ماهیت زمین‌لرزه", "subtitle": "پویایی زمین و سنگ‌کره", "color": "#e8823c"}, {"id": "c2", "title": "کانون و مرکز سطحی", "subtitle": "محل وقوع زمین‌لرزه", "color": "#c94f3d"}, {"id": "c3", "title": "امواج زمین‌لرزه", "subtitle": "P ، S ، L و R", "color": "#3d8fc9"}, {"id": "c4", "title": "مقیاس‌های اندازه‌گیری", "subtitle": "شدت، بزرگی و فرمول‌ها", "color": "#caa53d"}, {"id": "c5", "title": "پیش‌بینی زمین‌لرزه", "subtitle": "پیش‌نشانگرها", "color": "#5a9e6f"}, {"id": "c6", "title": "ایمنی و آمادگی", "subtitle": "قبل، حین و بعد", "color": "#8a5ac9"}], "items": [{"id": "i1", "chapter": "c1", "category": "general", "text": "زمین‌لرزه نشانه آشکاری از **پویایی زمین** و بخشی از نظام آفرینش این سیاره است."}, {"id": "i2", "chapter": "c1", "category": "general", "text": "در هر زمین‌لرزه، انرژی انباشته‌شده در سنگ‌ها به‌طور ناگهانی **آزاد** می‌شود."}, {"id": "i3", "chapter": "c1", "category": "general", "text": "انرژی آزادشده در زمین‌لرزه به‌صورت **امواج لرزه‌ای** به اطراف حرکت می‌کند."}, {"id": "i4", "chapter": "c1", "category": "general", "text": "توزیع جغرافیایی زمین‌لرزه‌ها در همه جای کره زمین **یکسان نیست**."}, {"id": "i5", "chapter": "c1", "category": "general", "text": "علت اصلی وقوع زمین‌لرزه، **حرکت ورقه‌های سنگ‌کره** است."}, {"id": "i6", "chapter": "c1", "category": "general", "text": "بیشتر زمین‌لرزه‌های دنیا در **حاشیه ورقه‌های سنگ‌کره** رخ می‌دهند."}, {"id": "i7", "chapter": "c1", "category": "general", "text": "در حاشیه ورقه‌ها، نیروهای ناشی از حرکت ورقه‌ها بر **مجموعه سنگی** ناحیه اثر می‌گذارند."}, {"id": "i8", "chapter": "c1", "category": "general", "text": "سنگ‌های سازنده سنگ‌کره در برابر نیروی وارده، رفتار **اَلاستیک (کشسان)** از خود نشان می‌دهند."}, {"id": "i9", "chapter": "c1", "category": "general", "text": "اگر تنش وارده از **مقاومت سنگ** فراتر رود، سنگ‌ها دچار شکستگی می‌شوند."}, {"id": "i10", "chapter": "c1", "category": "general", "text": "با شکستن سنگ، انرژی زمین‌لرزه از محل شکستگی به‌صورت **امواج لرزه‌ای** آزاد می‌شود."}, {"id": "i11", "chapter": "c1", "category": "general", "text": "همه زمین‌لرزه‌ها بر اثر شکستن سنگ ایجاد نمی‌شوند؛ برخی در محل **شکستگی‌های قدیمی** رخ می‌دهند."}, {"id": "i12", "chapter": "c1", "category": "general", "text": "در هر زمین‌لرزه، مجموعه‌ای از لرزه‌ها به نام **گروه لرزه‌ها** رخ می‌دهد."}, {"id": "i13", "chapter": "c1", "category": "general", "text": "گروه لرزه‌ها شامل سه بخش **پیش‌لرزه، لرزه اصلی و پس‌لرزه** است."}, {"id": "i14", "chapter": "c1", "category": "general", "text": "پیش‌لرزه، لرزه‌های کوچکی هستند که **پیش از لرزه اصلی** رخ می‌دهند."}, {"id": "i15", "chapter": "c1", "category": "general", "text": "پس‌لرزه‌ها لرزه‌هایی هستند که **پس از لرزه اصلی** به‌وقوع می‌پیوندند."}, {"id": "i16", "chapter": "c1", "category": "general", "text": "مدت زمان وقوع یک زمین‌لرزه از چند ثانیه تا حداکثر **دو دقیقه** است."}, {"id": "i17", "chapter": "c1", "category": "general", "text": "ایران در **کمربند لرزه‌خیز آلپ - هیمالیا** قرار گرفته است."}, {"id": "i18", "chapter": "c1", "category": "general", "text": "کشور ایران تقریباً هر روز شاهد وقوع **زمین‌لرزه** در مناطق مختلف است."}, {"id": "i19", "chapter": "c1", "category": "general", "text": "بسیاری از مناطق مسکونی ایران، بارها توسط زمین‌لرزه **ویران** شده‌اند."}, {"id": "i20", "chapter": "c1", "category": "general", "text": "نقشه پراکندگی زمین‌لرزه‌های ایران نشان می‌دهد بسیاری از مناطق مسکونی در معرض **خطر زمین‌لرزه** قرار دارند."}, {"id": "i21", "chapter": "c1", "category": "general", "text": "کمربند لرزه‌خیز آلپ-هیمالیا یکی از دو کمربند اصلی لرزه‌خیزی جهان در کنار **کمربند آتش اقیانوس آرام** است."}, {"id": "i22", "chapter": "c1", "category": "general", "text": "علم بررسی زمین‌لرزه‌ها را **لرزه‌شناسی** می‌گویند."}, {"id": "i23", "chapter": "c1", "category": "general", "text": "علمی که ساختارهای تشکیل‌دهنده پوسته زمین و چگونگی تشکیل رشته‌کوه‌ها و زمین‌لرزه‌ها را بررسی می‌کند، **زمین‌ساخت (تکتونیک)** نام دارد."}, {"id": "i24", "chapter": "c1", "category": "general", "text": "**ژئوفیزیک** علمی بین‌رشته‌ای (فیزیک و زمین‌شناسی) است که خصوصیات فیزیکی زمین را بررسی می‌کند."}, {"id": "i25", "chapter": "c1", "category": "general", "text": "ژئوفیزیک‌دان‌ها با استفاده از امواج لرزه‌ای، مقاومت الکتریکی و بررسی مغناطیسی به مطالعه **ساختمان درونی زمین** می‌پردازند."}, {"id": "i26", "chapter": "c1", "category": "general", "text": "متخصصان زمین‌ساخت و ژئوفیزیک در مراکزی مانند **پژوهشگاه زمین‌لرزه** و مدیریت بحران فعالیت می‌کنند."}, {"id": "i27", "chapter": "c1", "category": "general", "text": "برخی فعالیت‌های انسانی مانند **انفجار معدن** می‌توانند در وقوع زمین‌لرزه مؤثر باشند."}, {"id": "i28", "chapter": "c1", "category": "general", "text": "تخلیه ناگهانی آب پشت سد از دیگر فعالیت‌های انسانی است که می‌تواند سبب **زمین‌لرزه** شود."}, {"id": "i29", "chapter": "c1", "category": "general", "text": "**انفجارهای اتمی** از جمله فعالیت‌های انسانی مؤثر در وقوع زمین‌لرزه هستند."}, {"id": "i30", "chapter": "c1", "category": "general", "text": "زمین‌لرزه‌هایی که منشأ انسانی دارند، در برابر زمین‌لرزه‌های **طبیعی و تکتونیکی** قرار می‌گیرند."}, {"id": "i31", "chapter": "c1", "category": "general", "text": "گسل‌ها ساختارهای خطی همراه با **جابه‌جایی** هستند که بر تحولات پهنه‌های زمین‌شناسی اثر می‌گذارند."}, {"id": "i32", "chapter": "c1", "category": "general", "text": "سنگ‌کره از چند **ورقه سنگ‌کره** بزرگ و کوچک تشکیل شده که پیوسته در حال حرکت‌اند."}, {"id": "i33", "chapter": "c1", "category": "general", "text": "حرکت نسبی ورقه‌های سنگ‌کره یکی از مهم‌ترین شواهد **پویایی زمین** به‌شمار می‌رود."}, {"id": "i34", "chapter": "c1", "category": "general", "text": "تجمع تنش در طول زمان در امتداد یک گسل، پیش‌زمینه بروز **زمین‌لرزه** است."}, {"id": "i35", "chapter": "c1", "category": "general", "text": "رفتار اَلاستیک سنگ به این معناست که سنگ تا پیش از شکستن، **تغییر شکل برگشت‌پذیر** می‌دهد."}, {"id": "i36", "chapter": "c1", "category": "general", "text": "پس از شکستن سنگ و آزاد شدن انرژی، سنگ به حالت **تنش کمتر** بازمی‌گردد."}, {"id": "i37", "chapter": "c1", "category": "general", "text": "زمین‌لرزه‌های کم‌عمق معمولاً خسارت بیشتری نسبت به زمین‌لرزه‌های **عمیق** به بار می‌آورند."}, {"id": "i38", "chapter": "c1", "category": "general", "text": "کمربند لرزه‌خیز آلپ-هیمالیا از جنوب اروپا تا **جنوب آسیا** امتداد دارد و ایران را نیز در بر می‌گیرد."}, {"id": "i39", "chapter": "c1", "category": "general", "text": "آگاهی از پراکندگی جغرافیایی زمین‌لرزه‌ها به شناسایی **مناطق پرخطر** کمک می‌کند."}, {"id": "i40", "chapter": "c1", "category": "general", "text": "مطالعه علل و ماهیت زمین‌لرزه، پایه اصلی برنامه‌ریزی برای **کاهش خطرپذیری** جوامع انسانی است."}, {"id": "i41", "chapter": "c2", "category": "general", "text": "**کانون زمین‌لرزه** محلی درون زمین است که انرژی ذخیره‌شده از آنجا آزاد می‌شود."}, {"id": "i42", "chapter": "c2", "category": "general", "text": "امواج زمین‌لرزه در واقع در **صفحه گسل** تولید می‌شوند، نه یک نقطه واحد."}, {"id": "i43", "chapter": "c2", "category": "general", "text": "برای سهولت مطالعه، خاستگاه امواج زمین‌لرزه را یک **نقطه** فرض می‌کنند و آن را کانون می‌نامند."}, {"id": "i44", "chapter": "c2", "category": "general", "text": "کانون اغلب زمین‌لرزه‌ها در اعماق کمتر از **۷۰ کیلومتری** زمین قرار دارد."}, {"id": "i45", "chapter": "c2", "category": "general", "text": "عمق کانون برخی زمین‌لرزه‌ها زیاد است، اما هیچ‌کدام بیشتر از **۷۰۰ کیلومتر** نبوده است."}, {"id": "i46", "chapter": "c2", "category": "general", "text": "زمین‌لرزه‌های با کانون کم‌عمق را می‌توان **زمین‌لرزه‌های سطحی** نامید."}, {"id": "i47", "chapter": "c2", "category": "general", "text": "**مرکز سطحی (روی مرکز)** نقطه‌ای در سطح زمین است که درست بالای کانون زمین‌لرزه قرار دارد."}, {"id": "i48", "chapter": "c2", "category": "general", "text": "مرکز سطحی زمین‌لرزه، کمترین فاصله را نسبت به سایر نقاط سطح زمین از **کانون** دارد."}, {"id": "i49", "chapter": "c2", "category": "general", "text": "فاصله میان کانون و مرکز سطحی را می‌توان **عمق کانونی** زمین‌لرزه نامید."}, {"id": "i50", "chapter": "c2", "category": "general", "text": "عمق کانون زمین‌لرزه در میزان **خسارت و خرابی** ناشی از آن تأثیر مستقیم دارد."}, {"id": "i51", "chapter": "c2", "category": "general", "text": "زمین‌لرزه‌های کم‌عمق معمولاً خسارت **بیشتری** نسبت به زمین‌لرزه‌های عمیق ایجاد می‌کنند."}, {"id": "i52", "chapter": "c2", "category": "general", "text": "با دور شدن از مرکز سطحی زمین‌لرزه، **شدت** آن معمولاً کاهش می‌یابد."}, {"id": "i53", "chapter": "c2", "category": "general", "text": "صفحه گسلی که امواج لرزه‌ای در آن تولید می‌شود، می‌تواند سطحی گسترده به‌جای یک نقطه باشد."}, {"id": "i54", "chapter": "c2", "category": "general", "text": "کانون زمین‌لرزه در اعماق زمین، محل واقعی **آزادشدن انرژی** ذخیره‌شده در سنگ‌هاست."}, {"id": "i55", "chapter": "c2", "category": "general", "text": "مطالعه زمین‌لرزه‌های کم‌عمق و عمیق، پایه‌ای برای ابداع **مقیاس‌های اندازه‌گیری** زمین‌لرزه بوده است."}, {"id": "i56", "chapter": "c2", "category": "general", "text": "شکل نمایش کانون و مرکز سطحی در کتاب درسی، **مقطع عمودی** از پوسته زمین است."}, {"id": "i57", "chapter": "c2", "category": "general", "text": "زمین‌لرزه‌ها بر اساس عمق کانون معمولاً به **سه دسته کلی** تقسیم می‌شوند."}, {"id": "i58", "chapter": "c2", "category": "general", "text": "زمین‌لرزه‌های کم‌عمق، عمق کانونی **کمتر از ۷۰ کیلومتر** دارند."}, {"id": "i59", "chapter": "c2", "category": "general", "text": "زمین‌لرزه‌های میان‌عمق، عمق کانونی بین **۷۰ تا ۳۰۰ کیلومتر** دارند."}, {"id": "i60", "chapter": "c2", "category": "general", "text": "زمین‌لرزه‌های عمیق، عمق کانونی بین ۳۰۰ تا حدود **۷۰۰ کیلومتر** دارند."}, {"id": "i61", "chapter": "c2", "category": "general", "text": "بیشترین درصد زمین‌لرزه‌های ثبت‌شده در جهان، از نوع **کم‌عمق** هستند."}, {"id": "i62", "chapter": "c2", "category": "general", "text": "زمین‌لرزه‌های عمیق معمولاً در نواحی **فرورانش ورقه‌های سنگ‌کره** رخ می‌دهند."}, {"id": "i63", "chapter": "c2", "category": "general", "text": "تعیین دقیق موقعیت کانون زمین‌لرزه به کمک داده‌های چند ایستگاه **لرزه‌نگاری** انجام می‌شود."}, {"id": "i64", "chapter": "c2", "category": "general", "text": "زمان رسیدن امواج مختلف به ایستگاه‌های لرزه‌نگاری، برای تعیین **فاصله تا کانون** به‌کار می‌رود."}, {"id": "i65", "chapter": "c2", "category": "general", "text": "با ترکیب داده‌های چند ایستگاه لرزه‌نگاری، موقعیت **کانون و مرکز سطحی** به‌طور دقیق مشخص می‌شود."}, {"id": "i66", "chapter": "c2", "category": "general", "text": "مرکز سطحی زمین‌لرزه اغلب نقطه‌ای است که بیشترین **خرابی سازه‌ای** در آن مشاهده می‌شود."}, {"id": "i67", "chapter": "c2", "category": "general", "text": "طول صفحه گسل می‌تواند از چند کیلومتر تا صدها کیلومتر باشد و بر گستره **کانون** اثر می‌گذارد."}, {"id": "i68", "chapter": "c2", "category": "general", "text": "حرکت روی سطح گسل، همان مکانیزمی است که باعث **رهاسازی انرژی** ذخیره‌شده در سنگ‌ها می‌شود."}, {"id": "i69", "chapter": "c2", "category": "general", "text": "شکل مربوط به مشخصات محل وقوع زمین‌لرزه در کتاب، شامل **کانون، مرکز سطحی و سطح گسل** است."}, {"id": "i70", "chapter": "c2", "category": "general", "text": "تفاوت اصلی کانون و مرکز سطحی در این است که کانون در **عمق زمین** و مرکز سطحی در **سطح زمین** قرار دارد."}, {"id": "i71", "chapter": "c2", "category": "general", "text": "برای پیش‌بینی رفتار زمین‌لرزه‌های آینده، شناخت موقعیت کانون‌های زمین‌لرزه‌های گذشته یک منطقه اهمیت دارد."}, {"id": "i72", "chapter": "c2", "category": "general", "text": "نقشه‌های لرزه‌خیزی با ثبت مرکز سطحی هزاران زمین‌لرزه گذشته، **مناطق پرخطر** را مشخص می‌کنند."}, {"id": "i73", "chapter": "c2", "category": "general", "text": "کانون زمین‌لرزه محل شروع شکستگی سنگ و **منشأ اولیه امواج لرزه‌ای** است."}, {"id": "i74", "chapter": "c2", "category": "general", "text": "در زمین‌لرزه‌های بزرگ، شکستگی می‌تواند در طول زمان از کانون به سمت دیگر نقاط گسل **گسترش** یابد."}, {"id": "i75", "chapter": "c2", "category": "general", "text": "نزدیکی یک شهر به مرکز سطحی زمین‌لرزه، از عوامل مهم در برآورد **خطر لرزه‌ای** آن شهر است."}, {"id": "i76", "chapter": "c2", "category": "general", "text": "عمق کانون در محاسبه بعضی از مقیاس‌های بزرگای زمین‌لرزه مانند **Mb** نیز نقش دارد."}, {"id": "i77", "chapter": "c2", "category": "general", "text": "زمین‌لرزه‌هایی با کانون عمیق، معمولاً دامنه گسترده‌تری از سطح زمین را با **لرزش خفیف** تحت تأثیر قرار می‌دهند."}, {"id": "i78", "chapter": "c2", "category": "general", "text": "تعیین دقیق کانون، پایه اصلی مطالعات **زمین‌ساخت فعال** یک منطقه محسوب می‌شود."}, {"id": "i79", "chapter": "c2", "category": "general", "text": "بررسی هم‌زمان کانون و مرکز سطحی برای درک کامل مکانیزم وقوع یک **زمین‌لرزه** ضروری است."}, {"id": "i80", "chapter": "c2", "category": "general", "text": "شناخت کانون و مرکز سطحی، پیش‌نیاز مطالعه **امواج زمین‌لرزه** در بخش بعدی است."}, {"id": "i81", "chapter": "c3", "category": "general", "text": "موج‌های مکانیکی مانند امواج لرزه‌ای برای انتشار به **محیط مادی** نیاز دارند."}, {"id": "i82", "chapter": "c3", "category": "general", "text": "با افزایش **چگالی محیط**، سرعت امواج مکانیکی افزایش می‌یابد."}, {"id": "i83", "chapter": "c3", "category": "general", "text": "سرعت امواج لرزه‌ای در محیط‌های مختلف **متفاوت** است."}, {"id": "i84", "chapter": "c3", "category": "general", "text": "هرچه تراکم سنگ‌ها بیشتر باشد، امواج لرزه‌ای **سریع‌تر** حرکت می‌کنند."}, {"id": "i85", "chapter": "c3", "category": "general", "text": "از روی تغییر سرعت امواج لرزه‌ای می‌توان میزان **تراکم مواد درونی زمین** را تعیین کرد."}, {"id": "i86", "chapter": "c3", "category": "general", "text": "اگر در یک محیط کشسان ارتعاشی پدید آید که ارتعاش‌های پی‌درپی ایجاد کند، یک **موج مکانیکی** به‌وجود می‌آید."}, {"id": "i87", "chapter": "c3", "category": "general", "text": "به برآمدگی‌های موج، **قله موج** گفته می‌شود."}, {"id": "i88", "chapter": "c3", "category": "general", "text": "به فرورفتگی‌های موج، **قعر موج** گفته می‌شود."}, {"id": "i89", "chapter": "c3", "category": "general", "text": "نصف فاصله قائم قله تا قعر موج را **دامنه موج (A)** می‌نامند."}, {"id": "i90", "chapter": "c3", "category": "general", "text": "دامنه موج در **لرزه‌نگاشت‌ها** اهمیت زیادی برای تعیین بزرگی زمین‌لرزه دارد."}, {"id": "i91", "chapter": "c3", "category": "general", "text": "امواج زمین‌لرزه بر اساس عبور از داخل یا سطح زمین به دو دسته **امواج درونی و امواج سطحی** تقسیم می‌شوند."}, {"id": "i92", "chapter": "c3", "category": "general", "text": "امواج درونی در **کانون زمین‌لرزه** ایجاد می‌شوند و در داخل زمین منتشر می‌شوند."}, {"id": "i93", "chapter": "c3", "category": "general", "text": "امواج درونی شامل دو نوع موج **P و S** هستند."}, {"id": "i94", "chapter": "c3", "category": "general", "text": "موج P را موج **اولیه (طولی)** نیز می‌نامند."}, {"id": "i95", "chapter": "c3", "category": "general", "text": "موج P بیشترین **سرعت** را در میان امواج زمین‌لرزه دارد."}, {"id": "i96", "chapter": "c3", "category": "general", "text": "به همین دلیل، موج P نخستین موجی است که توسط **دستگاه لرزه‌نگار** ثبت می‌شود."}, {"id": "i97", "chapter": "c3", "category": "general", "text": "موج P می‌تواند از محیط‌های **جامد، مایع و گاز** عبور کند."}, {"id": "i98", "chapter": "c3", "category": "general", "text": "حرکت ذرات در موج P به‌صورت **موازی با راستای انتشار موج** است."}, {"id": "i99", "chapter": "c3", "category": "general", "text": "موج S را موج **ثانویه (عرضی)** نیز می‌نامند."}, {"id": "i100", "chapter": "c3", "category": "general", "text": "موج S پس از موج P توسط لرزه‌نگارها **ثبت** می‌شود."}, {"id": "i101", "chapter": "c3", "category": "general", "text": "موج S فقط از محیط‌های **جامد** عبور می‌کند."}, {"id": "i102", "chapter": "c3", "category": "general", "text": "عدم عبور موج S از محیط‌های مایع، شاهدی برای **مایع بودن بخشی از هسته زمین** به‌شمار می‌رود."}, {"id": "i103", "chapter": "c3", "category": "general", "text": "حرکت ذرات در موج S عمود بر **راستای انتشار موج** است."}, {"id": "i104", "chapter": "c3", "category": "general", "text": "امواج سطحی برخلاف امواج درونی، در **کانون** تولید نمی‌شوند."}, {"id": "i105", "chapter": "c3", "category": "general", "text": "امواج سطحی از برخورد امواج درونی با **فصل مشترک لایه‌ها و سطح زمین** ایجاد می‌شوند."}, {"id": "i106", "chapter": "c3", "category": "general", "text": "امواج سطحی بیشترین خسارت را در **نزدیکی محل وقوع زمین‌لرزه** ایجاد می‌کنند."}, {"id": "i107", "chapter": "c3", "category": "general", "text": "متداول‌ترین امواج سطحی، امواج **لاو (L) و ریلی (R)** هستند."}, {"id": "i108", "chapter": "c3", "category": "general", "text": "موج L حرکتی کم‌وبیش شبیه امواج S دارد، با این تفاوت که فاقد **جابه‌جایی قائم** است."}, {"id": "i109", "chapter": "c3", "category": "general", "text": "در موج L، ذرات ماده به‌موازات **سطح زمین** جابه‌جا می‌شوند."}, {"id": "i110", "chapter": "c3", "category": "general", "text": "موج L پس از موج S توسط **لرزه‌نگارها** ثبت می‌شود."}, {"id": "i111", "chapter": "c3", "category": "general", "text": "موج R ذرات را در یک مدار **دایره‌ای** به ارتعاش درمی‌آورد."}, {"id": "i112", "chapter": "c3", "category": "general", "text": "حرکت موج R شبیه حرکت **امواج دریا** است."}, {"id": "i113", "chapter": "c3", "category": "general", "text": "جهت حرکت دایره‌ای موج ریلی، **مخالف** جهت حرکت امواج دریاست."}, {"id": "i114", "chapter": "c3", "category": "general", "text": "عمق نفوذ و تأثیر موج R مانند امواج دریا، از سطح به عمق **کاهش** پیدا می‌کند."}, {"id": "i115", "chapter": "c3", "category": "general", "text": "ترتیب ثبت امواج توسط لرزه‌نگار به‌صورت **P، سپس S، سپس L و R** است."}, {"id": "i116", "chapter": "c3", "category": "general", "text": "تفاوت زمان رسیدن موج P و S به ایستگاه لرزه‌نگاری، برای محاسبه **فاصله تا کانون** استفاده می‌شود."}, {"id": "i117", "chapter": "c3", "category": "general", "text": "بیشترین خرابی سازه‌ها معمولاً هنگام رسیدن **امواج سطحی** رخ می‌دهد، نه امواج درونی."}, {"id": "i118", "chapter": "c3", "category": "general", "text": "مطالعه امواج زمین‌لرزه بخشی از دانش **لرزه‌شناسی** است."}, {"id": "i119", "chapter": "c3", "category": "general", "text": "دستگاه ثبت‌کننده امواج زمین‌لرزه را **لرزه‌نگار** می‌نامند و خروجی آن را لرزه‌نگاشت گویند."}, {"id": "i120", "chapter": "c3", "category": "general", "text": "شناخت رفتار امواج P، S، L و R، پایه اصلی محاسبه **بزرگی زمین‌لرزه** در بخش بعد است."}, {"id": "i121", "chapter": "c4", "category": "general", "text": "برای توصیف و اندازه‌گیری زمین‌لرزه از دو مقیاس **شدت و بزرگی** استفاده می‌شود."}, {"id": "i122", "chapter": "c4", "category": "general", "text": "**شدت زمین‌لرزه** بر اساس میزان خرابی‌های هر زمین‌لرزه بیان می‌شود."}, {"id": "i123", "chapter": "c4", "category": "general", "text": "شدت زمین‌لرزه یک مقیاس **مشاهده‌ای و توصیفی** است."}, {"id": "i124", "chapter": "c4", "category": "general", "text": "مقیاس شدت زمین‌لرزه بدون استفاده از **دستگاه و ابزار اندازه‌گیری** تعیین می‌شود."}, {"id": "i125", "chapter": "c4", "category": "general", "text": "با دور شدن از مرکز سطحی زمین‌لرزه، **شدت** زمین‌لرزه کاهش می‌یابد."}, {"id": "i126", "chapter": "c4", "category": "general", "text": "**مرکالی**، شدت زمین‌لرزه را در مقیاسی از عدد ۱ تا ۱۲ توصیف کرد."}, {"id": "i127", "chapter": "c4", "category": "general", "text": "در مقیاس مرکالی، عدد ۱ نشان‌دهنده خفیف‌ترین حالت و عدد **۱۲** نشان‌دهنده ویرانی کامل است."}, {"id": "i128", "chapter": "c4", "category": "general", "text": "**بزرگی (بزرگا) زمین‌لرزه** براساس مقدار انرژی آزادشده از زمین‌لرزه محاسبه می‌شود."}, {"id": "i129", "chapter": "c4", "category": "general", "text": "هرچه انرژی آزادشده بیشتر باشد، ارتعاشات ناشی از زمین‌لرزه **شدیدتر** خواهد بود."}, {"id": "i130", "chapter": "c4", "category": "general", "text": "هرچه انرژی آزادشده بیشتر باشد، دامنه نوسانات امواج زمین‌لرزه **بزرگ‌تر** خواهد بود."}, {"id": "i131", "chapter": "c4", "category": "general", "text": "بزرگی زمین‌لرزه با استفاده از اطلاعات **لرزه‌نگار** تعیین می‌شود."}, {"id": "i132", "chapter": "c4", "category": "formula", "text": "واحد اندازه‌گیری بزرگی زمین‌لرزه، **ریشتر** است."}, {"id": "i133", "chapter": "c4", "category": "formula", "text": "ریشتر، لگاریتم بزرگ‌ترین دامنه موجی (برحسب میکرون) است که در فاصله **یکصد کیلومتری** از مرکز زمین‌لرزه ثبت شده باشد."}, {"id": "i134", "chapter": "c4", "category": "general", "text": "این دامنه باید توسط یک **لرزه‌نگار استاندارد** ثبت شده باشد."}, {"id": "i135", "chapter": "c4", "category": "formula", "text": "به ازای هر یک واحد افزایش بزرگی، دامنه امواج **۱۰ برابر** افزایش می‌یابد."}, {"id": "i136", "chapter": "c4", "category": "formula", "text": "به ازای هر یک واحد افزایش بزرگی، مقدار انرژی حدود **۳۱٫۶ برابر** افزایش می‌یابد."}, {"id": "i137", "chapter": "c4", "category": "general", "text": "بزرگی زمین‌لرزه در تمام نقاط زمین **یکسان** است."}, {"id": "i138", "chapter": "c4", "category": "general", "text": "برخلاف بزرگی، شدت زمین‌لرزه با دور شدن از مرکز سطحی **کاهش** می‌یابد."}, {"id": "i139", "chapter": "c4", "category": "general", "text": "**چارلز ریشتر** ژئوفیزیک‌دانی بود که مقیاس بزرگی زمین‌لرزه را ابداع کرد."}, {"id": "i140", "chapter": "c4", "category": "general", "text": "ریشتر گزارش مطالعه زمین‌لرزه‌های کم‌عمق و عمیق خود را در سال **۱۹۲۸** میلادی منتشر کرد."}, {"id": "i141", "chapter": "c4", "category": "general", "text": "ریشتر مقیاس خود را با همکاری **گوتنبرگ** در مؤسسه تکنولوژی کالیفرنیا تکمیل کرد."}, {"id": "i142", "chapter": "c4", "category": "general", "text": "اولین بار در سال **۱۹۳۵** میلادی از مقیاس ریشتر برای بیان بزرگی زمین‌لرزه استفاده شد."}, {"id": "i143", "chapter": "c4", "category": "formula", "text": "مقیاس **ML** یا بزرگای محلی، همان واحد قدیمی و معروف «ریشتر» است."}, {"id": "i144", "chapter": "c4", "category": "general", "text": "مقیاس ML بزرگای زمین‌لرزه را بر مبنای دامنه حرکت زمین با دستگاه **Wood-Anderson** می‌سنجد."}, {"id": "i145", "chapter": "c4", "category": "formula", "text": "مقیاس ML برای زمین‌لرزه‌هایی با حداکثر فاصله **۶۰۰ کیلومتر** کاربرد دارد."}, {"id": "i146", "chapter": "c4", "category": "formula", "text": "مقیاس **Mb** یا امواج درونی زمین، دامنه امواج درونی از نوع طولی (P) را اندازه می‌گیرد."}, {"id": "i147", "chapter": "c4", "category": "general", "text": "مقیاس Mb برای زمین‌لرزه‌هایی که **عمق کانونی زیادی** دارند کاربرد دارد."}, {"id": "i148", "chapter": "c4", "category": "formula", "text": "مقیاس **Ms** یا امواج سطحی زمین، با اندازه‌گیری دامنه امواج سطحی، بزرگای زمین‌لرزه را ثبت می‌کند."}, {"id": "i149", "chapter": "c4", "category": "formula", "text": "مقیاس Ms معمولاً برای زمین‌لرزه‌های با بیش از **۲۰۰۰ کیلومتر** فاصله کاربرد دارد."}, {"id": "i150", "chapter": "c4", "category": "formula", "text": "مقیاس **MW** یا امواج گشتاوری، برای سنجش بزرگای اغلب زمین‌لرزه‌ها به‌ویژه زمین‌لرزه‌های بسیار شدید کاربرد دارد."}, {"id": "i151", "chapter": "c4", "category": "general", "text": "در ایران بیشتر زمین‌لرزه‌ها در مقیاس **Mb** محاسبه و بیان می‌شوند."}, {"id": "i152", "chapter": "c4", "category": "formula", "text": "فرمول انرژی آزادشده بر حسب ارگ به‌صورت **logE = 11.8 + 1.5M** بیان می‌شود."}, {"id": "i153", "chapter": "c4", "category": "formula", "text": "در فرمول انرژی زمین‌لرزه، حرف **M** نشان‌دهنده بزرگی زمین‌لرزه است."}, {"id": "i154", "chapter": "c4", "category": "formula", "text": "در فرمول انرژی زمین‌لرزه، حرف E نشان‌دهنده انرژی آزادشده بر حسب **ارگ** است."}, {"id": "i155", "chapter": "c4", "category": "formula", "text": "با استفاده از فرمول لگاریتمی انرژی، می‌توان انرژی نسبی دو زمین‌لرزه با بزرگی متفاوت را **مقایسه** کرد."}, {"id": "i156", "chapter": "c4", "category": "general", "text": "مقایسه بزرگی و شدت زمین‌لرزه در دو شهر مختلف نشان می‌دهد این دو مفهوم **متفاوت** از یکدیگرند."}, {"id": "i157", "chapter": "c4", "category": "general", "text": "یک ایراد مهم به مقیاس شدت این است که این مقیاس کاملاً به **مشاهده و قضاوت انسانی** وابسته است."}, {"id": "i158", "chapter": "c4", "category": "general", "text": "هر یک از مقیاس‌های بزرگی (ML، Mb، Ms، MW) برای اندازه‌گیری بزرگای خاصی از زمین‌لرزه **کاربرد** دارند."}, {"id": "i159", "chapter": "c4", "category": "general", "text": "همه مقیاس‌های بزرگا، به‌گونه‌ای میزان **انرژی آزادشده** هنگام زمین‌لرزه را نشان می‌دهند."}, {"id": "i160", "chapter": "c4", "category": "general", "text": "تفاوت اصلی شدت و بزرگی این است که شدت به **خرابی محلی** و بزرگی به **انرژی کل** زمین‌لرزه مربوط است."}, {"id": "i161", "chapter": "c5", "category": "general", "text": "بشر از گذشته تاکنون همواره به دنبال **پیش‌بینی زمان وقوع** زمین‌لرزه بوده است."}, {"id": "i162", "chapter": "c5", "category": "general", "text": "از میان میلیون‌ها زمین‌لرزه کوچک و بزرگ رخ‌داده، فقط تعداد **انگشت‌شماری** پیش از وقوع پیش‌بینی شده‌اند."}, {"id": "i163", "chapter": "c5", "category": "general", "text": "علی‌رغم پیشرفت‌های وسیع در فناوری و علم **لرزه‌شناسی**، پیش‌بینی دقیق زمان وقوع زمین‌لرزه هنوز ممکن نیست."}, {"id": "i164", "chapter": "c5", "category": "general", "text": "دانشمندان هنوز به روش‌های علمی **قابل‌اعتماد** برای پیش‌بینی زمان دقیق زمین‌لرزه نرسیده‌اند."}, {"id": "i165", "chapter": "c5", "category": "general", "text": "زمین‌شناسان توانسته‌اند **محل‌های لرزه‌خیز** کره زمین را شناسایی کنند."}, {"id": "i166", "chapter": "c5", "category": "general", "text": "شناسایی مناطق لرزه‌خیز، با شناسایی **زمان دقیق وقوع** زمین‌لرزه تفاوت اساسی دارد."}, {"id": "i167", "chapter": "c5", "category": "general", "text": "به علائم و نشانه‌هایی که با کمک آن‌ها بتوان وقوع زمین‌لرزه را پیش‌بینی کرد، **پیش‌نشانگر** گفته می‌شود."}, {"id": "i168", "chapter": "c5", "category": "general", "text": "**افزایش گاز رادون** در آب‌های زیرزمینی یکی از پیش‌نشانگرهای زمین‌لرزه است."}, {"id": "i169", "chapter": "c5", "category": "general", "text": "رادون گازی است که پیش از وقوع زمین‌لرزه از **شکستگی سنگ‌ها** آزاد می‌شود."}, {"id": "i170", "chapter": "c5", "category": "general", "text": "تغییر در سطح تراز **آب زیرزمینی** یکی دیگر از پیش‌نشانگرهای احتمالی زمین‌لرزه است."}, {"id": "i171", "chapter": "c5", "category": "general", "text": "قطع شدن جریان آب‌های زیرزمینی و **خشک شدن چاه‌های عمیق** از نشانه‌های احتمالی است."}, {"id": "i172", "chapter": "c5", "category": "general", "text": "**پیش‌لرزه** یکی از پیش‌نشانگرهای مهم پیش از وقوع زمین‌لرزه‌های شدید است."}, {"id": "i173", "chapter": "c5", "category": "general", "text": "پیش از زمین‌لرزه‌های شدید، تعداد زمین‌لرزه‌های کوچک ابتدا **زیاد** می‌شود."}, {"id": "i174", "chapter": "c5", "category": "general", "text": "پس از افزایش اولیه، تعداد زمین‌لرزه‌های کوچک (پیش‌لرزه‌ها) به‌تدریج **کاهش** می‌یابد."}, {"id": "i175", "chapter": "c5", "category": "general", "text": "**ناهنجاری در رفتار حیوانات** یکی از پیش‌نشانگرهای سنتی وقوع زمین‌لرزه به‌شمار می‌رود."}, {"id": "i176", "chapter": "c5", "category": "general", "text": "**ابر زمین‌لرزه** به‌عنوان یکی از پیش‌نشانگرهای غیرمعمول زمین‌لرزه ذکر شده است."}, {"id": "i177", "chapter": "c5", "category": "general", "text": "افزایش **هدایت الکتریکی سنگ‌ها** پیش از وقوع زمین‌لرزه، از دیگر پیش‌نشانگرهاست."}, {"id": "i178", "chapter": "c5", "category": "general", "text": "تغییر هدایت الکتریکی سنگ‌ها می‌تواند ناشی از افزایش **تنش درونی** سنگ‌ها باشد."}, {"id": "i179", "chapter": "c5", "category": "general", "text": "پیش‌نشانگرها به‌تنهایی نمی‌توانند زمان دقیق زمین‌لرزه را **تضمین‌شده** پیش‌بینی کنند."}, {"id": "i180", "chapter": "c5", "category": "general", "text": "ترکیب چند پیش‌نشانگر همزمان، احتمال صحت پیش‌بینی را نسبت به یک نشانه تنها **افزایش** می‌دهد."}, {"id": "i181", "chapter": "c5", "category": "general", "text": "رصد مداوم پارامترهایی مانند گاز رادون نیازمند **ایستگاه‌های پایش زمین‌شناسی** است."}, {"id": "i182", "chapter": "c5", "category": "general", "text": "تحقیقات لرزه‌شناسی در کنار پیش‌بینی، بر شناسایی **مناطق پرخطر** نیز متمرکز است."}, {"id": "i183", "chapter": "c5", "category": "general", "text": "نقشه‌های پهنه‌بندی خطر زمین‌لرزه، حاصل تلفیق داده‌های زمین‌لرزه‌های **گذشته** یک منطقه است."}, {"id": "i184", "chapter": "c5", "category": "general", "text": "حتی با شناخت مناطق پرخطر، زمان وقوع زمین‌لرزه همچنان **غیرقابل‌پیش‌بینی** دقیق باقی می‌ماند."}, {"id": "i185", "chapter": "c5", "category": "general", "text": "سرمایه‌گذاری در مطالعات پیش‌نشانگرها، بخشی از تلاش جهانی برای کاهش **خسارات جانی و مالی** زمین‌لرزه است."}, {"id": "i186", "chapter": "c5", "category": "general", "text": "برخلاف پیش‌بینی زمان دقیق، مهندسی ساختمان‌های **مقاوم** یک راهکار عملی‌تر برای کاهش خطر است."}, {"id": "i187", "chapter": "c5", "category": "general", "text": "آموزش عمومی درباره پیش‌نشانگرها، بخشی از برنامه‌های **آمادگی در برابر بلایا** است."}, {"id": "i188", "chapter": "c5", "category": "general", "text": "تجهیزات لرزه‌نگاری مدرن می‌توانند وقوع پیش‌لرزه‌ها را **سریع‌تر** شناسایی کنند."}, {"id": "i189", "chapter": "c5", "category": "general", "text": "برخی سامانه‌های هشدار زودهنگام، بر پایه ثبت سریع موج **P** عمل می‌کنند."}, {"id": "i190", "chapter": "c5", "category": "general", "text": "سامانه‌های هشدار زودهنگام می‌توانند چند ثانیه پیش از رسیدن **امواج مخرب سطحی** هشدار دهند."}, {"id": "i191", "chapter": "c5", "category": "general", "text": "با وجود پیشرفت فناوری، هیچ روشی هنوز **زمان، مکان و بزرگی دقیق** یک زمین‌لرزه را همزمان پیش‌بینی نمی‌کند."}, {"id": "i192", "chapter": "c5", "category": "general", "text": "کاربرد پیش‌نشانگرها بیشتر برای **افزایش هوشیاری** و آمادگی جوامع در معرض خطر است، نه اعلام قطعی."}, {"id": "i193", "chapter": "c5", "category": "general", "text": "برخی دانشمندان معتقدند رفتار حیوانات ممکن است به تغییرات **الکترومغناطیسی** پیش از زمین‌لرزه حساس باشد."}, {"id": "i194", "chapter": "c5", "category": "general", "text": "تغییرات ناگهانی در دمای آب چاه‌ها نیز گاهی به‌عنوان یک **پیش‌نشانگر احتمالی** بررسی می‌شود."}, {"id": "i195", "chapter": "c5", "category": "general", "text": "پژوهش‌های لرزه‌شناسی درباره پیش‌نشانگرها همچنان در ایران و جهان **ادامه** دارد."}, {"id": "i196", "chapter": "c5", "category": "general", "text": "آگاهی از پیش‌نشانگرهای رایج، بخشی از دانش عمومی موردنیاز برای زندگی در **مناطق لرزه‌خیز** است."}, {"id": "i197", "chapter": "c5", "category": "general", "text": "علم پیش‌بینی زمین‌لرزه با علم **پیش‌بینی مکان وقوع** زمین‌لرزه (پهنه‌بندی خطر) متفاوت است."}, {"id": "i198", "chapter": "c5", "category": "general", "text": "پهنه‌بندی خطر زمین‌لرزه در ایران توسط نهادهایی مانند **مؤسسه ژئوفیزیک** انجام می‌شود."}, {"id": "i199", "chapter": "c5", "category": "general", "text": "نبود روش قطعی پیش‌بینی، اهمیت **آمادگی و ایمنی فردی** در برابر زمین‌لرزه را دوچندان می‌کند."}, {"id": "i200", "chapter": "c5", "category": "general", "text": "مطالعه پیش‌نشانگرها، پلی میان دانش نظری زمین‌لرزه و **اقدامات عملی ایمنی** است."}, {"id": "i201", "chapter": "c6", "category": "general", "text": "بررسی خطر **آتش‌سوزی** ناشی از سیم‌های برق فرسوده، از اقدامات پیش از وقوع زمین‌لرزه است."}, {"id": "i202", "chapter": "c6", "category": "general", "text": "بررسی **نشتی لوله‌های گاز** و وسایل گازسوز، پیش از وقوع زمین‌لرزه ضروری است."}, {"id": "i203", "chapter": "c6", "category": "general", "text": "باید محل **فیوز برق و شیر اصلی گاز و آب** را از پیش به خاطر سپرد."}, {"id": "i204", "chapter": "c6", "category": "general", "text": "وسایل شکستنی مانند ظروف شیشه‌ای باید در **طبقات پایین قفسه‌ها** قرار گیرند."}, {"id": "i205", "chapter": "c6", "category": "general", "text": "قفسه‌ها باید به‌منظور جلوگیری از سقوط، به **دیوار** متصل شوند."}, {"id": "i206", "chapter": "c6", "category": "general", "text": "لامپ‌ها و لوسترهای سقفی باید **محکم** شوند تا در زمان لرزش سقوط نکنند."}, {"id": "i207", "chapter": "c6", "category": "general", "text": "شناسایی از پیش **محل‌های امن** خانه، مدرسه یا محل کار، از اقدامات پیشگیرانه است."}, {"id": "i208", "chapter": "c6", "category": "general", "text": "تهیه بسته وسایل کمک‌های اولیه، مواد غذایی خشک و **چراغ‌قوه**، از اقدامات پیش از زمین‌لرزه است."}, {"id": "i209", "chapter": "c6", "category": "general", "text": "بیشتر آسیب‌دیدگی‌های زمین‌لرزه مربوط به **رفت‌وآمد افراد** در زمان وقوع آن است."}, {"id": "i210", "chapter": "c6", "category": "general", "text": "توصیه اصلی هنگام وقوع زمین‌لرزه این است که هر جا هستید، در همان‌جا **پناه بگیرید**."}, {"id": "i211", "chapter": "c6", "category": "general", "text": "در داخل ساختمان باید به زیر یک **میز محکم** پناه گرفت."}, {"id": "i212", "chapter": "c6", "category": "general", "text": "پناه گرفتن در محل دارای **سقف کم‌وسعت** یا کنار دیوارهای داخلی توصیه می‌شود."}, {"id": "i213", "chapter": "c6", "category": "general", "text": "هنگام وقوع زمین‌لرزه باید از **شیشه پنجره‌ها** دور شد."}, {"id": "i214", "chapter": "c6", "category": "general", "text": "هنگام زمین‌لرزه نباید از **شمع، کبریت** یا هرچیز شعله‌دار استفاده کرد."}, {"id": "i215", "chapter": "c6", "category": "general", "text": "در بیرون از ساختمان، باید از **پل‌ها، تیرها و سیم‌های برق** دور شد."}, {"id": "i216", "chapter": "c6", "category": "general", "text": "اگر داخل خودرو هستید، باید از پل‌ها و ساختمان‌ها فاصله گرفت و فوراً **متوقف** شد."}, {"id": "i217", "chapter": "c6", "category": "general", "text": "پس از وقوع زمین‌لرزه باید مراقب **پس‌لرزه‌ها** بود."}, {"id": "i218", "chapter": "c6", "category": "general", "text": "پس از زمین‌لرزه، روشن‌کردن رادیو و پیروی از **پیام‌ها و راهنمایی‌ها** توصیه می‌شود."}, {"id": "i219", "chapter": "c6", "category": "general", "text": "داروها و مواد شیمیایی زیان‌آور پخش‌شده باید فوراً **جمع‌آوری** شوند."}, {"id": "i220", "chapter": "c6", "category": "general", "text": "مراقبت از **افراد ناتوان و کودکان** پس از زمین‌لرزه اهمیت زیادی دارد."}, {"id": "i221", "chapter": "c6", "category": "general", "text": "در صورت استشمام بوی گاز، باید **شیر اصلی گاز** بسته و پنجره‌ها باز شوند."}, {"id": "i222", "chapter": "c6", "category": "general", "text": "نشت گاز پس از زمین‌لرزه باید به **مقامات مربوطه** گزارش داده شود."}, {"id": "i223", "chapter": "c6", "category": "general", "text": "در صورت آسیب‌دیدگی سیم‌های برق، باید **کنتور برق** قطع شود."}, {"id": "i224", "chapter": "c6", "category": "general", "text": "اگر لوله‌های آب صدمه دیده‌اند، باید **شیر اصلی آب** بسته شود."}, {"id": "i225", "chapter": "c6", "category": "general", "text": "فروریختن ساختمان یکی از **مهم‌ترین علت‌های** آسیب‌دیدگی در زمین‌لرزه است."}, {"id": "i226", "chapter": "c6", "category": "general", "text": "شکستن شیشه پنجره‌ها و سقوط قطعات اثاثیه، از خطرات **پس‌لرزه‌ها** به‌شمار می‌روند."}, {"id": "i227", "chapter": "c6", "category": "general", "text": "شکستن لوله‌های گاز، خطر **آتش‌سوزی** پس از زمین‌لرزه را افزایش می‌دهد."}, {"id": "i228", "chapter": "c6", "category": "general", "text": "اتصال سیم‌های برق افتاده روی زمین، از **خطرات مهم** پس از زمین‌لرزه است."}, {"id": "i229", "chapter": "c6", "category": "general", "text": "در ساختمان‌سازی، هرچه ساختمان **سبک‌تر** باشد، به‌ویژه در سقف‌ها، بهتر است."}, {"id": "i230", "chapter": "c6", "category": "general", "text": "زمین‌های **شیب‌دار** محل مناسبی برای ساختمان‌سازی در مناطق لرزه‌خیز نیستند."}, {"id": "i231", "chapter": "c6", "category": "general", "text": "ساختمان‌هایی با تقارن بیشتر مانند **مکعب و مکعب‌مستطیل**، استحکام بیشتری دارند."}, {"id": "i232", "chapter": "c6", "category": "general", "text": "در و پنجره زیاد، ساختمان را **ضعیف** می‌کند."}, {"id": "i233", "chapter": "c6", "category": "general", "text": "در و پنجره‌های زیاد نباید در **یک طرف** ساختمان متمرکز شوند."}, {"id": "i234", "chapter": "c6", "category": "general", "text": "مصالح ساختمانی از مناسب‌تر به نامناسب‌تر عبارت‌اند از: چوب، آجر با اسکلت بتنی، آجر بدون اسکلت بتنی و **خشت**."}, {"id": "i235", "chapter": "c6", "category": "general", "text": "سقف‌ها و دیوارها باید به‌خوبی به یکدیگر **متصل** شوند."}, {"id": "i236", "chapter": "c6", "category": "general", "text": "در ساختمان‌های اسکلت فلزی، چهارچوب‌های داخلی باید با **تیرآهن‌های ضربدری** به هم متصل شوند."}, {"id": "i237", "chapter": "c6", "category": "general", "text": "نباید قسمت‌های جدیدی را بدون بررسی سازه‌ای به یک **ساختمان قبلی** اضافه کرد."}, {"id": "i238", "chapter": "c6", "category": "general", "text": "ساختمان‌های خشتی نباید بیشتر از **یک طبقه** باشند."}, {"id": "i239", "chapter": "c6", "category": "general", "text": "پشت دیوارهای خشتی باید با **حائل** تقویت شود."}, {"id": "i240", "chapter": "c6", "category": "general", "text": "رعایت اصول ایمنی قبل، حین و بعد از زمین‌لرزه، مهم‌ترین راه **کاهش تلفات جانی** در مناطق لرزه‌خیز است."}]}
+</script>
+
+<script>
+/* =========================================================
+   زمین‌لرزه — اپ مطالعه و تمرین
+   ========================================================= */
+(function(){
+"use strict";
+
+const DATA = JSON.parse(document.getElementById('itemsData').textContent);
+const CHAPTERS = DATA.chapters;
+const ITEMS = DATA.items;
+const CH_MAP = Object.fromEntries(CHAPTERS.map(c=>[c.id,c]));
+
+const LS_KEY = 'zaminlarze_progress_v1';
+const LS_SET = 'zaminlarze_settings_v1';
+
+const ICONS = {
+  study:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+  review:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2.1l4 4-4 4"/><path d="M3 12.2v-2a4 4 0 0 1 4-4h12.8"/><path d="M7 21.9l-4-4 4-4"/><path d="M21 11.8v2a4 4 0 0 1-4 4H4.2"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>',
+  quiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M12 6V3M8 3h8"/><circle cx="8" cy="12.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="16" cy="12.5" r="1.4" fill="currentColor" stroke="none"/><path d="M8 16.2h8"/></svg>',
+  settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4a1 1 0 0 1 1-1h13.5a1 1 0 0 1 .8 1.6L15 10l4.3 5.4a1 1 0 0 1-.8 1.6H5"/></svg>',
+  chevL:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>',
+  chevR:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>',
+  reset:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>',
+  empty:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9 15s1.5 2 3 2 3-2 3-2M9 9h.01M15 9h.01"/></svg>',
+  target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>',
+  pulse:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>',
+};
+
+const THEMES = [
+  {id:'basalt', name:'بازالت', light:0, bg:'#12161b', surface:'#1b2129', accent:'#e8823c', accent2:'#3d8fc9'},
+  {id:'ocean', name:'اقیانوسی', light:0, bg:'#0e161c', surface:'#172531', accent:'#3d8fc9', accent2:'#5adbc4'},
+  {id:'lava', name:'گدازه', light:0, bg:'#180f0d', surface:'#241512', accent:'#e0563a', accent2:'#e8823c'},
+  {id:'dusk', name:'شب کویر', light:0, bg:'#15121c', surface:'#211c2d', accent:'#9b6fd6', accent2:'#c94f9f'},
+  {id:'forest', name:'جنگل', light:0, bg:'#0e1712', surface:'#182620', accent:'#5a9e6f', accent2:'#caa53d'},
+  {id:'gold', name:'طلایی', light:0, bg:'#161209', surface:'#241d10', accent:'#caa53d', accent2:'#e0563a'},
+  {id:'paper', name:'کاغذ لرزه‌نگار', light:1, bg:'#f3ede2', surface:'#fffdf8', accent:'#c94f3d', accent2:'#3d8fc9'},
+  {id:'daylight', name:'روشن', light:1, bg:'#eef1f4', surface:'#ffffff', accent:'#3d8fc9', accent2:'#e8823c'},
+];
+
+/* ---------------- State ---------------- */
+let progress = loadProgress();
+let settings = loadSettings();
+let timerState = {seconds:0, running:false, handle:null};
+let studyIdx = loadCursor();
+let currentTab = 'study';
+let searchQuery = '';
+let quiz = null; // active quiz session
+
+function loadProgress(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(raw) return JSON.parse(raw);
+  }catch(e){}
+  return {items:{}, cursor:0, totalStudySeconds:0, sessions:0, bestQuizPct:0, quizzesTaken:0};
+}
+function saveProgress(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(progress)); }catch(e){}
+}
+function loadSettings(){
+  try{
+    const raw = localStorage.getItem(LS_SET);
+    if(raw) return Object.assign({theme:'basalt', fontScale:1, anim:1}, JSON.parse(raw));
+  }catch(e){}
+  return {theme:'basalt', fontScale:1, anim:1};
+}
+function saveSettings(){
+  try{ localStorage.setItem(LS_SET, JSON.stringify(settings)); }catch(e){}
+}
+function loadCursor(){ return progress.cursor || 0; }
+
+function itemState(id){
+  return progress.items[id] || {learned:false, review:false};
+}
+function setItemState(id, patch){
+  const cur = itemState(id);
+  progress.items[id] = Object.assign({}, cur, patch);
+  saveProgress();
+}
+
+/* ---------------- Helpers ---------------- */
+function parseHighlight(text){
+  const m = text.match(/\*\*(.+?)\*\*/);
+  return m ? m[1] : null;
+}
+function renderHighlighted(text){
+  return text.replace(/\*\*(.+?)\*\*/g, '<mark>$1</mark>');
+}
+function escapeHtml(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._h);
+  toast._h = setTimeout(()=>t.classList.remove('show'), 1800);
+}
+function fmtTime(sec){
+  const m = Math.floor(sec/60).toString().padStart(2,'0');
+  const s = Math.floor(sec%60).toString().padStart(2,'0');
+  return m+':'+s;
+}
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function sample(arr,n){ return shuffle(arr).slice(0,n); }
+
+function chapterItems(cid){ return ITEMS.filter(i=>i.chapter===cid); }
+function chapterStats(cid){
+  const items = chapterItems(cid);
+  let learned=0, review=0;
+  items.forEach(i=>{ const s=itemState(i.id); if(s.learned) learned++; else if(s.review) review++; });
+  return {total:items.length, learned, review, remaining:items.length-learned-review};
+}
+function overallStats(){
+  let learned=0, review=0;
+  ITEMS.forEach(i=>{ const s=itemState(i.id); if(s.learned) learned++; else if(s.review) review++; });
+  return {total:ITEMS.length, learned, review, remaining:ITEMS.length-learned-review};
+}
+
+/* ---------------- Theme ---------------- */
+function applyTheme(){
+  const th = THEMES.find(t=>t.id===settings.theme) || THEMES[0];
+  const root = document.documentElement;
+  document.body.setAttribute('data-light', th.light ? '1':'0');
+  root.style.setProperty('--accent', th.accent);
+  root.style.setProperty('--accent2', th.accent2);
+  root.style.setProperty('--bg', th.bg);
+  root.style.setProperty('--surface', th.surface);
+  document.body.style.setProperty('--font-scale', settings.fontScale);
+  document.documentElement.style.setProperty('--font-scale', settings.fontScale);
+  document.body.setAttribute('data-anim', settings.anim ? '1':'0');
+}
+
+/* ---------------- Timer ---------------- */
+function timerTick(){
+  timerState.seconds++;
+  progress.totalStudySeconds = (progress.totalStudySeconds||0) + 1;
+  const el = document.querySelector('.timer-chip .t');
+  if(el) el.textContent = fmtTime(timerState.seconds);
+  if(timerState.seconds % 15 === 0) saveProgress();
+}
+function toggleTimer(){
+  timerState.running = !timerState.running;
+  if(timerState.running){
+    timerState.handle = setInterval(timerTick, 1000);
+  } else {
+    clearInterval(timerState.handle);
+    saveProgress();
+  }
+  renderTopbar();
+}
+function resetTimer(){
+  timerState.running = false;
+  clearInterval(timerState.handle);
+  timerState.seconds = 0;
+  renderTopbar();
+}
+
+/* ---------------- Seismograph trace (signature element) ---------------- */
+function buildTracePath(seed, amp, w, h, points){
+  let d = 'M 0 '+(h/2);
+  const mid = h/2;
+  for(let x=0; x<=w; x+=w/points){
+    const n = Math.sin(x*0.09+seed) * Math.sin(x*0.021+seed*2) ;
+    const spike = (Math.sin(x*0.5+seed*3) > 0.965) ? amp*1.8 : 0;
+    const y = mid + n*amp + spike*(Math.random()-0.5);
+    d += ' L '+x.toFixed(1)+' '+y.toFixed(1);
+  }
+  return d;
+}
+function renderTraceSVG(){
+  const w=520,h=34;
+  const p1 = buildTracePath(1.3, 8, w, h, 90);
+  const p2 = buildTracePath(4.1, 5, w, h, 70);
+  return '<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none">'
+    + '<path class="trace-line dim" d="'+p2+'"/>'
+    + '<path class="trace-line" d="'+p1+'"/>'
+    + '</svg>';
+}
+
+/* ---------------- Top bar ---------------- */
+function renderTopbar(){
+  const host = document.getElementById('topbar-host');
+  if(!host) return;
+  const st = overallStats();
+  const pct = st.total ? Math.round((st.learned/st.total)*100) : 0;
+  const r = 24, C = 2*Math.PI*r;
+  const off = C - (pct/100)*C;
+  host.innerHTML = `
+    <div class="topbar-row">
+      <div class="brand">
+        <div class="brand-mark">${ICONS.pulse}</div>
+        <div class="brand-text">
+          <h1>زمین‌لرزه</h1>
+          <span>مطالعه و تمرین زمین‌شناسی یازدهم</span>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="timer-chip">
+          <button class="timer-btn ${timerState.running?'pause':''}" id="btn-timer-toggle">${timerState.running?ICONS.pause:ICONS.play}</button>
+          <span class="t mono">${fmtTime(timerState.seconds)}</span>
+          <button class="timer-btn" id="btn-timer-reset" style="background:transparent;color:var(--text-muted);">${ICONS.reset}</button>
+        </div>
+        <div class="progress-ring-wrap" title="پیشرفت کلی">
+          <svg viewBox="0 0 56 56">
+            <circle class="pr-bg" cx="28" cy="28" r="${r}"></circle>
+            <circle class="pr-fg" cx="28" cy="28" r="${r}" stroke-dasharray="${C}" stroke-dashoffset="${off}"></circle>
+          </svg>
+          <div class="pr-label">${pct}%</div>
+        </div>
+      </div>
+    </div>
+    <div class="trace-wrap">${renderTraceSVG()}</div>
+  `;
+  document.getElementById('btn-timer-toggle').onclick = toggleTimer;
+  document.getElementById('btn-timer-reset').onclick = resetTimer;
+}
+
+/* ================= STUDY VIEW ================= */
+function renderStudy(){
+  const item = ITEMS[studyIdx];
+  const ch = CH_MAP[item.chapter];
+  const idxInChapter = chapterItems(ch.id).findIndex(i=>i.id===item.id);
+  const st = itemState(item.id);
+  const globalPct = Math.round(((studyIdx+1)/ITEMS.length)*100);
+
+  return `
+    <div class="crumb">
+      <span>📖 مطالعه</span><span class="sep">›</span><b>${ch.title}</b><span class="sep">›</span><span>نکته ${idxInChapter+1} از ${chapterItems(ch.id).length}</span>
+    </div>
+    <div class="card item-card">
+      <div class="item-tagrow">
+        <span class="chip ${item.category==='formula'?'formula':''}">${item.category==='formula'?'🧮 فرمول و محاسبات':'🌍 '+ch.title}</span>
+        <span class="item-index mono">#${(studyIdx+1).toString().padStart(3,'0')} / ${ITEMS.length}</span>
+      </div>
+      <div class="item-text">${renderHighlighted(item.text)}</div>
+      <div class="item-actions">
+        <button class="act-btn learned ${st.learned?'on':''}" id="btn-learned">${ICONS.check} یاد گرفتم</button>
+        <button class="act-btn review ${st.review?'on':''}" id="btn-review">${ICONS.flag} نیاز به مرور</button>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" id="btn-prev" ${studyIdx===0?'disabled':''}>${ICONS.chevR} قبلی</button>
+      <span class="nav-dots">${globalPct}٪ پیشرفت مسیر</span>
+      <button class="nav-btn" id="btn-next" ${studyIdx===ITEMS.length-1?'disabled':''}>بعدی ${ICONS.chevL}</button>
+    </div>
+
+    <div class="sec-title"><span>نمای کلی فصل‌ها</span><div class="line"></div></div>
+    <div class="chapter-grid" id="chapter-overview"></div>
+  `;
+}
+function mountStudy(){
+  const item = ITEMS[studyIdx];
+  document.getElementById('btn-learned').onclick = ()=>{
+    const s = itemState(item.id);
+    setItemState(item.id, {learned: !s.learned, review: s.learned ? s.review : false});
+    renderAll();
+    if(!s.learned) toast('عالی! یاد گرفتی ✅');
+  };
+  document.getElementById('btn-review').onclick = ()=>{
+    const s = itemState(item.id);
+    setItemState(item.id, {review: !s.review, learned: s.review ? s.learned : false});
+    renderAll();
+    if(!s.review) toast('برای مرور بعدی علامت خورد 🔁');
+  };
+  document.getElementById('btn-prev').onclick = ()=>{ if(studyIdx>0){studyIdx--; progress.cursor=studyIdx; saveProgress(); renderAll();} };
+  document.getElementById('btn-next').onclick = ()=>{ if(studyIdx<ITEMS.length-1){studyIdx++; progress.cursor=studyIdx; saveProgress(); renderAll();} };
+  mountChapterOverview();
+}
+function mountChapterOverview(){
+  const host = document.getElementById('chapter-overview');
+  if(!host) return;
+  host.innerHTML = CHAPTERS.map(ch=>{
+    const st = chapterStats(ch.id);
+    const pct = Math.round((st.learned/st.total)*100);
+    return `
+      <div class="chapter-row" data-ch="${ch.id}">
+        <div class="chapter-dot" style="--dotcolor:${ch.color}"></div>
+        <div class="chapter-info">
+          <b>${ch.title}</b>
+          <span>${ch.subtitle} · ${st.learned}/${st.total} یاد گرفته‌شده</span>
+          <div class="chapter-bar"><i style="--dotcolor:${ch.color}; width:${pct}%"></i></div>
+        </div>
+        <div class="chapter-pct" style="color:${ch.color}">${pct}٪</div>
+      </div>`;
+  }).join('');
+  host.querySelectorAll('.chapter-row').forEach(row=>{
+    row.onclick = ()=>{
+      const cid = row.dataset.ch;
+      const firstIdx = ITEMS.findIndex(i=>i.chapter===cid);
+      studyIdx = firstIdx;
+      progress.cursor = studyIdx;
+      saveProgress();
+      renderAll();
+    };
+  });
+}
+
+/* ================= REVIEW VIEW ================= */
+function renderReview(){
+  const reviewItems = ITEMS.filter(i=>itemState(i.id).review);
+  if(reviewItems.length===0){
+    return `<div class="empty-state">${ICONS.empty}<p>هنوز موردی برای مرور علامت نزده‌ای.<br>در تب مطالعه، روی «نیاز به مرور» بزن تا اینجا نمایش داده شود.</p></div>`;
+  }
+  return `
+    <div class="crumb"><span>🔁 مرور</span><span class="sep">›</span><b>${reviewItems.length} مورد</b></div>
+    ${reviewItems.map(it=>{
+      const ch = CH_MAP[it.chapter];
+      return `<div class="card review-item" data-id="${it.id}">
+        <div class="crumb" style="margin-bottom:0;"><b style="color:${ch.color}">${ch.title}</b></div>
+        <div class="txt">${renderHighlighted(it.text)}</div>
+      </div>`;
+    }).join('')}
+  `;
+}
+function mountReview(){
+  document.querySelectorAll('.review-item').forEach(el=>{
+    el.onclick = ()=>{
+      const id = el.dataset.id;
+      const idx = ITEMS.findIndex(i=>i.id===id);
+      studyIdx = idx; progress.cursor = idx; saveProgress();
+      currentTab = 'study';
+      renderAll();
+    };
+  });
+}
+
+/* ================= SEARCH VIEW ================= */
+function renderSearch(){
+  const q = searchQuery.trim();
+  let results = [];
+  if(q.length>0){
+    const qlc = q.toLowerCase();
+    results = ITEMS.filter(i=> i.text.replace(/\*\*/g,'').toLowerCase().includes(qlc) || CH_MAP[i.chapter].title.toLowerCase().includes(qlc));
+  }
+  return `
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="جستجو در همه نکته‌های کتاب…" value="${escapeHtml(q)}" autocomplete="off">
+      ${ICONS.search}
+    </div>
+    ${q.length===0
+      ? `<div class="empty-state">${ICONS.search}<p>برای جستجو در ${ITEMS.length} نکته کتاب، عبارتی تایپ کن.</p></div>`
+      : results.length===0
+        ? `<div class="empty-state">${ICONS.empty}<p>چیزی برای «${escapeHtml(q)}» پیدا نشد.</p></div>`
+        : `<div class="crumb">${results.length} نتیجه یافت شد</div>` + results.map(it=>{
+            const ch = CH_MAP[it.chapter];
+            const clean = it.text.replace(/\*\*/g,'');
+            const re = new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');
+            const marked = escapeHtml(clean).replace(re, m=>'<mark>'+m+'</mark>');
+            return `<div class="card search-result" data-id="${it.id}">
+              <div class="crumb"><b style="color:${ch.color}">${ch.title}</b></div>
+              <div class="txt">${marked}</div>
+            </div>`;
+          }).join('')
+    }
+  `;
+}
+function mountSearch(){
+  const input = document.getElementById('search-input');
+  if(input){
+    input.oninput = (e)=>{ searchQuery = e.target.value; renderAll(true); };
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+  }
+  document.querySelectorAll('.search-result').forEach(el=>{
+    el.onclick = ()=>{
+      const id = el.dataset.id;
+      const idx = ITEMS.findIndex(i=>i.id===id);
+      studyIdx = idx; progress.cursor = idx; saveProgress();
+      currentTab = 'study';
+      renderAll();
+    };
+  });
+}
+
+/* ================= QUIZ VIEW ================= */
+const QUIZ_SETUP_DEFAULT = {mode:'quick', chapter: CHAPTERS[0].id, catFilter:'all'};
+let quizSetup = Object.assign({}, QUIZ_SETUP_DEFAULT);
+
+function buildQuizPool(setup){
+  let pool;
+  if(setup.mode === 'quick'){
+    pool = chapterItems(setup.chapter);
+    if(setup.catFilter!=='all') pool = pool.filter(i=>i.category===setup.catFilter);
+    pool = sample(pool, Math.min(10, pool.length));
+  } else if(setup.mode === 'chapterExam'){
+    pool = chapterItems(setup.chapter);
+  } else { // bookExam
+    pool = [];
+    CHAPTERS.forEach(ch=>{ pool = pool.concat(sample(chapterItems(ch.id), 10)); });
+    pool = shuffle(pool);
+  }
+  return pool.filter(i=>parseHighlight(i.text)); // must have a blank-able term
+}
+function buildQuestion(item){
+  const answer = parseHighlight(item.text);
+  const sameChapterTerms = chapterItems(item.chapter)
+    .map(i=>parseHighlight(i.text))
+    .filter(t=>t && t!==answer);
+  let distractors = sample([...new Set(sameChapterTerms)], 3);
+  if(distractors.length<3){
+    const others = ITEMS.map(i=>parseHighlight(i.text)).filter(t=>t && t!==answer && !distractors.includes(t));
+    distractors = distractors.concat(sample([...new Set(others)], 3-distractors.length));
+  }
+  const options = shuffle([answer, ...distractors]);
+  const qText = item.text.replace(/\*\*(.+?)\*\*/, '<span class="blank">______</span>');
+  return {item, answer, options, qText};
+}
+
+function renderQuizSetup(){
+  const modes = [
+    {id:'quick', title:'کوییز سریع', desc:'۱۰ سؤال تصادفی از یک فصل، با تایمر'},
+    {id:'chapterExam', title:'آزمون جامع تک فصل', desc:'همه ۴۰ نکته فصل انتخابی، به‌صورت سؤال'},
+    {id:'bookExam', title:'آزمون جامع کل کتاب', desc:'۶۰ سؤال نمونه از تمام فصل‌های زمین‌لرزه'},
+  ];
+  return `
+    <div class="crumb"><span>🎮 کوییز</span><span class="sep">›</span><b>تنظیم آزمون</b></div>
+    <div class="card card-pad quiz-setup">
+      <div class="sec-title" style="margin-top:0;"><span>نوع آزمون</span><div class="line"></div></div>
+      <div class="opt-group" id="mode-group">
+        ${modes.map(m=>`
+          <div class="radio-card ${quizSetup.mode===m.id?'selected':''}" data-mode="${m.id}">
+            <div class="rc-dot"></div>
+            <div class="rc-body"><b>${m.title}</b><span>${m.desc}</span></div>
+          </div>`).join('')}
+      </div>
+
+      <div id="chapter-select-wrap" class="${quizSetup.mode==='bookExam'?'hidden':''}">
+        <div class="sec-title"><span>فصل</span><div class="line"></div></div>
+        <select class="select-field" id="quiz-chapter-select">
+          ${CHAPTERS.map(c=>`<option value="${c.id}" ${quizSetup.chapter===c.id?'selected':''}>${c.title}</option>`).join('')}
+        </select>
+      </div>
+
+      <div style="height:14px;"></div>
+      <div class="sec-title" style="margin-top:0;"><span>دسته سؤال</span><div class="line"></div></div>
+      <div class="opt-group" id="cat-group" style="flex-direction:row;">
+        <div class="radio-card ${quizSetup.catFilter==='all'?'selected':''}" data-cat="all" style="flex:1; justify-content:center;">
+          <div class="rc-body" style="text-align:center;"><b>همه</b></div>
+        </div>
+        <div class="radio-card ${quizSetup.catFilter==='formula'?'selected':''}" data-cat="formula" style="flex:1; justify-content:center;">
+          <div class="rc-body" style="text-align:center;"><b>🧮 فرمول‌ها</b></div>
+        </div>
+      </div>
+
+      <div style="height:8px;"></div>
+      <button class="big-btn" id="btn-start-quiz">شروع آزمون ${ICONS.chevL}</button>
+    </div>
+  `;
+}
+function mountQuizSetup(){
+  document.querySelectorAll('#mode-group .radio-card').forEach(el=>{
+    el.onclick = ()=>{ quizSetup.mode = el.dataset.mode; renderAll(); };
+  });
+  document.querySelectorAll('#cat-group .radio-card').forEach(el=>{
+    el.onclick = ()=>{ quizSetup.catFilter = el.dataset.cat; renderAll(); };
+  });
+  const chSel = document.getElementById('quiz-chapter-select');
+  if(chSel) chSel.onchange = (e)=>{ quizSetup.chapter = e.target.value; };
+  document.getElementById('btn-start-quiz').onclick = startQuiz;
+}
+function startQuiz(){
+  const pool = buildQuizPool(quizSetup);
+  if(pool.length===0){ toast('سؤالی برای این انتخاب پیدا نشد'); return; }
+  quiz = {
+    mode: quizSetup.mode,
+    questions: pool.map(buildQuestion),
+    qIndex: 0,
+    correct: 0,
+    wrong: [],
+    answered: false,
+    timerSec: quizSetup.mode==='quick' ? 20 : 25,
+    timeLeft: 0,
+    handle: null,
+    finished: false,
+  };
+  currentTab = 'quiz';
+  renderAll();
+  quizTimerStart();
+}
+function quizTimerStart(){
+  clearInterval(quiz.handle);
+  quiz.timeLeft = quiz.timerSec;
+  updateQuizTimerUI();
+  quiz.handle = setInterval(()=>{
+    quiz.timeLeft--;
+    updateQuizTimerUI();
+    if(quiz.timeLeft<=0){
+      clearInterval(quiz.handle);
+      if(!quiz.answered) submitAnswer(null);
+    }
+  },1000);
+}
+function updateQuizTimerUI(){
+  const el = document.getElementById('quiz-timer-el');
+  if(!el) return;
+  el.textContent = quiz.timeLeft;
+  el.classList.toggle('low', quiz.timeLeft<=5);
+}
+function submitAnswer(selected){
+  if(quiz.answered) return;
+  quiz.answered = true;
+  clearInterval(quiz.handle);
+  const q = quiz.questions[quiz.qIndex];
+  const correct = selected === q.answer;
+  if(correct) quiz.correct++;
+  else quiz.wrong.push({q, selected});
+  document.querySelectorAll('.q-opt').forEach(el=>{
+    el.classList.add('disabled');
+    if(el.dataset.val === q.answer) el.classList.add('correct');
+    else if(el.dataset.val === selected) el.classList.add('wrong');
+  });
+  setTimeout(()=>{
+    if(quiz.qIndex < quiz.questions.length-1){
+      quiz.qIndex++;
+      quiz.answered = false;
+      renderAll();
+      quizTimerStart();
+    } else {
+      finishQuiz();
+    }
+  }, 950);
+}
+function finishQuiz(){
+  quiz.finished = true;
+  const pct = Math.round((quiz.correct/quiz.questions.length)*100);
+  progress.quizzesTaken = (progress.quizzesTaken||0)+1;
+  progress.bestQuizPct = Math.max(progress.bestQuizPct||0, pct);
+  saveProgress();
+  renderAll();
+}
+
+function renderQuizActive(){
+  if(quiz.finished) return renderQuizResult();
+  const q = quiz.questions[quiz.qIndex];
+  const ch = CH_MAP[q.item.chapter];
+  const progressPct = Math.round((quiz.qIndex/quiz.questions.length)*100);
+  return `
+    <div class="crumb"><span>🎮 کوییز</span><span class="sep">›</span><b>${ch.title}</b></div>
+    <div class="card card-pad">
+      <div class="quiz-head">
+        <span class="quiz-score-chip mono">✓ ${quiz.correct} / ${quiz.qIndex}</span>
+        <div class="quiz-progress-bar"><i style="width:${progressPct}%"></i></div>
+        <div class="quiz-timer" id="quiz-timer-el">${quiz.timeLeft}</div>
+      </div>
+      <div class="crumb" style="margin-bottom:6px;">سؤال ${quiz.qIndex+1} از ${quiz.questions.length}</div>
+      <div class="q-text">${q.qText}</div>
+      <div class="q-options">
+        ${q.options.map((opt,i)=>`
+          <div class="q-opt" data-val="${escapeHtml(opt)}">
+            <span class="letter">${['الف','ب','پ','ت'][i]}</span>
+            <span>${escapeHtml(opt)}</span>
+          </div>`).join('')}
+      </div>
+    </div>
+  `;
+}
+function mountQuizActive(){
+  updateQuizTimerUI();
+  document.querySelectorAll('.q-opt').forEach(el=>{
+    el.onclick = ()=> submitAnswer(el.dataset.val);
+  });
+}
+function renderQuizResult(){
+  const pct = Math.round((quiz.correct/quiz.questions.length)*100);
+  const r=60, C=2*Math.PI*r;
+  const off = C - (pct/100)*C;
+  const color = pct>=80?'var(--success)':pct>=50?'var(--warn)':'var(--danger)';
+  const msg = pct>=80?'عالی بود! تسلط خوبی داری 🎉':pct>=50?'خوب بود، با کمی مرور بهتر می‌شی 💪':'نیاز به مرور بیشتر داری، نگران نباش 🔁';
+  return `
+    <div class="card card-pad quiz-result">
+      <div class="score-circle">
+        <svg viewBox="0 0 140 140">
+          <circle cx="70" cy="70" r="${r}" stroke="var(--border)"></circle>
+          <circle cx="70" cy="70" r="${r}" stroke="${color}" stroke-dasharray="${C}" stroke-dashoffset="${off}" stroke-linecap="round"></circle>
+        </svg>
+        <div class="score-num"><b class="mono">${pct}٪</b><span>${quiz.correct} از ${quiz.questions.length}</span></div>
+      </div>
+      <h2>نتیجه آزمون</h2>
+      <p>${msg}</p>
+      ${quiz.wrong.length>0 ? `
+        <div class="sec-title" style="text-align:right;"><span>مرور پاسخ‌های نادرست</span><div class="line"></div></div>
+        <div style="text-align:right; margin-bottom:18px;">
+        ${quiz.wrong.slice(0,8).map(w=>`
+          <div class="card" style="padding:13px 14px; margin-bottom:8px;">
+            <div class="txt" style="font-size:13px;">${renderHighlighted(w.q.item.text)}</div>
+          </div>`).join('')}
+        </div>` : ''}
+      <div class="result-actions">
+        <button class="big-btn ghost" id="btn-quiz-again">آزمون جدید</button>
+        <button class="big-btn" id="btn-quiz-mark">علامت‌گذاری برای مرور</button>
+      </div>
+    </div>
+  `;
+}
+function mountQuizResult(){
+  document.getElementById('btn-quiz-again').onclick = ()=>{ quiz=null; renderAll(); };
+  const markBtn = document.getElementById('btn-quiz-mark');
+  if(markBtn) markBtn.onclick = ()=>{
+    quiz.wrong.forEach(w=> setItemState(w.q.item.id, {review:true, learned:false}));
+    toast('موارد نادرست برای مرور علامت خوردند');
+    quiz=null; renderAll();
+  };
+}
+
+/* ================= SETTINGS VIEW ================= */
+function renderSettings(){
+  const st = overallStats();
+  const totalMin = Math.floor((progress.totalStudySeconds||0)/60);
+  return `
+    <div class="crumb"><span>⚙️ تنظیمات</span></div>
+
+    <div class="settings-block">
+      <h3>آمار مطالعه</h3>
+      <div class="stats-row">
+        <div class="stat-box"><b class="mono" style="color:var(--success)">${st.learned}</b><span>یاد گرفته</span></div>
+        <div class="stat-box"><b class="mono" style="color:var(--warn)">${st.review}</b><span>نیاز به مرور</span></div>
+        <div class="stat-box"><b class="mono" style="color:var(--text-muted)">${st.remaining}</b><span>باقی‌مانده</span></div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><b class="mono">${totalMin}</b><span>دقیقه مطالعه</span></div>
+        <div class="stat-box"><b class="mono">${progress.quizzesTaken||0}</b><span>آزمون انجام‌شده</span></div>
+        <div class="stat-box"><b class="mono">${progress.bestQuizPct||0}٪</b><span>بهترین نمره</span></div>
+      </div>
+    </div>
+
+    <div class="settings-block">
+      <h3>تم رنگی</h3>
+      <div class="theme-grid">
+        ${THEMES.map(t=>`
+          <div class="theme-swatch ${settings.theme===t.id?'selected':''}" data-theme="${t.id}" style="background:${t.bg}; border-color:${settings.theme===t.id?t.accent:'transparent'};">
+            <div class="ts-check" style="background:${t.accent};">${ICONS.check}</div>
+            <div class="ts-dot" style="background:${t.accent};"></div>
+            <span style="color:${t.light?'#221a10':'#eef1f5'}; margin-right:6px;">${t.name}</span>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="settings-block">
+      <h3>نمایش</h3>
+      <div class="setting-row">
+        <div><b>حجم فونت</b><span>اندازه متن نکته‌ها را تنظیم کن</span></div>
+        <div class="font-controls">
+          <button class="fbtn" id="font-dec">−</button>
+          <span class="fsize-label mono">${Math.round(settings.fontScale*100)}٪</span>
+          <button class="fbtn" id="font-inc">+</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div><b>انیمیشن‌ها</b><span>جلوه‌های ورود و گذار صفحه</span></div>
+        <label class="switch"><input type="checkbox" id="anim-toggle" ${settings.anim?'checked':''}><span class="track"></span></label>
+      </div>
+    </div>
+
+    <div class="settings-block">
+      <h3>مدیریت پیشرفت</h3>
+      <button class="danger-btn" id="btn-clear-progress">پاک‌کردن کامل پیشرفت مطالعه</button>
+    </div>
+  `;
+}
+function mountSettings(){
+  document.querySelectorAll('.theme-swatch').forEach(el=>{
+    el.onclick = ()=>{ settings.theme = el.dataset.theme; saveSettings(); applyTheme(); renderAll(); };
+  });
+  document.getElementById('font-dec').onclick = ()=>{ settings.fontScale = Math.max(0.85, +(settings.fontScale-0.05).toFixed(2)); saveSettings(); applyTheme(); renderAll(); };
+  document.getElementById('font-inc').onclick = ()=>{ settings.fontScale = Math.min(1.3, +(settings.fontScale+0.05).toFixed(2)); saveSettings(); applyTheme(); renderAll(); };
+  document.getElementById('anim-toggle').onchange = (e)=>{ settings.anim = e.target.checked?1:0; saveSettings(); applyTheme(); };
+  document.getElementById('btn-clear-progress').onclick = ()=>{
+    if(confirm('مطمئنی؟ همه پیشرفت مطالعه، مرورها و آمار پاک می‌شود.')){
+      progress = {items:{}, cursor:0, totalStudySeconds:0, sessions:0, bestQuizPct:0, quizzesTaken:0};
+      saveProgress();
+      studyIdx = 0;
+      resetTimer();
+      toast('پیشرفت پاک شد');
+      renderAll();
+    }
+  };
+}
+
+/* ================= TAB BAR ================= */
+function renderTabbar(){
+  const reviewCount = ITEMS.filter(i=>itemState(i.id).review).length;
+  const tabs = [
+    {id:'study', label:'مطالعه', icon:ICONS.study},
+    {id:'review', label:'مرور', icon:ICONS.review, badge:reviewCount},
+    {id:'search', label:'جستجو', icon:ICONS.search},
+    {id:'quiz', label:'کوییز', icon:ICONS.quiz},
+    {id:'settings', label:'تنظیمات', icon:ICONS.settings},
+  ];
+  return `<div class="tabbar">
+    ${tabs.map(t=>`
+      <button class="tab-btn ${currentTab===t.id?'active':''}" data-tab="${t.id}">
+        ${t.icon}
+        <span>${t.label}</span>
+        ${t.badge?`<span class="badge">${t.badge>99?'99+':t.badge}</span>`:''}
+      </button>`).join('')}
+  </div>`;
+}
+function mountTabbar(){
+  document.querySelectorAll('.tab-btn').forEach(el=>{
+    el.onclick = ()=>{
+      currentTab = el.dataset.tab;
+      if(currentTab==='quiz') quiz=null;
+      renderAll();
+    };
+  });
+}
+
+/* ================= ROOT RENDER ================= */
+function renderAll(skipTabbar){
+  const app = document.getElementById('app');
+  let body = '';
+  if(currentTab==='study') body = renderStudy();
+  else if(currentTab==='review') body = renderReview();
+  else if(currentTab==='search') body = renderSearch();
+  else if(currentTab==='quiz') body = quiz ? renderQuizActive() : renderQuizSetup();
+  else if(currentTab==='settings') body = renderSettings();
+
+  app.innerHTML = `
+    <div class="topbar" id="topbar-host"></div>
+    <main><div class="view active">${body}</div></main>
+    ${renderTabbar()}
+  `;
+  renderTopbar();
+
+  if(currentTab==='study') mountStudy();
+  else if(currentTab==='review') mountReview();
+  else if(currentTab==='search') mountSearch();
+  else if(currentTab==='quiz'){
+    if(quiz && quiz.finished) mountQuizResult();
+    else if(quiz) mountQuizActive();
+    else mountQuizSetup();
+  }
+  else if(currentTab==='settings') mountSettings();
+
+  mountTabbar();
+}
+
+/* ================= INIT ================= */
+function init(){
+  applyTheme();
+  renderAll();
+}
+document.addEventListener('DOMContentLoaded', init);
+if(document.readyState !== 'loading') init();
+
+})();
+
+</script>
+</body>
+</html>

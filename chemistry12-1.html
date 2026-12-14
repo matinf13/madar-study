@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>بمب شیمیایی 💣 | مطالعه و تمرین شیمی</title>
+
+
+
+<style>
+  /* ============ RESET & BASE ============ */
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Vazirmatn","Tahoma",sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    transition:background .35s ease, color .35s ease;
+    padding-bottom:78px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  body.no-anim, body.no-anim *{
+    transition:none !important;
+    animation:none !important;
+  }
+  button, input{font-family:inherit;}
+  button{cursor:pointer;}
+  ::-webkit-scrollbar{width:8px; height:8px;}
+  ::-webkit-scrollbar-thumb{background:var(--border); border-radius:10px;}
+
+  /* ============ THEME VARIABLES ============ */
+  /* Dark: emerald (default) */
+  :root, [data-theme="dark-emerald"]{
+    --bg: radial-gradient(circle at 20% 0%, #0f2b22 0%, #0a1712 45%, #060d0a 100%);
+    --bg-solid:#0a1712;
+    --card-bg: rgba(255, 255, 255, 0.12);
+    --card-border: rgba(255, 255, 255, 0.2);
+    --text:#eafaf1;
+    --muted:#89a89a;
+    --primary:#1fd28c;
+    --primary2:#0e9e6b;
+    --accent:#ffcf5c;
+    --danger:#ff6b6b;
+    --border: rgba(255, 255, 255, 0.2);
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+    --chip-bg: rgba(31, 210, 140, 0.3);
+    --input-bg: rgba(255, 255, 255, 0.14);
+    --mark-bg: rgba(255, 207, 92, 0.49);
+    --mark-text:#ffd873;
+  }
+  [data-theme="dark-ocean"]{
+    --bg: radial-gradient(circle at 80% 0%, #0c2740 0%, #081a2c 45%, #050f1c 100%);
+    --bg-solid:#081a2c;
+    --card-bg: rgba(255,255,255,0.045);
+    --card-border: rgba(255,255,255,0.09);
+    --text:#e8f4ff;
+    --muted:#89a3bd;
+    --primary:#3ea8ff;
+    --primary2:#1c74c9;
+    --accent:#7ee8fa;
+    --danger:#ff6b6b;
+    --border: rgba(255,255,255,0.09);
+    --shadow: 0 8px 30px rgba(0,0,0,.35);
+    --chip-bg: rgba(62,168,255,.16);
+    --input-bg: rgba(255,255,255,0.06);
+    --mark-bg: rgba(126,232,250,.22);
+    --mark-text:#9fe9fb;
+  }
+  [data-theme="dark-violet"]{
+    --bg: radial-gradient(circle at 15% 10%, #2a1240 0%, #190b28 45%, #0d0716 100%);
+    --bg-solid:#190b28;
+    --card-bg: rgba(255,255,255,0.05);
+    --card-border: rgba(255,255,255,0.1);
+    --text:#f3ecff;
+    --muted:#a695c2;
+    --primary:#b467ff;
+    --primary2:#7c3aed;
+    --accent:#ff7ce5;
+    --danger:#ff6b8a;
+    --border: rgba(255,255,255,0.1);
+    --shadow: 0 8px 34px rgba(0,0,0,.4);
+    --chip-bg: rgba(180,103,255,.16);
+    --input-bg: rgba(255,255,255,0.07);
+    --mark-bg: rgba(255,124,229,.22);
+    --mark-text:#ffb3ec;
+  }
+  [data-theme="dark-charcoal"]{
+    --bg: radial-gradient(circle at 50% 0%, #232323 0%, #161616 45%, #0a0a0a 100%);
+    --bg-solid:#161616;
+    --card-bg: rgba(255,255,255,0.045);
+    --card-border: rgba(255,255,255,0.09);
+    --text:#f2ecdf;
+    --muted:#a79f8c;
+    --primary:#e0b25b;
+    --primary2:#b8862f;
+    --accent:#ff8a5c;
+    --danger:#ff6b6b;
+    --border: rgba(255,255,255,0.09);
+    --shadow: 0 8px 30px rgba(0,0,0,.45);
+    --chip-bg: rgba(224,178,91,.16);
+    --input-bg: rgba(255,255,255,0.06);
+    --mark-bg: rgba(255,138,92,.2);
+    --mark-text:#ffb08a;
+  }
+  [data-theme="light-spring"]{
+    --bg: radial-gradient(circle at 20% 0%, #eafff2 0%, #f4fbf6 45%, #ffffff 100%);
+    --bg-solid:#f4fbf6;
+    --card-bg: rgba(255,255,255,0.7);
+    --card-border: rgba(20,90,60,0.08);
+    --text:#12332a;
+    --muted:#5f7a6f;
+    --primary:#149863;
+    --primary2:#0c7a4d;
+    --accent:#e08900;
+    --danger:#d64545;
+    --border: rgba(20,90,60,0.1);
+    --shadow: 0 8px 26px rgba(20,60,40,.1);
+    --chip-bg: rgba(20,152,99,.1);
+    --input-bg: rgba(20,90,60,0.05);
+    --mark-bg: rgba(224,137,0,.18);
+    --mark-text:#a35f00;
+  }
+  [data-theme="light-sky"]{
+    --bg: radial-gradient(circle at 80% 0%, #eaf6ff 0%, #f4fafd 45%, #ffffff 100%);
+    --bg-solid:#f4fafd;
+    --card-bg: rgba(255,255,255,0.7);
+    --card-border: rgba(20,70,110,0.08);
+    --text:#0f2a3d;
+    --muted:#5a7488;
+    --primary:#1a7fd6;
+    --primary2:#125fa3;
+    --accent:#00a6a6;
+    --danger:#d64545;
+    --border: rgba(20,70,110,0.1);
+    --shadow: 0 8px 26px rgba(20,60,90,.1);
+    --chip-bg: rgba(26,127,214,.1);
+    --input-bg: rgba(20,70,110,0.05);
+    --mark-bg: rgba(0,166,166,.16);
+    --mark-text:#00706f;
+  }
+  [data-theme="light-peach"]{
+    --bg: radial-gradient(circle at 20% 0%, #fff2e8 0%, #fff8f3 45%, #ffffff 100%);
+    --bg-solid:#fff8f3;
+    --card-bg: rgba(255,255,255,0.72);
+    --card-border: rgba(140,70,20,0.08);
+    --text:#3a2113;
+    --muted:#8a6c56;
+    --primary:#e0692b;
+    --primary2:#b6491a;
+    --accent:#c9932b;
+    --danger:#d64545;
+    --border: rgba(140,70,20,0.1);
+    --shadow: 0 8px 26px rgba(120,60,20,.1);
+    --chip-bg: rgba(224,105,43,.12);
+    --input-bg: rgba(140,70,20,0.05);
+    --mark-bg: rgba(201,147,43,.2);
+    --mark-text:#8a6410;
+  }
+  [data-theme="light-lavender"]{
+    --bg: radial-gradient(circle at 80% 0%, #f4eeff 0%, #f9f6fd 45%, #ffffff 100%);
+    --bg-solid:#f9f6fd;
+    --card-bg: rgba(255,255,255,0.72);
+    --card-border: rgba(90,50,140,0.08);
+    --text:#2a1a3d;
+    --muted:#7c6a90;
+    --primary:#8452d6;
+    --primary2:#6633b3;
+    --accent:#d6529e;
+    --danger:#d64545;
+    --border: rgba(90,50,140,0.1);
+    --shadow: 0 8px 26px rgba(80,40,120,.1);
+    --chip-bg: rgba(132,82,214,.12);
+    --input-bg: rgba(90,50,140,0.05);
+    --mark-bg: rgba(214,82,158,.16);
+    --mark-text:#9c2f70;
+  }
+
+  /* ============ FONT SIZE SCALES ============ */
+  [data-fontsize="sm"]{ font-size:14px; }
+  [data-fontsize="md"]{ font-size:16px; }
+  [data-fontsize="lg"]{ font-size:18px; }
+  [data-fontsize="xl"]{ font-size:20px; }
+
+  /* ============ LAYOUT ============ */
+  #app{max-width:640px; margin:0 auto; min-height:100vh; position:relative;}
+  .main-content{padding:12px 14px 24px;}
+
+  /* ============ TOP BAR ============ */
+  .topbar{
+    position:sticky; top:0; z-index:60;
+    background:var(--bg-solid);
+    background:color-mix(in srgb, var(--bg-solid) 88%, transparent);
+    backdrop-filter:blur(21px);
+    -webkit-backdrop-filter:blur(21px);
+    border-bottom:1px solid var(--border);
+    padding:10px 14px;
+  }
+  .topbar-row{display:flex; align-items:center; justify-content:space-between; max-width:640px; margin:0 auto;}
+  .brand{font-weight:800; font-size:1.05em; display:flex; align-items:center; gap:6px;}
+  .brand span{background:linear-gradient(90deg,var(--primary),var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .timer-box{
+    display:flex; align-items:center; gap:6px; background:var(--card-bg); border:1px solid var(--border);
+    border-radius:999px; padding:4px 6px 4px 10px;
+  }
+  .timer-display{font-size:.8em; font-weight:700; color:var(--muted); min-width:46px; text-align:center; font-variant-numeric:tabular-nums;}
+  .timer-btn{
+    width:26px; height:26px; border-radius:50%; border:none; background:var(--chip-bg); color:var(--primary);
+    font-size:.8em; display:flex; align-items:center; justify-content:center;
+  }
+
+  /* ============ GENERIC CARD ============ */
+  .glass-card{
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+  }
+
+  /* ============ BREADCRUMB ============ */
+  .breadcrumb{
+    font-size:.78em; color:var(--muted); margin-bottom:10px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+  }
+  .breadcrumb b{color:var(--primary); font-weight:700;}
+
+  /* ============ CHAPTER SELECTOR ============ */
+  .chapter-scroller{
+    display:flex; gap:9px; overflow-x:auto; padding-bottom:10px; margin-bottom:12px;
+    scrollbar-width:none;
+  }
+  .chapter-scroller::-webkit-scrollbar{display:none;}
+  .chapter-chip{
+    flex:none; min-width:128px; padding:12px 14px; border-radius:16px; cursor:pointer;
+    background:var(--card-bg); border:1.5px solid var(--card-border); position:relative; overflow:hidden;
+  }
+  .chapter-chip.active{border-color:var(--primary); box-shadow:0 0 0 3px var(--chip-bg);}
+  .chapter-chip .cc-num{font-size:.7em; font-weight:800; color:var(--primary); margin-bottom:3px; display:block;}
+  .chapter-chip .cc-title{font-size:.78em; font-weight:700; line-height:1.5; display:block;}
+  .chapter-chip .cc-bar{height:4px; border-radius:4px; background:var(--border); margin-top:8px; overflow:hidden;}
+  .chapter-chip .cc-bar-fill{height:100%; background:linear-gradient(90deg,var(--primary),var(--primary2));}
+
+  /* ============ CATEGORY FILTER CHIPS ============ */
+  .filter-row{display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;}
+  .filter-chip{
+    padding:7px 15px; border-radius:999px; font-size:.78em; font-weight:700;
+    background:var(--card-bg); border:1.5px solid var(--card-border); color:var(--muted);
+  }
+  .filter-chip.active{background:var(--primary); border-color:var(--primary); color:#08140f;}
+
+  /* ============ STUDY CARD ============ */
+  .study-card{padding:26px 20px 20px; margin-bottom:16px; position:relative; min-height:170px;}
+  .study-card .status-badge{
+    position:absolute; top:14px; left:14px; font-size:.68em; font-weight:800; padding:3px 10px; border-radius:999px;
+  }
+  .status-badge.learned{background:rgba(31,210,140,.18); color:var(--primary);}
+  .status-badge.review{background:rgba(255,111,97,.18); color:var(--danger);}
+  .item-text{font-size:1.08em; line-height:2.05; font-weight:500;}
+  .item-text mark.hl{
+    background:var(--mark-bg); color:var(--mark-text); border-radius:6px; padding:1px 5px; font-weight:800;
+    box-decoration-break:clone; -webkit-box-decoration-break:clone;
+  }
+  .item-cat-tag{
+    display:inline-block; font-size:.68em; font-weight:700; color:var(--muted); margin-top:14px;
+    background:var(--input-bg); padding:3px 10px; border-radius:999px;
+  }
+
+  .action-row{display:flex; gap:10px; margin-bottom:14px;}
+  .action-btn{
+    flex:1; padding:13px 10px; border-radius:14px; border:1.5px solid var(--card-border);
+    background:var(--card-bg); font-size:.86em; font-weight:800; color:var(--text);
+    display:flex; align-items:center; justify-content:center; gap:6px;
+  }
+  .action-btn.learn.active{background:linear-gradient(135deg,var(--primary),var(--primary2)); color:#08140f; border-color:transparent;}
+  .action-btn.flag.active{background:linear-gradient(135deg,#ff8a7a,var(--danger)); color:#2a0505; border-color:transparent;}
+
+  .nav-row{display:flex; gap:10px;}
+  .nav-arrow-btn{
+    flex:1; padding:13px; border-radius:14px; border:none;
+    background:var(--card-bg); border:1.5px solid var(--card-border); color:var(--text); font-weight:800; font-size:.86em;
+  }
+  .nav-arrow-btn:disabled{opacity:.35;}
+  .nav-arrow-btn.primary{background:linear-gradient(135deg,var(--primary),var(--primary2)); color:#08140f; border-color:transparent;}
+
+  /* ============ PROGRESS RING (settings) ============ */
+  .ring-wrap{display:flex; flex-direction:column; align-items:center; gap:10px; padding:22px 10px;}
+  .ring-percent{font-size:1.7em; font-weight:900;}
+  .ring-label{font-size:.78em; color:var(--muted);}
+
+  /* ============ STATS GRID ============ */
+  .stats-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin:14px 0;}
+  .stat-box{padding:14px 8px; text-align:center; border-radius:14px;}
+  .stat-box .sv{font-size:1.3em; font-weight:900;}
+  .stat-box .sl{font-size:.68em; color:var(--muted); margin-top:3px;}
+
+  /* ============ HEATMAP ============ */
+  .heatmap-row{display:flex; flex-direction:column; gap:10px; margin:14px 0;}
+  .heat-item{padding:13px 15px; display:flex; align-items:center; gap:12px;}
+  .heat-badge{
+    width:38px; height:38px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    font-weight:900; font-size:.85em; flex:none; color:#08140f;
+  }
+  .heat-info{flex:1; min-width:0;}
+  .heat-title{font-size:.85em; font-weight:700; margin-bottom:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .heat-bar-bg{height:7px; border-radius:7px; background:var(--border); overflow:hidden;}
+  .heat-bar-fill{height:100%; border-radius:7px;}
+  .heat-pct{font-size:.78em; font-weight:800; flex:none; min-width:34px; text-align:left;}
+
+  /* ============ SECTION TITLE ============ */
+  .section-h{font-size:1.02em; font-weight:800; margin:20px 4px 10px; display:flex; align-items:center; gap:7px;}
+
+  /* ============ THEME GRID ============ */
+  .theme-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:6px;}
+  .theme-swatch{
+    aspect-ratio:1; border-radius:14px; cursor:pointer; position:relative; border:2px solid transparent;
+    display:flex; align-items:flex-end; justify-content:center; padding-bottom:6px; overflow:hidden;
+  }
+  .theme-swatch.active{border-color:var(--text); box-shadow:0 0 0 3px var(--chip-bg);}
+  .theme-swatch .tsw-check{
+    position:absolute; top:5px; left:5px; width:18px; height:18px; border-radius:50%; background:#fff;
+    color:#111; font-size:.65em; display:flex; align-items:center; justify-content:center; font-weight:900;
+  }
+  .theme-swatch .tsw-name{font-size:.6em; font-weight:800; background:rgba(0,0,0,.35); color:#fff; padding:1px 6px; border-radius:999px;}
+
+  /* ============ SEGMENTED CONTROL (font size / toggles) ============ */
+  .segmented{display:flex; background:var(--input-bg); border-radius:12px; padding:4px; gap:4px;}
+  .segmented button{
+    flex:1; padding:9px 4px; border:none; background:transparent; border-radius:9px; font-size:.8em; font-weight:700; color:var(--muted);
+  }
+  .segmented button.active{background:var(--primary); color:#08140f;}
+
+  .toggle-row{display:flex; align-items:center; justify-content:space-between; padding:14px 4px;}
+  .toggle-row .tr-label{font-size:.88em; font-weight:700;}
+  .toggle-row .tr-desc{font-size:.72em; color:var(--muted); margin-top:2px;}
+  .switch{position:relative; width:46px; height:26px; flex:none;}
+  .switch input{opacity:0; width:0; height:0;}
+  .slider-switch{
+    position:absolute; inset:0; background:var(--border); border-radius:999px; cursor:pointer; transition:.25s;
+  }
+  .slider-switch::before{
+    content:""; position:absolute; width:20px; height:20px; right:3px; top:3px; background:#fff; border-radius:50%; transition:.25s;
+  }
+  .switch input:checked + .slider-switch{background:var(--primary);}
+  .switch input:checked + .slider-switch::before{transform:translateX(-20px);}
+
+  /* ============ SEARCH ============ */
+  .search-input-wrap{
+    display:flex; align-items:center; gap:9px; padding:12px 16px; margin-bottom:14px;
+  }
+  .search-input-wrap input{
+    flex:1; border:none; outline:none; background:transparent; color:var(--text); font-size:.92em;
+  }
+  .search-result-item{padding:13px 15px; margin-bottom:9px; cursor:pointer;}
+  .search-result-item .sr-chapter{font-size:.68em; font-weight:800; color:var(--primary); margin-bottom:5px;}
+  .search-result-item .sr-text{font-size:.86em; line-height:1.85;}
+  .search-result-item .sr-text b{color:var(--accent); font-weight:800;}
+
+  /* ============ REVIEW LIST ============ */
+  .review-row{padding:14px 15px; margin-bottom:10px; display:flex; align-items:flex-start; gap:12px;}
+  .review-row .rr-chip{
+    font-size:.65em; font-weight:800; color:var(--primary); background:var(--chip-bg); padding:2px 8px; border-radius:999px; flex:none;
+  }
+  .review-row .rr-text{flex:1; font-size:.84em; line-height:1.8;}
+  .review-row .rr-actions{display:flex; flex-direction:column; gap:6px; flex:none;}
+  .rr-mini-btn{
+    width:34px; height:34px; border-radius:10px; border:1px solid var(--card-border); background:var(--input-bg); font-size:.9em;
+  }
+
+  /* ============ QUIZ ============ */
+  .quiz-setup-card{padding:20px; margin-bottom:14px;}
+  .quiz-setup-label{font-size:.82em; font-weight:800; margin:14px 0 9px;}
+  .chip-select-row{display:flex; gap:8px; flex-wrap:wrap;}
+  .chip-select{
+    padding:8px 14px; border-radius:999px; font-size:.78em; font-weight:700; background:var(--input-bg);
+    border:1.5px solid var(--card-border); color:var(--muted);
+  }
+  .chip-select.active{background:var(--primary); color:#08140f; border-color:var(--primary);}
+  .start-quiz-btn{
+    width:100%; padding:15px; border:none; border-radius:16px; margin-top:20px;
+    background:linear-gradient(135deg,var(--primary),var(--primary2)); color:#08140f; font-weight:900; font-size:.95em;
+    box-shadow:var(--shadow);
+  }
+  .start-quiz-btn:disabled{opacity:.4;}
+
+  .quiz-progress-bar{height:8px; border-radius:8px; background:var(--border); overflow:hidden; margin-bottom:6px;}
+  .quiz-progress-fill{height:100%; background:linear-gradient(90deg,var(--primary),var(--accent)); transition:width .25s;}
+  .quiz-meta-row{display:flex; justify-content:space-between; font-size:.74em; color:var(--muted); margin-bottom:16px; font-weight:700;}
+  .quiz-timer-ring{font-weight:900; color:var(--accent);}
+  .quiz-q-card{padding:22px 18px; margin-bottom:16px;}
+  .quiz-q-text{font-size:1.02em; font-weight:700; line-height:1.9; margin-bottom:6px;}
+  .quiz-blank{color:var(--primary); font-weight:900; border-bottom:2px dashed var(--primary); padding:0 4px;}
+  .quiz-opts{display:flex; flex-direction:column; gap:9px; margin-top:16px;}
+  .quiz-opt-btn{
+    padding:13px 15px; border-radius:13px; border:1.5px solid var(--card-border); background:var(--input-bg);
+    text-align:right; font-size:.88em; font-weight:700; color:var(--text);
+  }
+  .quiz-opt-btn.correct{background:rgba(31,210,140,.2); border-color:var(--primary); color:var(--primary);}
+  .quiz-opt-btn.wrong{background:rgba(255,107,107,.18); border-color:var(--danger); color:var(--danger);}
+  .quiz-opt-btn.disabled{pointer-events:none; opacity:.75;}
+
+  .quiz-result-card{padding:28px 20px; text-align:center; margin-bottom:16px;}
+  .quiz-result-emoji{font-size:2.6em; margin-bottom:8px;}
+  .quiz-result-score{font-size:2.1em; font-weight:900;}
+  .quiz-result-sub{font-size:.82em; color:var(--muted); margin-top:5px;}
+  .quiz-result-actions{display:flex; gap:9px; margin-top:18px;}
+  .qr-btn{flex:1; padding:12px; border:none; border-radius:13px; font-weight:800; font-size:.84em;}
+  .qr-btn.primary{background:linear-gradient(135deg,var(--primary),var(--primary2)); color:#08140f;}
+  .qr-btn.ghost{background:var(--input-bg); color:var(--text); border:1.5px solid var(--card-border);}
+
+  .review-answer-item{padding:12px 14px; margin-bottom:9px; font-size:.82em; line-height:1.8;}
+  .review-answer-item.wrong{border-color:var(--danger);}
+  .review-answer-item .ra-q{font-weight:700; margin-bottom:6px;}
+  .review-answer-item .ra-line{margin-top:3px;}
+  .review-answer-item .ra-correct{color:var(--primary); font-weight:700;}
+  .review-answer-item .ra-wrong{color:var(--danger); font-weight:700;}
+
+  /* ============ BOTTOM NAV ============ */
+  .bottom-nav{
+    position:fixed; bottom:0; left:0; right:0; z-index:70;
+    display:flex; justify-content:space-around;
+    background:var(--bg-solid);
+    background:color-mix(in srgb, var(--bg-solid) 90%, transparent);
+    backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
+    border-top:1px solid var(--border);
+    padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+    max-width:640px; margin:0 auto;
+  }
+  .nav-btn{
+    flex:1; background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:3px;
+    padding:5px 2px; color:var(--muted); border-radius:12px;
+  }
+  .nav-btn.active{color:var(--primary);}
+  .nav-icon{font-size:1.25em;}
+  .nav-label{font-size:.63em; font-weight:700;}
+
+  /* ============ EMPTY STATE ============ */
+  .empty-state{text-align:center; padding:50px 20px; color:var(--muted);}
+  .empty-state .es-emoji{font-size:2.6em; margin-bottom:10px;}
+  .empty-state .es-text{font-size:.88em; line-height:1.9;}
+
+  /* ============ DANGER BUTTON ============ */
+  .danger-btn{
+    width:100%; padding:13px; border-radius:13px; border:1.5px solid rgba(255,107,107,.4);
+    background:rgba(255,107,107,.08); color:var(--danger); font-weight:800; font-size:.85em; margin-top:8px;
+  }
+
+  /* ============ TOAST ============ */
+  .toast{
+    position:fixed; bottom:92px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--card-bg); backdrop-filter:blur(21px); border:1px solid var(--card-border);
+    color:var(--text); padding:11px 20px; border-radius:999px; font-size:.82em; font-weight:700;
+    box-shadow:var(--shadow); opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; z-index:100;
+    max-width:88%; text-align:center;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  /* ============ ANIMATIONS ============ */
+  @keyframes fadeSlideIn{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+  .anim-in{animation:fadeSlideIn .32s ease;}
+
+  @keyframes popIn{ from{opacity:0; transform:scale(.9);} to{opacity:1; transform:scale(1);} }
+  .anim-pop{animation:popIn .28s ease;}
+
+  /* ============ RESPONSIVE ============ */
+  @media(min-width:480px){
+    .theme-grid{grid-template-columns:repeat(4,1fr);}
+  }
+
+
+/* ================= NIKAN GLASS BOOST ================= */
+button, .btn, [class*="btn-"], [class^="btn"] {
+  backdrop-filter: blur(24px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  border-width: 1px !important;
+  border-color: rgba(255,255,255,0.24) !important;
+  box-shadow: 0 8px 22px -10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.16) !important;
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, border-color .25s ease, filter .2s ease !important;
+}
+button:hover, .btn:hover, [class*="btn-"]:hover, [class^="btn"]:hover {
+  transform: translateY(-3px) scale(1.015) !important;
+  border-color: rgba(255,255,255,0.45) !important;
+  filter: brightness(1.14) saturate(1.2);
+  box-shadow: 0 16px 32px -10px rgba(0,0,0,0.55), 0 0 26px -4px var(--primary, rgba(120,190,255,.55)), inset 0 1px 0 rgba(255,255,255,0.28) !important;
+}
+button:active, .btn:active, [class*="btn-"]:active, [class^="btn"]:active {
+  transform: translateY(-1px) scale(0.975) !important;
+  filter: brightness(1.02);
+}
+[class*="card"], [class*="panel"], [class*="modal"], [class*="stats"],
+[class*="channel"], [class*="badge"], [class*="timer"], [class*="tab-"],
+[class*="filter"], .subject-card {
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+}
+input, select, textarea {
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+}
+/* ============== end NIKAN GLASS BOOST ============== */
+</style>
+<link rel="stylesheet" href="skin.css"><script defer src="skin.js"></script></head>
+<body>
+
+<div id="app">
+
+  <!-- ===== Top bar ===== -->
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">💣 <span>بمب شیمیایی</span></div>
+      <div class="timer-box" id="timerBox">
+        <span class="timer-display" id="timerDisplay">۰۰:۰۰</span>
+        <button class="timer-btn" id="timerToggleBtn" title="شروع/توقف تایمر">▶</button>
+        <button class="timer-btn" id="timerResetBtn" title="ریست تایمر">↺</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Main content ===== -->
+  <main id="mainContent" class="main-content"></main>
+
+  <!-- ===== Bottom nav ===== -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="study"><span class="nav-icon">📖</span><span class="nav-label">مطالعه</span></button>
+    <button class="nav-btn" data-tab="review"><span class="nav-icon">🔁</span><span class="nav-label">مرور</span></button>
+    <button class="nav-btn" data-tab="search"><span class="nav-icon">🔍</span><span class="nav-label">جستجو</span></button>
+    <button class="nav-btn" data-tab="quiz"><span class="nav-icon">🎮</span><span class="nav-label">کوییز</span></button>
+    <button class="nav-btn" data-tab="settings"><span class="nav-icon">⚙️</span><span class="nav-label">تنظیمات</span></button>
+  </nav>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+/* ============================================================
+   بمب شیمیایی — اپلیکیشن مطالعه و تمرین (تک‌فایل، بدون بک‌اند)
+   ============================================================ */
+(function(){
+"use strict";
+
+/* ---------------- DATA ---------------- */
+const CHAPTERS = [{"id": "ch1", "title": "مولکول‌ها در خدمت تندرستی", "subtitle": "صابون و شوینده‌ها، کلوئیدها، تعادل شیمیایی، اسید و باز، pH", "color": "#1d7a6f", "items": [{"id": "ch1_1", "text": "مولکول‌های صابون از دو بخش قطبی (آب‌دوست/سر) و ناقطبی (آب‌گریز/دم، زنجیر هیدروکربنی) ساخته شده‌اند.", "highlights": ["آب‌دوست", "آب‌گریز"], "category": "concept"}, {"id": "ch1_2", "text": "فرمول عمومی صابون‌های جامد RCOONa است که در آن R یک زنجیر هیدروکربنی بلند است.", "highlights": ["صابون‌های جامد", "RCOONa"], "category": "concept"}, {"id": "ch1_3", "text": "صابون‌های مایع، نمک پتاسیم یا آمونیوم اسیدهای چرب هستند.", "highlights": ["صابون‌های مایع", "اسیدهای چرب"], "category": "concept"}, {"id": "ch1_4", "text": "صابون جامد از گرم‌کردن مخلوط چربی یا روغن (مانند روغن زیتون، نارگیل، پیه) با سدیم هیدروکسید تهیه می‌شود.", "highlights": ["سدیم هیدروکسید"], "category": "concept"}, {"id": "ch1_5", "text": "چربی‌ها را می‌توان مخلوطی از استرهای بلندزنجیر اسیدهای چرب با جرم مولی زیاد دانست.", "highlights": ["اسیدهای چرب"], "category": "concept"}, {"id": "ch1_6", "text": "نیروی بین‌مولکولی غالب در چربی‌ها از نوع پراکندگی (لاندن) است، به همین دلیل چربی در آب (حلال قطبی) حل نمی‌شود.", "highlights": ["پراکندگی (لاندن)"], "category": "concept"}, {"id": "ch1_7", "text": "مولکول‌های قطبی مانند قندهای عسل (گلوکز، فروکتوز، ساکاروز، مالتوز) با آب پیوند هیدروژنی برقرار می‌کنند و در آب حل می‌شوند.", "highlights": ["پیوند هیدروژنی", "قندهای عسل", "فروکتوز"], "category": "concept"}, {"id": "ch1_8", "text": "آلاینده‌ها موادی هستند که بیش از مقدار طبیعی در یک محیط، نمونه ماده یا یک جسم یافت می‌شوند.", "highlights": ["آلاینده‌ها"], "category": "concept"}, {"id": "ch1_9", "text": "کلوئید مخلوطی ناهمگن است که اندازه ذرات آن از ذرات محلول بزرگ‌تر ولی از ذرات سوسپانسیون کوچک‌تر است.", "highlights": ["سوسپانسیون", "کلوئید"], "category": "concept"}, {"id": "ch1_10", "text": "کلوئیدها بر خلاف محلول‌های حقیقی، نور را پراکنده می‌کنند (اثر تیندال).", "highlights": ["اثر تیندال", "کلوئید"], "category": "concept"}, {"id": "ch1_11", "text": "شیر، ژله، سس مایونز، رنگ و کلوئید طلا نمونه‌هایی از کلوئیدها هستند.", "highlights": ["کلوئید طلا"], "category": "concept"}, {"id": "ch1_12", "text": "سوسپانسیون‌ها ناهمگن و ناپایدارند و ذرات آن‌ها با گذشت زمان ته‌نشین می‌شوند؛ محلول‌های حقیقی همگن و پایدارند.", "highlights": ["سوسپانسیون"], "category": "concept"}, {"id": "ch1_13", "text": "صابون با تشکیل میسل (پُل بین آب و چربی)، قطرات چربی را از سطح جدا و در آب پراکنده می‌کند تا لکه چربی پاک شود.", "highlights": ["میسل"], "category": "concept"}, {"id": "ch1_14", "text": "آب دریا و آب مناطق کویری به دلیل غلظت زیاد یون‌های کلسیم و منیزیم، «آب سخت» نامیده می‌شوند.", "highlights": ["یون‌های کلسیم", "آب سخت", "منیزیم"], "category": "concept"}, {"id": "ch1_15", "text": "صابون در آب سخت با یون‌های کلسیم و منیزیم رسوب نامحلول تشکیل می‌دهد، به همین دلیل کف نمی‌کند و قدرت پاک‌کنندگی آن کاهش می‌یابد.", "highlights": ["یون‌های کلسیم", "آب سخت", "منیزیم"], "category": "concept"}, {"id": "ch1_16", "text": "واکنش نمونه: 2RCOONa(aq) + MgCl₂(aq) → (RCOO)₂Mg(s) + 2NaCl(aq)", "highlights": ["RCOONa"], "category": "formula"}, {"id": "ch1_17", "text": "واکنش‌های برگشت‌پذیر واکنش‌هایی هستند که هم‌زمان در هر دو جهت رفت و برگشت انجام می‌شوند.", "highlights": ["واکنش‌های برگشت‌پذیر"], "category": "concept"}, {"id": "ch1_18", "text": "در تعادل شیمیایی، سرعت واکنش رفت با سرعت واکنش برگشت برابر می‌شود و غلظت همه گونه‌ها ثابت می‌ماند (تعادل پویا، نه سکون).", "highlights": ["تعادل شیمیایی", "تعادل پویا"], "category": "concept"}, {"id": "ch1_19", "text": "ثابت تعادل (K) در دمای ثابت برای یک واکنش تعادلی مقداری ثابت است و فقط تابع دماست، نه غلظت‌های آغازی.", "highlights": ["ثابت تعادل (K)"], "category": "concept"}, {"id": "ch1_20", "text": "ثابت یونش اسید با Ka نشان داده می‌شود و برابر است با نسبت حاصل‌ضرب غلظت تعادلی یون‌های حاصل از یونش به غلظت تعادلی اسید یونیده‌نشده.", "highlights": ["ثابت یونش اسید", "Ka"], "category": "concept"}, {"id": "ch1_21", "text": "هرچه Ka اسیدی در دمای معین بزرگ‌تر باشد، آن اسید بیشتر یونیده شده و قوی‌تر است.", "highlights": ["Ka"], "category": "concept"}, {"id": "ch1_22", "text": "اسیدهای قوی (مانند HCl، HBr، HI، HNO₃، H₂SO₄) تقریباً به‌طور کامل در آب یونیده می‌شوند.", "highlights": ["اسیدهای قوی", "H₂SO₄", "HNO₃"], "category": "formula"}, {"id": "ch1_23", "text": "اسیدهای ضعیف (مانند استیک اسید، هیدروفلوئوریک اسید) فقط تا حدی یونیده می‌شوند و مخلوطی از یون و مولکول یونیده‌نشده در محلول آن‌ها یافت می‌شود.", "highlights": ["هیدروفلوئوریک اسید", "اسیدهای ضعیف", "استیک اسید"], "category": "concept"}, {"id": "ch1_24", "text": "pH مقیاسی برای تعیین میزان اسیدی یا بازی بودن یک محلول است و از رابطه pH = −log[H⁺] به‌دست می‌آید.", "highlights": ["pH = −log[H⁺]", "pH"], "category": "concept"}, {"id": "ch1_25", "text": "در دمای ۲۵ درجه سلسیوس، محلول خنثی pH=7، محلول اسیدی pH<7 و محلول بازی pH>7 دارد.", "highlights": ["محلول اسیدی", "محلول بازی", "محلول خنثی"], "category": "concept"}, {"id": "ch1_26", "text": "بازها محلول‌هایی با 7<pH≤14 هستند که در آن‌ها [OH⁻] بیشتر از [H⁺] است.", "highlights": ["pH"], "category": "formula"}, {"id": "ch1_27", "text": "ثابت یونش باز با Kb نشان داده می‌شود؛ هرچه Kb بزرگ‌تر باشد، باز قوی‌تر است.", "highlights": ["Kb"], "category": "concept"}, {"id": "ch1_28", "text": "آمونیاک نمونه‌ای از باز ضعیف و سدیم هیدروکسید نمونه‌ای از باز قوی است.", "highlights": ["سدیم هیدروکسید", "آمونیاک"], "category": "concept"}, {"id": "ch1_29", "text": "گستره تغییرات pH برای محلول‌های آبی در دمای اتاق از ۰ تا ۱۴ است.", "highlights": ["pH"], "category": "concept"}, {"id": "ch1_30", "text": "کاغذ pH با تغییر رنگ، pH تقریبی یک محلول را نشان می‌دهد؛ برای اندازه‌گیری دقیق از pH‌سنج دیجیتال استفاده می‌شود.", "highlights": ["pH‌سنج دیجیتال", "کاغذ pH"], "category": "concept"}, {"id": "ch1_31", "text": "pH شیره معده به دلیل غلظت زیاد یون هیدرونیوم، عددی کوچک و اسیدی است.", "highlights": ["شیره معده", "pH"], "category": "concept"}, {"id": "ch1_32", "text": "مصرف غذاها و داروهای اسیدی می‌تواند بیماری‌های معده را تشدید کند.", "highlights": ["اسیدی"], "category": "concept"}, {"id": "ch1_33", "text": "رعایت بهداشت فردی و همگانی ساده‌ترین و مؤثرترین راه پیشگیری از بیماری‌هایی مانند وبا است.", "highlights": ["بهداشت فردی و همگانی", "وبا"], "category": "concept"}, {"id": "ch1_34", "text": "کمبود یا نبود صابون و بهداشت نامناسب یکی از عوامل مهم مرگ‌ومیر کودکان در جهان است؛ ۱۵ اکتبر روز جهانی شستن دست‌هاست.", "highlights": ["۱۵ اکتبر"], "category": "concept"}, {"id": "ch1_35", "text": "شاخص امید به زندگی به عواملی مانند بهداشت، سلامت محیط‌زیست، تغذیه، ورزش همگانی و خدمات درمانی وابسته است.", "highlights": ["شاخص امید به زندگی"], "category": "concept"}, {"id": "ch1_36", "text": "توماس گراهام، شیمی‌دان انگلیسی، در سال ۱۸۶۰ میلادی رفتار موادی مانند نشاسته، چسب و ژلاتین (کلوئیدها) را بررسی کرد.", "highlights": ["توماس گراهام", "کلوئید"], "category": "concept"}, {"id": "ch1_37", "text": "مایکل فارادی نخستین‌بار کلوئید طلا را تهیه کرد.", "highlights": ["مایکل فارادی", "کلوئید طلا"], "category": "concept"}, {"id": "ch1_38", "text": "قدرت پاک‌کنندگی صابون به نوع پارچه، دما، نوع آب و نیز نوع و مقدار صابون بستگی دارد.", "highlights": ["پاک‌کنندگی"], "category": "concept"}, {"id": "ch1_39", "text": "درصد یونش برابر است با نسبت غلظت یونیده‌شدهٔ اسید یا باز به غلظت آغازی آن، ضرب‌در صد.", "highlights": ["درصد یونش"], "category": "concept"}, {"id": "ch1_40", "text": "غلظت یون هیدرونیوم از رابطه [H⁺] = 10^(−pH) به‌دست می‌آید.", "highlights": ["[H⁺] = 10^(−pH)"], "category": "concept"}, {"id": "ch1_41", "text": "در آب خالص و محلول‌های آبی در ۲۵°C، حاصل‌ضرب یونی آب ثابت است: [H⁺][OH⁻] = Kw = 10⁻¹⁴.", "highlights": ["حاصل‌ضرب یونی آب", "Kw = 10⁻¹⁴"], "category": "formula"}, {"id": "ch1_42", "text": "برای اسیدهایی که بیش از یک هیدروژن یونش‌پذیر دارند، هر مرحله یونش ثابت یونش جداگانه‌ای (Ka1، Ka2 و...) دارد.", "highlights": ["Ka1، Ka2"], "category": "concept"}, {"id": "ch1_43", "text": "مولکول‌های صابون هنگام ورود به آب، با سر آب‌دوست خود در آب حل می‌شوند.", "highlights": ["آب‌دوست"], "category": "concept"}, {"id": "ch1_44", "text": "بخش آب‌گریز صابون با مولکول‌های چربی جاذبه برقرار می‌کند و مانند پُلی میان آب و چربی عمل می‌کند.", "highlights": ["آب‌گریز"], "category": "concept"}, {"id": "ch1_45", "text": "آلودگی‌های چرب را نمی‌توان تنها با آب پاک کرد، زیرا چربی‌ها ناقطبی و آب قطبی است و جاذبه مناسبی بین آن‌ها برقرار نمی‌شود.", "highlights": ["ناقطبی", "قطبی"], "category": "concept"}, {"id": "ch1_46", "text": "ثابت‌بودن غلظت گونه‌ها در تعادل به معنای توقف واکنش نیست، بلکه به معنای برابری سرعت واکنش رفت و برگشت است.", "highlights": ["سرعت واکنش رفت و برگشت"], "category": "concept"}, {"id": "ch1_47", "text": "مقدار ثابت تعادل مستقل از غلظت‌های آغازی واکنش‌دهنده‌هاست و فقط به دما بستگی دارد.", "highlights": ["ثابت تعادل"], "category": "concept"}, {"id": "ch1_48", "text": "سالانه میلیون‌ها تن انواع شوینده در جهان مصرف می‌شود و صنعت تولید شوینده و پاک‌کننده یکی از صنایع بزرگ و سودآور جهان است.", "highlights": ["شوینده"], "category": "concept"}, {"id": "ch1_49", "text": "در محلول اسید ضعیفی مانند هیدروفلوئوریک اسید، تعادل HF(aq) ⇌ H⁺(aq) + F⁻(aq) برقرار است و [H⁺]=[F⁻].", "highlights": ["هیدروفلوئوریک اسید"], "category": "formula"}, {"id": "ch1_50", "text": "وبا نمونه‌ای از بیماری‌های واگیردار است که در طول تاریخ به دلیل آلودگی آب و نبود بهداشت، بارها به‌صورت همه‌گیر جهانی درآمده است.", "highlights": ["وبا"], "category": "concept"}]}, {"id": "ch2", "title": "آسایش و رفاه در سایه شیمی", "subtitle": "الکتروشیمی، اکسایش-کاهش، سلول گالوانی، پتانسیل استاندارد، خوردگی و آبکاری", "color": "#8a4b2f", "items": [{"id": "ch2_1", "text": "الکتروشیمی شاخه‌ای از دانش شیمی است که واکنش‌های همراه با داد و ستد الکترون و تبدیل انرژی شیمیایی به الکتریکی (یا برعکس) را بررسی می‌کند.", "highlights": ["الکتروشیمی"], "category": "concept"}, {"id": "ch2_2", "text": "در واکنش اکسایش-کاهش، گونه‌ای که الکترون از دست می‌دهد اکسایش می‌یابد (عدد اکسایش آن افزایش می‌یابد).", "highlights": ["اکسایش-کاهش", "عدد اکسایش"], "category": "concept"}, {"id": "ch2_3", "text": "گونه‌ای که الکترون می‌گیرد کاهش می‌یابد (عدد اکسایش آن کاهش می‌یابد).", "highlights": ["عدد اکسایش"], "category": "concept"}, {"id": "ch2_4", "text": "عامل کاهنده خودش اکسایش می‌یابد و به گونهٔ دیگر الکترون می‌دهد؛ عامل اکسنده خودش کاهش می‌یابد و الکترون می‌گیرد.", "highlights": ["عامل اکسنده", "عامل کاهنده"], "category": "concept"}, {"id": "ch2_5", "text": "عدد اکسایش عنصرها در حالت آزاد (مانند Mg، Fe، Cl₂) برابر با صفر است.", "highlights": ["عدد اکسایش"], "category": "concept"}, {"id": "ch2_6", "text": "عدد اکسایش یون‌های تک‌اتمی برابر با بار الکتریکی همان یون است.", "highlights": ["عدد اکسایش"], "category": "concept"}, {"id": "ch2_7", "text": "در واکنش Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)، روی اکسایش و یون مس(II) کاهش می‌یابد.", "highlights": ["Zn(s) + Cu²⁺(aq)"], "category": "formula"}, {"id": "ch2_8", "text": "در سلول گالوانی، انرژی آزادشده از یک واکنش خودبه‌خودی اکسایش-کاهش به انرژی الکتریکی تبدیل می‌شود.", "highlights": ["سلول گالوانی", "اکسایش-کاهش"], "category": "concept"}, {"id": "ch2_9", "text": "در سلول گالوانی، نیم‌واکنش اکسایش در آند و نیم‌واکنش کاهش در کاتد انجام می‌شود.", "highlights": ["نیم‌واکنش اکسایش", "نیم‌واکنش کاهش", "سلول گالوانی"], "category": "concept"}, {"id": "ch2_10", "text": "در سلول گالوانی، آند قطب منفی و کاتد قطب مثبت سلول است.", "highlights": ["سلول گالوانی", "کاتد", "آند"], "category": "concept"}, {"id": "ch2_11", "text": "در مدار بیرونی سلول گالوانی، الکترون‌ها از آند به‌سوی کاتد حرکت می‌کنند.", "highlights": ["سلول گالوانی", "کاتد", "آند"], "category": "concept"}, {"id": "ch2_12", "text": "دیوارهٔ متخلخل (یا پل نمکی) اجازهٔ عبور یون‌ها بین دو نیم‌سلول را می‌دهد تا خنثایی بار الکتریکی هر دو محلول حفظ شود.", "highlights": ["دیوارهٔ متخلخل", "پل نمکی"], "category": "concept"}, {"id": "ch2_13", "text": "در سلول گالوانی روی-مس، با گذشت زمان جرم الکترود روی کم و جرم الکترود مس زیاد می‌شود.", "highlights": ["سلول گالوانی"], "category": "concept"}, {"id": "ch2_14", "text": "نیم‌سلول استاندارد هیدروژن (SHE) به عنوان مبنای اندازه‌گیری انتخاب شده و پتانسیل آن صفر ولت در نظر گرفته شده است.", "highlights": ["نیم‌سلول استاندارد هیدروژن", "SHE"], "category": "concept"}, {"id": "ch2_15", "text": "SHE شامل یک الکترود پلاتینی در محلولی با pH=0 و دمای ۲۵°C است که گاز هیدروژن با فشار ۱ اتمسفر از روی آن عبور داده می‌شود.", "highlights": ["SHE", "pH"], "category": "concept"}, {"id": "ch2_16", "text": "پتانسیل استاندارد (E°) در دمای ۲۵°C، فشار ۱ اتمسفر و غلظت ۱ مولار الکترولیت اندازه‌گیری می‌شود.", "highlights": ["پتانسیل استاندارد (E°)"], "category": "concept"}, {"id": "ch2_17", "text": "اختلاف پتانسیل میان دو نیم‌سلول را نیروی الکتروموتوری (emf) گویند.", "highlights": ["نیروی الکتروموتوری", "emf"], "category": "concept"}, {"id": "ch2_18", "text": "فلزی که قدرت کاهندگی بیشتری دارد، می‌تواند کاتیون‌های برخی فلزهای دیگر را در محلول احیا کند (مثلاً آلومینیم، مس(II) را احیا می‌کند).", "highlights": ["کاهندگی"], "category": "concept"}, {"id": "ch2_19", "text": "سلول سوختی نوعی سلول گالوانی است که پیوسته سوخت و اکسنده دریافت می‌کند و انرژی الکتریکی تولید می‌کند.", "highlights": ["سلول گالوانی", "سلول سوختی"], "category": "concept"}, {"id": "ch2_20", "text": "رایج‌ترین سلول سوختی، سلول هیدروژن-اکسیژن است که فرآوردهٔ اصلی آن آب است.", "highlights": ["سلول سوختی"], "category": "concept"}, {"id": "ch2_21", "text": "سلول سوختی منبعی برای انرژی سبز به‌شمار می‌رود و بازدهی آن از موتور احتراق داخلی (که بازدهی نزدیک به ۲۰٪ دارد) بیشتر است.", "highlights": ["سلول سوختی"], "category": "concept"}, {"id": "ch2_22", "text": "سلول‌های الکترولیتی با مصرف انرژی الکتریکی از منبع بیرونی، واکنش غیرخودبه‌خودی انجام می‌دهند؛ برقکافت نمونه‌ای از آن است.", "highlights": ["سلول‌های الکترولیتی", "برقکافت"], "category": "concept"}, {"id": "ch2_23", "text": "برقکافت آب راهی برای تولید هم‌زمان گاز هیدروژن و اکسیژن است.", "highlights": ["برقکافت"], "category": "concept"}, {"id": "ch2_24", "text": "فلز سدیم در صنعت از برقکافت سدیم کلرید مذاب به‌دست می‌آید.", "highlights": ["سدیم کلرید مذاب", "برقکافت"], "category": "concept"}, {"id": "ch2_25", "text": "فلز منیزیم در صنعت از برقکافت منیزیم کلرید مذاب تهیه می‌شود.", "highlights": ["منیزیم کلرید مذاب", "برقکافت", "منیزیم"], "category": "concept"}, {"id": "ch2_26", "text": "فلز آلومینیم نیز معمولاً از برقکافت نمک مذاب آن به‌دست می‌آید.", "highlights": ["برقکافت"], "category": "concept"}, {"id": "ch2_27", "text": "زنگ‌زدن آهن نوعی خوردگی الکتروشیمیایی است که در حضور هم‌زمان آب و اکسیژن رخ می‌دهد.", "highlights": ["خوردگی الکتروشیمیایی", "زنگ‌زدن آهن"], "category": "concept"}, {"id": "ch2_28", "text": "خوردگی آهن در محیط اسیدی و مناطق ساحلی (رطوبت و نمک بیشتر) شدت بیشتری دارد.", "highlights": ["خوردگی آهن"], "category": "concept"}, {"id": "ch2_29", "text": "حفاظت کاتدی روشی برای جلوگیری از خوردگی است که در آن فلزی فعال‌تر (فداشونده) به فلز موردنظر متصل شده و به‌جای آن اکسایش می‌یابد.", "highlights": ["حفاظت کاتدی"], "category": "concept"}, {"id": "ch2_30", "text": "آبکاری، پوشاندن سطح یک فلز با لایهٔ نازکی از فلز دیگر با استفاده از برقکافت است.", "highlights": ["برقکافت", "آبکاری"], "category": "concept"}, {"id": "ch2_31", "text": "آبکاری علاوه بر زیبایی سطح، از خوردگی فلز زیرین نیز جلوگیری می‌کند.", "highlights": ["آبکاری"], "category": "concept"}, {"id": "ch2_32", "text": "آلساندرو ولتا، سلول ولتا را با صفحه‌های دایره‌ای مس و روی و کاغذ آغشته به محلول نمک ابداع کرد.", "highlights": ["آلساندرو ولتا", "سلول ولتا"], "category": "concept"}, {"id": "ch2_33", "text": "باتری دستگاهی است که با انجام واکنش شیمیایی در محل موردنیاز، انرژی الکتریکی تولید می‌کند.", "highlights": ["باتری"], "category": "concept"}, {"id": "ch2_34", "text": "با تغییر هر یک از اجزای سلول گالوانی (نوع الکترود یا غلظت محلول)، ولتاژ سلول تغییر می‌کند.", "highlights": ["سلول گالوانی"], "category": "concept"}, {"id": "ch2_35", "text": "جدول پتانسیل کاهشی استاندارد، پتانسیل‌های کاهشی نیم‌سلول‌های گوناگون را نسبت به SHE نشان می‌دهد.", "highlights": ["جدول پتانسیل کاهشی استاندارد", "SHE"], "category": "concept"}, {"id": "ch2_36", "text": "emf سلول گالوانی از رابطهٔ emf = E°کاتد − E°آند به‌دست می‌آید.", "highlights": ["emf = E°کاتد − E°آند", "سلول گالوانی", "emf"], "category": "formula"}, {"id": "ch2_37", "text": "نیم‌واکنش اکسایش را نیم‌واکنش آندی و نیم‌واکنش کاهش را نیم‌واکنش کاتدی می‌نامند.", "highlights": ["نیم‌واکنش اکسایش", "نیم‌واکنش کاتدی", "نیم‌واکنش کاهش"], "category": "concept"}, {"id": "ch2_38", "text": "در برخی واکنش‌های اکسایش-کاهش (مانند واکنش آلومینیم با مس(II) سولفات)، بخشی از انرژی به‌صورت گرما آزاد می‌شود.", "highlights": ["اکسایش-کاهش"], "category": "concept"}, {"id": "ch2_39", "text": "لوله‌های فلزی مقاوم به خوردگی، قوطی‌های غذا و لوازم آشپزی از نمونه‌های کاربردی دانش خوردگی و حفاظت فلزها هستند.", "highlights": ["حفاظت فلزها"], "category": "concept"}, {"id": "ch2_40", "text": "باتری‌ها در تنظیم‌کنندهٔ ضربان قلب، سمعک، تلفن همراه، اندام مصنوعی، دوربین دیجیتال و خودروی الکتریکی کاربرد دارند.", "highlights": ["تنظیم‌کنندهٔ ضربان قلب", "باتری"], "category": "concept"}, {"id": "ch2_41", "text": "شواهد تاریخی نشان می‌دهد ایرانیان باستان با ظرف سفالی و فلزهای آهن و مس همراه با محلول نمک یا سرکه، دستگاهی شبیه باتری ساخته بودند.", "highlights": ["باتری"], "category": "concept"}, {"id": "ch2_42", "text": "در سوختن منیزیم در اکسیژن، منیزیم اکسایش و اکسیژن کاهش می‌یابد؛ فرآوردهٔ واکنش MgO است.", "highlights": ["منیزیم", "MgO"], "category": "concept"}, {"id": "ch2_43", "text": "نور تولیدشده در کرم شب‌تاب (بیولومینسانس)، حاصل واکنش اکسایش-کاهش بین مادهٔ لوسیفرین و آنزیم لوسیفراز است.", "highlights": ["بیولومینسانس", "اکسایش-کاهش", "لوسیفراز"], "category": "concept"}, {"id": "ch2_44", "text": "دستگاه‌های اندازه‌گیری الکتروشیمیایی مانند pH‌سنج دیجیتال و گلوکومتر، بر پایهٔ اختلاف پتانسیل بین یک الکترود استاندارد و یک الکترود شناساگر کار می‌کنند.", "highlights": ["pH‌سنج دیجیتال", "الکتروشیمی", "گلوکومتر"], "category": "concept"}, {"id": "ch2_45", "text": "فلزی که در جدول پتانسیل کاهشی استاندارد، پتانسیل کاهشی کمتری (منفی‌تری) دارد، کاهندهٔ قوی‌تری است.", "highlights": ["جدول پتانسیل کاهشی استاندارد"], "category": "concept"}, {"id": "ch2_46", "text": "وقتی تیغهٔ مس در محلول روی سولفات قرار گیرد، واکنشی رخ نمی‌دهد؛ زیرا مس کاهندهٔ ضعیف‌تری از روی است.", "highlights": ["کاهندهٔ ضعیف‌تری"], "category": "concept"}, {"id": "ch2_47", "text": "زنگ آهن (اکسید آهن آبدار) قرمزقهوه‌ای و زنگار مس سبزرنگ، نمونه‌هایی از فرآورده‌های خوردگی فلزها هستند.", "highlights": ["زنگار مس"], "category": "concept"}, {"id": "ch2_48", "text": "سه قلمرو مهم الکتروشیمی عبارت‌اند از: تأمین انرژی (باتری و سلول سوختی)، تولید مواد (برقکافت و آبکاری) و اندازه‌گیری و کنترل کیفی.", "highlights": ["سلول سوختی", "الکتروشیمی", "برقکافت"], "category": "concept"}, {"id": "ch2_49", "text": "در سلول‌های الکترولیتی، برخلاف سلول گالوانی، واکنش خودبه‌خودی نیست و باید انرژی از منبعی بیرونی تأمین شود.", "highlights": ["سلول‌های الکترولیتی", "سلول گالوانی"], "category": "concept"}, {"id": "ch2_50", "text": "الکتروشیمی می‌تواند در راستای اصول شیمی سبز و تولید انرژی پاک و ارزان به‌کار رود.", "highlights": ["الکتروشیمی", "شیمی سبز"], "category": "concept"}]}, {"id": "ch3", "title": "شیمی جلوه‌ای از هنر، زیبایی و ماندگاری", "subtitle": "جامدهای یونی و فلزی، آنتالپی فروپاشی شبکه، شبکهٔ بلوری فلزها، شیمی رنگ", "color": "#7b3f9d", "items": [{"id": "ch3_1", "text": "مواد اولیهٔ آثار ماندگار باید علاوه بر فراوانی و در دسترس‌بودن، واکنش‌پذیری کم و استحکام و پایداری مناسب داشته باشند.", "highlights": ["واکنش‌پذیری کم"], "category": "concept"}, {"id": "ch3_2", "text": "خاک‌رس، معروف به «جادوی آب و خاک»، از نخستین مواد در دسترس بشر برای ساخت سفال بوده است.", "highlights": ["خاک‌رس"], "category": "concept"}, {"id": "ch3_3", "text": "جامدهای یونی از آرایش منظم و سه‌بعدی کاتیون‌ها و آنیون‌ها در فضا (شبکهٔ بلوری) تشکیل شده‌اند.", "highlights": ["جامدهای یونی", "شبکهٔ بلوری"], "category": "concept"}, {"id": "ch3_4", "text": "عدد کوئوردیناسیون، شمار یون‌های ناهم‌نام پیرامون هر یون در شبکهٔ بلوری است.", "highlights": ["عدد کوئوردیناسیون", "شبکهٔ بلوری"], "category": "concept"}, {"id": "ch3_5", "text": "آنتالپی فروپاشی شبکه، گرمای مصرف‌شده در فشار ثابت برای فروپاشیدن یک مول جامد یونی و تبدیل آن به یون‌های گازی مجزاست (∆H فروپاشی).", "highlights": ["آنتالپی فروپاشی شبکه", "∆H فروپاشی"], "category": "concept"}, {"id": "ch3_6", "text": "آنتالپی فروپاشی شبکهٔ سدیم کلرید (۷۸۷ کیلوژول بر مول) بیشتر از پتاسیم برمید (۶۸۹ کیلوژول بر مول) است.", "highlights": ["آنتالپی فروپاشی شبکه"], "category": "concept"}, {"id": "ch3_7", "text": "علت بزرگ‌تربودن آنتالپی فروپاشی شبکهٔ NaCl نسبت به KBr، چگالی بار بیشتر یون‌های سازندهٔ آن (شعاع کوچک‌تر) است.", "highlights": ["آنتالپی فروپاشی شبکه", "چگالی بار"], "category": "concept"}, {"id": "ch3_8", "text": "هرچه چگالی بار یون‌های سازندهٔ یک جامد یونی بیشتر باشد، جاذبهٔ بین‌یونی و استحکام شبکه و آنتالپی فروپاشی آن نیز بیشتر است.", "highlights": ["چگالی بار"], "category": "concept"}, {"id": "ch3_9", "text": "آنتالپی فروپاشی شبکه هم با بار الکتریکی کاتیون و هم با بار الکتریکی آنیون رابطهٔ مستقیم دارد.", "highlights": ["آنتالپی فروپاشی شبکه"], "category": "concept"}, {"id": "ch3_10", "text": "با افزایش شعاع یون (کاتیون یا آنیون)، چگالی بار کاهش می‌یابد و آنتالپی فروپاشی شبکه کم می‌شود.", "highlights": ["آنتالپی فروپاشی شبکه", "چگالی بار"], "category": "concept"}, {"id": "ch3_11", "text": "مدل دریای الکترونی، ساختار فلزها را آرایش منظم کاتیون‌های فلزی در میان دریایی از الکترون‌های ظرفیت آزاد توصیف می‌کند.", "highlights": ["مدل دریای الکترونی", "الکترون‌های ظرفیت"], "category": "concept"}, {"id": "ch3_12", "text": "در مدل دریای الکترونی، الکترون‌های ظرفیت (نه الکترون‌های درونی) دریای الکترونی را می‌سازند.", "highlights": ["مدل دریای الکترونی", "الکترون‌های ظرفیت"], "category": "concept"}, {"id": "ch3_13", "text": "در دریای الکترونی، هیچ الکترونی متعلق به یک اتم معین نیست و الکترون‌ها آزادانه در شبکهٔ فلز جابه‌جا می‌شوند.", "highlights": ["دریای الکترونی"], "category": "concept"}, {"id": "ch3_14", "text": "رسانایی الکتریکی و گرمایی فلزها و نیز شکل‌پذیری (چکش‌خواری و تورّق‌پذیری) آن‌ها با مدل دریای الکترونی توجیه می‌شود.", "highlights": ["مدل دریای الکترونی"], "category": "concept"}, {"id": "ch3_15", "text": "جلای فلزها به بازتاب مستقیم و آینه‌مانند نور از سطح آن‌ها مربوط است؛ در حالی که مواد مات نور را در همهٔ جهت‌ها پخش می‌کنند.", "highlights": ["جلای فلزها"], "category": "concept"}, {"id": "ch3_16", "text": "فلزهای دستهٔ d علاوه بر ویژگی‌های مشترک با فلزهای s و p (جلا، رسانایی، شکل‌پذیری)، در سختی، نقطهٔ ذوب و تنوع اعداد اکسایش تفاوت دارند.", "highlights": ["فلزهای دستهٔ d"], "category": "concept"}, {"id": "ch3_17", "text": "تیتانیم (Ti) فلزی با استحکام بالا، مقاومت عالی در برابر خوردگی و چگالی نسبتاً کم است.", "highlights": ["تیتانیم (Ti)"], "category": "concept"}, {"id": "ch3_18", "text": "تیتانیم در طبیعت به حالت آزاد یافت نمی‌شود؛ از کانی‌های آن TiO₂ و FeTiO₃ هستند.", "highlights": ["FeTiO₃", "TiO₂"], "category": "formula"}, {"id": "ch3_19", "text": "TiO₂ رنگدانه‌ای سفید، پایدار، غیرسمی و پراکنده‌کنندهٔ پرتوهای فرابنفش است که در کرم‌های ضدآفتاب و صنایع کاغذ کاربرد دارد.", "highlights": ["TiO₂"], "category": "concept"}, {"id": "ch3_20", "text": "نیتینول، آلیاژ هوشمند نیکل و تیتانیم است که در فرآورده‌های صنعتی و پزشکی به‌کار می‌رود.", "highlights": ["نیتینول"], "category": "concept"}, {"id": "ch3_21", "text": "نور مرئی بخش کوچکی از پرتوهای الکترومغناطیسی است که طول موج آن تقریباً بین ۴۰۰ تا ۷۰۰ نانومتر بوده و چشم انسان آن را می‌بیند.", "highlights": ["۴۰۰ تا ۷۰۰ نانومتر", "نور مرئی"], "category": "concept"}, {"id": "ch3_22", "text": "اگر یک نمونه ماده همهٔ طول‌موج‌های مرئی را بازتاب کند سفید، و اگر همهٔ آن‌ها را جذب کند سیاه دیده می‌شود.", "highlights": ["سفید", "سیاه"], "category": "concept"}, {"id": "ch3_23", "text": "رنگ‌دانه، سازندهٔ اصلی یک مادهٔ رنگی است که به آن رنگ می‌بخشد.", "highlights": ["رنگ‌دانه"], "category": "concept"}, {"id": "ch3_24", "text": "TiO₂، Fe₂O₃ و دوده به‌ترتیب رنگدانه‌های معدنی سفیدرنگ، قرمزرنگ و سیاه‌رنگ هستند.", "highlights": ["Fe₂O₃", "TiO₂", "دوده"], "category": "concept"}, {"id": "ch3_25", "text": "رنگدانه‌های آلی، گستره‌ای وسیع و متنوع دارند و در صنایع غذایی، نساجی و ساختمانی کاربرد دارند.", "highlights": ["رنگدانه‌های آلی"], "category": "concept"}, {"id": "ch3_26", "text": "رنگ‌های پوششی نوعی کلوئید هستند که با ایجاد لایهٔ نازکی روی سطح، افزون بر زیبایی، از خوردگی در برابر اکسیژن و رطوبت جلوگیری می‌کنند.", "highlights": ["رنگ‌های پوششی", "کلوئید"], "category": "concept"}, {"id": "ch3_27", "text": "رنگ محلول یون‌های فلزهای واسطه (مانند نیکل و وانادیم) با تغییر عدد اکسایش آن‌ها تغییر می‌کند.", "highlights": ["عدد اکسایش"], "category": "concept"}, {"id": "ch3_28", "text": "یون نیکل (Ni²⁺) بخشی از نور مرئی را جذب کرده و نور عبوری آن به رنگ سبز دیده می‌شود.", "highlights": ["یون نیکل (Ni²⁺)", "نور مرئی"], "category": "concept"}, {"id": "ch3_29", "text": "رنگ‌های اصلی نور، سبز، آبی و قرمزند؛ ترکیب هر دوی آن‌ها رنگ‌های فرعی زرد، فیروزه‌ای و ارغوانی و ترکیب هر سه رنگ اصلی، نور سفید را می‌سازد.", "highlights": ["رنگ‌های اصلی نور"], "category": "concept"}, {"id": "ch3_30", "text": "نقطهٔ ذوب تیتانیم (۱۶۶۷°C) بالاتر و چگالی آن (۴٫۵۱ گرم بر میلی‌لیتر) کمتر از فولاد زنگ‌نزن (به‌ترتیب ۱۵۳۵°C و ۷٫۹۰ گرم بر میلی‌لیتر) است.", "highlights": ["فولاد زنگ‌نزن"], "category": "concept"}, {"id": "ch3_31", "text": "تیتانیم مقاومت عالی و فولاد مقاومت ضعیف‌تری در برابر خوردگی آب دریا دارد؛ هر دو مقاومت سایشی عالی دارند.", "highlights": ["مقاومت سایشی"], "category": "concept"}, {"id": "ch3_32", "text": "به دلیل این ویژگی‌ها، تیتانیم در ساخت موتور جت، پروانهٔ کشتی اقیانوس‌پیما و پوشش بیرونی بناهایی مانند موزهٔ گوگنهایم به‌کار می‌رود.", "highlights": ["موزهٔ گوگنهایم"], "category": "concept"}, {"id": "ch3_33", "text": "تمدن‌های آغازین بر پایهٔ فلزهای در دسترسشان نام‌گذاری شده‌اند (دورهٔ سنگ، برنز و سپس آهن).", "highlights": ["دورهٔ سنگ، برنز"], "category": "concept"}, {"id": "ch3_34", "text": "فلزها بخش عمدهٔ عنصرهای جدول تناوبی را تشکیل می‌دهند و در هر چهار دستهٔ s، p، d و f یافت می‌شوند.", "highlights": ["جدول تناوبی"], "category": "concept"}, {"id": "ch3_35", "text": "واکنش‌پذیری و تنوع عدد اکسایش از رفتارهای شیمیایی فلزها هستند، در حالی که جلا، رسانایی و شکل‌پذیری رفتار فیزیکی آن‌هاست.", "highlights": ["عدد اکسایش"], "category": "concept"}, {"id": "ch3_36", "text": "بریلیم یکی از عناصر سبک جدول تناوبی است.", "highlights": ["بریلیم"], "category": "concept"}, {"id": "ch3_37", "text": "آثار به‌جامانده از گذشتگان (فلزی، سفالی، سنگی) بازتابی از هنر، زیبایی و ماندگاری تمدن هر دوره‌اند.", "highlights": ["هنر، زیبایی و ماندگاری"], "category": "concept"}, {"id": "ch3_38", "text": "طول عمر بیشتر یک اثر باستانی، نشانه‌ای از واکنش‌پذیری کم و پایداری بیشتر مواد سازندهٔ آن است.", "highlights": ["واکنش‌پذیری کم"], "category": "concept"}, {"id": "ch3_39", "text": "شیمی‌دان‌ها با شناخت نوع، مقدار، ساختار و رفتار مواد سازندهٔ آثار باستانی، به تولید مواد جدیدتر با کاربردهای ویژه دست یافته‌اند.", "highlights": ["مواد جدیدتر"], "category": "concept"}, {"id": "ch3_40", "text": "شبکهٔ بلوری فلزها از نظر نوع پیوند و ساختار با جامدهای کووالانسی (شبکه‌ای)، مولکولی و یونی متفاوت است.", "highlights": ["جامدهای کووالانسی (شبکه‌ای)", "شبکهٔ بلوری"], "category": "concept"}, {"id": "ch3_41", "text": "جامدهای یونی معمولاً سخت و شکننده‌اند؛ در حالت جامد رسانا نیستند، اما در حالت مذاب یا محلول رسانایی الکتریکی دارند.", "highlights": ["جامدهای یونی"], "category": "concept"}, {"id": "ch3_42", "text": "عدد اکسایش عنصرهای آزاد مانند O₂ و H₂ برابر صفر است.", "highlights": ["عدد اکسایش"], "category": "concept"}, {"id": "ch3_43", "text": "عدد اکسایش اکسیژن معمولاً −۲ است، مگر در پروکسیدها و ترکیب‌هایی مانند OF₂ که مثبت است.", "highlights": ["عدد اکسایش"], "category": "concept"}, {"id": "ch3_44", "text": "رنگ سبز پوشش گیاهی، رنگ سفید ابرها و رنگ سرخ گل رز، نتیجهٔ جذب و بازتاب انتخابی نور توسط رنگدانه‌های موجود در آن‌ها هستند.", "highlights": ["بازتاب انتخابی"], "category": "concept"}, {"id": "ch3_45", "text": "شناخت رفتار نوری مواد (جذب، عبور، بازتاب) پایهٔ علم رنگ‌شناسی و طراحی رنگدانه‌های صنعتی است.", "highlights": ["رنگ‌شناسی"], "category": "concept"}, {"id": "ch3_46", "text": "طراحان، هنرمندان و مهندسان از مواد باخواص ویژه (مقاوم، زیبا و ماندگار) برای خلق سازه‌های امروزی بهره می‌برند.", "highlights": ["مقاوم، زیبا و ماندگار"], "category": "concept"}, {"id": "ch3_47", "text": "عمر طولانی یک اثر باستانی، اطلاعات باارزشی دربارهٔ اسرار هنر، زیبایی و ماندگاری همان دوره فاش می‌کند.", "highlights": ["هنر، زیبایی و ماندگاری"], "category": "concept"}, {"id": "ch3_48", "text": "شبکهٔ بلوری، اصطلاحی برای توصیف آرایش منظم و سه‌بعدی یون‌ها در جامد یونی است.", "highlights": ["شبکهٔ بلوری"], "category": "concept"}, {"id": "ch3_49", "text": "رقابت اقتصادی صنایع امروزی، تولید رنگ‌های ساختگی متنوع را برای جذابیت بیشتر فرآورده‌ها ضروری کرده است.", "highlights": ["رنگ‌های ساختگی"], "category": "concept"}, {"id": "ch3_50", "text": "چشم انسان مواد رنگی را بر پایهٔ طول‌موج‌های نوری که از آن‌ها عبور می‌کند یا بازتاب می‌شود، تشخیص می‌دهد.", "highlights": ["طول‌موج‌های نوری"], "category": "concept"}]}, {"id": "ch4", "title": "شیمی، راهی به سوی آینده‌ای روشن‌تر", "subtitle": "آلودگی هوا، انرژی فعال‌سازی و کاتالیزگر، تعادل شیمیایی و اصل لوشاتلیه، شیمی سبز و بازیافت", "color": "#1f6f43", "items": [{"id": "ch4_1", "text": "هوای آلوده افزون بر گازهای طبیعی هوا، حاوی آلاینده‌هایی مانند SO₂، NO، NO₂، O₃، CO، ذرات معلق و مواد آلی فرّار است.", "highlights": ["آلاینده‌ها", "NO₂", "SO₂"], "category": "concept"}, {"id": "ch4_2", "text": "آلاینده‌های هوا سبب ایجاد و تشدید بیماری‌های تنفسی مانند برونشیت، آسم و سرطان ریه می‌شوند.", "highlights": ["آلاینده‌های هوا"], "category": "concept"}, {"id": "ch4_3", "text": "طیف‌سنجی فروسرخ (IR) روشی رایج برای شناسایی گروه‌های عاملی بر پایهٔ جذب اختصاصی پرتوهای فروسرخ است.", "highlights": ["طیف‌سنجی فروسرخ (IR)"], "category": "concept"}, {"id": "ch4_4", "text": "هر واکنش شیمیایی برای آغازشدن به حداقلی از انرژی به نام انرژی فعال‌سازی (Ea) نیاز دارد.", "highlights": ["انرژی فعال‌سازی (Ea)"], "category": "concept"}, {"id": "ch4_5", "text": "واکنش‌های گرماده و گرماگیر، هر دو برای شروع‌شدن به انرژی فعال‌سازی نیاز دارند.", "highlights": ["گرماده و گرماگیر"], "category": "concept"}, {"id": "ch4_6", "text": "هرچه انرژی فعال‌سازی یک واکنش بیشتر باشد، سرعت آن کمتر است و برای انجام‌شدن به شرایط (دما) دشوارتری نیاز دارد.", "highlights": ["انرژی فعال‌سازی"], "category": "concept"}, {"id": "ch4_7", "text": "کاتالیزگر ماده‌ای است که سرعت واکنش را با فراهم‌کردن مسیری با انرژی فعال‌سازی کمتر افزایش می‌دهد و در پایان واکنش بدون تغییر باقی می‌ماند.", "highlights": ["کاتالیزگر"], "category": "concept"}, {"id": "ch4_8", "text": "کاتالیزگر بر مقدار آنتالپی واکنش (∆H) اثری ندارد و فقط سرعت واکنش را تغییر می‌دهد.", "highlights": ["کاتالیزگر"], "category": "concept"}, {"id": "ch4_9", "text": "کاتالیزگرها در واکنش شرکت می‌کنند اما در پایان مصرف نمی‌شوند، از این رو بارها قابل استفاده مجدد هستند.", "highlights": ["کاتالیزگر"], "category": "concept"}, {"id": "ch4_10", "text": "مبدل کاتالیستی خودرو با استفاده از کاتالیزگرهای فلزی نانومتری (حدود ۲ تا ۱۰ نانومتر) آلاینده‌های اگزوز را کاهش می‌دهد.", "highlights": ["مبدل کاتالیستی", "آلاینده‌ها", "کاتالیزگر"], "category": "concept"}, {"id": "ch4_11", "text": "استفاده از کاتالیزگر در صنایع گوناگون سبب کاهش آلودگی محیط‌زیست می‌شود.", "highlights": ["کاتالیزگر"], "category": "concept"}, {"id": "ch4_12", "text": "واکنش‌های برگشت‌پذیر در سامانه‌ای بسته، سرانجام به تعادل شیمیایی می‌رسند.", "highlights": ["واکنش‌های برگشت‌پذیر", "تعادل شیمیایی"], "category": "concept"}, {"id": "ch4_13", "text": "طبق اصل لوشاتلیه، اگر در یک سامانهٔ تعادلی تغییری (در غلظت، دما یا فشار) ایجاد شود، تعادل در جهتی جابه‌جا می‌شود که اثر آن تغییر را کاهش دهد.", "highlights": ["اصل لوشاتلیه"], "category": "concept"}, {"id": "ch4_14", "text": "افزودن واکنش‌دهنده به سامانهٔ تعادلی، تعادل را به سمت فرآورده‌ها؛ و افزودن فرآورده، تعادل را به سمت واکنش‌دهنده‌ها جابه‌جا می‌کند.", "highlights": ["واکنش‌دهنده", "فرآورده"], "category": "concept"}, {"id": "ch4_15", "text": "کاهش حجم ظرف (افزایش فشار) در یک واکنش تعادلی گازی، تعادل را به سمتی جابه‌جا می‌کند که مجموع مول گاز آن کمتر است.", "highlights": ["افزایش فشار"], "category": "concept"}, {"id": "ch4_16", "text": "تغییر دما مقدار ثابت تعادل (K) را تغییر می‌دهد؛ اما تغییر غلظت یا فشار در دمای ثابت، مقدار K را تغییر نمی‌دهد.", "highlights": ["ثابت تعادل (K)"], "category": "concept"}, {"id": "ch4_17", "text": "واکنش تولید آمونیاک از نیتروژن و هیدروژن (فرایند هابر) واکنشی تعادلی و گرماده است که در تهیهٔ کودهای شیمیایی کاربرد دارد.", "highlights": ["فرایند هابر", "آمونیاک"], "category": "concept"}, {"id": "ch4_18", "text": "در دمای اتاق، واکنش تشکیل آمونیاک از نیتروژن و هیدروژن بسیار کند است؛ برای صنعتی‌شدن به کاتالیزگر و دما و فشار مناسب نیاز است.", "highlights": ["کاتالیزگر", "آمونیاک"], "category": "concept"}, {"id": "ch4_19", "text": "شیمی سبز شاخه‌ای از شیمی است که به‌دنبال طراحی واکنش‌ها و فرآورده‌هایی با کمترین آسیب به محیط‌زیست است.", "highlights": ["شیمی سبز"], "category": "concept"}, {"id": "ch4_20", "text": "از اصول شیمی سبز، افزایش بازده و صرفهٔ اقتصادی واکنش‌ها و کاهش تولید پسماند و مواد زیان‌بار است.", "highlights": ["شیمی سبز"], "category": "concept"}, {"id": "ch4_21", "text": "پلاستیک‌ها به دلیل پایداری زیاد در طبیعت به‌آسانی تجزیه نمی‌شوند، از این رو بازیافت آن‌ها اجتناب‌ناپذیر است.", "highlights": ["بازیافت"], "category": "concept"}, {"id": "ch4_22", "text": "پلی‌اتیلن ترفتالات (PET) یکی از پلاستیک‌های رایج و قابل بازیافت است.", "highlights": ["پلی‌اتیلن ترفتالات (PET)"], "category": "concept"}, {"id": "ch4_23", "text": "یکی از روش‌های بازیافت PET، ذوب‌کردن و بازتولید فرآورده‌های جدید از آن است؛ روش دیگر، بازیافت شیمیایی است.", "highlights": ["PET"], "category": "concept"}, {"id": "ch4_24", "text": "از گاز کربن مونوکسید و هیدروژن در شرایط مناسب صنعتی می‌توان متانول تولید کرد.", "highlights": ["کربن مونوکسید", "متانول"], "category": "concept"}, {"id": "ch4_25", "text": "سالانه حدود ۷۰ میلیون تن متانول در جهان تولید می‌شود.", "highlights": ["متانول"], "category": "concept"}, {"id": "ch4_26", "text": "آلاینده‌های خروجی اگزوز خودرو شامل CO، NO، هیدروکربن‌های نسوخته (CxHy) و SO₂ هستند.", "highlights": ["هیدروکربن‌های نسوخته (CxHy)", "آلاینده‌ها", "SO₂"], "category": "formula"}, {"id": "ch4_27", "text": "با افزایش دما، انرژی جنبشی ذره‌ها افزایش یافته و شمار برخوردهای مؤثر بیشتر می‌شود، از این رو سرعت واکنش افزایش می‌یابد.", "highlights": ["انرژی جنبشی"], "category": "concept"}, {"id": "ch4_28", "text": "غلظت آلاینده‌هایی مانند NO و NO₂ در ساعت‌های پرترافیک شبانه‌روز به بیشترین مقدار خود می‌رسد.", "highlights": ["آلاینده‌ها", "NO₂"], "category": "concept"}, {"id": "ch4_29", "text": "هوای آلوده به دلیل وجود ترکیبات آلی اکسیژن‌دار (مانند اتانال) و ذرات معلق، رنگ قهوه‌ای دارد.", "highlights": ["اتانال"], "category": "concept"}, {"id": "ch4_30", "text": "کاهش گاز NO₂ در هوا می‌تواند سبب افزایش غلظت گاز O₃ (ازن سطح زمین) شود.", "highlights": ["ازن سطح زمین", "NO₂", "O₃"], "category": "concept"}, {"id": "ch4_31", "text": "آنزیم‌ها کاتالیزگرهای زیستی هستند که واکنش‌های پیچیدهٔ بدن را با سرعت و دقت کنترل‌شده انجام می‌دهند.", "highlights": ["کاتالیزگر", "آنزیم‌ها"], "category": "concept"}, {"id": "ch4_32", "text": "از دستاوردهای مهم شیمی می‌توان به داروهای بیهوشی، پلاستیک، کودهای شیمیایی، بنزین، مبدل کاتالیستی و مواد صفحه‌نمایش اشاره کرد.", "highlights": ["مبدل کاتالیستی"], "category": "concept"}, {"id": "ch4_33", "text": "نخستین داروی بیهوشی در اواسط دههٔ ۱۸۰۰ میلادی کشف شد.", "highlights": ["داروی بیهوشی"], "category": "concept"}, {"id": "ch4_34", "text": "فناوری تصفیهٔ آب مانع گسترش بسیاری از بیماری‌ها در جهان شده است.", "highlights": ["تصفیهٔ آب"], "category": "concept"}, {"id": "ch4_35", "text": "استفادهٔ نادرست از دانش و فناوری (مانند تولید سلاح‌های شیمیایی) می‌تواند زیان‌بار باشد؛ دانش و فناوری دو روی یک سکه‌اند.", "highlights": ["سلاح‌های شیمیایی"], "category": "concept"}, {"id": "ch4_36", "text": "طیف‌سنجی فروسرخ برای شناسایی آلاینده‌هایی مانند CO و اکسیدهای نیتروژن در هواکره و نیز شناسایی مولکول‌های فضای بین‌ستاره‌ای کاربرد دارد.", "highlights": ["آلاینده‌ها", "CO"], "category": "concept"}, {"id": "ch4_37", "text": "ام‌آرآی (MRI) نمونه‌ای از کاربرد طیف‌سنجی در علم پزشکی است.", "highlights": ["MRI"], "category": "concept"}, {"id": "ch4_38", "text": "سرعت واکنش زنگ‌زدن آهن کند و سرعت واکنش سوختن متان تند است؛ نشان‌دهندهٔ تفاوت انرژی فعال‌سازی این دو واکنش.", "highlights": ["زنگ‌زدن آهن", "سوختن متان"], "category": "concept"}, {"id": "ch4_39", "text": "نمودار انرژی-پیشرفت واکنش، هم انرژی فعال‌سازی (Ea) و هم تغییر آنتالپی (∆H) واکنش را نشان می‌دهد.", "highlights": ["نمودار انرژی-پیشرفت واکنش", "انرژی فعال‌سازی (Ea)"], "category": "concept"}, {"id": "ch4_40", "text": "واکنش سوختن متان گرماده است (∆H=−۸۰۲ کیلوژول) اما همچنان برای شروع‌شدن به جرقه یا شعله (انرژی فعال‌سازی) نیاز دارد.", "highlights": ["سوختن متان"], "category": "concept"}, {"id": "ch4_41", "text": "کاتالیزگر مسیر تازه‌ای با انرژی فعال‌سازی کمتر برای انجام واکنش فراهم می‌کند، بدون آنکه در ∆H واکنش تغییری ایجاد کند.", "highlights": ["کاتالیزگر"], "category": "concept"}, {"id": "ch4_42", "text": "فناوری کودهای شیمیایی نقش چشمگیری در تأمین غذای جمعیت جهان دارد.", "highlights": ["کودهای شیمیایی"], "category": "concept"}, {"id": "ch4_43", "text": "کاهش انتشار آلاینده‌های خودرو با استفاده از سوخت‌های پاک‌تر و بهبود مبدل کاتالیستی امکان‌پذیر است.", "highlights": ["مبدل کاتالیستی", "آلاینده‌ها"], "category": "concept"}, {"id": "ch4_44", "text": "توسعهٔ پایدار یعنی پاسخ‌گویی به نیازهای امروز بدون آسیب‌رساندن به توانایی نسل‌های آینده برای رفع نیازهایشان.", "highlights": ["توسعهٔ پایدار"], "category": "concept"}, {"id": "ch4_45", "text": "ریوجی نویوری، شیمی‌دان ژاپنی برندهٔ جایزهٔ نوبل ۲۰۰۱، بر نقش شیمی در توسعهٔ پایدار و حل مسائل زیست‌محیطی تأکید دارد.", "highlights": ["توسعهٔ پایدار", "ریوجی نویوری"], "category": "concept"}, {"id": "ch4_46", "text": "تبدیل مواد شیمیایی خام به فرآورده‌های ارزشمند، نمونه‌ای از فناوری‌های شیمیایی امروزی است.", "highlights": ["فرآورده‌های ارزشمند"], "category": "concept"}, {"id": "ch4_47", "text": "کاهش آلودگی هوا، افزایش فرآورده‌های کشاورزی و افزایش بهره‌وری منابع شیمیایی، سه محور اصلی این فصل هستند.", "highlights": ["بهره‌وری منابع شیمیایی"], "category": "concept"}, {"id": "ch4_48", "text": "رشد آگاهی عمومی و پرسش‌گری انسان، زمینه‌ساز کشف و توسعهٔ فناوری‌های نوین بوده است.", "highlights": ["فناوری‌های نوین"], "category": "concept"}, {"id": "ch4_49", "text": "صنعت بازیافت پلاستیک به یکی از صنایع مهم و رو به رشد اقتصادی تبدیل شده است.", "highlights": ["بازیافت پلاستیک"], "category": "concept"}, {"id": "ch4_50", "text": "شیمی سبز به‌طور هم‌زمان به صرفهٔ اقتصادی و کاهش آسیب زیست‌محیطی واکنش‌های شیمیایی توجه دارد.", "highlights": ["شیمی سبز"], "category": "concept"}]}];
+
+const THEMES = [
+  {key:"dark-emerald",  name:"زمردی تیره",  dark:true,  c1:"#0a1712", c2:"#1fd28c"},
+  {key:"dark-ocean",    name:"اقیانوسی تیره", dark:true,  c1:"#081a2c", c2:"#3ea8ff"},
+  {key:"dark-violet",   name:"بنفش نئون",    dark:true,  c1:"#190b28", c2:"#b467ff"},
+  {key:"dark-charcoal", name:"زغالی طلایی",  dark:true,  c1:"#161616", c2:"#e0b25b"},
+  {key:"light-spring",  name:"بهاری روشن",   dark:false, c1:"#f4fbf6", c2:"#149863"},
+  {key:"light-sky",     name:"آسمانی روشن",  dark:false, c1:"#f4fafd", c2:"#1a7fd6"},
+  {key:"light-peach",   name:"هلویی روشن",   dark:false, c1:"#fff8f3", c2:"#e0692b"},
+  {key:"light-lavender",name:"یاسی روشن",    dark:false, c1:"#f9f6fd", c2:"#8452d6"},
+];
+
+const FA_DIGITS = ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
+function toFa(n){ return String(n).split('').map(d => /[0-9]/.test(d) ? FA_DIGITS[+d] : d).join(''); }
+
+/* ---------------- STATE ---------------- */
+const STORAGE_KEY = "bombeShimiaei_v1";
+
+function defaultState(){
+  return {
+    progress: {},              // itemId -> 'learned' | 'review'
+    settings: {
+      theme: "dark-emerald",
+      fontSize: "md",
+      animations: true,
+    },
+    timerElapsed: 0,           // seconds, persisted while paused
+    lastChapter: CHAPTERS[0].id,
+    lastItemIndex: {},         // chapterId -> index
+  };
+}
+
+let state = loadState();
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    return Object.assign(defaultState(), parsed, {
+      settings: Object.assign(defaultState().settings, parsed.settings || {}),
+      progress: parsed.progress || {},
+      lastItemIndex: parsed.lastItemIndex || {},
+    });
+  }catch(e){
+    return defaultState();
+  }
+}
+
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){/* ignore */}
+}
+
+/* ---------------- HELPERS ---------------- */
+function escapeHtml(str){
+  return str.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function renderHighlighted(text, highlights){
+  let escaped = escapeHtml(text);
+  // sort highlights by length desc to avoid partial overlap issues
+  const sorted = [...highlights].sort((a,b)=> b.length - a.length);
+  sorted.forEach(h => {
+    const esc = escapeHtml(h);
+    if(!esc) return;
+    // replace only first occurrence per highlight term (avoid double-wrapping)
+    const idx = escaped.indexOf(esc);
+    if(idx === -1) return;
+    // make sure this segment isn't already inside a <mark> tag
+    const before = escaped.slice(0, idx);
+    const openCount = (before.match(/<mark/g)||[]).length;
+    const closeCount = (before.match(/<\/mark>/g)||[]).length;
+    if(openCount !== closeCount) return; // inside existing mark, skip
+    escaped = before + '<mark class="hl">' + esc + '</mark>' + escaped.slice(idx+esc.length);
+  });
+  return escaped;
+}
+
+function allItems(){
+  return CHAPTERS.flatMap(c => c.items.map(it => ({...it, chapterId:c.id, chapterTitle:c.title})));
+}
+
+function getChapter(id){ return CHAPTERS.find(c=>c.id===id); }
+
+function itemStatus(id){ return state.progress[id] || "new"; }
+
+function setItemStatus(id, status){
+  if(status === "new"){ delete state.progress[id]; }
+  else{ state.progress[id] = status; }
+  saveState();
+}
+
+function chapterStats(chapter){
+  const total = chapter.items.length;
+  let learned=0, review=0;
+  chapter.items.forEach(it=>{
+    const s = itemStatus(it.id);
+    if(s==="learned") learned++;
+    else if(s==="review") review++;
+  });
+  return {total, learned, review, remaining: total-learned-review, pct: total? Math.round(learned/total*100):0};
+}
+
+function globalStats(){
+  const items = allItems();
+  const total = items.length;
+  let learned=0, review=0;
+  items.forEach(it=>{
+    const s = itemStatus(it.id);
+    if(s==="learned") learned++;
+    else if(s==="review") review++;
+  });
+  return {total, learned, review, remaining: total-learned-review, pct: total? Math.round(learned/total*100):0};
+}
+
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast._tm);
+  toast._tm = setTimeout(()=> t.classList.remove("show"), 1700);
+}
+
+/* ---------------- ROUTER / TABS ---------------- */
+let currentTab = "study";
+let studyState = { chapterId: state.lastChapter || CHAPTERS[0].id, index: 0, category: "all" };
+let quizState = null; // set when quiz running
+
+function switchTab(tab){
+  currentTab = tab;
+  document.querySelectorAll(".nav-btn").forEach(b=>{
+    b.classList.toggle("active", b.dataset.tab === tab);
+  });
+  render();
+  document.getElementById("mainContent").scrollTop = 0;
+  window.scrollTo({top:0, behavior: state.settings.animations ? "smooth":"auto"});
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn=>{
+  btn.addEventListener("click", ()=> switchTab(btn.dataset.tab));
+});
+
+function render(){
+  const main = document.getElementById("mainContent");
+  let html = "";
+  if(currentTab === "study") html = renderStudyTab();
+  else if(currentTab === "review") html = renderReviewTab();
+  else if(currentTab === "search") html = renderSearchTab();
+  else if(currentTab === "quiz") html = renderQuizTab();
+  else if(currentTab === "settings") html = renderSettingsTab();
+  main.innerHTML = `<div class="${state.settings.animations?'anim-in':''}">${html}</div>`;
+  bindTabEvents();
+}
+
+/* ================= STUDY TAB ================= */
+function renderStudyTab(){
+  const chapter = getChapter(studyState.chapterId) || CHAPTERS[0];
+  const catList = ["all", ...new Set(chapter.items.map(i=>i.category))];
+  let items = chapter.items;
+  if(studyState.category !== "all") items = items.filter(i=>i.category===studyState.category);
+  if(items.length === 0) items = chapter.items;
+  if(studyState.index >= items.length) studyState.index = 0;
+  const item = items[studyState.index];
+  const status = itemStatus(item.id);
+
+  const chapterChips = CHAPTERS.map(c=>{
+    const st = chapterStats(c);
+    return `<div class="chapter-chip ${c.id===chapter.id?'active':''}" data-chapter="${c.id}">
+      <span class="cc-num">فصل ${toFa(CHAPTERS.indexOf(c)+1)}</span>
+      <span class="cc-title">${c.title}</span>
+      <div class="cc-bar"><div class="cc-bar-fill" style="width:${st.pct}%"></div></div>
+    </div>`;
+  }).join("");
+
+  const catNames = {all:"همه", concept:"مفاهیم", formula:"فرمول‌ها و روابط"};
+  const filterChips = catList.map(cat=>{
+    return `<button class="filter-chip ${studyState.category===cat?'active':''}" data-cat="${cat}">${catNames[cat]||cat}</button>`;
+  }).join("");
+
+  return `
+    <div class="chapter-scroller">${chapterChips}</div>
+    <div class="breadcrumb">📖 <b>${chapter.title}</b> ‹ نکتهٔ ${toFa(studyState.index+1)} از ${toFa(items.length)}</div>
+    ${catList.length>1 ? `<div class="filter-row">${filterChips}</div>` : ""}
+    <div class="glass-card study-card anim-pop" id="studyCard">
+      ${status!=="new" ? `<span class="status-badge ${status}">${status==='learned'?'✅ یاد گرفته‌شده':'🔁 نیاز به مرور'}</span>` : ""}
+      <div class="item-text">${renderHighlighted(item.text, item.highlights)}</div>
+      <span class="item-cat-tag">${item.category==='formula' ? '🧪 فرمول / رابطه' : '💡 مفهوم'}</span>
+    </div>
+    <div class="action-row">
+      <button class="action-btn learn ${status==='learned'?'active':''}" id="btnLearn" data-id="${item.id}">✅ یاد گرفتم</button>
+      <button class="action-btn flag ${status==='review'?'active':''}" id="btnFlag" data-id="${item.id}">🔁 نیاز به مرور</button>
+    </div>
+    <div class="nav-row">
+      <button class="nav-arrow-btn" id="btnPrev" ${studyState.index===0?'disabled':''}>▶ قبلی</button>
+      <button class="nav-arrow-btn primary" id="btnNext" ${studyState.index>=items.length-1?'disabled':''}>بعدی ◀</button>
+    </div>
+  `;
+}
+
+function bindStudyEvents(){
+  document.querySelectorAll("[data-chapter]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      studyState.chapterId = el.dataset.chapter;
+      studyState.index = 0;
+      studyState.category = "all";
+      state.lastChapter = studyState.chapterId;
+      saveState();
+      render();
+    });
+  });
+  document.querySelectorAll("[data-cat]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      studyState.category = el.dataset.cat;
+      studyState.index = 0;
+      render();
+    });
+  });
+  const btnLearn = document.getElementById("btnLearn");
+  const btnFlag = document.getElementById("btnFlag");
+  if(btnLearn) btnLearn.addEventListener("click", ()=>{
+    const id = btnLearn.dataset.id;
+    const cur = itemStatus(id);
+    setItemStatus(id, cur==="learned" ? "new" : "learned");
+    toast(cur==="learned" ? "از فهرست یادگرفته‌ها خارج شد" : "عالی! به فهرست یادگرفته‌ها اضافه شد ✅");
+    render();
+  });
+  if(btnFlag) btnFlag.addEventListener("click", ()=>{
+    const id = btnFlag.dataset.id;
+    const cur = itemStatus(id);
+    setItemStatus(id, cur==="review" ? "new" : "review");
+    toast(cur==="review" ? "از فهرست مرور خارج شد" : "به فهرست مرور اضافه شد 🔁");
+    render();
+  });
+  const btnPrev = document.getElementById("btnPrev");
+  const btnNext = document.getElementById("btnNext");
+  if(btnPrev) btnPrev.addEventListener("click", ()=>{ if(studyState.index>0){ studyState.index--; render(); }});
+  if(btnNext) btnNext.addEventListener("click", ()=>{ studyState.index++; render(); });
+}
+
+/* ================= REVIEW TAB ================= */
+function renderReviewTab(){
+  const items = allItems().filter(it => itemStatus(it.id) === "review");
+  if(items.length === 0){
+    return `<div class="section-h">🔁 نکات نیازمند مرور</div>
+      <div class="glass-card empty-state">
+        <div class="es-emoji">🎉</div>
+        <div class="es-text">هنوز نکته‌ای برای مرور علامت نزده‌ای.<br>در تب «مطالعه» روی دکمهٔ «نیاز به مرور 🔁» بزن تا اینجا نمایش داده شود.</div>
+      </div>`;
+  }
+  const rows = items.map(it=>{
+    return `<div class="glass-card review-row">
+      <div class="rr-actions">
+        <button class="rr-mini-btn" data-learn="${it.id}" title="یاد گرفتم">✅</button>
+        <button class="rr-mini-btn" data-remove="${it.id}" title="حذف از مرور">✖</button>
+      </div>
+      <div class="rr-text">
+        <span class="rr-chip">${it.chapterTitle}</span><br><br>
+        ${renderHighlighted(it.text, it.highlights)}
+      </div>
+    </div>`;
+  }).join("");
+  return `<div class="section-h">🔁 نکات نیازمند مرور <span style="color:var(--muted); font-weight:700; font-size:.8em;">(${toFa(items.length)})</span></div>${rows}`;
+}
+
+function bindReviewEvents(){
+  document.querySelectorAll("[data-learn]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      setItemStatus(el.dataset.learn, "learned");
+      toast("عالی! یاد گرفته‌شده علامت خورد ✅");
+      render();
+    });
+  });
+  document.querySelectorAll("[data-remove]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      setItemStatus(el.dataset.remove, "new");
+      render();
+    });
+  });
+}
+
+/* ================= SEARCH TAB ================= */
+let searchQuery = "";
+function renderSearchTab(){
+  const box = `<div class="glass-card search-input-wrap">
+    <span>🔍</span>
+    <input type="text" id="searchInput" placeholder="در همهٔ نکات جست‌وجو کن..." value="${escapeHtml(searchQuery)}">
+  </div>`;
+  const q = searchQuery.trim();
+  if(!q){
+    return box + `<div class="empty-state"><div class="es-emoji">🔎</div><div class="es-text">عبارت موردنظرت را تایپ کن تا در تمام فصل‌ها جست‌وجو شود.</div></div>`;
+  }
+  const results = allItems().filter(it => it.text.includes(q));
+  if(results.length===0){
+    return box + `<div class="empty-state"><div class="es-emoji">🙁</div><div class="es-text">نتیجه‌ای برای «${escapeHtml(q)}» پیدا نشد.</div></div>`;
+  }
+  const rows = results.map(it=>{
+    const highlighted = escapeHtml(it.text).split(escapeHtml(q)).join(`<b>${escapeHtml(q)}</b>`);
+    return `<div class="glass-card search-result-item" data-jump-chapter="${it.chapterId}" data-jump-id="${it.id}">
+      <div class="sr-chapter">${it.chapterTitle}</div>
+      <div class="sr-text">${highlighted}</div>
+    </div>`;
+  }).join("");
+  return box + `<div style="font-size:.76em; color:var(--muted); font-weight:700; margin-bottom:10px;">${toFa(results.length)} نتیجه یافت شد</div>` + rows;
+}
+
+function bindSearchEvents(){
+  const input = document.getElementById("searchInput");
+  if(input){
+    input.addEventListener("input", ()=>{ searchQuery = input.value; render(); setTimeout(()=>{ const i=document.getElementById("searchInput"); if(i){ i.focus(); i.selectionStart=i.selectionEnd=i.value.length; }},0); });
+  }
+  document.querySelectorAll("[data-jump-id]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const chId = el.dataset.jumpChapter;
+      const itemId = el.dataset.jumpId;
+      const chapter = getChapter(chId);
+      const idx = chapter.items.findIndex(i=>i.id===itemId);
+      studyState = {chapterId: chId, index: Math.max(idx,0), category:"all"};
+      state.lastChapter = chId;
+      saveState();
+      switchTab("study");
+    });
+  });
+}
+
+/* ================= QUIZ TAB ================= */
+let quizSetup = { chapters: CHAPTERS.map(c=>c.id), count: 10, timer: false };
+
+function quizPool(){
+  return allItems().filter(it => it.highlights && it.highlights.length>0 && quizSetup.chapters.includes(it.chapterId));
+}
+
+function renderQuizTab(){
+  if(quizState && quizState.finished) return renderQuizResult();
+  if(quizState) return renderQuizRunner();
+  return renderQuizSetup();
+}
+
+function renderQuizSetup(){
+  const pool = quizPool();
+  const chapChips = CHAPTERS.map(c=>{
+    const active = quizSetup.chapters.includes(c.id);
+    return `<button class="chip-select ${active?'active':''}" data-qchap="${c.id}">${c.title}</button>`;
+  }).join("");
+  const counts = [5,10,15,20];
+  const countChips = counts.map(n=>{
+    return `<button class="chip-select ${quizSetup.count===n?'active':''}" data-qcount="${n}">${toFa(n)} سؤال</button>`;
+  }).join("");
+
+  return `
+    <div class="section-h">🎮 راه‌اندازی کوییز</div>
+    <div class="glass-card quiz-setup-card">
+      <div class="quiz-setup-label">📚 فصل‌های موردنظر</div>
+      <div class="chip-select-row">${chapChips}</div>
+
+      <div class="quiz-setup-label">🔢 تعداد سؤال</div>
+      <div class="chip-select-row">${countChips}</div>
+
+      <div class="toggle-row">
+        <div>
+          <div class="tr-label">⏱ تایمر کوییز</div>
+          <div class="tr-desc">۲۰ ثانیه برای هر سؤال</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="quizTimerToggle" ${quizSetup.timer?'checked':''}>
+          <span class="slider-switch"></span>
+        </label>
+      </div>
+
+      <div style="font-size:.76em; color:var(--muted); margin-top:8px;">🎯 تعداد سؤال قابل‌ساخت از فصل‌های انتخابی: ${toFa(pool.length)}</div>
+
+      <button class="start-quiz-btn" id="startQuizBtn" ${pool.length===0?'disabled':''}>🚀 شروع کوییز</button>
+    </div>
+  `;
+}
+
+function textSimilarity(a, b){
+  if(a === b) return 0;
+  const na = a.trim(), nb = b.trim();
+  const lenA = na.length, lenB = nb.length;
+  const lenSim = 1 - Math.abs(lenA - lenB) / Math.max(lenA, lenB, 1);
+  const bigrams = s => {
+    const set = new Set();
+    for(let i=0;i<s.length-1;i++) set.add(s.slice(i,i+2));
+    if(set.size===0) set.add(s);
+    return set;
+  };
+  const setA = bigrams(na), setB = bigrams(nb);
+  let inter = 0;
+  setA.forEach(g=>{ if(setB.has(g)) inter++; });
+  const union = setA.size + setB.size - inter;
+  const bigramSim = union>0 ? inter/union : 0;
+  const numPattern = /[0-9۰-۹=<>≤≥⁻⁺]/;
+  const formatSim = (numPattern.test(na) === numPattern.test(nb)) ? 1 : 0;
+  return lenSim*0.35 + bigramSim*0.45 + formatSim*0.2;
+}
+
+function pickSimilarDistractors(correct, candidatePool, count){
+  const unique = [...new Set(candidatePool)].filter(h => h && h !== correct);
+  const scored = unique.map(h => ({ h, score: textSimilarity(correct, h) }));
+  scored.sort((a,b)=> b.score - a.score);
+  const topSliceSize = Math.min(scored.length, Math.max(count*3, count+2));
+  const topSlice = scored.slice(0, topSliceSize).map(x=>x.h);
+  for(let i=topSlice.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [topSlice[i],topSlice[j]]=[topSlice[j],topSlice[i]]; }
+  return topSlice.slice(0, count);
+}
+
+function buildQuizQuestions(){
+  const pool = [...quizPool()];
+  // shuffle
+  for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
+  const chosen = pool.slice(0, Math.min(quizSetup.count, pool.length));
+
+  const globalHighlightPool = allItems().flatMap(it=>it.highlights);
+
+  return chosen.map(it=>{
+    const correct = it.highlights[Math.floor(Math.random()*it.highlights.length)];
+    const correctCategory = it.category;
+    // distractors: progressively widen the pool while preferring same chapter + same category + similar text
+    const sameChapterSameCat = getChapter(it.chapterId).items
+      .filter(i2 => i2.category === correctCategory)
+      .flatMap(i2=>i2.highlights)
+      .filter(h => h && h !== correct);
+    const sameChapterAnyCat = getChapter(it.chapterId).items
+      .flatMap(i2=>i2.highlights)
+      .filter(h => h && h !== correct);
+    const globalSameCat = allItems()
+      .filter(i2 => i2.category === correctCategory)
+      .flatMap(i2=>i2.highlights)
+      .filter(h => h && h !== correct);
+
+    let distractorSource;
+    if(sameChapterSameCat.length >= 3) distractorSource = sameChapterSameCat;
+    else if(sameChapterAnyCat.length >= 3) distractorSource = sameChapterAnyCat;
+    else if(globalSameCat.length >= 3) distractorSource = globalSameCat;
+    else distractorSource = globalHighlightPool.filter(h=>h!==correct);
+
+    const distractors = pickSimilarDistractors(correct, distractorSource, 3);
+    while(distractors.length < 3){ distractors.push("—"); } // ultra-fallback, unlikely
+    const options = [correct, ...distractors];
+    for(let i=options.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [options[i],options[j]]=[options[j],options[i]]; }
+    const blankedText = escapeHtml(it.text).replace(escapeHtml(correct), '<span class="quiz-blank">______</span>');
+    return {
+      itemId: it.id,
+      chapterTitle: it.chapterTitle,
+      questionHtml: blankedText,
+      correct, options,
+      picked: undefined,
+    };
+  });
+}
+
+function startQuiz(){
+  const questions = buildQuizQuestions();
+  quizState = {
+    questions, current:0, finished:false,
+    timerOn: quizSetup.timer, timeLeft: 20, timerHandle: null,
+  };
+  render();
+  if(quizState.timerOn) startQuestionTimer();
+}
+
+function startQuestionTimer(){
+  clearInterval(quizState.timerHandle);
+  quizState.timeLeft = 20;
+  updateTimerUI();
+  quizState.timerHandle = setInterval(()=>{
+    quizState.timeLeft--;
+    if(quizState.timeLeft <= 0){
+      clearInterval(quizState.timerHandle);
+      const q = quizState.questions[quizState.current];
+      if(q.picked === undefined){ q.picked = null; /* timed out, counts wrong */ }
+      goNextQuestion();
+    } else {
+      updateTimerUI();
+    }
+  }, 1000);
+}
+
+function updateTimerUI(){
+  const el = document.getElementById("quizTimeLeft");
+  if(el) el.textContent = toFa(quizState.timeLeft) + "s";
+}
+
+function renderQuizRunner(){
+  const q = quizState.questions[quizState.current];
+  const total = quizState.questions.length;
+  const pct = Math.round((quizState.current)/total*100);
+  const answered = q.picked !== undefined;
+
+  const optsHtml = q.options.map(opt=>{
+    let cls = "quiz-opt-btn";
+    if(answered){
+      cls += " disabled";
+      if(opt === q.correct) cls += " correct";
+      else if(opt === q.picked) cls += " wrong";
+    }
+    return `<button class="${cls}" data-opt="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`;
+  }).join("");
+
+  return `
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+    <div class="quiz-meta-row">
+      <span>سؤال ${toFa(quizState.current+1)} از ${toFa(total)} — ${q.chapterTitle}</span>
+      ${quizState.timerOn ? `<span class="quiz-timer-ring" id="quizTimeLeft">${toFa(quizState.timeLeft)}s</span>` : ""}
+    </div>
+    <div class="glass-card quiz-q-card anim-pop">
+      <div class="quiz-q-text">${q.questionHtml}</div>
+    </div>
+    <div class="quiz-opts">${optsHtml}</div>
+    ${answered ? `<button class="start-quiz-btn" id="nextQBtn" style="margin-top:20px;">${quizState.current<total-1 ? 'سؤال بعدی ◀' : 'مشاهدهٔ نتیجه 🏁'}</button>` : ""}
+  `;
+}
+
+function goNextQuestion(){
+  clearInterval(quizState.timerHandle);
+  if(quizState.current < quizState.questions.length-1){
+    quizState.current++;
+    render();
+    if(quizState.timerOn) startQuestionTimer();
+  } else {
+    quizState.finished = true;
+    render();
+  }
+}
+
+function renderQuizResult(){
+  const qs = quizState.questions;
+  const correctCount = qs.filter(q=>q.picked === q.correct).length;
+  const pct = Math.round(correctCount/qs.length*100);
+  let emoji = "🌱", msg="شروع خوبی بود، ادامه بده!";
+  if(pct>=90){ emoji="🏆"; msg="فوق‌العاده! تسلط کامل داری 💪"; }
+  else if(pct>=70){ emoji="🎉"; msg="آفرین! عملکرد خیلی خوبی داشتی"; }
+  else if(pct>=50){ emoji="👍"; msg="خوب بود، با یک مرور دیگه عالی می‌شه"; }
+
+  const reviewRows = qs.map(q=>{
+    const isCorrect = q.picked === q.correct;
+    return `<div class="glass-card review-answer-item ${isCorrect?'':'wrong'}">
+      <div class="ra-q">${q.questionHtml}</div>
+      <div class="ra-line ra-correct">✔ پاسخ درست: ${escapeHtml(q.correct)}</div>
+      ${!isCorrect ? `<div class="ra-line ra-wrong">✘ پاسخ تو: ${q.picked ? escapeHtml(q.picked) : "بدون پاسخ (اتمام زمان)"}</div>` : ""}
+    </div>`;
+  }).join("");
+
+  return `
+    <div class="glass-card quiz-result-card anim-pop">
+      <div class="quiz-result-emoji">${emoji}</div>
+      <div class="quiz-result-score">${toFa(correctCount)} / ${toFa(qs.length)}</div>
+      <div class="quiz-result-sub">${msg} (${toFa(pct)}٪)</div>
+      <div class="quiz-result-actions">
+        <button class="qr-btn primary" id="retryQuizBtn">تلاش دوباره 🔁</button>
+        <button class="qr-btn ghost" id="newQuizBtn">کوییز جدید ⚙️</button>
+      </div>
+    </div>
+    <div class="section-h">📋 مرور پاسخ‌ها</div>
+    ${reviewRows}
+  `;
+}
+
+function bindQuizEvents(){
+  document.querySelectorAll("[data-qchap]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const id = el.dataset.qchap;
+      const idx = quizSetup.chapters.indexOf(id);
+      if(idx>-1){
+        if(quizSetup.chapters.length>1) quizSetup.chapters.splice(idx,1);
+      } else {
+        quizSetup.chapters.push(id);
+      }
+      render();
+    });
+  });
+  document.querySelectorAll("[data-qcount]").forEach(el=>{
+    el.addEventListener("click", ()=>{ quizSetup.count = +el.dataset.qcount; render(); });
+  });
+  const timerToggle = document.getElementById("quizTimerToggle");
+  if(timerToggle) timerToggle.addEventListener("change", ()=>{ quizSetup.timer = timerToggle.checked; });
+
+  const startBtn = document.getElementById("startQuizBtn");
+  if(startBtn) startBtn.addEventListener("click", startQuiz);
+
+  document.querySelectorAll("[data-opt]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const q = quizState.questions[quizState.current];
+      if(q.picked !== undefined) return;
+      clearInterval(quizState.timerHandle);
+      q.picked = el.dataset.opt;
+      render();
+    });
+  });
+  const nextBtn = document.getElementById("nextQBtn");
+  if(nextBtn) nextBtn.addEventListener("click", goNextQuestion);
+
+  const retryBtn = document.getElementById("retryQuizBtn");
+  if(retryBtn) retryBtn.addEventListener("click", ()=>{ quizState=null; startQuiz(); });
+  const newQuizBtn = document.getElementById("newQuizBtn");
+  if(newQuizBtn) newQuizBtn.addEventListener("click", ()=>{ quizState=null; render(); });
+}
+
+/* ================= SETTINGS TAB ================= */
+function renderSettingsTab(){
+  const stats = globalStats();
+  const circumference = 2*Math.PI*46;
+  const dash = circumference * (stats.pct/100);
+
+  const themeSwatches = THEMES.map(t=>{
+    const active = state.settings.theme===t.key;
+    return `<div class="theme-swatch ${active?'active':''}" data-theme-pick="${t.key}"
+      style="background:linear-gradient(135deg,${t.c1},${t.c2});">
+      ${active ? '<span class="tsw-check">✓</span>' : ''}
+      <span class="tsw-name">${t.name}</span>
+    </div>`;
+  }).join("");
+
+  const heatRows = CHAPTERS.map((c,idx)=>{
+    const st = chapterStats(c);
+    const hue = st.pct>=80 ? 'var(--primary)' : st.pct>=40 ? 'var(--accent)' : 'var(--danger)';
+    return `<div class="glass-card heat-item">
+      <div class="heat-badge" style="background:${hue};">${toFa(idx+1)}</div>
+      <div class="heat-info">
+        <div class="heat-title">${c.title}</div>
+        <div class="heat-bar-bg"><div class="heat-bar-fill" style="width:${st.pct}%; background:${hue};"></div></div>
+      </div>
+      <div class="heat-pct">${toFa(st.pct)}٪</div>
+    </div>`;
+  }).join("");
+
+  return `
+    <div class="section-h">📊 آمار کلی</div>
+    <div class="glass-card ring-wrap">
+      <svg width="120" height="120" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="46" fill="none" stroke="var(--border)" stroke-width="10"/>
+        <circle cx="60" cy="60" r="46" fill="none" stroke="var(--primary)" stroke-width="10"
+          stroke-linecap="round" stroke-dasharray="${dash} ${circumference}"
+          transform="rotate(-90 60 60)"/>
+      </svg>
+      <div class="ring-percent">${toFa(stats.pct)}٪</div>
+      <div class="ring-label">پیشرفت کلی مطالعه</div>
+    </div>
+    <div class="stats-grid">
+      <div class="glass-card stat-box"><div class="sv" style="color:var(--muted);">${toFa(stats.remaining)}</div><div class="sl">باقی‌مانده</div></div>
+      <div class="glass-card stat-box"><div class="sv" style="color:var(--danger);">${toFa(stats.review)}</div><div class="sl">نیاز به مرور</div></div>
+      <div class="glass-card stat-box"><div class="sv" style="color:var(--primary);">${toFa(stats.learned)}</div><div class="sl">یادگرفته‌شده</div></div>
+    </div>
+
+    <div class="section-h">🗺️ وضعیت فصل‌ها</div>
+    <div class="heatmap-row">${heatRows}</div>
+
+    <div class="section-h">🎨 تم رنگی</div>
+    <div class="glass-card" style="padding:16px;">
+      <div class="theme-grid">${themeSwatches}</div>
+    </div>
+
+    <div class="section-h">🔠 اندازهٔ فونت</div>
+    <div class="glass-card" style="padding:10px;">
+      <div class="segmented">
+        <button data-fontsize="sm" class="${state.settings.fontSize==='sm'?'active':''}">کوچک</button>
+        <button data-fontsize="md" class="${state.settings.fontSize==='md'?'active':''}">متوسط</button>
+        <button data-fontsize="lg" class="${state.settings.fontSize==='lg'?'active':''}">بزرگ</button>
+        <button data-fontsize="xl" class="${state.settings.fontSize==='xl'?'active':''}">خیلی بزرگ</button>
+      </div>
+    </div>
+
+    <div class="glass-card" style="padding:6px 16px;">
+      <div class="toggle-row">
+        <div>
+          <div class="tr-label">✨ انیمیشن‌ها</div>
+          <div class="tr-desc">جلوه‌های ورود و گذار بین صفحات</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="animToggle" ${state.settings.animations?'checked':''}>
+          <span class="slider-switch"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="section-h">🗑️ داده‌ها</div>
+    <div class="glass-card" style="padding:16px;">
+      <div style="font-size:.78em; color:var(--muted); margin-bottom:8px;">همهٔ پیشرفت مطالعه، وضعیت نکات و تنظیمات این دستگاه پاک می‌شود. این کار غیرقابل بازگشت است.</div>
+      <button class="danger-btn" id="resetProgressBtn">پاک‌کردن کامل پیشرفت</button>
+    </div>
+  `;
+}
+
+function bindSettingsEvents(){
+  document.querySelectorAll("[data-theme-pick]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      state.settings.theme = el.dataset.themePick;
+      applySettings();
+      saveState();
+      render();
+    });
+  });
+  document.querySelectorAll("[data-fontsize]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      state.settings.fontSize = el.dataset.fontsize;
+      applySettings();
+      saveState();
+      render();
+    });
+  });
+  const animToggle = document.getElementById("animToggle");
+  if(animToggle) animToggle.addEventListener("change", ()=>{
+    state.settings.animations = animToggle.checked;
+    applySettings();
+    saveState();
+  });
+  const resetBtn = document.getElementById("resetProgressBtn");
+  if(resetBtn) resetBtn.addEventListener("click", ()=>{
+    if(confirm("آیا مطمئنی می‌خواهی همهٔ پیشرفت مطالعه پاک شود؟ این کار قابل بازگشت نیست.")){
+      state = defaultState();
+      applySettings();
+      saveState();
+      studyState = { chapterId: CHAPTERS[0].id, index:0, category:"all" };
+      toast("پیشرفت با موفقیت پاک شد");
+      render();
+    }
+  });
+}
+
+/* ================= APPLY SETTINGS ================= */
+function applySettings(){
+  document.documentElement.setAttribute("data-theme", state.settings.theme);
+  document.documentElement.setAttribute("data-fontsize", state.settings.fontSize);
+  document.body.classList.toggle("no-anim", !state.settings.animations);
+}
+
+/* ================= BIND EVENTS DISPATCH ================= */
+function bindTabEvents(){
+  if(currentTab === "study") bindStudyEvents();
+  else if(currentTab === "review") bindReviewEvents();
+  else if(currentTab === "search") bindSearchEvents();
+  else if(currentTab === "quiz") bindQuizEvents();
+  else if(currentTab === "settings") bindSettingsEvents();
+}
+
+/* ================= STUDY SESSION TIMER (top bar) ================= */
+let timerRunning = false;
+let timerHandle = null;
+
+function formatTimer(sec){
+  const m = Math.floor(sec/60), s = sec%60;
+  return toFa(String(m).padStart(2,'0')) + ":" + toFa(String(s).padStart(2,'0'));
+}
+
+function updateTimerDisplay(){
+  document.getElementById("timerDisplay").textContent = formatTimer(state.timerElapsed);
+}
+
+document.getElementById("timerToggleBtn").addEventListener("click", ()=>{
+  timerRunning = !timerRunning;
+  document.getElementById("timerToggleBtn").textContent = timerRunning ? "⏸" : "▶";
+  if(timerRunning){
+    timerHandle = setInterval(()=>{
+      state.timerElapsed++;
+      updateTimerDisplay();
+      if(state.timerElapsed % 10 === 0) saveState();
+    }, 1000);
+  } else {
+    clearInterval(timerHandle);
+    saveState();
+  }
+});
+
+document.getElementById("timerResetBtn").addEventListener("click", ()=>{
+  state.timerElapsed = 0;
+  updateTimerDisplay();
+  saveState();
+});
+
+/* ================= INIT ================= */
+function init(){
+  applySettings();
+  updateTimerDisplay();
+  render();
+}
+
+init();
+
+})();
+
+</script>
+</body>
+</html>

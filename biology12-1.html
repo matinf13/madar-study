@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>عامل نارنجی 🧬 | مطالعه و تمرین زیست‌شناسی</title>
+
+
+
+<style>
+  /* ============ RESET & BASE ============ */
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Vazirmatn","Tahoma",sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    transition:background .35s ease, color .35s ease;
+    padding-bottom:78px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  body.no-anim, body.no-anim *{
+    transition:none !important;
+    animation:none !important;
+  }
+  button, input{font-family:inherit;}
+  button{cursor:pointer;}
+  ::-webkit-scrollbar{width:8px; height:8px;}
+  ::-webkit-scrollbar-thumb{background:var(--border); border-radius:10px;}
+
+  /* ============ THEME VARIABLES ============ */
+  /* Dark: amber/orange (default — matches "عامل نارنجی") */
+  :root, [data-theme="dark-amber"]{
+    --bg: radial-gradient(circle at 20% 0%, #3a2008 0%, #1f1206 45%, #100a04 100%);
+    --bg-solid:#1f1206;
+    --card-bg: rgba(255, 255, 255, 0.12);
+    --card-border: rgba(255, 255, 255, 0.2);
+    --text:#fdf1e2;
+    --muted:#c2a487;
+    --primary:#ff8a3d;
+    --primary2:#e6631a;
+    --accent:#ffd166;
+    --danger:#ff6b6b;
+    --border: rgba(255, 255, 255, 0.2);
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+    --chip-bg: rgba(255, 138, 61, 0.33);
+    --input-bg: rgba(255, 255, 255, 0.14);
+    --mark-bg: rgba(255, 209, 102, 0.49);
+    --mark-text:#ffd873;
+  }
+  [data-theme="dark-forest"]{
+    --bg: radial-gradient(circle at 80% 0%, #0f2b1c 0%, #0a1a11 45%, #050d08 100%);
+    --bg-solid:#0a1a11;
+    --card-bg: rgba(255,255,255,0.045);
+    --card-border: rgba(255,255,255,0.09);
+    --text:#ecfaf1;
+    --muted:#8fb5a0;
+    --primary:#3ed17f;
+    --primary2:#1fa35c;
+    --accent:#c9e94c;
+    --danger:#ff6b6b;
+    --border: rgba(255,255,255,0.09);
+    --shadow: 0 8px 30px rgba(0,0,0,.4);
+    --chip-bg: rgba(62,209,127,.16);
+    --input-bg: rgba(255,255,255,0.06);
+    --mark-bg: rgba(201,233,76,.22);
+    --mark-text:#e1f28a;
+  }
+  [data-theme="dark-ruby"]{
+    --bg: radial-gradient(circle at 15% 10%, #3a0f1a 0%, #220a10 45%, #120508 100%);
+    --bg-solid:#220a10;
+    --card-bg: rgba(255,255,255,0.05);
+    --card-border: rgba(255,255,255,0.1);
+    --text:#fdeef0;
+    --muted:#cfa0a8;
+    --primary:#ff5c7a;
+    --primary2:#d6294f;
+    --accent:#ffb24c;
+    --danger:#ff6b6b;
+    --border: rgba(255,255,255,0.1);
+    --shadow: 0 8px 34px rgba(0,0,0,.42);
+    --chip-bg: rgba(255,92,122,.16);
+    --input-bg: rgba(255,255,255,0.07);
+    --mark-bg: rgba(255,178,76,.22);
+    --mark-text:#ffcf94;
+  }
+  [data-theme="dark-ocean"]{
+    --bg: radial-gradient(circle at 50% 0%, #0c2740 0%, #081a2c 45%, #050f1c 100%);
+    --bg-solid:#081a2c;
+    --card-bg: rgba(255,255,255,0.045);
+    --card-border: rgba(255,255,255,0.09);
+    --text:#e8f4ff;
+    --muted:#89a3bd;
+    --primary:#3ea8ff;
+    --primary2:#1c74c9;
+    --accent:#ffb15c;
+    --danger:#ff6b6b;
+    --border: rgba(255,255,255,0.09);
+    --shadow: 0 8px 30px rgba(0,0,0,.35);
+    --chip-bg: rgba(62,168,255,.16);
+    --input-bg: rgba(255,255,255,0.06);
+    --mark-bg: rgba(255,177,92,.22);
+    --mark-text:#ffcf9f;
+  }
+  [data-theme="light-citrus"]{
+    --bg: radial-gradient(circle at 20% 0%, #fff2df 0%, #fffaf3 45%, #ffffff 100%);
+    --bg-solid:#fffaf3;
+    --card-bg: rgba(255,255,255,0.72);
+    --card-border: rgba(150,80,10,0.08);
+    --text:#3a2408;
+    --muted:#8f7350;
+    --primary:#e6822a;
+    --primary2:#bd5f14;
+    --accent:#2f9e6b;
+    --danger:#d64545;
+    --border: rgba(150,80,10,0.1);
+    --shadow: 0 8px 26px rgba(120,70,10,.1);
+    --chip-bg: rgba(230,130,42,.12);
+    --input-bg: rgba(150,80,10,0.05);
+    --mark-bg: rgba(47,158,107,.16);
+    --mark-text:#1f6e4a;
+  }
+  [data-theme="light-mint"]{
+    --bg: radial-gradient(circle at 80% 0%, #e8fff3 0%, #f4fdf8 45%, #ffffff 100%);
+    --bg-solid:#f4fdf8;
+    --card-bg: rgba(255,255,255,0.72);
+    --card-border: rgba(10,110,70,0.08);
+    --text:#0f3324;
+    --muted:#5c8371;
+    --primary:#149863;
+    --primary2:#0c7a4d;
+    --accent:#e0692b;
+    --danger:#d64545;
+    --border: rgba(10,110,70,0.1);
+    --shadow: 0 8px 26px rgba(10,90,60,.1);
+    --chip-bg: rgba(20,152,99,.1);
+    --input-bg: rgba(10,110,70,0.05);
+    --mark-bg: rgba(224,105,43,.18);
+    --mark-text:#a3480f;
+  }
+  [data-theme="light-sky"]{
+    --bg: radial-gradient(circle at 20% 0%, #eaf6ff 0%, #f4fafd 45%, #ffffff 100%);
+    --bg-solid:#f4fafd;
+    --card-bg: rgba(255,255,255,0.7);
+    --card-border: rgba(20,70,110,0.08);
+    --text:#0f2a3d;
+    --muted:#5a7488;
+    --primary:#1a7fd6;
+    --primary2:#125fa3;
+    --accent:#e0692b;
+    --danger:#d64545;
+    --border: rgba(20,70,110,0.1);
+    --shadow: 0 8px 26px rgba(20,60,90,.1);
+    --chip-bg: rgba(26,127,214,.1);
+    --input-bg: rgba(20,70,110,0.05);
+    --mark-bg: rgba(224,105,43,.18);
+    --mark-text:#a3480f;
+  }
+  [data-theme="light-blossom"]{
+    --bg: radial-gradient(circle at 80% 0%, #fff0f5 0%, #fdf6f9 45%, #ffffff 100%);
+    --bg-solid:#fdf6f9;
+    --card-bg: rgba(255,255,255,0.72);
+    --card-border: rgba(140,30,80,0.08);
+    --text:#3a1526;
+    --muted:#93677f;
+    --primary:#d6528f;
+    --primary2:#b23370;
+    --accent:#e6822a;
+    --danger:#d64545;
+    --border: rgba(140,30,80,0.1);
+    --shadow: 0 8px 26px rgba(120,20,70,.1);
+    --chip-bg: rgba(214,82,143,.12);
+    --input-bg: rgba(140,30,80,0.05);
+    --mark-bg: rgba(230,130,42,.18);
+    --mark-text:#a35617;
+  }
+
+  /* ============ FONT SIZE SCALES ============ */
+  [data-fontsize="sm"]{ font-size:14px; }
+  [data-fontsize="md"]{ font-size:16px; }
+  [data-fontsize="lg"]{ font-size:18px; }
+  [data-fontsize="xl"]{ font-size:20px; }
+
+  /* ============ LAYOUT ============ */
+  #app{max-width:640px; margin:0 auto; min-height:100vh; position:relative;}
+  .main-content{padding:12px 14px 24px;}
+
+  /* ============ TOP BAR ============ */
+  .topbar{
+    position:sticky; top:0; z-index:60;
+    background:var(--bg-solid);
+    background:color-mix(in srgb, var(--bg-solid) 88%, transparent);
+    backdrop-filter:blur(21px);
+    -webkit-backdrop-filter:blur(21px);
+    border-bottom:1px solid var(--border);
+    padding:10px 14px;
+  }
+  .topbar-row{display:flex; align-items:center; justify-content:space-between; max-width:640px; margin:0 auto;}
+  .brand{font-weight:800; font-size:1.05em; display:flex; align-items:center; gap:6px;}
+  .brand span{background:linear-gradient(90deg,var(--primary),var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .timer-box{
+    display:flex; align-items:center; gap:6px; background:var(--card-bg); border:1px solid var(--border);
+    border-radius:999px; padding:4px 6px 4px 10px;
+  }
+  .timer-display{font-size:.8em; font-weight:700; color:var(--muted); min-width:46px; text-align:center; font-variant-numeric:tabular-nums;}
+  .timer-btn{
+    width:26px; height:26px; border-radius:50%; border:none; background:var(--chip-bg); color:var(--primary);
+    font-size:.8em; display:flex; align-items:center; justify-content:center;
+  }
+
+  /* ============ GENERIC CARD ============ */
+  .glass-card{
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+  }
+
+  /* ============ BREADCRUMB ============ */
+  .breadcrumb{
+    font-size:.78em; color:var(--muted); margin-bottom:10px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+  }
+  .breadcrumb b{color:var(--primary); font-weight:700;}
+
+  /* ============ CHAPTER SELECTOR ============ */
+  .chapter-scroller{
+    display:flex; gap:9px; overflow-x:auto; padding-bottom:10px; margin-bottom:12px;
+    scrollbar-width:none;
+  }
+  .chapter-scroller::-webkit-scrollbar{display:none;}
+  .chapter-chip{
+    flex:none; min-width:128px; padding:12px 14px; border-radius:16px; cursor:pointer;
+    background:var(--card-bg); border:1.5px solid var(--card-border); position:relative; overflow:hidden;
+  }
+  .chapter-chip.active{border-color:var(--primary); box-shadow:0 0 0 3px var(--chip-bg);}
+  .chapter-chip .cc-num{font-size:.7em; font-weight:800; color:var(--primary); margin-bottom:3px; display:block;}
+  .chapter-chip .cc-title{font-size:.78em; font-weight:700; line-height:1.5; display:block;}
+  .chapter-chip .cc-bar{height:4px; border-radius:4px; background:var(--border); margin-top:8px; overflow:hidden;}
+  .chapter-chip .cc-bar-fill{height:100%; background:linear-gradient(90deg,var(--primary),var(--primary2));}
+
+  /* ============ CATEGORY FILTER CHIPS ============ */
+  .filter-row{display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;}
+  .filter-chip{
+    padding:7px 15px; border-radius:999px; font-size:.78em; font-weight:700;
+    background:var(--card-bg); border:1.5px solid var(--card-border); color:var(--muted);
+  }
+  .filter-chip.active{background:var(--primary); border-color:var(--primary); color:#08140f;}
+
+  /* ============ STUDY CARD ============ */
+  .study-card{padding:26px 20px 20px; margin-bottom:16px; position:relative; min-height:170px;}
+  .study-card .status-badge{
+    position:absolute; top:14px; left:14px; font-size:.68em; font-weight:800; padding:3px 10px; border-radius:999px;
+  }
+  .status-badge.learned{background:rgba(31,210,140,.18); color:var(--primary);}
+  .status-badge.review{background:rgba(255,111,97,.18); color:var(--danger);}
+  .item-text{font-size:1.08em; line-height:2.05; font-weight:500;}
+  .item-text mark.hl{
+    background:var(--mark-bg); color:var(--mark-text); border-radius:6px; padding:1px 5px; font-weight:800;
+    box-decoration-break:clone; -webkit-box-decoration-break:clone;
+  }
+  .item-cat-tag{
+    display:inline-block; font-size:.68em; font-weight:700; color:var(--muted); margin-top:14px;
+    background:var(--input-bg); padding:3px 10px; border-radius:999px;
+  }
+
+  .action-row{display:flex; gap:10px; margin-bottom:14px;}
+  .action-btn{
+    flex:1; padding:13px 10px; border-radius:14px; border:1.5px solid var(--card-border);
+    background:var(--card-bg); font-size:.86em; font-weight:800; color:var(--text);
+    display:flex; align-items:center; justify-content:center; gap:6px;
+  }
+  .action-btn.learn.active{background:linear-gradient(135deg,var(--primary),var(--primary2)); color:#08140f; border-color:transparent;}
+  .action-btn.flag.active{background:linear-gradient(135deg,#ff8a7a,var(--danger)); color:#2a0505; border-color:transparent;}
+
+  .nav-row{display:flex; gap:10px;}
+  .nav-arrow-btn{
+    flex:1; padding:13px; border-radius:14px; border:none;
+    background:var(--card-bg); border:1.5px solid var(--card-border); color:var(--text); font-weight:800; font-size:.86em;
+  }
+  .nav-arrow-btn:disabled{opacity:.35;}
+  .nav-arrow-btn.primary{background:linear-gradient(135deg,var(--primary),var(--primary2)); color:#08140f; border-color:transparent;}
+
+  /* ============ PROGRESS RING (settings) ============ */
+  .ring-wrap{display:flex; flex-direction:column; align-items:center; gap:10px; padding:22px 10px;}
+  .ring-percent{font-size:1.7em; font-weight:900;}
+  .ring-label{font-size:.78em; color:var(--muted);}
+
+  /* ============ STATS GRID ============ */
+  .stats-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin:14px 0;}
+  .stat-box{padding:14px 8px; text-align:center; border-radius:14px;}
+  .stat-box .sv{font-size:1.3em; font-weight:900;}
+  .stat-box .sl{font-size:.68em; color:var(--muted); margin-top:3px;}
+
+  /* ============ HEATMAP ============ */
+  .heatmap-row{display:flex; flex-direction:column; gap:10px; margin:14px 0;}
+  .heat-item{padding:13px 15px; display:flex; align-items:center; gap:12px;}
+  .heat-badge{
+    width:38px; height:38px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    font-weight:900; font-size:.85em; flex:none; color:#08140f;
+  }
+  .heat-info{flex:1; min-width:0;}
+  .heat-title{font-size:.85em; font-weight:700; margin-bottom:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .heat-bar-bg{height:7px; border-radius:7px; background:var(--border); overflow:hidden;}
+  .heat-bar-fill{height:100%; border-radius:7px;}
+  .heat-pct{font-size:.78em; font-weight:800; flex:none; min-width:34px; text-align:left;}
+
+  /* ============ SECTION TITLE ============ */
+  .section-h{font-size:1.02em; font-weight:800; margin:20px 4px 10px; display:flex; align-items:center; gap:7px;}
+
+  /* ============ THEME GRID ============ */
+  .theme-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:6px;}
+  .theme-swatch{
+    aspect-ratio:1; border-radius:14px; cursor:pointer; position:relative; border:2px solid transparent;
+    display:flex; align-items:flex-end; justify-content:center; padding-bottom:6px; overflow:hidden;
+  }
+  .theme-swatch.active{border-color:var(--text); box-shadow:0 0 0 3px var(--chip-bg);}
+  .theme-swatch .tsw-check{
+    position:absolute; top:5px; left:5px; width:18px; height:18px; border-radius:50%; background:#fff;
+    color:#111; font-size:.65em; display:flex; align-items:center; justify-content:center; font-weight:900;
+  }
+  .theme-swatch .tsw-name{font-size:.6em; font-weight:800; background:rgba(0,0,0,.35); color:#fff; padding:1px 6px; border-radius:999px;}
+
+  /* ============ SEGMENTED CONTROL (font size / toggles) ============ */
+  .segmented{display:flex; background:var(--input-bg); border-radius:12px; padding:4px; gap:4px;}
+  .segmented button{
+    flex:1; padding:9px 4px; border:none; background:transparent; border-radius:9px; font-size:.8em; font-weight:700; color:var(--muted);
+  }
+  .segmented button.active{background:var(--primary); color:#08140f;}
+
+  .toggle-row{display:flex; align-items:center; justify-content:space-between; padding:14px 4px;}
+  .toggle-row .tr-label{font-size:.88em; font-weight:700;}
+  .toggle-row .tr-desc{font-size:.72em; color:var(--muted); margin-top:2px;}
+  .switch{position:relative; width:46px; height:26px; flex:none;}
+  .switch input{opacity:0; width:0; height:0;}
+  .slider-switch{
+    position:absolute; inset:0; background:var(--border); border-radius:999px; cursor:pointer; transition:.25s;
+  }
+  .slider-switch::before{
+    content:""; position:absolute; width:20px; height:20px; right:3px; top:3px; background:#fff; border-radius:50%; transition:.25s;
+  }
+  .switch input:checked + .slider-switch{background:var(--primary);}
+  .switch input:checked + .slider-switch::before{transform:translateX(-20px);}
+
+  /* ============ SEARCH ============ */
+  .search-input-wrap{
+    display:flex; align-items:center; gap:9px; padding:12px 16px; margin-bottom:14px;
+  }
+  .search-input-wrap input{
+    flex:1; border:none; outline:none; background:transparent; color:var(--text); font-size:.92em;
+  }
+  .search-result-item{padding:13px 15px; margin-bottom:9px; cursor:pointer;}
+  .search-result-item .sr-chapter{font-size:.68em; font-weight:800; color:var(--primary); margin-bottom:5px;}
+  .search-result-item .sr-text{font-size:.86em; line-height:1.85;}
+  .search-result-item .sr-text b{color:var(--accent); font-weight:800;}
+
+  /* ============ REVIEW LIST ============ */
+  .review-row{padding:14px 15px; margin-bottom:10px; display:flex; align-items:flex-start; gap:12px;}
+  .review-row .rr-chip{
+    font-size:.65em; font-weight:800; color:var(--primary); background:var(--chip-bg); padding:2px 8px; border-radius:999px; flex:none;
+  }
+  .review-row .rr-text{flex:1; font-size:.84em; line-height:1.8;}
+  .review-row .rr-actions{display:flex; flex-direction:column; gap:6px; flex:none;}
+  .rr-mini-btn{
+    width:34px; height:34px; border-radius:10px; border:1px solid var(--card-border); background:var(--input-bg); font-size:.9em;
+  }
+
+  /* ============ QUIZ ============ */
+  .quiz-setup-card{padding:20px; margin-bottom:14px;}
+  .quiz-setup-label{font-size:.82em; font-weight:800; margin:14px 0 9px;}
+  .chip-select-row{display:flex; gap:8px; flex-wrap:wrap;}
+  .chip-select{
+    padding:8px 14px; border-radius:999px; font-size:.78em; font-weight:700; background:var(--input-bg);
+    border:1.5px solid var(--card-border); color:var(--muted);
+  }
+  .chip-select.active{background:var(--primary); color:#08140f; border-color:var(--primary);}
+  .start-quiz-btn{
+    width:100%; padding:15px; border:none; border-radius:16px; margin-top:20px;
+    background:linear-gradient(135deg,var(--primary),var(--primary2)); color:#08140f; font-weight:900; font-size:.95em;
+    box-shadow:var(--shadow);
+  }
+  .start-quiz-btn:disabled{opacity:.4;}
+
+  .quiz-progress-bar{height:8px; border-radius:8px; background:var(--border); overflow:hidden; margin-bottom:6px;}
+  .quiz-progress-fill{height:100%; background:linear-gradient(90deg,var(--primary),var(--accent)); transition:width .25s;}
+  .quiz-meta-row{display:flex; justify-content:space-between; font-size:.74em; color:var(--muted); margin-bottom:16px; font-weight:700;}
+  .quiz-timer-ring{font-weight:900; color:var(--accent);}
+  .quiz-q-card{padding:22px 18px; margin-bottom:16px;}
+  .quiz-q-text{font-size:1.02em; font-weight:700; line-height:1.9; margin-bottom:6px;}
+  .quiz-blank{color:var(--primary); font-weight:900; border-bottom:2px dashed var(--primary); padding:0 4px;}
+  .quiz-opts{display:flex; flex-direction:column; gap:9px; margin-top:16px;}
+  .quiz-opt-btn{
+    padding:13px 15px; border-radius:13px; border:1.5px solid var(--card-border); background:var(--input-bg);
+    text-align:right; font-size:.88em; font-weight:700; color:var(--text);
+  }
+  .quiz-opt-btn.correct{background:rgba(31,210,140,.2); border-color:var(--primary); color:var(--primary);}
+  .quiz-opt-btn.wrong{background:rgba(255,107,107,.18); border-color:var(--danger); color:var(--danger);}
+  .quiz-opt-btn.disabled{pointer-events:none; opacity:.75;}
+
+  .quiz-result-card{padding:28px 20px; text-align:center; margin-bottom:16px;}
+  .quiz-result-emoji{font-size:2.6em; margin-bottom:8px;}
+  .quiz-result-score{font-size:2.1em; font-weight:900;}
+  .quiz-result-sub{font-size:.82em; color:var(--muted); margin-top:5px;}
+  .quiz-result-actions{display:flex; gap:9px; margin-top:18px;}
+  .qr-btn{flex:1; padding:12px; border:none; border-radius:13px; font-weight:800; font-size:.84em;}
+  .qr-btn.primary{background:linear-gradient(135deg,var(--primary),var(--primary2)); color:#08140f;}
+  .qr-btn.ghost{background:var(--input-bg); color:var(--text); border:1.5px solid var(--card-border);}
+
+  .review-answer-item{padding:12px 14px; margin-bottom:9px; font-size:.82em; line-height:1.8;}
+  .review-answer-item.wrong{border-color:var(--danger);}
+  .review-answer-item .ra-q{font-weight:700; margin-bottom:6px;}
+  .review-answer-item .ra-line{margin-top:3px;}
+  .review-answer-item .ra-correct{color:var(--primary); font-weight:700;}
+  .review-answer-item .ra-wrong{color:var(--danger); font-weight:700;}
+
+  /* ============ BOTTOM NAV ============ */
+  .bottom-nav{
+    position:fixed; bottom:0; left:0; right:0; z-index:70;
+    display:flex; justify-content:space-around;
+    background:var(--bg-solid);
+    background:color-mix(in srgb, var(--bg-solid) 90%, transparent);
+    backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
+    border-top:1px solid var(--border);
+    padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+    max-width:640px; margin:0 auto;
+  }
+  .nav-btn{
+    flex:1; background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:3px;
+    padding:5px 2px; color:var(--muted); border-radius:12px;
+  }
+  .nav-btn.active{color:var(--primary);}
+  .nav-icon{font-size:1.25em;}
+  .nav-label{font-size:.63em; font-weight:700;}
+
+  /* ============ EMPTY STATE ============ */
+  .empty-state{text-align:center; padding:50px 20px; color:var(--muted);}
+  .empty-state .es-emoji{font-size:2.6em; margin-bottom:10px;}
+  .empty-state .es-text{font-size:.88em; line-height:1.9;}
+
+  /* ============ DANGER BUTTON ============ */
+  .danger-btn{
+    width:100%; padding:13px; border-radius:13px; border:1.5px solid rgba(255,107,107,.4);
+    background:rgba(255,107,107,.08); color:var(--danger); font-weight:800; font-size:.85em; margin-top:8px;
+  }
+
+  /* ============ TOAST ============ */
+  .toast{
+    position:fixed; bottom:92px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--card-bg); backdrop-filter:blur(21px); border:1px solid var(--card-border);
+    color:var(--text); padding:11px 20px; border-radius:999px; font-size:.82em; font-weight:700;
+    box-shadow:var(--shadow); opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; z-index:100;
+    max-width:88%; text-align:center;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  /* ============ ANIMATIONS ============ */
+  @keyframes fadeSlideIn{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+  .anim-in{animation:fadeSlideIn .32s ease;}
+
+  @keyframes popIn{ from{opacity:0; transform:scale(.9);} to{opacity:1; transform:scale(1);} }
+  .anim-pop{animation:popIn .28s ease;}
+
+  /* ============ RESPONSIVE ============ */
+  @media(min-width:480px){
+    .theme-grid{grid-template-columns:repeat(4,1fr);}
+  }
+
+
+/* ================= NIKAN GLASS BOOST ================= */
+button, .btn, [class*="btn-"], [class^="btn"] {
+  backdrop-filter: blur(24px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  border-width: 1px !important;
+  border-color: rgba(255,255,255,0.24) !important;
+  box-shadow: 0 8px 22px -10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.16) !important;
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, border-color .25s ease, filter .2s ease !important;
+}
+button:hover, .btn:hover, [class*="btn-"]:hover, [class^="btn"]:hover {
+  transform: translateY(-3px) scale(1.015) !important;
+  border-color: rgba(255,255,255,0.45) !important;
+  filter: brightness(1.14) saturate(1.2);
+  box-shadow: 0 16px 32px -10px rgba(0,0,0,0.55), 0 0 26px -4px var(--primary, rgba(120,190,255,.55)), inset 0 1px 0 rgba(255,255,255,0.28) !important;
+}
+button:active, .btn:active, [class*="btn-"]:active, [class^="btn"]:active {
+  transform: translateY(-1px) scale(0.975) !important;
+  filter: brightness(1.02);
+}
+[class*="card"], [class*="panel"], [class*="modal"], [class*="stats"],
+[class*="channel"], [class*="badge"], [class*="timer"], [class*="tab-"],
+[class*="filter"], .subject-card {
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+}
+input, select, textarea {
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+}
+/* ============== end NIKAN GLASS BOOST ============== */
+</style>
+<link rel="stylesheet" href="skin.css"><script defer src="skin.js"></script></head>
+<body>
+
+<div id="app">
+
+  <!-- ===== Top bar ===== -->
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">🧬 <span>عامل نارنجی</span></div>
+      <div class="timer-box" id="timerBox">
+        <span class="timer-display" id="timerDisplay">۰۰:۰۰</span>
+        <button class="timer-btn" id="timerToggleBtn" title="شروع/توقف تایمر">▶</button>
+        <button class="timer-btn" id="timerResetBtn" title="ریست تایمر">↺</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Main content ===== -->
+  <main id="mainContent" class="main-content"></main>
+
+  <!-- ===== Bottom nav ===== -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="study"><span class="nav-icon">📖</span><span class="nav-label">مطالعه</span></button>
+    <button class="nav-btn" data-tab="review"><span class="nav-icon">🔁</span><span class="nav-label">مرور</span></button>
+    <button class="nav-btn" data-tab="search"><span class="nav-icon">🔍</span><span class="nav-label">جستجو</span></button>
+    <button class="nav-btn" data-tab="quiz"><span class="nav-icon">🎮</span><span class="nav-label">کوییز</span></button>
+    <button class="nav-btn" data-tab="settings"><span class="nav-icon">⚙️</span><span class="nav-label">تنظیمات</span></button>
+  </nav>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+/* ============================================================
+   عامل نارنجی — اپلیکیشن مطالعه و تمرین (تک‌فایل، بدون بک‌اند)
+   ============================================================ */
+(function(){
+"use strict";
+
+/* ---------------- DATA ---------------- */
+const CHAPTERS = [{"id": "ch1", "title": "مولکول‌های اطلاعاتی", "subtitle": "نوکلئیک‌اسیدها، همانندسازی دنا، پروتئین‌ها", "color": "#ff7a3d", "items": [{"id": "ch1_1", "text": "مولکول‌های اطلاعاتی اصلی یاخته دو دسته‌اند: نوکلئیک‌اسیدها (دنا و رنا) و پروتئین‌ها.", "highlights": ["نوکلئیک‌اسیدها"], "category": "concept"}, {"id": "ch1_2", "text": "واحد سازندهٔ نوکلئیک‌اسیدها، نوکلئوتید است که از قند پنج‌کربنه، گروه فسفات و باز آلی نیتروژن‌دار ساخته شده است.", "highlights": ["نوکلئیک‌اسیدها", "نوکلئوتید"], "category": "concept"}, {"id": "ch1_3", "text": "قند دنا دئوکسی‌ریبوز و قند رنا ریبوز است؛ تفاوت آن‌ها در یک اتم اکسیژن روی کربن شمارهٔ ۲ است.", "highlights": ["دئوکسی‌ریبوز"], "category": "concept"}, {"id": "ch1_4", "text": "بازهای آلی پورین (آدنین و گوانین) دو حلقه‌ای و بازهای پیریمیدین (سیتوزین، تیمین، یوراسیل) یک حلقه‌ای‌اند.", "highlights": ["پیریمیدین", "یوراسیل", "سیتوزین"], "category": "concept"}, {"id": "ch1_5", "text": "در دنا بازها آدنین، گوانین، سیتوزین و تیمین‌اند؛ در رنا به‌جای تیمین، یوراسیل وجود دارد.", "highlights": ["یوراسیل", "سیتوزین", "گوانین"], "category": "concept"}, {"id": "ch1_6", "text": "نوکلئوتیدها با پیوند فسفودی‌استر (بین فسفات یک نوکلئوتید و قند نوکلئوتید بعدی) به‌هم متصل می‌شوند و رشتهٔ پلی‌نوکلئوتیدی می‌سازند.", "highlights": ["پیوند فسفودی‌استر", "نوکلئوتید"], "category": "concept"}, {"id": "ch1_7", "text": "هر رشتهٔ نوکلئیک‌اسید یک سر ۵ ′ (فسفات آزاد) و یک سر ۳ ′ (هیدروکسیل آزاد) دارد.", "highlights": ["سر ۵ ′", "سر ۳ ′"], "category": "concept"}, {"id": "ch1_8", "text": "طبق قاعدهٔ چارگف، در دنای دورشته‌ای مقدار آدنین برابر تیمین و مقدار گوانین برابر سیتوزین است.", "highlights": ["قاعدهٔ چارگف", "سیتوزین", "گوانین"], "category": "concept"}, {"id": "ch1_9", "text": "دنا از دو رشتهٔ پلی‌نوکلئوتیدی پادموازی (آنتی‌پارالل) تشکیل شده که به دور هم پیچیده و مارپیچ دورشته‌ای می‌سازند.", "highlights": ["پادموازی (آنتی‌پارالل)", "نوکلئوتید"], "category": "concept"}, {"id": "ch1_10", "text": "بین آدنین و تیمین دو پیوند هیدروژنی و بین گوانین و سیتوزین سه پیوند هیدروژنی برقرار است.", "highlights": ["پیوند هیدروژنی", "سیتوزین", "گوانین"], "category": "concept"}, {"id": "ch1_11", "text": "مدل ساختار دنا را واتسون و کریک با استفاده از داده‌های پراش پرتو ایکس فرانکلین و ویلکینز ارائه کردند.", "highlights": ["واتسون و کریک", "فرانکلین"], "category": "concept"}, {"id": "ch1_12", "text": "دنا معمولاً دورشته‌ای و پایدار و رنا معمولاً تک‌رشته‌ای و می‌تواند خمیده و تاخورده شود.", "highlights": ["دورشته‌ای", "تک‌رشته‌ای"], "category": "concept"}, {"id": "ch1_13", "text": "همانندسازی دنا فرایندی است که در آن از روی هر مولکول دنا، دو مولکول دنای همانند ساخته می‌شود.", "highlights": ["همانندسازی"], "category": "process"}, {"id": "ch1_14", "text": "همانندسازی به روش نیمه‌حفاظتی انجام می‌شود؛ یعنی هر دنای جدید یک رشتهٔ قدیم و یک رشتهٔ نو دارد.", "highlights": ["نیمه‌حفاظتی", "همانندسازی"], "category": "concept"}, {"id": "ch1_15", "text": "همانندسازی با باز شدن پیوندهای هیدروژنی بین دو رشته توسط آنزیم هلیکاز آغاز می‌شود.", "highlights": ["همانندسازی", "هلیکاز"], "category": "concept"}, {"id": "ch1_16", "text": "محل شروع باز شدن دو رشته را مبدأ همانندسازی می‌گویند.", "highlights": ["همانندسازی"], "category": "concept"}, {"id": "ch1_17", "text": "آنزیم دنا پلیمراز نوکلئوتیدهای جدید را فقط در جهت ۵ ′ به ۳ ′ به رشتهٔ در حال ساخت اضافه می‌کند.", "highlights": ["دنا پلیمراز", "نوکلئوتید"], "category": "concept"}, {"id": "ch1_18", "text": "دنا پلیمراز برای شروع کار به یک آغازگر یا پرایمر (قطعهٔ کوتاه رنایی) نیاز دارد که آنزیم پرایماز آن را می‌سازد.", "highlights": ["دنا پلیمراز", "پرایماز", "پرایمر"], "category": "concept"}, {"id": "ch1_19", "text": "رشته‌ای که پیوسته و در جهت حرکت دوراهی همانندسازی ساخته می‌شود، رشتهٔ پیشرو نام دارد.", "highlights": ["رشتهٔ پیشرو", "همانندسازی"], "category": "concept"}, {"id": "ch1_20", "text": "رشته‌ای که به‌صورت قطعه‌قطعه و ناپیوسته ساخته می‌شود، رشتهٔ پیرو نام دارد.", "highlights": ["رشتهٔ پیرو"], "category": "concept"}, {"id": "ch1_21", "text": "قطعات کوتاه رشتهٔ پیرو را قطعات اوکازاکی می‌نامند.", "highlights": ["قطعات اوکازاکی", "رشتهٔ پیرو"], "category": "concept"}, {"id": "ch1_22", "text": "آنزیم دنا لیگاز قطعات اوکازاکی را به‌هم متصل کرده و رشتهٔ پیوسته می‌سازد.", "highlights": ["قطعات اوکازاکی", "دنا لیگاز"], "category": "concept"}, {"id": "ch1_23", "text": "دنا پلیمراز افزون بر ساخت رشتهٔ جدید، توانایی تصحیح اشتباه‌های همانندسازی را نیز دارد.", "highlights": ["دنا پلیمراز", "همانندسازی"], "category": "concept"}, {"id": "ch1_24", "text": "همانندسازی دنا در یاختهٔ یوکاریوتی از چند مبدأ به‌طور هم‌زمان آغاز می‌شود تا سرعت آن افزایش یابد.", "highlights": ["همانندسازی"], "category": "concept"}, {"id": "ch1_25", "text": "پروتئین‌ها از واحدهایی به نام آمینواسید ساخته شده‌اند که ۲۰ نوع آمینواسید متفاوت در ساختن آن‌ها شرکت دارند.", "highlights": ["آمینواسید"], "category": "concept"}, {"id": "ch1_26", "text": "هر آمینواسید دارای یک گروه آمین، یک گروه کربوکسیل، یک اتم هیدروژن و یک گروه R (متغیر) است.", "highlights": ["آمینواسید"], "category": "concept"}, {"id": "ch1_27", "text": "گروه R تعیین‌کنندهٔ نوع و ویژگی هر آمینواسید (قطبی، غیرقطبی، اسیدی یا بازی) است.", "highlights": ["آمینواسید"], "category": "concept"}, {"id": "ch1_28", "text": "آمینواسیدها با پیوند پپتیدی (بین گروه کربوکسیل یک آمینواسید و گروه آمین آمینواسید بعدی) به‌هم متصل می‌شوند.", "highlights": ["پیوند پپتیدی", "آمینواسید"], "category": "concept"}, {"id": "ch1_29", "text": "رشته‌ای از چند آمینواسید متصل به‌هم را پلی‌پپتید می‌گویند.", "highlights": ["آمینواسید", "پلی‌پپتید"], "category": "concept"}, {"id": "ch1_30", "text": "ساختار اول (اولیه) پروتئین، توالی خطی آمینواسیدها در زنجیرهٔ پلی‌پپتیدی است.", "highlights": ["ساختار اول", "آمینواسید", "پلی‌پپتید"], "category": "concept"}, {"id": "ch1_31", "text": "ساختار دوم پروتئین شامل تاخوردگی‌های منظمی مانند مارپیچ آلفا و صفحهٔ چین‌دار بتاست که با پیوند هیدروژنی پایدار می‌شود.", "highlights": ["صفحهٔ چین‌دار بتا", "پیوند هیدروژنی", "مارپیچ آلفا"], "category": "concept"}, {"id": "ch1_32", "text": "ساختار سوم، شکل سه‌بعدی نهایی یک زنجیرهٔ پلی‌پپتیدی است که از برهم‌کنش گروه‌های R ایجاد می‌شود.", "highlights": ["ساختار سوم", "پلی‌پپتید"], "category": "concept"}, {"id": "ch1_33", "text": "ساختار چهارم مربوط به پروتئین‌هایی است که از دو یا چند زنجیرهٔ پلی‌پپتیدی تشکیل شده‌اند؛ مانند هموگلوبین.", "highlights": ["ساختار چهارم", "هموگلوبین", "پلی‌پپتید"], "category": "concept"}, {"id": "ch1_34", "text": "شکل نهایی پروتئین (کروی یا رشته‌ای/فیبری) با عملکرد آن ارتباط مستقیم دارد.", "highlights": ["پروتئین"], "category": "concept"}, {"id": "ch1_35", "text": "پروتئین‌های کروی معمولاً محلول در آب‌اند و نقش‌های آنزیمی، انتقالی و تنظیمی دارند.", "highlights": ["پروتئین"], "category": "concept"}, {"id": "ch1_36", "text": "پروتئین‌های رشته‌ای (فیبری) معمولاً نقش ساختاری دارند؛ مانند کراتین و کلاژن.", "highlights": ["پروتئین"], "category": "concept"}, {"id": "ch1_37", "text": "تغییر در توالی آمینواسیدها می‌تواند شکل و عملکرد پروتئین را به‌کلی تغییر دهد یا از بین ببرد.", "highlights": ["آمینواسید"], "category": "concept"}, {"id": "ch1_38", "text": "از دست رفتن ساختار طبیعی پروتئین بر اثر عواملی مانند گرما یا تغییر pH را واسرشت شدن (دناتوره شدن) می‌گویند.", "highlights": ["واسرشت شدن (دناتوره شدن)"], "category": "concept"}, {"id": "ch1_39", "text": "آنزیم‌ها نوعی پروتئین با نقش زیست‌کاتالیزگری هستند که سرعت واکنش‌های زیستی را افزایش می‌دهند بی‌آنکه در واکنش مصرف شوند.", "highlights": ["زیست‌کاتالیزگری", "آنزیم‌ها"], "category": "process"}, {"id": "ch1_40", "text": "در آزمایش گریفیث، عامل ناشناخته‌ای در باکتری‌های کشته‌شدهٔ بیماری‌زا باعث تبدیل باکتری‌های غیربیماری‌زا به بیماری‌زا شد که آن را عامل مبدل‌کننده نامیدند.", "highlights": ["عامل مبدل‌کننده", "گریفیث"], "category": "concept"}, {"id": "ch1_41", "text": "ایوری و همکارانش با آزمایش‌های تجزیه‌ای نشان دادند عامل مبدل‌کننده در آزمایش گریفیث، دنا است.", "highlights": ["عامل مبدل‌کننده", "گریفیث", "ایوری"], "category": "concept"}, {"id": "ch1_42", "text": "هرشی و چیس با استفاده از ردیاب‌های رادیواکتیو گوگرد و فسفر ثابت کردند که مادهٔ وراثتی باکتری‌خوارها (ویروس‌ها) دنا است نه پروتئین.", "highlights": ["هرشی و چیس"], "category": "concept"}, {"id": "ch1_43", "text": "در ساختار دنا، دو رشته با فاصلهٔ ثابت از هم قرار دارند زیرا همیشه یک باز پورین در برابر یک باز پیریمیدین جفت می‌شود.", "highlights": ["پیریمیدین", "پورین"], "category": "concept"}, {"id": "ch1_44", "text": "مارپیچ دنا دارای شیارهای بزرگ و کوچک است که محل اتصال بسیاری از پروتئین‌های تنظیمی است.", "highlights": ["شیارهای بزرگ و کوچک"], "category": "concept"}, {"id": "ch1_45", "text": "هلیکاز با شکستن پیوندهای هیدروژنی، دوراهی همانندسازی (replication fork) را ایجاد می‌کند.", "highlights": ["همانندسازی", "هلیکاز"], "category": "formula"}, {"id": "ch1_46", "text": "پروتئین‌های تک‌رشته‌ای‌چسب پس از باز شدن دو رشتهٔ دنا از اتصال دوبارهٔ آن‌ها به‌هم جلوگیری می‌کنند.", "highlights": ["پروتئین‌های تک‌رشته‌ای‌چسب"], "category": "concept"}, {"id": "ch1_47", "text": "ژنوم یاخته‌های یوکاریوتی در هستک/هسته و به‌صورت پیچیده‌شده به دور پروتئین‌های هیستون سازمان‌دهی شده است.", "highlights": ["هیستون"], "category": "concept"}, {"id": "ch1_48", "text": "دنا اطلاعات لازم برای ساخت پروتئین‌ها را در توالی نوکلئوتیدهای خود ذخیره می‌کند.", "highlights": ["نوکلئوتید"], "category": "concept"}, {"id": "ch1_49", "text": "نسبت جفت بازهای G-C به A-T در استحکام مولکول دنا اثر دارد؛ پیوند سه‌گانه G-C استحکام بیشتری ایجاد می‌کند.", "highlights": ["G-C", "A-T"], "category": "concept"}, {"id": "ch1_50", "text": "مطالعهٔ ساختار مولکول‌های اطلاعاتی، پایه‌ای برای درک فرایندهای رونویسی، ترجمه و وراثت در فصل‌های بعدی کتاب است.", "highlights": ["رونویسی", "ترجمه"], "category": "process"}]}, {"id": "ch2", "title": "جریان اطلاعات در یاخته", "subtitle": "رونویسی، به‌سوی پروتئین، تنظیم بیان ژن", "color": "#ff8f5c", "items": [{"id": "ch2_1", "text": "جریان اطلاعات در یاخته از دنا به رنا (رونویسی) و از رنا به پروتئین (ترجمه) صورت می‌گیرد؛ به این مسیر جزم مرکزی زیست‌شناسی می‌گویند.", "highlights": ["رونویسی", "ترجمه"], "category": "process"}, {"id": "ch2_2", "text": "رونویسی فرایند ساخته شدن رنا از روی توالی دنا توسط آنزیم رنابسپاراز (RNA پلیمراز) است.", "highlights": ["رنابسپاراز", "رونویسی"], "category": "process"}, {"id": "ch2_3", "text": "در رونویسی فقط یکی از دو رشتهٔ دنا به‌عنوان الگو خوانده می‌شود.", "highlights": ["رونویسی"], "category": "concept"}, {"id": "ch2_4", "text": "رنابسپاراز رونوشت رنایی را در جهت ۵ ′ به ۳ ′ و با خواندن رشتهٔ الگو از سمت ۳ ′ به ۵ ′ می‌سازد.", "highlights": ["رنابسپاراز"], "category": "concept"}, {"id": "ch2_5", "text": "ناحیه‌ای از دنا که رنابسپاراز به آن متصل می‌شود، آغازگر یا پروموتور نام دارد.", "highlights": ["رنابسپاراز"], "category": "concept"}, {"id": "ch2_6", "text": "رونویسی سه مرحله دارد: آغاز، طویل شدن و پایان.", "highlights": ["رونویسی"], "category": "process"}, {"id": "ch2_7", "text": "در پایان رونویسی، رنابسپاراز به توالی پایان‌دهنده می‌رسد و از دنا جدا می‌شود.", "highlights": ["رنابسپاراز", "رونویسی"], "category": "concept"}, {"id": "ch2_8", "text": "در یوکاریوت‌ها، رونوشت اولیه (رنای پیش‌ساز) باید پردازش شود تا به رنای پیک بالغ تبدیل شود.", "highlights": ["رنای پیک"], "category": "concept"}, {"id": "ch2_9", "text": "ژن‌های یوکاریوتی از بخش‌های بیان‌شونده به نام اگزون و بخش‌های غیربیان‌شونده به نام اینترون تشکیل شده‌اند.", "highlights": ["اینترون", "اگزون"], "category": "concept"}, {"id": "ch2_10", "text": "در پردازش رنا، اینترون‌ها حذف و اگزون‌ها به‌هم متصل می‌شوند؛ این فرایند را پیرایش (اسپلایسینگ) می‌نامند.", "highlights": ["پیرایش (اسپلایسینگ)", "اینترون", "اگزون"], "category": "process"}, {"id": "ch2_11", "text": "به رنای پیک بالغ در ابتدا کلاهک و در انتها دنبالهٔ پلی‌آ اضافه می‌شود که آن را از تخریب محافظت می‌کند.", "highlights": ["دنبالهٔ پلی‌آ", "رنای پیک", "کلاهک"], "category": "concept"}, {"id": "ch2_12", "text": "رمز ژنتیکی مجموعه‌ای از توالی‌های سه‌نوکلئوتیدی رنای پیک به نام کدون است که هرکدام یک آمینواسید را مشخص می‌کند.", "highlights": ["رمز ژنتیکی", "آمینواسید", "نوکلئوتید"], "category": "concept"}, {"id": "ch2_13", "text": "رمز ژنتیکی جهانی، منحط (اضافی) و بدون هم‌پوشانی است.", "highlights": ["رمز ژنتیکی"], "category": "concept"}, {"id": "ch2_14", "text": "کدون آغاز AUG است که آمینواسید متیونین را کد می‌کند و شروع ترجمه را نیز مشخص می‌کند.", "highlights": ["آمینواسید", "کدون آغاز", "متیونین"], "category": "concept"}, {"id": "ch2_15", "text": "سه کدون پایان (UAA، UAG، UGA) هیچ آمینواسیدی را کد نمی‌کنند و ترجمه را متوقف می‌کنند.", "highlights": ["UAA، UAG، UGA", "آمینواسید", "ترجمه"], "category": "formula"}, {"id": "ch2_16", "text": "ترجمه فرایند ساخته شدن پروتئین از روی رنای پیک، در ریبوزوم انجام می‌شود.", "highlights": ["رنای پیک", "ریبوزوم", "ترجمه"], "category": "process"}, {"id": "ch2_17", "text": "رنای ناقل (رنای انتقالی) آمینواسید مناسب را بر اساس ضدکدون خود به ریبوزوم می‌رساند.", "highlights": ["آمینواسید", "رنای ناقل", "ریبوزوم"], "category": "concept"}, {"id": "ch2_18", "text": "ضدکدون توالی سه‌نوکلئوتیدی روی رنای ناقل است که مکمل کدون روی رنای پیک است.", "highlights": ["نوکلئوتید", "رنای ناقل", "رنای پیک"], "category": "concept"}, {"id": "ch2_19", "text": "ریبوزوم از رنای ریبوزومی و پروتئین ساخته شده و دارای دو زیرواحد بزرگ و کوچک است.", "highlights": ["رنای ریبوزومی", "ریبوزوم"], "category": "concept"}, {"id": "ch2_20", "text": "ترجمه نیز سه مرحلهٔ آغاز، طویل شدن و پایان دارد.", "highlights": ["ترجمه"], "category": "process"}, {"id": "ch2_21", "text": "در آغاز ترجمه، زیرواحد کوچک ریبوزوم، رنای پیک و رنای ناقل آغازگر (حامل متیونین) به‌هم متصل می‌شوند.", "highlights": ["رنای ناقل", "رنای پیک", "متیونین"], "category": "concept"}, {"id": "ch2_22", "text": "در مرحلهٔ طویل شدن، پیوند پپتیدی بین آمینواسیدهای متوالی برقرار و ریبوزوم روی رنای پیک حرکت می‌کند.", "highlights": ["پیوند پپتیدی", "آمینواسید", "رنای پیک"], "category": "process"}, {"id": "ch2_23", "text": "با رسیدن ریبوزوم به کدون پایان، پلی‌پپتید ساخته‌شده آزاد و اجزای ترجمه از هم جدا می‌شوند.", "highlights": ["پلی‌پپتید", "ریبوزوم", "ترجمه"], "category": "concept"}, {"id": "ch2_24", "text": "در یاختهٔ پروکاریوتی چون هسته وجود ندارد، رونویسی و ترجمه هم‌زمان و در یک مکان انجام می‌شود.", "highlights": ["رونویسی", "ترجمه"], "category": "concept"}, {"id": "ch2_25", "text": "در یاختهٔ یوکاریوتی رونویسی در هسته و ترجمه در سیتوپلاسم رخ می‌دهد؛ بنابراین رنای پیک باید از هسته خارج شود.", "highlights": ["رنای پیک", "رونویسی", "ترجمه"], "category": "concept"}, {"id": "ch2_26", "text": "تنظیم بیان ژن یعنی کنترل اینکه چه ژنی، در چه یاخته‌ای و چه زمانی بیان (فعال) شود.", "highlights": ["تنظیم بیان ژن"], "category": "concept"}, {"id": "ch2_27", "text": "در پروکاریوت‌ها، مجموعه‌ای از چند ژن هم‌کار همراه با توالی‌های تنظیمی مشترک را اپران می‌نامند.", "highlights": ["اپران"], "category": "concept"}, {"id": "ch2_28", "text": "اپران لک (لاکتوز) در باکتری اشرشیاکلای، ژن‌های لازم برای تجزیهٔ لاکتوز را کنترل می‌کند.", "highlights": ["اپران لک"], "category": "concept"}, {"id": "ch2_29", "text": "اپران لک شامل آغازگر، عملگر و ژن‌های ساختاری است.", "highlights": ["آغازگر، عملگر", "اپران لک"], "category": "concept"}, {"id": "ch2_30", "text": "در نبود لاکتوز، پروتئین بازدارنده به عملگر متصل شده و از رونویسی ژن‌های اپران لک جلوگیری می‌کند؛ این تنظیم منفی نام دارد.", "highlights": ["تنظیم منفی", "بازدارنده", "اپران لک"], "category": "concept"}, {"id": "ch2_31", "text": "در حضور لاکتوز، آلولاکتوز به بازدارنده متصل شده و آن را از عملگر جدا می‌کند؛ در نتیجه رونویسی انجام می‌شود.", "highlights": ["آلولاکتوز", "بازدارنده", "رونویسی"], "category": "concept"}, {"id": "ch2_32", "text": "تنظیم بیان ژن در یوکاریوت‌ها می‌تواند در سطوح رونویسی، پردازش رنا، ترجمه و پس از ترجمه صورت گیرد.", "highlights": ["تنظیم بیان ژن", "رونویسی", "ترجمه"], "category": "concept"}, {"id": "ch2_33", "text": "عوامل رونویسی، پروتئین‌هایی هستند که به نواحی تنظیمی دنا متصل شده و رونویسی ژن را تسهیل یا مهار می‌کنند.", "highlights": ["عوامل رونویسی"], "category": "concept"}, {"id": "ch2_34", "text": "فشرده یا باز بودن کروماتین (وضعیت پیچش دنا به دور هیستون) بر امکان دسترسی به ژن و بیان آن اثر می‌گذارد.", "highlights": ["کروماتین", "هیستون"], "category": "concept"}, {"id": "ch2_35", "text": "در برخی موارد، پیرایش متفاوت رنای پیش‌ساز (پیرایش گزینشی) باعث تولید چند پروتئین متفاوت از یک ژن می‌شود.", "highlights": ["پیرایش گزینشی"], "category": "concept"}, {"id": "ch2_36", "text": "رناهای کوچک (مانند میکرو رنا) می‌توانند با اتصال به رنای پیک، مانع ترجمهٔ آن یا باعث تخریب آن شوند.", "highlights": ["میکرو رنا", "رنای پیک", "ترجمه"], "category": "concept"}, {"id": "ch2_37", "text": "تنظیم بیان ژن سبب می‌شود یاخته‌های مختلف بدن با وجود دنای یکسان، پروتئین‌های متفاوت بسازند و عملکرد تخصصی داشته باشند.", "highlights": ["تنظیم بیان ژن"], "category": "concept"}, {"id": "ch2_38", "text": "جهش‌هایی که در ناحیهٔ تنظیمی ژن رخ می‌دهند نیز می‌توانند بر میزان بیان ژن اثر بگذارند بدون آنکه توالی پروتئین را تغییر دهند.", "highlights": ["جهش"], "category": "concept"}, {"id": "ch2_39", "text": "رونویسی در سلول‌های یوکاریوتی توسط چند نوع رنابسپاراز متفاوت (برای ساخت انواع رناها) انجام می‌شود.", "highlights": ["رنابسپاراز", "رونویسی"], "category": "concept"}, {"id": "ch2_40", "text": "رنای پیک، رنای ناقل و رنای ریبوزومی هر سه در فرایند بیان ژن نقش دارند اما فقط رنای پیک اطلاعات توالی آمینواسیدها را حمل می‌کند.", "highlights": ["رنای ریبوزومی", "آمینواسید", "رنای ناقل"], "category": "process"}, {"id": "ch2_41", "text": "دنبالهٔ پلی‌آ در انتهای رنای پیک از تخریب سریع آن توسط آنزیم‌ها جلوگیری می‌کند و به خروج آن از هسته کمک می‌کند.", "highlights": ["دنبالهٔ پلی‌آ", "رنای پیک", "آنزیم‌ها"], "category": "concept"}, {"id": "ch2_42", "text": "کلاهک ابتدای رنای پیک به تشخیص و اتصال ریبوزوم برای شروع ترجمه کمک می‌کند.", "highlights": ["رنای پیک", "ریبوزوم", "کلاهک"], "category": "concept"}, {"id": "ch2_43", "text": "در باکتری‌ها به دلیل نبود اینترون، رونوشت اولیه اغلب بدون پردازش زیاد مستقیماً ترجمه می‌شود.", "highlights": ["اینترون", "ترجمه"], "category": "concept"}, {"id": "ch2_44", "text": "وجود رمز ژنتیکی منحط باعث می‌شود چند کدون متفاوت یک آمینواسید را کد کنند و اثر برخی جهش‌ها کاهش یابد.", "highlights": ["رمز ژنتیکی", "آمینواسید", "کدون"], "category": "concept"}, {"id": "ch2_45", "text": "جهش نقطه‌ای می‌تواند با تغییر یک نوکلئوتید، کدون را تغییر داده و آمینواسید متفاوتی وارد پروتئین کند.", "highlights": ["جهش نقطه‌ای", "آمینواسید", "نوکلئوتید"], "category": "concept"}, {"id": "ch2_46", "text": "رنای ناقل ساختار سه‌بعدی شبیه به برگ شبدر دارد و در یک انتهای آن آمینواسید متصل می‌شود.", "highlights": ["آمینواسید", "رنای ناقل"], "category": "concept"}, {"id": "ch2_47", "text": "در تنظیم مثبت اپران، پروتئین فعال‌کننده به دنا متصل شده و اتصال رنابسپاراز به آغازگر را تسهیل می‌کند.", "highlights": ["تنظیم مثبت", "رنابسپاراز"], "category": "concept"}, {"id": "ch2_48", "text": "ترجمه در یاخته‌های یوکاریوتی می‌تواند روی ریبوزوم‌های آزاد سیتوپلاسم یا ریبوزوم‌های متصل به شبکهٔ آندوپلاسمی دانه‌دار انجام شود.", "highlights": ["ریبوزوم", "ترجمه"], "category": "concept"}, {"id": "ch2_49", "text": "بیان یک ژن، سرانجام به ساخته شدن یک پروتئین با عملکرد مشخص در یاخته می‌انجامد.", "highlights": ["بیان یک ژن"], "category": "concept"}, {"id": "ch2_50", "text": "شناخت جریان اطلاعات (دنا ← رنا ← پروتئین) پایهٔ درک بیماری‌های ژنتیکی و فناوری‌های زیستی است.", "highlights": ["جریان اطلاعات"], "category": "concept"}]}, {"id": "ch3", "title": "انتقال اطلاعات در نسل‌ها", "subtitle": "مفاهیم پایه، انواع صفات", "color": "#ffa63d", "items": [{"id": "ch3_1", "text": "وراثت انتقال صفات از والدین به فرزندان از طریق ژن‌هاست که روی کروموزوم‌ها قرار دارند.", "highlights": ["کروموزوم"], "category": "concept"}, {"id": "ch3_2", "text": "هر یاختهٔ پیکری انسان ۴۶ کروموزوم (۲۳ جفت) دارد که ۲۲ جفت آن‌ها اتوزوم و یک جفت آن‌ها کروموزوم جنسی است.", "highlights": ["کروموزوم جنسی", "اتوزوم"], "category": "concept"}, {"id": "ch3_3", "text": "کروموزوم‌های همتا از نظر شکل، اندازه و محل ژن‌ها مشابه‌اند؛ یکی از پدر و دیگری از مادر به ارث می‌رسد.", "highlights": ["کروموزوم‌های همتا"], "category": "concept"}, {"id": "ch3_4", "text": "محل قرارگیری یک ژن روی کروموزوم را لوکوس می‌گویند.", "highlights": ["لوکوس"], "category": "concept"}, {"id": "ch3_5", "text": "شکل‌های مختلف یک ژن که یک صفت را کنترل می‌کنند، الل نامیده می‌شوند.", "highlights": ["الل"], "category": "concept"}, {"id": "ch3_6", "text": "اگر دو الل یک جایگاه یکسان باشند، فرد از نظر آن صفت خالص (هموزیگوت) و اگر متفاوت باشند، ناخالص (هتروزیگوت) است.", "highlights": ["هتروزیگوت", "هموزیگوت", "الل"], "category": "concept"}, {"id": "ch3_7", "text": "ژنوتیپ ترکیب اللی یک فرد و فنوتیپ صفت قابل مشاهده یا اندازه‌گیری ناشی از آن ژنوتیپ است.", "highlights": ["ژنوتیپ", "فنوتیپ", "الل"], "category": "concept"}, {"id": "ch3_8", "text": "در وراثت غالب و مغلوب، الل غالب در حالت ناخالص فنوتیپ خود را نشان می‌دهد اما الل مغلوب فقط در حالت خالص بروز می‌کند.", "highlights": ["غالب و مغلوب", "فنوتیپ", "الل"], "category": "concept"}, {"id": "ch3_9", "text": "گرگور مندل با آزمایش روی نخودفرنگی، قوانین پایه‌ای وراثت را کشف کرد.", "highlights": ["مندل"], "category": "concept"}, {"id": "ch3_10", "text": "قانون جدایی مندل بیان می‌کند که در تشکیل گامت، دو الل هر ژن از هم جدا و هرکدام به یک گامت وارد می‌شوند.", "highlights": ["قانون جدایی", "مندل", "الل"], "category": "concept"}, {"id": "ch3_11", "text": "قانون تفکیک مستقل مندل بیان می‌کند که الل‌های مربوط به ژن‌های واقع روی کروموزوم‌های متفاوت، مستقل از هم به گامت‌ها منتقل می‌شوند.", "highlights": ["قانون تفکیک مستقل", "مندل", "الل"], "category": "concept"}, {"id": "ch3_12", "text": "صفاتی که با روابط سادهٔ غالب-مغلوب و تنها یک جفت الل کنترل می‌شوند، صفات تک‌ژنی نام دارند.", "highlights": ["صفات تک‌ژنی", "الل"], "category": "concept"}, {"id": "ch3_13", "text": "در تلاقی تک‌عاملی آمیزش دو فرد ناخالص برای یک صفت، نسبت فنوتیپی نسل دوم معمولاً سه به یک (غالب به مغلوب) است.", "highlights": ["فنوتیپ"], "category": "concept"}, {"id": "ch3_14", "text": "در برخی صفات، رابطهٔ الل‌ها به‌صورت غالبیت ناقص است؛ یعنی فرد ناخالص فنوتیپ حدواسط دارد.", "highlights": ["غالبیت ناقص", "فنوتیپ", "الل"], "category": "concept"}, {"id": "ch3_15", "text": "در هم‌بارزی (کوداومیننس)، هر دو الل به‌طور کامل و هم‌زمان در فنوتیپ فرد ناخالص بروز می‌کنند؛ مانند گروه‌های خونی AB.", "highlights": ["هم‌بارزی (کوداومیننس)", "فنوتیپ", "الل"], "category": "concept"}, {"id": "ch3_16", "text": "سیستم گروه خونی ABO نمونه‌ای از وراثت چند اللی است که سه الل A، B و O دارد.", "highlights": ["وراثت چند اللی"], "category": "concept"}, {"id": "ch3_17", "text": "در بسیاری از صفات، بیش از یک ژن (چند ژن) در تعیین فنوتیپ نقش دارند که به آن وراثت چندژنی می‌گویند؛ مانند رنگ پوست انسان.", "highlights": ["وراثت چندژنی", "فنوتیپ"], "category": "concept"}, {"id": "ch3_18", "text": "صفات چندژنی معمولاً طیف پیوسته‌ای از تنوع فنوتیپی نشان می‌دهند نه گروه‌های مجزا.", "highlights": ["فنوتیپ"], "category": "concept"}, {"id": "ch3_19", "text": "محیط نیز می‌تواند بر بروز برخی صفات وراثتی اثر بگذارد؛ مانند اثر دما بر رنگ‌پذیری برخی جانداران.", "highlights": ["رنگ‌پذیری"], "category": "concept"}, {"id": "ch3_20", "text": "صفات وابسته به جنس، صفاتی هستند که ژن آن‌ها روی کروموزوم‌های جنسی (معمولاً X) قرار دارد.", "highlights": ["صفات وابسته به جنس"], "category": "concept"}, {"id": "ch3_21", "text": "کروموزوم Y بسیار کوچک‌تر از X است و ژن‌های کمتری دارد؛ بنابراین بیشتر ژن‌های وابسته به جنس روی X قرار دارند.", "highlights": ["کروموزوم Y"], "category": "concept"}, {"id": "ch3_22", "text": "در پستانداران، جنس ماده XX و جنس نر XY است.", "highlights": ["XX"], "category": "concept"}, {"id": "ch3_23", "text": "از آنجا که مردان تنها یک کروموزوم X دارند، صفات مغلوب وابسته به X در آنان راحت‌تر بروز می‌کند.", "highlights": ["کروموزوم X"], "category": "concept"}, {"id": "ch3_24", "text": "کوررنگی و هموفیلی از نمونه‌های شناخته‌شدهٔ صفات مغلوب وابسته به X در انسان‌اند.", "highlights": ["کوررنگی", "هموفیلی"], "category": "concept"}, {"id": "ch3_25", "text": "شجره‌نامه ابزاری برای بررسی الگوی وراثت یک صفت در نسل‌های متوالی یک خانواده است.", "highlights": ["شجره‌نامه"], "category": "concept"}, {"id": "ch3_26", "text": "با تحلیل شجره‌نامه می‌توان غالب یا مغلوب بودن، و اتوزومی یا وابسته به جنس بودن یک صفت را تشخیص داد.", "highlights": ["شجره‌نامه", "اتوزوم"], "category": "concept"}, {"id": "ch3_27", "text": "در صفات مغلوب اتوزومی، معمولاً والدین سالم می‌توانند فرزند مبتلا داشته باشند.", "highlights": ["اتوزوم"], "category": "concept"}, {"id": "ch3_28", "text": "در صفات غالب اتوزومی، معمولاً هر فرد مبتلا حداقل یکی از والدینش نیز مبتلاست.", "highlights": ["اتوزوم"], "category": "concept"}, {"id": "ch3_29", "text": "در برخی صفات، دو ژن مستقل با اثر متقابل روی یک فنوتیپ واحد اثر می‌گذارند که به آن اثر متقابل ژن‌ها می‌گویند.", "highlights": ["فنوتیپ"], "category": "concept"}, {"id": "ch3_30", "text": "مربع پانت ابزاری برای پیش‌بینی نسبت‌های ژنوتیپی و فنوتیپی نتاج حاصل از یک تلاقی است.", "highlights": ["مربع پانت", "ژنوتیپ", "فنوتیپ"], "category": "concept"}, {"id": "ch3_31", "text": "احتمال وقوع یک صفت در فرزندان با استفاده از قواعد احتمال (ضرب برای رویدادهای مستقل، جمع برای رویدادهای متقابلاً حذفی) محاسبه می‌شود.", "highlights": ["قواعد احتمال"], "category": "concept"}, {"id": "ch3_32", "text": "در تلاقی دوعاملی بین دو فرد ناخالص برای دو صفت مستقل، نسبت فنوتیپی نسل دوم ۹:۳:۳:۱ است.", "highlights": ["تلاقی دوعاملی", "۹:۳:۳:۱", "فنوتیپ"], "category": "concept"}, {"id": "ch3_33", "text": "صفاتی که ژن‌های آن‌ها روی یک کروموزوم و نزدیک به هم قرار دارند، معمولاً با هم به ارث می‌رسند و پیوسته نامیده می‌شوند.", "highlights": ["کروموزوم"], "category": "concept"}, {"id": "ch3_34", "text": "کراسینگ‌اور (نوترکیبی) در میوز می‌تواند الل‌های پیوستهٔ روی یک کروموزوم را از هم جدا کند و ترکیب جدیدی ایجاد کند.", "highlights": ["کراسینگ‌اور", "نوترکیبی", "میوز"], "category": "concept"}, {"id": "ch3_35", "text": "هرچه فاصلهٔ دو ژن روی یک کروموزوم بیشتر باشد، احتمال کراسینگ‌اور و نوترکیبی بین آن‌ها بیشتر است.", "highlights": ["کراسینگ‌اور", "نوترکیبی"], "category": "concept"}, {"id": "ch3_36", "text": "نقشهٔ ژنی با استفاده از فراوانی نوترکیبی‌های حاصل از کراسینگ‌اور، ترتیب و فاصلهٔ نسبی ژن‌ها روی کروموزوم را نشان می‌دهد.", "highlights": ["کراسینگ‌اور", "نقشهٔ ژنی", "نوترکیبی"], "category": "concept"}, {"id": "ch3_37", "text": "وراثت میتوکندریایی (سیتوپلاسمی) از طریق دنای موجود در راکیزه و معمولاً تنها از مادر به فرزندان منتقل می‌شود.", "highlights": ["وراثت میتوکندریایی (سیتوپلاسمی)", "راکیزه"], "category": "concept"}, {"id": "ch3_38", "text": "دوقلوهای همسان از تقسیم یک تخم لقاح‌یافته پدید می‌آیند و ماده وراثتی یکسانی دارند؛ دوقلوهای ناهمسان از لقاح دو تخمک جدا به‌وجود می‌آیند.", "highlights": ["دوقلوهای ناهمسان", "دوقلوهای همسان"], "category": "concept"}, {"id": "ch3_39", "text": "صفات کیفی به‌صورت گسسته (مانند گروه خونی) و صفات کمّی به‌صورت پیوسته (مانند قد) در جمعیت توزیع می‌شوند.", "highlights": ["صفات کمّی", "صفات کیفی", "جمعیت"], "category": "concept"}, {"id": "ch3_40", "text": "در غالبیت ناقص، نسبت فنوتیپی نسل دوم تلاقی دو ناخالص، برخلاف حالت غالب-مغلوب کامل، به‌صورت ۱:۲:۱ است.", "highlights": ["غالبیت ناقص", "فنوتیپ"], "category": "concept"}, {"id": "ch3_41", "text": "مندل با انتخاب صفات ساده و مجزا در نخودفرنگی توانست الگوهای پایهٔ وراثت را بدون آگاهی از کروموزوم‌ها کشف کند.", "highlights": ["مندل"], "category": "concept"}, {"id": "ch3_42", "text": "یافته‌های بعدی نشان داد که رفتار کروموزوم‌ها در میوز، توجیه فیزیکی قوانین مندل است (نظریهٔ کروموزومی وراثت).", "highlights": ["نظریهٔ کروموزومی وراثت", "رفتار", "میوز"], "category": "concept"}, {"id": "ch3_43", "text": "در یاختهٔ زایا، میوز باعث کاهش تعداد کروموزوم‌ها به نصف و تولید گامت‌های هاپلوئید می‌شود.", "highlights": ["میوز"], "category": "concept"}, {"id": "ch3_44", "text": "تنوع ژنتیکی نتاج ناشی از تفکیک مستقل کروموزوم‌ها و کراسینگ‌اور در میوز و نیز لقاح تصادفی گامت‌هاست.", "highlights": ["کراسینگ‌اور", "میوز"], "category": "concept"}, {"id": "ch3_45", "text": "در برخی صفات وابسته به جنس مغلوب، مادر ناقل (هتروزیگوت) بدون بروز صفت، آن را به پسران خود منتقل می‌کند.", "highlights": ["صفات وابسته به جنس", "هتروزیگوت"], "category": "concept"}, {"id": "ch3_46", "text": "احتمال ابتلای فرزند به یک صفت مغلوب اتوزومی وقتی هر دو والد ناخالص باشند، یک‌چهارم است.", "highlights": ["اتوزوم"], "category": "concept"}, {"id": "ch3_47", "text": "تحلیل ژنتیکی صفات چندعاملی (چندژنی و متأثر از محیط) پیچیده‌تر از صفات تک‌ژنی است و نیازمند بررسی آماری جمعیت است.", "highlights": ["صفات تک‌ژنی", "جمعیت"], "category": "concept"}, {"id": "ch3_48", "text": "وراثت گروه خونی Rh نیز جدا از سیستم ABO بررسی می‌شود و در ناسازگاری خونی مادر و جنین اهمیت دارد.", "highlights": ["ABO"], "category": "concept"}, {"id": "ch3_49", "text": "شناخت الگوهای وراثت به مشاوران ژنتیک کمک می‌کند خطر ابتلای فرزندان به بیماری‌های ارثی را در خانواده‌ها پیش‌بینی کنند.", "highlights": ["مشاوران ژنتیک"], "category": "concept"}, {"id": "ch3_50", "text": "درک مفاهیم پایهٔ وراثت (الل، ژنوتیپ، فنوتیپ، غالب و مغلوب) پیش‌نیاز فهم فصل‌های بعدی دربارهٔ تغییر در اطلاعات وراثتی است.", "highlights": ["غالب و مغلوب", "ژنوتیپ", "فنوتیپ"], "category": "concept"}]}, {"id": "ch4", "title": "تغییر در اطلاعات وراثتی", "subtitle": "تغییر در مادۀ وراثتی، جمعیت‌ها، گونه‌ها", "color": "#ff6b3d", "items": [{"id": "ch4_1", "text": "تغییر در توالی نوکلئوتیدهای دنا را جهش می‌گویند که می‌تواند در یاختهٔ پیکری یا زایا رخ دهد.", "highlights": ["نوکلئوتید", "جهش"], "category": "concept"}, {"id": "ch4_2", "text": "جهش در یاختهٔ زایا به نسل بعد منتقل می‌شود، اما جهش در یاختهٔ پیکری معمولاً به نسل بعد منتقل نمی‌شود.", "highlights": ["جهش"], "category": "concept"}, {"id": "ch4_3", "text": "جهش نقطه‌ای شامل جانشینی، افزایش یا کاهش یک یا چند نوکلئوتید در توالی دنا است.", "highlights": ["جهش نقطه‌ای", "نوکلئوتید"], "category": "concept"}, {"id": "ch4_4", "text": "جهش جانشینی می‌تواند بی‌معنی (بدون تغییر آمینواسید)، غلط‌معنی (تغییر آمینواسید) یا بی‌معنی‌ساز (ایجاد کدون پایان زودرس) باشد.", "highlights": ["بی‌معنی‌ساز", "جهش جانشینی", "آمینواسید"], "category": "concept"}, {"id": "ch4_5", "text": "جهش افزایش یا کاهش یک یا دو نوکلئوتید باعث تغییر چارچوب خواندن (فریم‌شیفت) و تغییر گستردهٔ توالی پروتئین می‌شود.", "highlights": ["نوکلئوتید", "فریم‌شیفت", "جهش"], "category": "concept"}, {"id": "ch4_6", "text": "عوامل جهش‌زا مانند پرتو فرابنفش، پرتوهای یون‌ساز و برخی مواد شیمیایی می‌توانند احتمال بروز جهش را افزایش دهند.", "highlights": ["عوامل جهش‌زا"], "category": "concept"}, {"id": "ch4_7", "text": "جهش‌ها منبع اصلی ایجاد الل‌های جدید و در نتیجه تنوع ژنتیکی در جمعیت‌ها هستند.", "highlights": ["جمعیت", "جهش", "الل"], "category": "concept"}, {"id": "ch4_8", "text": "تغییر در تعداد یا ساختار کروموزوم‌ها (جهش کروموزومی) شامل حذف، تکراری‌شدن، وارونگی و جابه‌جایی بخشی از کروموزوم است.", "highlights": ["حذف، تکراری‌شدن، وارونگی و جابه‌جایی", "جهش کروموزومی"], "category": "concept"}, {"id": "ch4_9", "text": "ناجورگسیلی (عدم تفکیک درست کروموزوم‌ها در میوز) می‌تواند باعث تغییر تعداد کروموزوم‌ها در گامت و در نتیجه در فرد بشود.", "highlights": ["ناجورگسیلی", "میوز"], "category": "concept"}, {"id": "ch4_10", "text": "سندرم داون در انسان نتیجهٔ وجود یک کروموزوم ۲۱ اضافی (سه‌نسخه‌ای بودن کروموزوم ۲۱) است.", "highlights": ["سندرم داون"], "category": "concept"}, {"id": "ch4_11", "text": "جمعیت گروهی از افراد یک گونه است که در یک منطقه زندگی می‌کنند و می‌توانند با هم آمیزش کرده و نسل بارور تولید کنند.", "highlights": ["جمعیت", "گونه"], "category": "concept"}, {"id": "ch4_12", "text": "مجموع همهٔ الل‌های موجود در یک جمعیت را ذخیرهٔ ژنی (استخر ژنی) آن جمعیت می‌نامند.", "highlights": ["ذخیرهٔ ژنی (استخر ژنی)", "جمعیت", "الل"], "category": "concept"}, {"id": "ch4_13", "text": "فراوانی نسبی هر الل در ذخیرهٔ ژنی، فراوانی اللی نام دارد.", "highlights": ["فراوانی اللی", "الل"], "category": "concept"}, {"id": "ch4_14", "text": "اصل هاردی-واینبرگ بیان می‌کند که در شرایط خاص (جمعیت بزرگ، آمیزش تصادفی، نبود جهش، مهاجرت و انتخاب طبیعی)، فراوانی الل‌ها در طول نسل‌ها ثابت می‌ماند.", "highlights": ["اصل هاردی-واینبرگ", "انتخاب طبیعی", "جمعیت"], "category": "concept"}, {"id": "ch4_15", "text": "جمعیتی که در حالت تعادل هاردی-واینبرگ باشد، از نظر ژنتیکی تکامل نمی‌یابد.", "highlights": ["جمعیت"], "category": "concept"}, {"id": "ch4_16", "text": "عوامل به‌هم‌زنندهٔ تعادل هاردی-واینبرگ عبارت‌اند از: جهش، مهاجرت، رانش ژنی، آمیزش غیرتصادفی و انتخاب طبیعی.", "highlights": ["انتخاب طبیعی", "رانش ژنی", "جهش"], "category": "concept"}, {"id": "ch4_17", "text": "رانش ژنی تغییر تصادفی فراوانی الل‌ها در جمعیت‌های کوچک است که می‌تواند مستقل از سودمندی الل رخ دهد.", "highlights": ["رانش ژنی", "جمعیت", "الل"], "category": "concept"}, {"id": "ch4_18", "text": "اثر بنیان‌گذار نوعی رانش ژنی است که وقتی گروه کوچکی از یک جمعیت بزرگ جدا شده و جمعیت جدیدی بنیان می‌گذارند رخ می‌دهد.", "highlights": ["اثر بنیان‌گذار", "رانش ژنی", "جمعیت"], "category": "concept"}, {"id": "ch4_19", "text": "اثر تنگنا زمانی رخ می‌دهد که یک رویداد (مانند بلای طبیعی) بخش بزرگی از جمعیت را از بین می‌برد و تنوع ژنتیکی باقی‌مانده به‌شدت کاهش می‌یابد.", "highlights": ["اثر تنگنا", "جمعیت"], "category": "concept"}, {"id": "ch4_20", "text": "انتخاب طبیعی فرایندی است که در آن افراد دارای صفات سازگارتر با محیط، بقا و موفقیت تولیدمثلی بیشتری دارند.", "highlights": ["انتخاب طبیعی"], "category": "process"}, {"id": "ch4_21", "text": "انتخاب طبیعی جهت‌دار، فراوانی یک فنوتیپ حدی را در جمعیت افزایش می‌دهد.", "highlights": ["انتخاب طبیعی جهت‌دار", "فنوتیپ", "جمعیت"], "category": "concept"}, {"id": "ch4_22", "text": "انتخاب طبیعی پایدارکننده، فنوتیپ‌های میانی را در جمعیت مطلوب کرده و فنوتیپ‌های حدی را کاهش می‌دهد.", "highlights": ["انتخاب طبیعی پایدارکننده", "فنوتیپ", "جمعیت"], "category": "concept"}, {"id": "ch4_23", "text": "انتخاب طبیعی گسیزنده (چندشکلی‌ساز)، هر دو فنوتیپ حدی را بر فنوتیپ میانی ترجیح می‌دهد و می‌تواند به دو گروه متمایز بینجامد.", "highlights": ["انتخاب طبیعی گسیزنده", "فنوتیپ"], "category": "concept"}, {"id": "ch4_24", "text": "گونه گروهی از جانداران است که می‌توانند با یکدیگر آمیزش کرده و نتاج بارور تولید کنند، اما با اعضای گونه‌های دیگر معمولاً چنین نیستند.", "highlights": ["گونه"], "category": "concept"}, {"id": "ch4_25", "text": "سازوکارهای جدایی (ایزوله‌کننده) از آمیزش موفق بین گونه‌های متفاوت جلوگیری می‌کنند.", "highlights": ["سازوکارهای جدایی", "گونه"], "category": "concept"}, {"id": "ch4_26", "text": "سازوکارهای جدایی پیش‌از جفت‌گیری شامل جدایی زیستگاهی، رفتاری، زمانی و مکانیکی است.", "highlights": ["جدایی زیستگاهی، رفتاری، زمانی و مکانیکی", "سازوکارهای جدایی"], "category": "concept"}, {"id": "ch4_27", "text": "سازوکارهای جدایی پس‌ازجفت‌گیری شامل نابارور بودن یا ضعیف بودن دورگه‌های حاصل از آمیزش دو گونه است.", "highlights": ["سازوکارهای جدایی", "گونه"], "category": "concept"}, {"id": "ch4_28", "text": "گونه‌زایی آلوپاتریک زمانی رخ می‌دهد که یک مانع جغرافیایی جمعیت‌ها را از هم جدا کرده و در طول زمان به تفاوت ژنتیکی و گونه‌زایی می‌انجامد.", "highlights": ["گونه‌زایی آلوپاتریک", "جمعیت"], "category": "concept"}, {"id": "ch4_29", "text": "گونه‌زایی سیمپاتریک بدون جدایی جغرافیایی، در یک منطقهٔ مشترک رخ می‌دهد؛ مانند برخی موارد ایجاد چندگانگی کروموزومی (پلی‌پلوئیدی) در گیاهان.", "highlights": ["گونه‌زایی سیمپاتریک", "پلی‌پلوئیدی"], "category": "concept"}, {"id": "ch4_30", "text": "تشعشع سازشی زمانی رخ می‌دهد که یک گونهٔ اجدادی به گونه‌های متعدد سازگار با محیط‌های متفاوت تبدیل می‌شود؛ مانند سهره‌های داروین.", "highlights": ["سهره‌های داروین", "تشعشع سازشی", "گونه"], "category": "concept"}, {"id": "ch4_31", "text": "شواهد فسیلی، تشریحی (اندام‌های همتا)، رویانی و مولکولی (شباهت توالی دنا و پروتئین) از خطوط اصلی شواهد تکامل هستند.", "highlights": ["شواهد فسیلی", "شواهد تکامل"], "category": "concept"}, {"id": "ch4_32", "text": "اندام‌های همتا (هومولوگ) از نظر ساختار پایه مشابه‌اند ولی به‌دلیل اجداد مشترک، نه لزوماً عملکرد یکسان.", "highlights": ["اندام‌های همتا (هومولوگ)"], "category": "concept"}, {"id": "ch4_33", "text": "اندام‌های آنالوگ از نظر عملکرد مشابه‌اند اما به‌دلیل تکامل همگرا و نه اجداد مشترک به وجود آمده‌اند.", "highlights": ["اندام‌های آنالوگ"], "category": "concept"}, {"id": "ch4_34", "text": "اندام‌های وستیجیال (باقی‌مانده)، ساختارهایی کوچک‌شده و کم‌کاربردند که در اجداد گونه نقش مهم‌تری داشته‌اند.", "highlights": ["اندام‌های وستیجیال", "گونه"], "category": "concept"}, {"id": "ch4_35", "text": "مقایسهٔ توالی دنا و پروتئین بین گونه‌های مختلف، شباهت ژنتیکی و خویشاوندی تکاملی آن‌ها را نشان می‌دهد.", "highlights": ["گونه"], "category": "concept"}, {"id": "ch4_36", "text": "داروین در نظریهٔ انتخاب طبیعی بیان کرد که تنوع، توارث‌پذیری صفات، تولید نتاج بیشتر از ظرفیت محیط و بقای متفاوت افراد، موتور اصلی تکامل‌اند.", "highlights": ["انتخاب طبیعی", "داروین"], "category": "concept"}, {"id": "ch4_37", "text": "تکامل تدریجی فرایندی گام‌به‌گام و آهسته در طول زمان طولانی است.", "highlights": ["تکامل تدریجی"], "category": "process"}, {"id": "ch4_38", "text": "در برخی مدل‌ها، تعادل نقطه‌ای بیان می‌کند که دوره‌های طولانی ثبات نسبی با دوره‌های کوتاه تغییر سریع همراه است.", "highlights": ["تعادل نقطه‌ای"], "category": "concept"}, {"id": "ch4_39", "text": "همگرایی تکاملی باعث می‌شود جانداران بدون خویشاوندی نزدیک، به دلیل سازگاری با شرایط محیطی مشابه، ساختارهای مشابه پیدا کنند.", "highlights": ["همگرایی تکاملی"], "category": "concept"}, {"id": "ch4_40", "text": "واگرایی تکاملی باعث می‌شود جمعیت‌های خویشاوند در محیط‌های متفاوت به‌مرور تفاوت‌های ژنتیکی و ظاهری زیادی پیدا کنند.", "highlights": ["واگرایی تکاملی", "جمعیت"], "category": "concept"}, {"id": "ch4_41", "text": "همزیستی و هم‌تکاملی به روابط متقابلی گفته می‌شود که در آن دو گونه بر تکامل یکدیگر اثر می‌گذارند.", "highlights": ["گونه"], "category": "concept"}, {"id": "ch4_42", "text": "مقاومت باکتری‌ها به آنتی‌بیوتیک و مقاومت آفات به آفت‌کش‌ها نمونه‌های مشاهده‌شدهٔ تکامل در زمان کوتاه (به‌واسطهٔ انتخاب طبیعی) هستند.", "highlights": ["انتخاب طبیعی"], "category": "concept"}, {"id": "ch4_43", "text": "تنوع زیستی حاصل میلیون‌ها سال تکامل است و شامل تنوع در سطح ژن، گونه و اکوسیستم می‌شود.", "highlights": ["گونه"], "category": "concept"}, {"id": "ch4_44", "text": "از دست رفتن زیستگاه‌ها، یکی از عوامل اصلی کاهش تنوع زیستی و افزایش خطر انقراض گونه‌هاست.", "highlights": ["گونه"], "category": "concept"}, {"id": "ch4_45", "text": "مطالعهٔ فسیل‌ها در لایه‌های مختلف زمین‌شناسی نشان می‌دهد گونه‌ها در طول زمان تغییر می‌کنند و برخی منقرض شده‌اند.", "highlights": ["گونه"], "category": "concept"}, {"id": "ch4_46", "text": "همهٔ جانداران زمین از یک یا چند اجداد مشترک نشأت گرفته‌اند؛ این ایده هستهٔ اصلی نظریهٔ فرگشت را تشکیل می‌دهد.", "highlights": ["نظریهٔ فرگشت"], "category": "concept"}, {"id": "ch4_47", "text": "فشار محیطی و رقابت بر سر منابع محدود، از عوامل اصلی اعمال انتخاب طبیعی در جمعیت‌هاست.", "highlights": ["انتخاب طبیعی", "جمعیت"], "category": "concept"}, {"id": "ch4_48", "text": "در طول زمان زمین‌شناسی، رویدادهای انقراض دسته‌جمعی مسیر تکامل حیات را تغییر داده‌اند.", "highlights": ["انقراض دسته‌جمعی"], "category": "process"}, {"id": "ch4_49", "text": "سازگاری (تطابق) ویژگی‌ای است که موفقیت بقا و تولیدمثل فرد را در محیط زندگی‌اش افزایش می‌دهد.", "highlights": ["تولیدمثل"], "category": "concept"}, {"id": "ch4_50", "text": "درک تغییر در ماده وراثتی، جمعیت‌ها و گونه‌ها، چارچوب نظری اصلی برای فهم تنوع حیات و روند تکامل است.", "highlights": ["جمعیت", "گونه"], "category": "process"}]}, {"id": "ch5", "title": "از ماده به انرژی", "subtitle": "تأمین انرژی، اکسایش بیشتر، زیستن مستقل از اکسیژن", "color": "#3dd6a3", "items": [{"id": "ch5_1", "text": "یاخته‌ها انرژی موردنیاز خود را عمدتاً با تجزیهٔ مواد آلی غذا مانند گلوکز و آزاد شدن انرژی آن به‌دست می‌آورند.", "highlights": ["گلوکز"], "category": "concept"}, {"id": "ch5_2", "text": "ATP (آدنوزین تری‌فسفات) واحد اصلی انتقال انرژی در یاخته است.", "highlights": ["ATP"], "category": "concept"}, {"id": "ch5_3", "text": "در شکستن پیوند فسفات پرانرژی ATP و تبدیل آن به ADP، انرژی برای فعالیت‌های یاخته آزاد می‌شود.", "highlights": ["ATP"], "category": "concept"}, {"id": "ch5_4", "text": "تنفس یاخته‌ای مجموعه واکنش‌هایی است که در آن انرژی مادهٔ غذایی (مانند گلوکز) آزاد و در ATP ذخیره می‌شود.", "highlights": ["تنفس یاخته‌ای", "ATP"], "category": "process"}, {"id": "ch5_5", "text": "تنفس یاخته‌ای هوازی سه مرحلهٔ اصلی دارد: گلیکولیز، چرخهٔ کربس (اکسایش بیشتر) و زنجیرهٔ انتقال الکترون.", "highlights": ["زنجیرهٔ انتقال الکترون", "تنفس یاخته‌ای", "چرخهٔ کربس"], "category": "process"}, {"id": "ch5_6", "text": "گلیکولیز در سیتوپلاسم انجام می‌شود و طی آن هر مولکول گلوکز به دو مولکول پیروات تجزیه می‌شود.", "highlights": ["گلیکولیز"], "category": "concept"}, {"id": "ch5_7", "text": "در گلیکولیز، مقدار کمی ATP و NADH به‌طور مستقیم تولید می‌شود.", "highlights": ["گلیکولیز", "NADH", "ATP"], "category": "formula"}, {"id": "ch5_8", "text": "گلیکولیز نیازی به اکسیژن ندارد و در همهٔ یاخته‌های زنده (هوازی و بی‌هوازی) رخ می‌دهد.", "highlights": ["گلیکولیز"], "category": "concept"}, {"id": "ch5_9", "text": "پس از گلیکولیز، در حضور اکسیژن، پیروات وارد راکیزه شده و به استیل کوآنزیم آ تبدیل می‌شود.", "highlights": ["استیل کوآنزیم آ", "گلیکولیز", "راکیزه"], "category": "concept"}, {"id": "ch5_10", "text": "در این مرحلهٔ واسطه، یک مولکول کربن‌دی‌اکسید آزاد و NADH تولید می‌شود.", "highlights": ["NADH"], "category": "process"}, {"id": "ch5_11", "text": "چرخهٔ کربس در بخش داخلی راکیزه (ماتریکس) انجام می‌شود و طی آن استیل کوآنزیم آ به‌طور کامل اکسید می‌شود.", "highlights": ["استیل کوآنزیم آ", "چرخهٔ کربس", "ماتریکس"], "category": "process"}, {"id": "ch5_12", "text": "در چرخهٔ کربس، کربن‌دی‌اکسید آزاد و مقادیر زیادی NADH و FADH۲ و مقداری ATP تولید می‌شود.", "highlights": ["چرخهٔ کربس", "FADH۲", "NADH"], "category": "formula"}, {"id": "ch5_13", "text": "زنجیرهٔ انتقال الکترون در غشای داخلی راکیزه قرار دارد و از مجموعه‌ای از ناقل‌های الکترون تشکیل شده است.", "highlights": ["زنجیرهٔ انتقال الکترون", "راکیزه"], "category": "concept"}, {"id": "ch5_14", "text": "در زنجیرهٔ انتقال الکترون، الکترون‌های حاصل از NADH و FADH۲ به‌تدریج انرژی خود را از دست می‌دهند.", "highlights": ["زنجیرهٔ انتقال الکترون", "FADH۲", "NADH"], "category": "concept"}, {"id": "ch5_15", "text": "انرژی آزادشده در زنجیرهٔ انتقال الکترون برای پمپاژ پروتون (H+) از ماتریکس به فضای بین دو غشای راکیزه استفاده می‌شود.", "highlights": ["زنجیرهٔ انتقال الکترون", "ماتریکس", "راکیزه"], "category": "concept"}, {"id": "ch5_16", "text": "گرادیان غلظت پروتون ایجادشده، نیروی محرک برای سنتز ATP توسط آنزیم ATP سنتاز است؛ به این فرایند شیمی‌اسمزی می‌گویند.", "highlights": ["شیمی‌اسمزی", "ATP سنتاز", "ATP"], "category": "process"}, {"id": "ch5_17", "text": "در انتهای زنجیرهٔ انتقال الکترون، اکسیژن پذیرندهٔ نهایی الکترون‌هاست و با اتحاد با الکترون و پروتون، آب تولید می‌کند.", "highlights": ["پذیرندهٔ نهایی الکترون", "زنجیرهٔ انتقال الکترون"], "category": "concept"}, {"id": "ch5_18", "text": "بیشترین مقدار ATP حاصل از تنفس هوازی گلوکز، در مرحلهٔ زنجیرهٔ انتقال الکترون تولید می‌شود.", "highlights": ["زنجیرهٔ انتقال الکترون", "ATP"], "category": "process"}, {"id": "ch5_19", "text": "در مجموع، از تجزیهٔ کامل هوازی یک مولکول گلوکز، مقدار قابل‌توجهی ATP، آب و کربن‌دی‌اکسید تولید می‌شود.", "highlights": ["ATP"], "category": "concept"}, {"id": "ch5_20", "text": "در نبود اکسیژن، برخی یاخته‌ها مسیر تخمیر را برای بازسازی NAD+ و ادامهٔ گلیکولیز طی می‌کنند.", "highlights": ["گلیکولیز", "تخمیر", "NAD+"], "category": "process"}, {"id": "ch5_21", "text": "تخمیر الکلی توسط برخی میکروارگانیسم‌ها (مانند مخمرها) انجام می‌شود و پیروات به اتانول و کربن‌دی‌اکسید تبدیل می‌شود.", "highlights": ["تخمیر الکلی"], "category": "concept"}, {"id": "ch5_22", "text": "تخمیر لاکتیکی در برخی یاخته‌های جانوری (مانند یاختهٔ ماهیچه‌ای هنگام فعالیت شدید) رخ می‌دهد و پیروات به لاکتات تبدیل می‌شود.", "highlights": ["تخمیر لاکتیکی"], "category": "concept"}, {"id": "ch5_23", "text": "هدف اصلی تخمیر، بازسازی NAD+ از NADH است تا گلیکولیز بتواند ادامه یابد، نه تولید مستقیم ATP اضافی.", "highlights": ["گلیکولیز", "تخمیر", "NADH"], "category": "formula"}, {"id": "ch5_24", "text": "تخمیر در مقایسه با تنفس هوازی، انرژی بسیار کمتری از هر مولکول گلوکز آزاد می‌کند.", "highlights": ["تخمیر"], "category": "concept"}, {"id": "ch5_25", "text": "برخی جانداران بی‌هوازی اجباری فقط از راه تخمیر یا تنفس بی‌هوازی انرژی می‌گیرند و در حضور اکسیژن آسیب می‌بینند.", "highlights": ["بی‌هوازی اجباری", "تخمیر"], "category": "concept"}, {"id": "ch5_26", "text": "جانداران بی‌هوازی اختیاری می‌توانند بسته به شرایط محیط، هم به‌صورت هوازی و هم بی‌هوازی انرژی تولید کنند.", "highlights": ["بی‌هوازی اختیاری"], "category": "concept"}, {"id": "ch5_27", "text": "راکیزه (میتوکندری) اندامکی با دو غشا (بیرونی و درونی) است که غشای درونی آن چین‌خوردگی‌هایی به نام کریستا دارد.", "highlights": ["کریستا", "راکیزه"], "category": "concept"}, {"id": "ch5_28", "text": "چین‌خوردگی کریستا سطح غشای داخلی راکیزه را افزایش داده و بازده زنجیرهٔ انتقال الکترون را بیشتر می‌کند.", "highlights": ["زنجیرهٔ انتقال الکترون", "کریستا", "راکیزه"], "category": "concept"}, {"id": "ch5_29", "text": "NAD+ و FAD نقش ناقل الکترون دارند و با گرفتن الکترون و هیدروژن، به‌ترتیب به NADH و FADH۲ تبدیل می‌شوند.", "highlights": ["FADH۲", "NADH", "NAD+"], "category": "formula"}, {"id": "ch5_30", "text": "در تنفس یاخته‌ای، مولکول‌های غذایی غیر از گلوکز (چربی‌ها و پروتئین‌ها) نیز می‌توانند وارد مسیرهای مشابه شده و انرژی آزاد کنند.", "highlights": ["تنفس یاخته‌ای"], "category": "process"}, {"id": "ch5_31", "text": "چربی‌ها به دلیل داشتن اتم‌های هیدروژن بیشتر، هنگام اکسایش کامل، انرژی بیشتری نسبت به هم‌وزن خود از کربوهیدرات آزاد می‌کنند.", "highlights": ["کربوهیدرات"], "category": "concept"}, {"id": "ch5_32", "text": "در شرایط عدم دسترسی به گلوکز کافی، یاخته می‌تواند از تجزیهٔ چربی و پروتئین برای تأمین انرژی استفاده کند.", "highlights": ["چربی و پروتئین"], "category": "concept"}, {"id": "ch5_33", "text": "ATP سنتاز آنزیمی است که با عبور دادن پروتون‌ها از غشا، انرژی گرادیان پروتونی را به انرژی پیوند فسفات در ATP تبدیل می‌کند.", "highlights": ["ATP سنتاز"], "category": "concept"}, {"id": "ch5_34", "text": "در فرایند شیمی‌اسمزی، تفاوت غلظت و بار الکتریکی پروتون‌ها در دو سوی غشا، نیروی محرک پروتون را ایجاد می‌کند.", "highlights": ["شیمی‌اسمزی"], "category": "process"}, {"id": "ch5_35", "text": "مسمومیت با موادی مانند سیانید، با مسدود کردن زنجیرهٔ انتقال الکترون، تولید ATP را به‌شدت مختل می‌کند.", "highlights": ["زنجیرهٔ انتقال الکترون", "سیانید", "ATP"], "category": "concept"}, {"id": "ch5_36", "text": "دمای بدن و فعالیت متابولیک یاخته با میزان تنفس یاخته‌ای و تولید ATP ارتباط مستقیم دارد.", "highlights": ["تنفس یاخته‌ای", "ATP"], "category": "concept"}, {"id": "ch5_37", "text": "در ورزش شدید که اکسیژن‌رسانی کافی نیست، ماهیچه‌ها موقتاً به تخمیر لاکتیکی روی می‌آورند که باعث احساس خستگی می‌شود.", "highlights": ["تخمیر لاکتیکی"], "category": "concept"}, {"id": "ch5_38", "text": "با افزایش اکسیژن‌رسانی پس از فعالیت شدید، لاکتات تولیدشده می‌تواند مجدداً به پیروات تبدیل و در تنفس هوازی استفاده شود.", "highlights": ["لاکتات", "پیروات"], "category": "concept"}, {"id": "ch5_39", "text": "سطح داخلی راکیزه (ماتریکس) محل انجام چرخهٔ کربس و برخی واکنش‌های واسطه‌ای تنفس یاخته‌ای است.", "highlights": ["تنفس یاخته‌ای", "چرخهٔ کربس", "ماتریکس"], "category": "process"}, {"id": "ch5_40", "text": "در تنفس یاخته‌ای، مولکول گلوکز به‌تدریج و طی چند مرحله اکسید می‌شود تا انرژی آن به‌شکل کنترل‌شده آزاد و در ATP ذخیره شود؛ نه به یک‌باره.", "highlights": ["تنفس یاخته‌ای", "ATP"], "category": "process"}, {"id": "ch5_41", "text": "آزاد شدن تدریجی انرژی در تنفس یاخته‌ای از آسیب دیدن یاخته بر اثر آزاد شدن ناگهانی گرما جلوگیری می‌کند.", "highlights": ["تنفس یاخته‌ای"], "category": "concept"}, {"id": "ch5_42", "text": "NADH و FADH۲ حامل الکترون‌های پرانرژی به زنجیرهٔ انتقال الکترون‌اند و پس از تحویل الکترون، به NAD+ و FAD بازمی‌گردند.", "highlights": ["زنجیرهٔ انتقال الکترون", "FADH۲", "NADH"], "category": "formula"}, {"id": "ch5_43", "text": "کربن‌دی‌اکسید تولیدشده در چرخهٔ کربس، محصول جانبی اکسایش کامل اسکلت کربنی مولکول غذایی است.", "highlights": ["چرخهٔ کربس"], "category": "process"}, {"id": "ch5_44", "text": "در باکتری‌ها که راکیزه ندارند، زنجیرهٔ انتقال الکترون در غشای پلاسمایی جای گرفته است.", "highlights": ["زنجیرهٔ انتقال الکترون", "راکیزه"], "category": "concept"}, {"id": "ch5_45", "text": "مقدار ATP خالص تولیدشده از گلیکولیز نسبت به مجموع تنفس هوازی بسیار کمتر است.", "highlights": ["گلیکولیز", "ATP"], "category": "concept"}, {"id": "ch5_46", "text": "وجود اکسیژن کافی برای ادامهٔ زنجیرهٔ انتقال الکترون و در نتیجه ادامهٔ چرخهٔ کربس و بازسازی NAD+ ضروری است.", "highlights": ["زنجیرهٔ انتقال الکترون", "چرخهٔ کربس", "NAD+"], "category": "process"}, {"id": "ch5_47", "text": "تخمیر از نظر تکاملی، مسیر قدیمی‌تری نسبت به تنفس هوازی محسوب می‌شود چون اتمسفر اولیهٔ زمین اکسیژن کمی داشت.", "highlights": ["تخمیر"], "category": "process"}, {"id": "ch5_48", "text": "درک مسیرهای تأمین انرژی، پایه‌ای برای فهم چگونگی مصرف انرژی در فعالیت‌های حیاتی و ورزشی بدن است.", "highlights": ["تأمین انرژی"], "category": "process"}, {"id": "ch5_49", "text": "همهٔ سه مرحلهٔ تنفس هوازی (گلیکولیز، کربس، زنجیرهٔ انتقال الکترون) به‌هم وابسته‌اند و به‌طور هماهنگ انرژی گلوکز را آزاد می‌کنند.", "highlights": ["زنجیرهٔ انتقال الکترون", "گلیکولیز"], "category": "process"}, {"id": "ch5_50", "text": "تنظیم دقیق آنزیم‌های مسیرهای تنفس یاخته‌ای، سرعت تولید ATP را متناسب با نیاز یاخته کنترل می‌کند.", "highlights": ["تنفس یاخته‌ای", "آنزیم‌ها", "ATP"], "category": "process"}]}, {"id": "ch6", "title": "از انرژی به ماده", "subtitle": "فتوسنتز، واکنش‌های فتوسنتزی، فتوسنتز در شرایط دشوار", "color": "#3dbf8f", "items": [{"id": "ch6_1", "text": "فتوسنتز فرایندی است که طی آن گیاهان، جلبک‌ها و برخی باکتری‌ها انرژی نور خورشید را به انرژی شیمیایی مواد آلی تبدیل می‌کنند.", "highlights": ["فتوسنتز"], "category": "process"}, {"id": "ch6_2", "text": "در فتوسنتز، کربن‌دی‌اکسید و آب با استفاده از انرژی نور به گلوکز و اکسیژن تبدیل می‌شوند.", "highlights": ["فتوسنتز"], "category": "concept"}, {"id": "ch6_3", "text": "فتوسنتز در اندامکی به نام کلروپلاست (سبزدیسه) انجام می‌شود.", "highlights": ["کلروپلاست (سبزدیسه)", "فتوسنتز"], "category": "concept"}, {"id": "ch6_4", "text": "کلروپلاست دارای دو غشای بیرونی و درونی و مایعی به نام استروما و کیسه‌های غشایی به نام تیلاکوئید است.", "highlights": ["تیلاکوئید", "استروما"], "category": "concept"}, {"id": "ch6_5", "text": "رنگدانه‌های فتوسنتزی مانند کلروفیل در غشای تیلاکوئید قرار دارند و نور را جذب می‌کنند.", "highlights": ["تیلاکوئید", "فتوسنتز"], "category": "concept"}, {"id": "ch6_6", "text": "کلروفیل a رنگدانهٔ اصلی فتوسنتز است و بیشتر نور آبی و قرمز را جذب و نور سبز را بازتاب می‌کند؛ به همین دلیل برگ سبز دیده می‌شود.", "highlights": ["کلروفیل a", "فتوسنتز"], "category": "concept"}, {"id": "ch6_7", "text": "فتوسنتز دو مرحلهٔ اصلی دارد: واکنش‌های وابسته به نور (در غشای تیلاکوئید) و چرخهٔ کالوین یا واکنش‌های مستقل از نور (در استروما).", "highlights": ["واکنش‌های وابسته به نور", "چرخهٔ کالوین", "تیلاکوئید"], "category": "process"}, {"id": "ch6_8", "text": "در واکنش‌های وابسته به نور، انرژی نور جذب‌شده باعث برانگیخته شدن الکترون‌های کلروفیل می‌شود.", "highlights": ["واکنش‌های وابسته به نور"], "category": "process"}, {"id": "ch6_9", "text": "در فتوسیستم II، مولکول آب شکسته می‌شود (فتولیز آب) و اکسیژن، پروتون و الکترون آزاد می‌کند.", "highlights": ["فتوسیستم II", "فتولیز آب"], "category": "concept"}, {"id": "ch6_10", "text": "الکترون‌های آزادشده از فتوسیستم II در طول زنجیرهٔ انتقال الکترون حرکت کرده و در نهایت به فتوسیستم I می‌رسند.", "highlights": ["زنجیرهٔ انتقال الکترون", "فتوسیستم II"], "category": "concept"}, {"id": "ch6_11", "text": "عبور الکترون از زنجیرهٔ انتقال الکترون در تیلاکوئید، انرژی لازم برای پمپاژ پروتون به داخل تیلاکوئید و ساخت ATP (به‌روش شیمی‌اسمزی) را فراهم می‌کند.", "highlights": ["زنجیرهٔ انتقال الکترون", "شیمی‌اسمزی", "تیلاکوئید"], "category": "concept"}, {"id": "ch6_12", "text": "در فتوسیستم I، الکترون‌های برانگیخته سرانجام برای تولید NADPH استفاده می‌شوند.", "highlights": ["فتوسیستم I", "NADPH"], "category": "concept"}, {"id": "ch6_13", "text": "محصولات نهایی واکنش‌های وابسته به نور، ATP و NADPH و اکسیژن (به‌عنوان محصول جانبی از شکست آب) هستند.", "highlights": ["واکنش‌های وابسته به نور", "NADPH", "ATP"], "category": "process"}, {"id": "ch6_14", "text": "اکسیژن آزادشده در فتوسنتز از تجزیهٔ آب می‌آید، نه از کربن‌دی‌اکسید.", "highlights": ["فتوسنتز"], "category": "concept"}, {"id": "ch6_15", "text": "چرخهٔ کالوین در استروما رخ می‌دهد و از ATP و NADPH تولیدشده در واکنش‌های نوری برای تثبیت کربن استفاده می‌کند.", "highlights": ["چرخهٔ کالوین", "استروما", "NADPH"], "category": "process"}, {"id": "ch6_16", "text": "در مرحلهٔ تثبیت کربن، کربن‌دی‌اکسید به یک مولکول پنج‌کربنه (ریبولوز بیس‌فسفات یا RuBP) توسط آنزیم روبیسکو متصل می‌شود.", "highlights": ["روبیسکو", "RuBP"], "category": "process"}, {"id": "ch6_17", "text": "روبیسکو یکی از فراوان‌ترین پروتئین‌های زمین است و نقش کلیدی در تثبیت کربن‌دی‌اکسید در چرخهٔ کالوین دارد.", "highlights": ["چرخهٔ کالوین", "روبیسکو"], "category": "process"}, {"id": "ch6_18", "text": "محصول اولیهٔ تثبیت کربن در گیاهان معمولی، ترکیب سه‌کربنه‌ای است؛ به همین دلیل این گیاهان را C۳ می‌نامند.", "highlights": ["سه‌کربنه‌ای", "C۳"], "category": "concept"}, {"id": "ch6_19", "text": "در پایان چرخهٔ کالوین، قند سه‌کربنه (G3P) تولید می‌شود که بخشی از آن به بازسازی RuBP و بخشی به ساخت گلوکز و دیگر مواد آلی اختصاص می‌یابد.", "highlights": ["چرخهٔ کالوین", "RuBP", "G3P"], "category": "process"}, {"id": "ch6_20", "text": "فتوسنتز در واقع فرایند معکوس تنفس یاخته‌ای است؛ در فتوسنتز انرژی ذخیره و در تنفس آزاد می‌شود.", "highlights": ["تنفس یاخته‌ای", "فتوسنتز"], "category": "process"}, {"id": "ch6_21", "text": "در شرایط گرم و خشک، روزنه‌های برگ برای کاهش تبخیر آب بسته می‌شوند که غلظت کربن‌دی‌اکسید داخل برگ را کاهش می‌دهد.", "highlights": ["روزنه‌های برگ"], "category": "concept"}, {"id": "ch6_22", "text": "کاهش کربن‌دی‌اکسید و افزایش اکسیژن داخل برگ باعث می‌شود روبیسکو به‌جای کربن‌دی‌اکسید با اکسیژن واکنش دهد؛ این فرایند فتوتنفس نام دارد.", "highlights": ["فتوتنفس", "روبیسکو"], "category": "process"}, {"id": "ch6_23", "text": "فتوتنفس باعث کاهش بازده فتوسنتز و اتلاف انرژی و کربن می‌شود.", "highlights": ["فتوسنتز", "فتوتنفس"], "category": "concept"}, {"id": "ch6_24", "text": "گیاهان C۴ با تثبیت اولیهٔ کربن‌دی‌اکسید در یاخته‌های میان‌برگی به‌صورت ترکیب چهارکربنه، فتوتنفس را کاهش می‌دهند.", "highlights": ["گیاهان C۴", "فتوتنفس"], "category": "concept"}, {"id": "ch6_25", "text": "در گیاهان C۴، ترکیب چهارکربنه به یاخته‌های غلاف آوندی منتقل و در آنجا کربن‌دی‌اکسید دوباره آزاد و وارد چرخهٔ کالوین می‌شود.", "highlights": ["یاخته‌های غلاف آوندی", "چرخهٔ کالوین", "گیاهان C۴"], "category": "process"}, {"id": "ch6_26", "text": "جداسازی مکانی دو مرحلهٔ تثبیت کربن در گیاهان C۴ (یاخته‌های میان‌برگی و غلاف آوندی) غلظت کربن‌دی‌اکسید را در محل روبیسکو بالا نگه می‌دارد.", "highlights": ["گیاهان C۴", "روبیسکو"], "category": "process"}, {"id": "ch6_27", "text": "ذرت و نیشکر نمونه‌هایی از گیاهان C۴ هستند که در آب‌وهوای گرم سازگاری بهتری دارند.", "highlights": ["گیاهان C۴"], "category": "concept"}, {"id": "ch6_28", "text": "گیاهان CAM (مانند کاکتوس‌ها) روزنه‌های خود را شب‌ها باز و روزها بسته نگه می‌دارند تا از اتلاف آب جلوگیری کنند.", "highlights": ["گیاهان CAM"], "category": "concept"}, {"id": "ch6_29", "text": "در گیاهان CAM، تثبیت اولیهٔ کربن‌دی‌اکسید در شب و چرخهٔ کالوین در روز، هر دو در یک یاخته اما در زمان‌های متفاوت انجام می‌شود؛ برخلاف C۴ که جداسازی مکانی دارد.", "highlights": ["چرخهٔ کالوین", "گیاهان CAM"], "category": "process"}, {"id": "ch6_30", "text": "سازگاری‌های C۴ و CAM نمونه‌هایی از تطابق گیاهان با شرایط دشوار محیطی مانند گرما و کم‌آبی است.", "highlights": ["CAM"], "category": "concept"}, {"id": "ch6_31", "text": "فتوسنتز منبع اصلی اکسیژن جو زمین و پایهٔ اصلی زنجیره‌های غذایی در بیشتر اکوسیستم‌هاست.", "highlights": ["فتوسنتز"], "category": "concept"}, {"id": "ch6_32", "text": "نور با طول موج‌های مختلف، اثر متفاوتی بر سرعت فتوسنتز دارد؛ نور آبی و قرمز بیشترین جذب و کارایی را دارند.", "highlights": ["فتوسنتز"], "category": "concept"}, {"id": "ch6_33", "text": "افزایش شدت نور تا حد معینی سرعت فتوسنتز را افزایش می‌دهد، اما پس از اشباع نوری، سرعت دیگر افزایش نمی‌یابد.", "highlights": ["فتوسنتز"], "category": "concept"}, {"id": "ch6_34", "text": "افزایش غلظت کربن‌دی‌اکسید تا حدی می‌تواند سرعت فتوسنتز را افزایش دهد، به‌ویژه در گیاهان C۳.", "highlights": ["گیاهان C۳", "فتوسنتز"], "category": "concept"}, {"id": "ch6_35", "text": "دما نیز بر فعالیت آنزیم‌های فتوسنتزی از جمله روبیسکو اثر می‌گذارد و دمای بسیار بالا یا پایین سرعت فتوسنتز را کاهش می‌دهد.", "highlights": ["آنزیم‌ها", "فتوسنتز", "روبیسکو"], "category": "concept"}, {"id": "ch6_36", "text": "در واکنش‌های وابسته به نور، آب اکسید و NADP+ احیا می‌شود.", "highlights": ["واکنش‌های وابسته به نور"], "category": "process"}, {"id": "ch6_37", "text": "استروما محل ذخیرهٔ آنزیم‌های چرخهٔ کالوین و انجام واکنش‌های تثبیت کربن است.", "highlights": ["چرخهٔ کالوین", "آنزیم‌ها", "استروما"], "category": "process"}, {"id": "ch6_38", "text": "غشای تیلاکوئید با ایجاد فضای داخلی مجزا، امکان تجمع پروتون و ایجاد گرادیان لازم برای سنتز ATP را فراهم می‌کند.", "highlights": ["تیلاکوئید", "ATP"], "category": "concept"}, {"id": "ch6_39", "text": "کلروپلاست‌ها همانند راکیزه‌ها دارای دنای خاص خود و ریبوزوم مستقل‌اند که با نظریهٔ درون‌همزیستی دربارهٔ منشأ این اندامک‌ها مرتبط است.", "highlights": ["ریبوزوم", "راکیزه"], "category": "concept"}, {"id": "ch6_40", "text": "محصولات فتوسنتز (قندها) علاوه بر تأمین انرژی، مادهٔ اولیهٔ ساخت سلولز، نشاسته و سایر ترکیبات آلی گیاه هستند.", "highlights": ["فتوسنتز"], "category": "concept"}, {"id": "ch6_41", "text": "در شب که نور وجود ندارد، واکنش‌های وابسته به نور متوقف می‌شوند و در نتیجه چرخهٔ کالوین نیز به‌طور طبیعی کاهش می‌یابد.", "highlights": ["واکنش‌های وابسته به نور", "چرخهٔ کالوین"], "category": "process"}, {"id": "ch6_42", "text": "فتوسنتز و تنفس یاخته‌ای در گیاهان به‌طور هم‌زمان رخ می‌دهند؛ گیاه هم اکسیژن مصرف و هم تولید می‌کند.", "highlights": ["تنفس یاخته‌ای", "فتوسنتز"], "category": "concept"}, {"id": "ch6_43", "text": "در روز، معمولاً میزان تولید اکسیژن فتوسنتزی بیش از میزان مصرف آن در تنفس یاخته‌ای گیاه است.", "highlights": ["تنفس یاخته‌ای", "فتوسنتز"], "category": "concept"}, {"id": "ch6_44", "text": "مطالعهٔ رنگدانه‌های فتوسنتزی نشان می‌دهد کلروفیل b و کاروتنوئیدها نیز به‌عنوان رنگدانه‌های کمکی، طیف جذب نور را گسترش می‌دهند.", "highlights": ["کاروتنوئیدها", "کلروفیل b", "فتوسنتز"], "category": "concept"}, {"id": "ch6_45", "text": "رنگدانه‌های کمکی انرژی نور جذب‌شده را به کلروفیل a منتقل می‌کنند تا در واکنش‌های نوری استفاده شود.", "highlights": ["کلروفیل a"], "category": "process"}, {"id": "ch6_46", "text": "عملکرد صحیح دو فتوسیستم I و II برای جریان پیوسته و کارآمد الکترون در واکنش‌های نوری ضروری است.", "highlights": ["فتوسیستم I"], "category": "process"}, {"id": "ch6_47", "text": "بازدهی فتوسنتز در گیاهان C۴ در شرایط گرم و پرنور بیشتر از گیاهان C۳ است، اما در شرایط معتدل ممکن است برابر یا کمتر باشد.", "highlights": ["گیاهان C۳", "گیاهان C۴", "فتوسنتز"], "category": "concept"}, {"id": "ch6_48", "text": "چرخهٔ کالوین را ملوین کالوین با استفاده از ردیاب رادیواکتیو کربن-۱۴ کشف و مسیر تثبیت کربن را مشخص کرد.", "highlights": ["ملوین کالوین", "چرخهٔ کالوین"], "category": "process"}, {"id": "ch6_49", "text": "تولید مادهٔ آلی توسط فتوسنتز، اساس تأمین غذا برای تقریباً همهٔ جانداران غیرخودکفا (ناخودزی) در طبیعت است.", "highlights": ["فتوسنتز"], "category": "concept"}, {"id": "ch6_50", "text": "فهم فتوسنتز و تنفس یاخته‌ای در کنار هم، چرخهٔ کربن و جریان انرژی در اکوسیستم‌ها را توضیح می‌دهد.", "highlights": ["تنفس یاخته‌ای", "فتوسنتز"], "category": "process"}]}, {"id": "ch7", "title": "فناوری‌های نوین زیستی", "subtitle": "زیست‌فناوری و مهندسی ژنتیک، مهندسی پروتئین و بافت، کاربردها", "color": "#5c8fff", "items": [{"id": "ch7_1", "text": "زیست‌فناوری به‌کارگیری جانداران، یاخته‌ها یا اجزای آن‌ها برای تولید فرآورده‌ها یا حل مسائل انسانی است.", "highlights": ["زیست‌فناوری"], "category": "concept"}, {"id": "ch7_2", "text": "مهندسی ژنتیک شاخه‌ای از زیست‌فناوری است که در آن دنای یک جاندار به‌طور هدفمند تغییر داده می‌شود.", "highlights": ["مهندسی ژنتیک", "زیست‌فناوری"], "category": "concept"}, {"id": "ch7_3", "text": "آنزیم‌های محدودکننده (برشی) توالی‌های اختصاصی دنا را شناسایی و در آن نقاط، دنا را برش می‌دهند.", "highlights": ["آنزیم‌های محدودکننده (برشی)"], "category": "concept"}, {"id": "ch7_4", "text": "آنزیم‌های محدودکننده معمولاً از باکتری‌ها استخراج می‌شوند و ابزار اصلی برش دنا در مهندسی ژنتیک‌اند.", "highlights": ["مهندسی ژنتیک", "آنزیم‌ها"], "category": "concept"}, {"id": "ch7_5", "text": "دنای نوترکیب، مولکول دنایی است که از ترکیب قطعاتی از دو یا چند منبع متفاوت ساخته شده است.", "highlights": ["دنای نوترکیب"], "category": "concept"}, {"id": "ch7_6", "text": "آنزیم دنا لیگاز برای اتصال قطعات برش‌خوردهٔ دنا به یکدیگر و ساخت دنای نوترکیب استفاده می‌شود.", "highlights": ["دنای نوترکیب", "دنا لیگاز"], "category": "concept"}, {"id": "ch7_7", "text": "ناقل‌ها (وکتورها) مانند پلاسمید باکتری، برای انتقال ژن موردنظر به یاختهٔ میزبان به کار می‌روند.", "highlights": ["پلاسمید"], "category": "process"}, {"id": "ch7_8", "text": "پلاسمید مولکول دنای کوچک و حلقوی است که جدا از کروموزوم اصلی باکتری، به‌طور مستقل همانندسازی می‌کند.", "highlights": ["همانندسازی", "پلاسمید"], "category": "concept"}, {"id": "ch7_9", "text": "با قرار دادن ژن موردنظر در پلاسمید و وارد کردن آن به باکتری، می‌توان از باکتری برای تولید انبوه پروتئین موردنظر استفاده کرد.", "highlights": ["پلاسمید"], "category": "concept"}, {"id": "ch7_10", "text": "واکنش زنجیره‌ای پلیمراز (PCR) روشی برای تکثیر سریع و انبوه یک قطعهٔ خاص از دنا در آزمایشگاه است.", "highlights": ["واکنش زنجیره‌ای پلیمراز (PCR)"], "category": "process"}, {"id": "ch7_11", "text": "در PCR از دنا پلیمراز مقاوم به گرما، آغازگرهای اختصاصی و چرخه‌های دما (واسرشتن، اتصال آغازگر، طویل شدن) استفاده می‌شود.", "highlights": ["دنا پلیمراز"], "category": "process"}, {"id": "ch7_12", "text": "روش الکتروفورز ژل برای جداسازی قطعات دنا بر اساس اندازه، با استفاده از میدان الکتریکی به کار می‌رود.", "highlights": ["الکتروفورز ژل"], "category": "concept"}, {"id": "ch7_13", "text": "در الکتروفورز، قطعات کوچک‌تر دنا سریع‌تر در ژل حرکت کرده و مسافت بیشتری را طی می‌کنند.", "highlights": ["الکتروفورز"], "category": "concept"}, {"id": "ch7_14", "text": "توالی‌یابی دنا روشی برای تعیین ترتیب دقیق نوکلئوتیدهای یک قطعه دناست.", "highlights": ["توالی‌یابی دنا", "نوکلئوتید"], "category": "concept"}, {"id": "ch7_15", "text": "پروژهٔ ژنوم انسان با هدف تعیین توالی کامل دنای انسان و شناسایی ژن‌های آن انجام شد.", "highlights": ["پروژهٔ ژنوم انسان"], "category": "concept"}, {"id": "ch7_16", "text": "مهندسی پروتئین به تغییر هدفمند ساختار یک پروتئین برای بهبود یا تغییر عملکرد آن گفته می‌شود.", "highlights": ["مهندسی پروتئین"], "category": "concept"}, {"id": "ch7_17", "text": "با تغییر توالی ژن کدکنندهٔ یک آنزیم، می‌توان ویژگی‌های آن آنزیم مانند پایداری یا فعالیت را بهبود بخشید.", "highlights": ["ژن کدکنندهٔ"], "category": "concept"}, {"id": "ch7_18", "text": "مهندسی بافت، تلاش برای ساخت یا بازسازی بافت‌ها و اندام‌های زنده با استفاده از یاخته‌ها، داربست‌ها و عوامل رشد است.", "highlights": ["مهندسی بافت"], "category": "concept"}, {"id": "ch7_19", "text": "یاخته‌های بنیادی توانایی تمایز به انواع مختلف یاخته‌های تخصصی‌یافته را دارند و در مهندسی بافت کاربرد دارند.", "highlights": ["یاخته‌های بنیادی", "مهندسی بافت"], "category": "concept"}, {"id": "ch7_20", "text": "یاخته‌های بنیادی جنینی توانایی تمایز به تقریباً هر نوع یاخته را دارند، اما یاخته‌های بنیادی بالغ محدودتر عمل می‌کنند.", "highlights": ["یاخته‌های بنیادی"], "category": "concept"}, {"id": "ch7_21", "text": "در سال‌های اخیر با روش‌های بازبرنامه‌ریزی یاخته‌ای، یاخته‌های بالغ به یاخته‌های بنیادی پرتوان القایی تبدیل شده‌اند.", "highlights": ["یاخته‌های بنیادی پرتوان القایی"], "category": "concept"}, {"id": "ch7_22", "text": "داروسازی زیستی از باکتری‌ها یا یاخته‌های مهندسی‌شده برای تولید داروهایی مانند انسولین انسانی استفاده می‌کند.", "highlights": ["داروسازی زیستی"], "category": "concept"}, {"id": "ch7_23", "text": "انسولین نوترکیب یکی از نخستین و مهم‌ترین محصولات موفق مهندسی ژنتیک برای درمان دیابت است.", "highlights": ["انسولین نوترکیب", "مهندسی ژنتیک"], "category": "concept"}, {"id": "ch7_24", "text": "گیاهان تراریخته گیاهانی هستند که با انتقال ژن از منبعی دیگر، ویژگی جدیدی مانند مقاومت به آفت یا خشکی پیدا کرده‌اند.", "highlights": ["گیاهان تراریخته"], "category": "concept"}, {"id": "ch7_25", "text": "باکتری اگروباکتریوم به‌طور طبیعی توانایی انتقال دنای خود به یاختهٔ گیاهی را دارد و در مهندسی ژنتیک گیاهی استفاده می‌شود.", "highlights": ["اگروباکتریوم", "مهندسی ژنتیک"], "category": "concept"}, {"id": "ch7_26", "text": "واکسن‌های نوترکیب با استفاده از فناوری دنای نوترکیب و بدون نیاز به عامل بیماری‌زای کامل، ایمنی ایجاد می‌کنند.", "highlights": ["واکسن‌های نوترکیب", "دنای نوترکیب"], "category": "concept"}, {"id": "ch7_27", "text": "آزمایش‌های تعیین هویت ژنتیکی (انگشت‌نگاری دنا) بر پایهٔ تفاوت‌های توالی دنا بین افراد مختلف است و در پزشکی قانونی کاربرد دارد.", "highlights": ["انگشت‌نگاری دنا"], "category": "concept"}, {"id": "ch7_28", "text": "روش‌های تشخیص ژنتیکی پیش از تولد می‌توانند وجود برخی بیماری‌های ارثی را در جنین شناسایی کنند.", "highlights": ["تشخیص ژنتیکی پیش از تولد"], "category": "concept"}, {"id": "ch7_29", "text": "درمان ژنی تلاشی است برای اصلاح یا جایگزینی ژن معیوب در یاخته‌های بیمار به‌منظور درمان بیماری‌های ژنتیکی.", "highlights": ["درمان ژنی"], "category": "concept"}, {"id": "ch7_30", "text": "سامانهٔ ویرایش ژنوم کریسپر-کاس۹ ابزاری دقیق برای برش و ویرایش هدفمند توالی دنا در محل موردنظر است.", "highlights": ["کریسپر-کاس۹"], "category": "concept"}, {"id": "ch7_31", "text": "در کریسپر-کاس۹، یک رنای راهنما، آنزیم کاس۹ را به توالی هدف در دنا هدایت می‌کند تا آن ناحیه برش بخورد.", "highlights": ["رنای راهنما", "کریسپر-کاس۹"], "category": "concept"}, {"id": "ch7_32", "text": "استفاده از فناوری‌های زیستی نوین با ملاحظات اخلاقی، ایمنی زیستی و قانونی همراه است که باید در کاربرد آن‌ها رعایت شود.", "highlights": ["ایمنی زیستی"], "category": "concept"}, {"id": "ch7_33", "text": "زیست‌فناوری در کشاورزی می‌تواند با تولید گیاهان مقاوم به آفت یا شرایط نامساعد، بازدهی محصول را افزایش دهد.", "highlights": ["زیست‌فناوری"], "category": "concept"}, {"id": "ch7_34", "text": "زیست‌فناوری در صنعت با استفاده از آنزیم‌ها یا میکروارگانیسم‌های مهندسی‌شده، فرایندهای تولید را کارآمدتر می‌کند.", "highlights": ["زیست‌فناوری", "آنزیم‌ها"], "category": "process"}, {"id": "ch7_35", "text": "زیست‌فناوری در محیط‌زیست می‌تواند برای پاک‌سازی زیستی آلودگی‌ها (زیست‌پالایی) با استفاده از میکروارگانیسم‌های خاص به کار رود.", "highlights": ["زیست‌پالایی", "زیست‌فناوری"], "category": "concept"}, {"id": "ch7_36", "text": "شبیه‌سازی (کلونینگ) جانداران، تولید فردی با ماده وراثتی یکسان با فرد اهداکنندهٔ هسته است.", "highlights": ["شبیه‌سازی (کلونینگ)"], "category": "concept"}, {"id": "ch7_37", "text": "در روش شبیه‌سازی با انتقال هستهٔ یاختهٔ پیکری، هستهٔ یک یاختهٔ بالغ به تخمک بدون هسته منتقل می‌شود.", "highlights": ["انتقال هستهٔ یاختهٔ پیکری"], "category": "concept"}, {"id": "ch7_38", "text": "گوسفند دالی نخستین پستاندار شبیه‌سازی‌شده از یاختهٔ پیکری بالغ بود که اهمیت زیادی در زیست‌فناوری داشت.", "highlights": ["زیست‌فناوری", "گوسفند دالی"], "category": "concept"}, {"id": "ch7_39", "text": "ایمنی زیستی به بررسی و کنترل خطرات احتمالی محصولات مهندسی‌شده برای انسان، سایر جانداران و محیط‌زیست می‌پردازد.", "highlights": ["ایمنی زیستی"], "category": "concept"}, {"id": "ch7_40", "text": "برچسب‌گذاری محصولات تراریخته به مصرف‌کنندگان امکان می‌دهد دربارهٔ خرید محصولات مهندسی‌شده آگاهانه تصمیم بگیرند.", "highlights": ["تراریخته"], "category": "concept"}, {"id": "ch7_41", "text": "استفاده از فناوری دنای نوترکیب امکان تولید مقادیر زیاد پروتئین‌های پزشکی مانند هورمون رشد انسانی را فراهم کرده است.", "highlights": ["دنای نوترکیب"], "category": "concept"}, {"id": "ch7_42", "text": "آغازگرهای مورد استفاده در PCR، توالی‌های کوتاهی هستند که مکمل دو انتهای قطعهٔ موردنظر برای تکثیرند.", "highlights": ["PCR"], "category": "concept"}, {"id": "ch7_43", "text": "دنا پلیمراز مقاوم به گرما در PCR از باکتری‌های زندهٔ چشمه‌های آب‌گرم استخراج شده است تا در چرخه‌های داغ کارایی خود را از دست ندهد.", "highlights": ["دنا پلیمراز"], "category": "process"}, {"id": "ch7_44", "text": "با تکثیر PCR، حتی از مقدار بسیار کم دنای اولیه می‌توان مقدار زیادی نسخهٔ یکسان تهیه کرد.", "highlights": ["PCR"], "category": "concept"}, {"id": "ch7_45", "text": "فناوری‌های نوین زیستی زمینه‌ساز پیشرفت‌های بزرگی در پزشکی، کشاورزی و صنعت شده‌اند اما نیازمند نظارت دقیق علمی و قانونی هستند.", "highlights": ["نظارت دقیق علمی و قانونی"], "category": "concept"}, {"id": "ch7_46", "text": "تشخیص بیماری‌های ژنتیکی با روش‌های مولکولی، امکان مشاورهٔ ژنتیک دقیق‌تر پیش از بارداری را فراهم می‌کند.", "highlights": ["روش‌های مولکولی"], "category": "concept"}, {"id": "ch7_47", "text": "مهندسی بافت می‌تواند در آینده به کاهش نیاز به پیوند اعضا از اهداکننده کمک کند.", "highlights": ["مهندسی بافت"], "category": "concept"}, {"id": "ch7_48", "text": "داربست‌های زیستی در مهندسی بافت، ساختار سه‌بعدی لازم برای رشد و سازمان‌دهی یاخته‌ها را فراهم می‌کنند.", "highlights": ["داربست‌های زیستی", "مهندسی بافت"], "category": "concept"}, {"id": "ch7_49", "text": "عوامل رشد در مهندسی بافت، تکثیر و تمایز یاخته‌ها را روی داربست تحریک می‌کنند.", "highlights": ["مهندسی بافت"], "category": "concept"}, {"id": "ch7_50", "text": "کاربردهای زیست‌فناوری در کنار فرصت‌های فراوان، پرسش‌های اخلاقی مهمی دربارهٔ دستکاری مادهٔ وراثتی جانداران و انسان مطرح می‌کنند.", "highlights": ["زیست‌فناوری"], "category": "concept"}]}, {"id": "ch8", "title": "رفتار جانوران", "subtitle": "اساس رفتار، انتخاب طبیعی و رفتار، ارتباط و زندگی گروهی", "color": "#c78fff", "items": [{"id": "ch8_1", "text": "رفتار پاسخ قابل مشاهدهٔ یک جاندار به محرک‌های درونی یا بیرونی است.", "highlights": ["رفتار"], "category": "concept"}, {"id": "ch8_2", "text": "رفتارهای غریزی (فطری) بدون نیاز به یادگیری و از بدو تولد در جاندار وجود دارند و معمولاً در همهٔ افراد یک گونه مشابه‌اند.", "highlights": ["رفتارهای غریزی (فطری)", "گونه"], "category": "concept"}, {"id": "ch8_3", "text": "رفتارهای اکتسابی از راه یادگیری و تجربه در طول زندگی فرد شکل می‌گیرند.", "highlights": ["رفتارهای اکتسابی"], "category": "concept"}, {"id": "ch8_4", "text": "بسیاری از رفتارهای جانوران ترکیبی از مؤلفه‌های غریزی و اکتسابی‌اند.", "highlights": ["رفتار"], "category": "concept"}, {"id": "ch8_5", "text": "عادت‌کردن (خوگیری) ساده‌ترین نوع یادگیری است که در آن جاندار پاسخ خود به یک محرک تکراری بی‌خطر را کاهش می‌دهد.", "highlights": ["عادت‌کردن (خوگیری)"], "category": "concept"}, {"id": "ch8_6", "text": "نقش‌پذیری (حکاکی) نوعی یادگیری اولیه و حساس به زمان است که در دورهٔ کوتاهی از زندگی جوجه رخ می‌دهد و معمولاً برگشت‌ناپذیر است.", "highlights": ["نقش‌پذیری (حکاکی)"], "category": "concept"}, {"id": "ch8_7", "text": "شرطی‌شدن کلاسیک نوعی یادگیری است که در آن جاندار بین یک محرک خنثی و یک محرک طبیعی ارتباط برقرار می‌کند.", "highlights": ["شرطی‌شدن کلاسیک"], "category": "concept"}, {"id": "ch8_8", "text": "در آزمایش پاولوف، سگ‌ها صدای زنگ (محرک خنثی) را با غذا (محرک طبیعی) مرتبط کرده و به صدای زنگ نیز پاسخ ترشح بزاق نشان دادند.", "highlights": ["پاولوف"], "category": "concept"}, {"id": "ch8_9", "text": "شرطی‌شدن فعال (کنشگر) نوعی یادگیری است که در آن رفتار جاندار بر اساس پیامد (پاداش یا تنبیه) آن تقویت یا تضعیف می‌شود.", "highlights": ["شرطی‌شدن فعال (کنشگر)", "رفتار"], "category": "concept"}, {"id": "ch8_10", "text": "یادگیری از راه بینش (بصیرت) توانایی حل مسئلهٔ جدید بدون آزمایش‌وخطای مکرر است و در برخی جانوران باهوش دیده می‌شود.", "highlights": ["یادگیری از راه بینش (بصیرت)"], "category": "concept"}, {"id": "ch8_11", "text": "رفتار اکتشافی و کنجکاوی به جانور کمک می‌کند اطلاعات جدیدی از محیط خود به دست آورد که ممکن است در آینده مفید باشد.", "highlights": ["رفتار"], "category": "concept"}, {"id": "ch8_12", "text": "رفتارهای پیچیده مانند مهاجرت پرندگان، ترکیبی از عوامل غریزی و اطلاعات آموخته‌شده (مانند نشانه‌های محیطی) است.", "highlights": ["مهاجرت پرندگان", "رفتار"], "category": "concept"}, {"id": "ch8_13", "text": "ریتم‌های زیستی (مانند ریتم شبانه‌روزی) الگوهای منظم رفتاری هستند که با تغییرات دوره‌ای محیط (مانند نور و تاریکی) هماهنگ‌اند.", "highlights": ["ریتم‌های زیستی", "رفتار"], "category": "concept"}, {"id": "ch8_14", "text": "انتخاب طبیعی می‌تواند بر رفتارهایی که به بقا و موفقیت تولیدمثلی جاندار کمک می‌کنند اثر بگذارد و آن‌ها را در جمعیت افزایش دهد.", "highlights": ["انتخاب طبیعی", "جمعیت", "رفتار"], "category": "concept"}, {"id": "ch8_15", "text": "رفتارهایی که هزینهٔ کمتر و سود بیشتری (از نظر انرژی و بقا) برای جاندار دارند، در طول زمان با انتخاب طبیعی ترجیح داده می‌شوند.", "highlights": ["انتخاب طبیعی", "رفتار"], "category": "concept"}, {"id": "ch8_16", "text": "رفتار جست‌وجوی غذا (تغذیه‌ای) با توازن بین انرژی به‌دست‌آمده و انرژی صرف‌شده برای یافتن غذا بهینه می‌شود.", "highlights": ["رفتار"], "category": "concept"}, {"id": "ch8_17", "text": "رفتارهای دفاعی مانند فرار، اختفا یا هشدار به سایر اعضای گروه، شانس بقای جاندار را در برابر شکارگر افزایش می‌دهند.", "highlights": ["رفتار"], "category": "concept"}, {"id": "ch8_18", "text": "در انتخاب جنسی، افراد یک جنس (معمولاً ماده) بر اساس ویژگی‌های خاص جنس مقابل (معمولاً نر) جفت خود را انتخاب می‌کنند.", "highlights": ["انتخاب جنسی"], "category": "concept"}, {"id": "ch8_19", "text": "نمایش‌های جفت‌گیری و ویژگی‌های ظاهری پرزرق‌وبرق (مانند دم طاووس نر) نتیجهٔ انتخاب جنسی هستند.", "highlights": ["نمایش‌های جفت‌گیری", "انتخاب جنسی"], "category": "concept"}, {"id": "ch8_20", "text": "رفتارهای قلمرویی به دفاع جاندار از یک منطقهٔ مشخص در برابر سایر افراد هم‌گونه برای دسترسی به منابع یا جفت مربوط است.", "highlights": ["رفتارهای قلمرویی", "گونه"], "category": "concept"}, {"id": "ch8_21", "text": "ارتباط در جانوران انتقال اطلاعات از یک فرد به فرد دیگر از راه علامت‌ها یا نشانه‌هاست.", "highlights": ["علامت‌ها یا نشانه‌ها"], "category": "concept"}, {"id": "ch8_22", "text": "ارتباط می‌تواند از راه‌های شیمیایی (فرومون)، صوتی، بصری یا لمسی برقرار شود.", "highlights": ["فرومون"], "category": "concept"}, {"id": "ch8_23", "text": "فرومون‌ها موادی شیمیایی هستند که توسط یک فرد ترشح و توسط افراد دیگر همان گونه دریافت و باعث تغییر رفتار یا وضعیت فیزیولوژیک آن‌ها می‌شود.", "highlights": ["فرومون‌ها", "رفتار", "گونه"], "category": "concept"}, {"id": "ch8_24", "text": "فرومون‌ها در بسیاری از حشرات برای جذب جفت، نشانه‌گذاری مسیر یا هشدار خطر استفاده می‌شوند.", "highlights": ["فرومون‌ها"], "category": "process"}, {"id": "ch8_25", "text": "ارتباط صوتی در بسیاری از پرندگان و پستانداران برای جذب جفت، دفاع از قلمرو یا هشدار خطر به کار می‌رود.", "highlights": ["دفاع از قلمرو"], "category": "concept"}, {"id": "ch8_26", "text": "رقص زنبورعسل نمونه‌ای از ارتباط بصری-حرکتی است که مکان منبع غذا را به سایر زنبوران گروه نشان می‌دهد.", "highlights": ["رقص زنبورعسل"], "category": "concept"}, {"id": "ch8_27", "text": "زندگی گروهی می‌تواند مزایایی مانند افزایش ایمنی در برابر شکارگر، کارایی بیشتر در شکار و مراقبت مشترک از نوزادان داشته باشد.", "highlights": ["زندگی گروهی"], "category": "concept"}, {"id": "ch8_28", "text": "زندگی گروهی همچنین هزینه‌هایی مانند رقابت بیشتر بر سر غذا و افزایش خطر انتقال بیماری‌های واگیر را به همراه دارد.", "highlights": ["بیماری‌های واگیر"], "category": "concept"}, {"id": "ch8_29", "text": "سلسله‌مراتب اجتماعی (رتبه‌بندی) در برخی گروه‌های جانوری، دسترسی به منابع و جفت را بین اعضای گروه تنظیم می‌کند.", "highlights": ["سلسله‌مراتب اجتماعی"], "category": "concept"}, {"id": "ch8_30", "text": "رفتار نوع‌دوستانه (ازخودگذشتگی زیستی) رفتاری است که هزینهٔ آن بر عهدهٔ فرد انجام‌دهنده و سود آن برای فرد دیگری است.", "highlights": ["رفتار نوع‌دوستانه"], "category": "concept"}, {"id": "ch8_31", "text": "گزینش خویشاوندی توضیح می‌دهد که چرا جانداران گاهی به نفع خویشاوندان نزدیک خود (که ژن مشترک دارند) رفتار نوع‌دوستانه نشان می‌دهند.", "highlights": ["رفتار نوع‌دوستانه", "گزینش خویشاوندی"], "category": "concept"}, {"id": "ch8_32", "text": "طبق گزینش خویشاوندی، کمک به بقای خویشاوندان به‌طور غیرمستقیم به انتقال ژن‌های مشترک به نسل بعد کمک می‌کند.", "highlights": ["گزینش خویشاوندی"], "category": "concept"}, {"id": "ch8_33", "text": "در برخی جوامع حشرات اجتماعی مانند زنبورها و مورچه‌ها، بیشتر افراد گروه نازا هستند و به بقای ملکه و کل کلونی کمک می‌کنند.", "highlights": ["حشرات اجتماعی"], "category": "concept"}, {"id": "ch8_34", "text": "رفتار تقابلی (نوع‌دوستی متقابل) زمانی رخ می‌دهد که یک فرد کمکی به فرد دیگر می‌کند و انتظار کمک متقابل در آینده را دارد.", "highlights": ["رفتار تقابلی"], "category": "concept"}, {"id": "ch8_35", "text": "مطالعهٔ رفتار جانوران در طبیعت را رفتارشناسی یا اتولوژی می‌نامند.", "highlights": ["رفتار"], "category": "concept"}, {"id": "ch8_36", "text": "دانشمندانی مانند کنراد لورنتس و نیکو تینبرگن از پیشگامان مطالعهٔ رفتارشناسی جانوران بودند.", "highlights": ["کنراد لورنتس", "نیکو تینبرگن", "رفتار"], "category": "concept"}, {"id": "ch8_37", "text": "مطالعهٔ رفتار جانوران هم به دلایل نزدیک (سازوکار فیزیولوژیک و رشدی رفتار) و هم به دلایل دور (ارزش تکاملی رفتار) پرداخته می‌شود.", "highlights": ["رفتار"], "category": "concept"}, {"id": "ch8_38", "text": "رفتارهای ارتباطی و اجتماعی جانوران، هماهنگی گروه، تولیدمثل موفق و افزایش شانس بقای گونه را تسهیل می‌کنند.", "highlights": ["رفتار", "گونه"], "category": "concept"}, {"id": "ch8_39", "text": "مهاجرت پرندگان معمولاً با تغییر فصل و کاهش منابع غذایی یا نامساعد شدن شرایط محیط ارتباط دارد.", "highlights": ["مهاجرت پرندگان"], "category": "concept"}, {"id": "ch8_40", "text": "جهت‌یابی جانوران مهاجر می‌تواند با استفاده از موقعیت خورشید، ستارگان، میدان مغناطیسی زمین یا نشانه‌های محیطی انجام شود.", "highlights": ["میدان مغناطیسی زمین"], "category": "concept"}, {"id": "ch8_41", "text": "یادگیری اجتماعی زمانی رخ می‌دهد که یک جاندار با مشاهدهٔ رفتار سایر افراد گروه، رفتار جدیدی را می‌آموزد.", "highlights": ["یادگیری اجتماعی", "رفتار"], "category": "concept"}, {"id": "ch8_42", "text": "در برخی گونه‌ها، انتقال رفتارهای آموخته‌شده از نسلی به نسل دیگر از راه یادگیری اجتماعی، نوعی «فرهنگ» جانوری در نظر گرفته می‌شود.", "highlights": ["یادگیری اجتماعی", "رفتار", "گونه"], "category": "concept"}, {"id": "ch8_43", "text": "تنوع رفتاری در یک گونه می‌تواند از تفاوت‌های ژنتیکی و نیز تفاوت‌های محیطی و تجربی افراد ناشی شود.", "highlights": ["رفتار", "گونه"], "category": "concept"}, {"id": "ch8_44", "text": "درک پایه‌های زیستی رفتار به حفاظت بهتر از گونه‌های در خطر و مدیریت تعامل انسان و حیات‌وحش کمک می‌کند.", "highlights": ["رفتار", "گونه"], "category": "concept"}, {"id": "ch8_45", "text": "حفظ رفتارهای طبیعی جانوران (مانند مسیر مهاجرت یا محل زادآوری) بخش مهمی از برنامه‌های حفاظت از تنوع زیستی است.", "highlights": ["رفتار"], "category": "process"}, {"id": "ch8_46", "text": "رفتارهای هشداردهنده در گروه‌های جانوری می‌تواند به‌سرعت پیام خطر را بین اعضای گروه منتقل کند.", "highlights": ["رفتار"], "category": "concept"}, {"id": "ch8_47", "text": "در بسیاری از پستانداران اجتماعی، مراقبت والدینی طولانی‌مدت به یادگیری رفتارهای پیچیده در نتاج کمک می‌کند.", "highlights": ["رفتار"], "category": "concept"}, {"id": "ch8_48", "text": "رفتار جفت‌گیری در گونه‌های مختلف می‌تواند تک‌همسری یا چندهمسری باشد که با شرایط زیستی و اکولوژیکی گونه مرتبط است.", "highlights": ["رفتار", "گونه"], "category": "concept"}, {"id": "ch8_49", "text": "رفتار به‌عنوان یکی از ویژگی‌های قابل انتخاب طبیعی، همانند صفات ساختاری، زمینهٔ ژنتیکی دارد و می‌تواند تکامل یابد.", "highlights": ["انتخاب طبیعی", "رفتار"], "category": "concept"}, {"id": "ch8_50", "text": "شناخت رفتار جانوران، حلقهٔ پایانی این کتاب را با مباحث وراثت و تکامل فصل‌های پیشین پیوند می‌دهد.", "highlights": ["رفتار"], "category": "concept"}]}];
+
+const THEMES = [
+  {key:"dark-amber",    name:"نارنجی تیره",   dark:true,  c1:"#1f1206", c2:"#ff8a3d"},
+  {key:"dark-forest",   name:"جنگلی تیره",    dark:true,  c1:"#0a1a11", c2:"#3ed17f"},
+  {key:"dark-ruby",     name:"یاقوتی تیره",   dark:true,  c1:"#220a10", c2:"#ff5c7a"},
+  {key:"dark-ocean",    name:"اقیانوسی تیره", dark:true,  c1:"#081a2c", c2:"#3ea8ff"},
+  {key:"light-citrus",  name:"مرکباتی روشن",  dark:false, c1:"#fffaf3", c2:"#e6822a"},
+  {key:"light-mint",    name:"نعنایی روشن",   dark:false, c1:"#f4fdf8", c2:"#149863"},
+  {key:"light-sky",     name:"آسمانی روشن",   dark:false, c1:"#f4fafd", c2:"#1a7fd6"},
+  {key:"light-blossom", name:"شکوفه‌ای روشن", dark:false, c1:"#fdf6f9", c2:"#d6528f"},
+];
+
+const FA_DIGITS = ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
+function toFa(n){ return String(n).split('').map(d => /[0-9]/.test(d) ? FA_DIGITS[+d] : d).join(''); }
+
+/* ---------------- STATE ---------------- */
+const STORAGE_KEY = "bombeShimiaei_v1";
+
+function defaultState(){
+  return {
+    progress: {},              // itemId -> 'learned' | 'review'
+    settings: {
+      theme: "dark-amber",
+      fontSize: "md",
+      animations: true,
+    },
+    timerElapsed: 0,           // seconds, persisted while paused
+    lastChapter: CHAPTERS[0].id,
+    lastItemIndex: {},         // chapterId -> index
+  };
+}
+
+let state = loadState();
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    return Object.assign(defaultState(), parsed, {
+      settings: Object.assign(defaultState().settings, parsed.settings || {}),
+      progress: parsed.progress || {},
+      lastItemIndex: parsed.lastItemIndex || {},
+    });
+  }catch(e){
+    return defaultState();
+  }
+}
+
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){/* ignore */}
+}
+
+/* ---------------- HELPERS ---------------- */
+function escapeHtml(str){
+  return str.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function renderHighlighted(text, highlights){
+  let escaped = escapeHtml(text);
+  // sort highlights by length desc to avoid partial overlap issues
+  const sorted = [...highlights].sort((a,b)=> b.length - a.length);
+  sorted.forEach(h => {
+    const esc = escapeHtml(h);
+    if(!esc) return;
+    // replace only first occurrence per highlight term (avoid double-wrapping)
+    const idx = escaped.indexOf(esc);
+    if(idx === -1) return;
+    // make sure this segment isn't already inside a <mark> tag
+    const before = escaped.slice(0, idx);
+    const openCount = (before.match(/<mark/g)||[]).length;
+    const closeCount = (before.match(/<\/mark>/g)||[]).length;
+    if(openCount !== closeCount) return; // inside existing mark, skip
+    escaped = before + '<mark class="hl">' + esc + '</mark>' + escaped.slice(idx+esc.length);
+  });
+  return escaped;
+}
+
+function allItems(){
+  return CHAPTERS.flatMap(c => c.items.map(it => ({...it, chapterId:c.id, chapterTitle:c.title})));
+}
+
+function getChapter(id){ return CHAPTERS.find(c=>c.id===id); }
+
+function itemStatus(id){ return state.progress[id] || "new"; }
+
+function setItemStatus(id, status){
+  if(status === "new"){ delete state.progress[id]; }
+  else{ state.progress[id] = status; }
+  saveState();
+}
+
+function chapterStats(chapter){
+  const total = chapter.items.length;
+  let learned=0, review=0;
+  chapter.items.forEach(it=>{
+    const s = itemStatus(it.id);
+    if(s==="learned") learned++;
+    else if(s==="review") review++;
+  });
+  return {total, learned, review, remaining: total-learned-review, pct: total? Math.round(learned/total*100):0};
+}
+
+function globalStats(){
+  const items = allItems();
+  const total = items.length;
+  let learned=0, review=0;
+  items.forEach(it=>{
+    const s = itemStatus(it.id);
+    if(s==="learned") learned++;
+    else if(s==="review") review++;
+  });
+  return {total, learned, review, remaining: total-learned-review, pct: total? Math.round(learned/total*100):0};
+}
+
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast._tm);
+  toast._tm = setTimeout(()=> t.classList.remove("show"), 1700);
+}
+
+/* ---------------- ROUTER / TABS ---------------- */
+let currentTab = "study";
+let studyState = { chapterId: state.lastChapter || CHAPTERS[0].id, index: 0, category: "all" };
+let quizState = null; // set when quiz running
+
+function switchTab(tab){
+  currentTab = tab;
+  document.querySelectorAll(".nav-btn").forEach(b=>{
+    b.classList.toggle("active", b.dataset.tab === tab);
+  });
+  render();
+  document.getElementById("mainContent").scrollTop = 0;
+  window.scrollTo({top:0, behavior: state.settings.animations ? "smooth":"auto"});
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn=>{
+  btn.addEventListener("click", ()=> switchTab(btn.dataset.tab));
+});
+
+function render(){
+  const main = document.getElementById("mainContent");
+  let html = "";
+  if(currentTab === "study") html = renderStudyTab();
+  else if(currentTab === "review") html = renderReviewTab();
+  else if(currentTab === "search") html = renderSearchTab();
+  else if(currentTab === "quiz") html = renderQuizTab();
+  else if(currentTab === "settings") html = renderSettingsTab();
+  main.innerHTML = `<div class="${state.settings.animations?'anim-in':''}">${html}</div>`;
+  bindTabEvents();
+}
+
+/* ================= STUDY TAB ================= */
+function renderStudyTab(){
+  const chapter = getChapter(studyState.chapterId) || CHAPTERS[0];
+  const catList = ["all", ...new Set(chapter.items.map(i=>i.category))];
+  let items = chapter.items;
+  if(studyState.category !== "all") items = items.filter(i=>i.category===studyState.category);
+  if(items.length === 0) items = chapter.items;
+  if(studyState.index >= items.length) studyState.index = 0;
+  const item = items[studyState.index];
+  const status = itemStatus(item.id);
+
+  const chapterChips = CHAPTERS.map(c=>{
+    const st = chapterStats(c);
+    return `<div class="chapter-chip ${c.id===chapter.id?'active':''}" data-chapter="${c.id}">
+      <span class="cc-num">فصل ${toFa(CHAPTERS.indexOf(c)+1)}</span>
+      <span class="cc-title">${c.title}</span>
+      <div class="cc-bar"><div class="cc-bar-fill" style="width:${st.pct}%"></div></div>
+    </div>`;
+  }).join("");
+
+  const catNames = {all:"همه", concept:"مفاهیم", process:"فرآیندها و مکانیسم‌ها", formula:"نمادها و اصطلاحات فنی"};
+  const filterChips = catList.map(cat=>{
+    return `<button class="filter-chip ${studyState.category===cat?'active':''}" data-cat="${cat}">${catNames[cat]||cat}</button>`;
+  }).join("");
+
+  return `
+    <div class="chapter-scroller">${chapterChips}</div>
+    <div class="breadcrumb">📖 <b>${chapter.title}</b> ‹ نکتهٔ ${toFa(studyState.index+1)} از ${toFa(items.length)}</div>
+    ${catList.length>1 ? `<div class="filter-row">${filterChips}</div>` : ""}
+    <div class="glass-card study-card anim-pop" id="studyCard">
+      ${status!=="new" ? `<span class="status-badge ${status}">${status==='learned'?'✅ یاد گرفته‌شده':'🔁 نیاز به مرور'}</span>` : ""}
+      <div class="item-text">${renderHighlighted(item.text, item.highlights)}</div>
+      <span class="item-cat-tag">${item.category==='formula' ? '🧬 نماد / اصطلاح فنی' : item.category==='process' ? '🔄 فرآیند / مکانیسم' : '💡 مفهوم'}</span>
+    </div>
+    <div class="action-row">
+      <button class="action-btn learn ${status==='learned'?'active':''}" id="btnLearn" data-id="${item.id}">✅ یاد گرفتم</button>
+      <button class="action-btn flag ${status==='review'?'active':''}" id="btnFlag" data-id="${item.id}">🔁 نیاز به مرور</button>
+    </div>
+    <div class="nav-row">
+      <button class="nav-arrow-btn" id="btnPrev" ${studyState.index===0?'disabled':''}>▶ قبلی</button>
+      <button class="nav-arrow-btn primary" id="btnNext" ${studyState.index>=items.length-1?'disabled':''}>بعدی ◀</button>
+    </div>
+  `;
+}
+
+function bindStudyEvents(){
+  document.querySelectorAll("[data-chapter]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      studyState.chapterId = el.dataset.chapter;
+      studyState.index = 0;
+      studyState.category = "all";
+      state.lastChapter = studyState.chapterId;
+      saveState();
+      render();
+    });
+  });
+  document.querySelectorAll("[data-cat]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      studyState.category = el.dataset.cat;
+      studyState.index = 0;
+      render();
+    });
+  });
+  const btnLearn = document.getElementById("btnLearn");
+  const btnFlag = document.getElementById("btnFlag");
+  if(btnLearn) btnLearn.addEventListener("click", ()=>{
+    const id = btnLearn.dataset.id;
+    const cur = itemStatus(id);
+    setItemStatus(id, cur==="learned" ? "new" : "learned");
+    toast(cur==="learned" ? "از فهرست یادگرفته‌ها خارج شد" : "عالی! به فهرست یادگرفته‌ها اضافه شد ✅");
+    render();
+  });
+  if(btnFlag) btnFlag.addEventListener("click", ()=>{
+    const id = btnFlag.dataset.id;
+    const cur = itemStatus(id);
+    setItemStatus(id, cur==="review" ? "new" : "review");
+    toast(cur==="review" ? "از فهرست مرور خارج شد" : "به فهرست مرور اضافه شد 🔁");
+    render();
+  });
+  const btnPrev = document.getElementById("btnPrev");
+  const btnNext = document.getElementById("btnNext");
+  if(btnPrev) btnPrev.addEventListener("click", ()=>{ if(studyState.index>0){ studyState.index--; render(); }});
+  if(btnNext) btnNext.addEventListener("click", ()=>{ studyState.index++; render(); });
+}
+
+/* ================= REVIEW TAB ================= */
+function renderReviewTab(){
+  const items = allItems().filter(it => itemStatus(it.id) === "review");
+  if(items.length === 0){
+    return `<div class="section-h">🔁 نکات نیازمند مرور</div>
+      <div class="glass-card empty-state">
+        <div class="es-emoji">🎉</div>
+        <div class="es-text">هنوز نکته‌ای برای مرور علامت نزده‌ای.<br>در تب «مطالعه» روی دکمهٔ «نیاز به مرور 🔁» بزن تا اینجا نمایش داده شود.</div>
+      </div>`;
+  }
+  const rows = items.map(it=>{
+    return `<div class="glass-card review-row">
+      <div class="rr-actions">
+        <button class="rr-mini-btn" data-learn="${it.id}" title="یاد گرفتم">✅</button>
+        <button class="rr-mini-btn" data-remove="${it.id}" title="حذف از مرور">✖</button>
+      </div>
+      <div class="rr-text">
+        <span class="rr-chip">${it.chapterTitle}</span><br><br>
+        ${renderHighlighted(it.text, it.highlights)}
+      </div>
+    </div>`;
+  }).join("");
+  return `<div class="section-h">🔁 نکات نیازمند مرور <span style="color:var(--muted); font-weight:700; font-size:.8em;">(${toFa(items.length)})</span></div>${rows}`;
+}
+
+function bindReviewEvents(){
+  document.querySelectorAll("[data-learn]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      setItemStatus(el.dataset.learn, "learned");
+      toast("عالی! یاد گرفته‌شده علامت خورد ✅");
+      render();
+    });
+  });
+  document.querySelectorAll("[data-remove]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      setItemStatus(el.dataset.remove, "new");
+      render();
+    });
+  });
+}
+
+/* ================= SEARCH TAB ================= */
+let searchQuery = "";
+function renderSearchTab(){
+  const box = `<div class="glass-card search-input-wrap">
+    <span>🔍</span>
+    <input type="text" id="searchInput" placeholder="در همهٔ نکات جست‌وجو کن..." value="${escapeHtml(searchQuery)}">
+  </div>`;
+  const q = searchQuery.trim();
+  if(!q){
+    return box + `<div class="empty-state"><div class="es-emoji">🔎</div><div class="es-text">عبارت موردنظرت را تایپ کن تا در تمام فصل‌ها جست‌وجو شود.</div></div>`;
+  }
+  const results = allItems().filter(it => it.text.includes(q));
+  if(results.length===0){
+    return box + `<div class="empty-state"><div class="es-emoji">🙁</div><div class="es-text">نتیجه‌ای برای «${escapeHtml(q)}» پیدا نشد.</div></div>`;
+  }
+  const rows = results.map(it=>{
+    const highlighted = escapeHtml(it.text).split(escapeHtml(q)).join(`<b>${escapeHtml(q)}</b>`);
+    return `<div class="glass-card search-result-item" data-jump-chapter="${it.chapterId}" data-jump-id="${it.id}">
+      <div class="sr-chapter">${it.chapterTitle}</div>
+      <div class="sr-text">${highlighted}</div>
+    </div>`;
+  }).join("");
+  return box + `<div style="font-size:.76em; color:var(--muted); font-weight:700; margin-bottom:10px;">${toFa(results.length)} نتیجه یافت شد</div>` + rows;
+}
+
+function bindSearchEvents(){
+  const input = document.getElementById("searchInput");
+  if(input){
+    input.addEventListener("input", ()=>{ searchQuery = input.value; render(); setTimeout(()=>{ const i=document.getElementById("searchInput"); if(i){ i.focus(); i.selectionStart=i.selectionEnd=i.value.length; }},0); });
+  }
+  document.querySelectorAll("[data-jump-id]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const chId = el.dataset.jumpChapter;
+      const itemId = el.dataset.jumpId;
+      const chapter = getChapter(chId);
+      const idx = chapter.items.findIndex(i=>i.id===itemId);
+      studyState = {chapterId: chId, index: Math.max(idx,0), category:"all"};
+      state.lastChapter = chId;
+      saveState();
+      switchTab("study");
+    });
+  });
+}
+
+/* ================= QUIZ TAB ================= */
+let quizSetup = { chapters: CHAPTERS.map(c=>c.id), count: 10, timer: false };
+
+function quizPool(){
+  return allItems().filter(it => it.highlights && it.highlights.length>0 && quizSetup.chapters.includes(it.chapterId));
+}
+
+function renderQuizTab(){
+  if(quizState && quizState.finished) return renderQuizResult();
+  if(quizState) return renderQuizRunner();
+  return renderQuizSetup();
+}
+
+function renderQuizSetup(){
+  const pool = quizPool();
+  const chapChips = CHAPTERS.map(c=>{
+    const active = quizSetup.chapters.includes(c.id);
+    return `<button class="chip-select ${active?'active':''}" data-qchap="${c.id}">${c.title}</button>`;
+  }).join("");
+  const counts = [5,10,15,20];
+  const countChips = counts.map(n=>{
+    return `<button class="chip-select ${quizSetup.count===n?'active':''}" data-qcount="${n}">${toFa(n)} سؤال</button>`;
+  }).join("");
+
+  return `
+    <div class="section-h">🎮 راه‌اندازی کوییز</div>
+    <div class="glass-card quiz-setup-card">
+      <div class="quiz-setup-label">📚 فصل‌های موردنظر</div>
+      <div class="chip-select-row">${chapChips}</div>
+
+      <div class="quiz-setup-label">🔢 تعداد سؤال</div>
+      <div class="chip-select-row">${countChips}</div>
+
+      <div class="toggle-row">
+        <div>
+          <div class="tr-label">⏱ تایمر کوییز</div>
+          <div class="tr-desc">۲۰ ثانیه برای هر سؤال</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="quizTimerToggle" ${quizSetup.timer?'checked':''}>
+          <span class="slider-switch"></span>
+        </label>
+      </div>
+
+      <div style="font-size:.76em; color:var(--muted); margin-top:8px;">🎯 تعداد سؤال قابل‌ساخت از فصل‌های انتخابی: ${toFa(pool.length)}</div>
+
+      <button class="start-quiz-btn" id="startQuizBtn" ${pool.length===0?'disabled':''}>🚀 شروع کوییز</button>
+    </div>
+  `;
+}
+
+function textSimilarity(a, b){
+  if(a === b) return 0;
+  const na = a.trim(), nb = b.trim();
+  const lenA = na.length, lenB = nb.length;
+  const lenSim = 1 - Math.abs(lenA - lenB) / Math.max(lenA, lenB, 1);
+  const bigrams = s => {
+    const set = new Set();
+    for(let i=0;i<s.length-1;i++) set.add(s.slice(i,i+2));
+    if(set.size===0) set.add(s);
+    return set;
+  };
+  const setA = bigrams(na), setB = bigrams(nb);
+  let inter = 0;
+  setA.forEach(g=>{ if(setB.has(g)) inter++; });
+  const union = setA.size + setB.size - inter;
+  const bigramSim = union>0 ? inter/union : 0;
+  const numPattern = /[0-9۰-۹=<>≤≥⁻⁺]/;
+  const formatSim = (numPattern.test(na) === numPattern.test(nb)) ? 1 : 0;
+  return lenSim*0.35 + bigramSim*0.45 + formatSim*0.2;
+}
+
+function pickSimilarDistractors(correct, candidatePool, count){
+  const unique = [...new Set(candidatePool)].filter(h => h && h !== correct);
+  const scored = unique.map(h => ({ h, score: textSimilarity(correct, h) }));
+  scored.sort((a,b)=> b.score - a.score);
+  const topSliceSize = Math.min(scored.length, Math.max(count*3, count+2));
+  const topSlice = scored.slice(0, topSliceSize).map(x=>x.h);
+  for(let i=topSlice.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [topSlice[i],topSlice[j]]=[topSlice[j],topSlice[i]]; }
+  return topSlice.slice(0, count);
+}
+
+function buildQuizQuestions(){
+  const pool = [...quizPool()];
+  // shuffle
+  for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
+  const chosen = pool.slice(0, Math.min(quizSetup.count, pool.length));
+
+  const globalHighlightPool = allItems().flatMap(it=>it.highlights);
+
+  return chosen.map(it=>{
+    const correct = it.highlights[Math.floor(Math.random()*it.highlights.length)];
+    const correctCategory = it.category;
+    // distractors: progressively widen the pool while preferring same chapter + same category + similar text
+    const sameChapterSameCat = getChapter(it.chapterId).items
+      .filter(i2 => i2.category === correctCategory)
+      .flatMap(i2=>i2.highlights)
+      .filter(h => h && h !== correct);
+    const sameChapterAnyCat = getChapter(it.chapterId).items
+      .flatMap(i2=>i2.highlights)
+      .filter(h => h && h !== correct);
+    const globalSameCat = allItems()
+      .filter(i2 => i2.category === correctCategory)
+      .flatMap(i2=>i2.highlights)
+      .filter(h => h && h !== correct);
+
+    let distractorSource;
+    if(sameChapterSameCat.length >= 3) distractorSource = sameChapterSameCat;
+    else if(sameChapterAnyCat.length >= 3) distractorSource = sameChapterAnyCat;
+    else if(globalSameCat.length >= 3) distractorSource = globalSameCat;
+    else distractorSource = globalHighlightPool.filter(h=>h!==correct);
+
+    const distractors = pickSimilarDistractors(correct, distractorSource, 3);
+    while(distractors.length < 3){ distractors.push("—"); } // ultra-fallback, unlikely
+    const options = [correct, ...distractors];
+    for(let i=options.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [options[i],options[j]]=[options[j],options[i]]; }
+    const blankedText = escapeHtml(it.text).replace(escapeHtml(correct), '<span class="quiz-blank">______</span>');
+    return {
+      itemId: it.id,
+      chapterTitle: it.chapterTitle,
+      questionHtml: blankedText,
+      correct, options,
+      picked: undefined,
+    };
+  });
+}
+
+function startQuiz(){
+  const questions = buildQuizQuestions();
+  quizState = {
+    questions, current:0, finished:false,
+    timerOn: quizSetup.timer, timeLeft: 20, timerHandle: null,
+  };
+  render();
+  if(quizState.timerOn) startQuestionTimer();
+}
+
+function startQuestionTimer(){
+  clearInterval(quizState.timerHandle);
+  quizState.timeLeft = 20;
+  updateTimerUI();
+  quizState.timerHandle = setInterval(()=>{
+    quizState.timeLeft--;
+    if(quizState.timeLeft <= 0){
+      clearInterval(quizState.timerHandle);
+      const q = quizState.questions[quizState.current];
+      if(q.picked === undefined){ q.picked = null; /* timed out, counts wrong */ }
+      goNextQuestion();
+    } else {
+      updateTimerUI();
+    }
+  }, 1000);
+}
+
+function updateTimerUI(){
+  const el = document.getElementById("quizTimeLeft");
+  if(el) el.textContent = toFa(quizState.timeLeft) + "s";
+}
+
+function renderQuizRunner(){
+  const q = quizState.questions[quizState.current];
+  const total = quizState.questions.length;
+  const pct = Math.round((quizState.current)/total*100);
+  const answered = q.picked !== undefined;
+
+  const optsHtml = q.options.map(opt=>{
+    let cls = "quiz-opt-btn";
+    if(answered){
+      cls += " disabled";
+      if(opt === q.correct) cls += " correct";
+      else if(opt === q.picked) cls += " wrong";
+    }
+    return `<button class="${cls}" data-opt="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`;
+  }).join("");
+
+  return `
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+    <div class="quiz-meta-row">
+      <span>سؤال ${toFa(quizState.current+1)} از ${toFa(total)} — ${q.chapterTitle}</span>
+      ${quizState.timerOn ? `<span class="quiz-timer-ring" id="quizTimeLeft">${toFa(quizState.timeLeft)}s</span>` : ""}
+    </div>
+    <div class="glass-card quiz-q-card anim-pop">
+      <div class="quiz-q-text">${q.questionHtml}</div>
+    </div>
+    <div class="quiz-opts">${optsHtml}</div>
+    ${answered ? `<button class="start-quiz-btn" id="nextQBtn" style="margin-top:20px;">${quizState.current<total-1 ? 'سؤال بعدی ◀' : 'مشاهدهٔ نتیجه 🏁'}</button>` : ""}
+  `;
+}
+
+function goNextQuestion(){
+  clearInterval(quizState.timerHandle);
+  if(quizState.current < quizState.questions.length-1){
+    quizState.current++;
+    render();
+    if(quizState.timerOn) startQuestionTimer();
+  } else {
+    quizState.finished = true;
+    render();
+  }
+}
+
+function renderQuizResult(){
+  const qs = quizState.questions;
+  const correctCount = qs.filter(q=>q.picked === q.correct).length;
+  const pct = Math.round(correctCount/qs.length*100);
+  let emoji = "🌱", msg="شروع خوبی بود، ادامه بده!";
+  if(pct>=90){ emoji="🏆"; msg="فوق‌العاده! تسلط کامل داری 💪"; }
+  else if(pct>=70){ emoji="🎉"; msg="آفرین! عملکرد خیلی خوبی داشتی"; }
+  else if(pct>=50){ emoji="👍"; msg="خوب بود، با یک مرور دیگه عالی می‌شه"; }
+
+  const reviewRows = qs.map(q=>{
+    const isCorrect = q.picked === q.correct;
+    return `<div class="glass-card review-answer-item ${isCorrect?'':'wrong'}">
+      <div class="ra-q">${q.questionHtml}</div>
+      <div class="ra-line ra-correct">✔ پاسخ درست: ${escapeHtml(q.correct)}</div>
+      ${!isCorrect ? `<div class="ra-line ra-wrong">✘ پاسخ تو: ${q.picked ? escapeHtml(q.picked) : "بدون پاسخ (اتمام زمان)"}</div>` : ""}
+    </div>`;
+  }).join("");
+
+  return `
+    <div class="glass-card quiz-result-card anim-pop">
+      <div class="quiz-result-emoji">${emoji}</div>
+      <div class="quiz-result-score">${toFa(correctCount)} / ${toFa(qs.length)}</div>
+      <div class="quiz-result-sub">${msg} (${toFa(pct)}٪)</div>
+      <div class="quiz-result-actions">
+        <button class="qr-btn primary" id="retryQuizBtn">تلاش دوباره 🔁</button>
+        <button class="qr-btn ghost" id="newQuizBtn">کوییز جدید ⚙️</button>
+      </div>
+    </div>
+    <div class="section-h">📋 مرور پاسخ‌ها</div>
+    ${reviewRows}
+  `;
+}
+
+function bindQuizEvents(){
+  document.querySelectorAll("[data-qchap]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const id = el.dataset.qchap;
+      const idx = quizSetup.chapters.indexOf(id);
+      if(idx>-1){
+        if(quizSetup.chapters.length>1) quizSetup.chapters.splice(idx,1);
+      } else {
+        quizSetup.chapters.push(id);
+      }
+      render();
+    });
+  });
+  document.querySelectorAll("[data-qcount]").forEach(el=>{
+    el.addEventListener("click", ()=>{ quizSetup.count = +el.dataset.qcount; render(); });
+  });
+  const timerToggle = document.getElementById("quizTimerToggle");
+  if(timerToggle) timerToggle.addEventListener("change", ()=>{ quizSetup.timer = timerToggle.checked; });
+
+  const startBtn = document.getElementById("startQuizBtn");
+  if(startBtn) startBtn.addEventListener("click", startQuiz);
+
+  document.querySelectorAll("[data-opt]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const q = quizState.questions[quizState.current];
+      if(q.picked !== undefined) return;
+      clearInterval(quizState.timerHandle);
+      q.picked = el.dataset.opt;
+      render();
+    });
+  });
+  const nextBtn = document.getElementById("nextQBtn");
+  if(nextBtn) nextBtn.addEventListener("click", goNextQuestion);
+
+  const retryBtn = document.getElementById("retryQuizBtn");
+  if(retryBtn) retryBtn.addEventListener("click", ()=>{ quizState=null; startQuiz(); });
+  const newQuizBtn = document.getElementById("newQuizBtn");
+  if(newQuizBtn) newQuizBtn.addEventListener("click", ()=>{ quizState=null; render(); });
+}
+
+/* ================= SETTINGS TAB ================= */
+function renderSettingsTab(){
+  const stats = globalStats();
+  const circumference = 2*Math.PI*46;
+  const dash = circumference * (stats.pct/100);
+
+  const themeSwatches = THEMES.map(t=>{
+    const active = state.settings.theme===t.key;
+    return `<div class="theme-swatch ${active?'active':''}" data-theme-pick="${t.key}"
+      style="background:linear-gradient(135deg,${t.c1},${t.c2});">
+      ${active ? '<span class="tsw-check">✓</span>' : ''}
+      <span class="tsw-name">${t.name}</span>
+    </div>`;
+  }).join("");
+
+  const heatRows = CHAPTERS.map((c,idx)=>{
+    const st = chapterStats(c);
+    const hue = st.pct>=80 ? 'var(--primary)' : st.pct>=40 ? 'var(--accent)' : 'var(--danger)';
+    return `<div class="glass-card heat-item">
+      <div class="heat-badge" style="background:${hue};">${toFa(idx+1)}</div>
+      <div class="heat-info">
+        <div class="heat-title">${c.title}</div>
+        <div class="heat-bar-bg"><div class="heat-bar-fill" style="width:${st.pct}%; background:${hue};"></div></div>
+      </div>
+      <div class="heat-pct">${toFa(st.pct)}٪</div>
+    </div>`;
+  }).join("");
+
+  return `
+    <div class="section-h">📊 آمار کلی</div>
+    <div class="glass-card ring-wrap">
+      <svg width="120" height="120" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="46" fill="none" stroke="var(--border)" stroke-width="10"/>
+        <circle cx="60" cy="60" r="46" fill="none" stroke="var(--primary)" stroke-width="10"
+          stroke-linecap="round" stroke-dasharray="${dash} ${circumference}"
+          transform="rotate(-90 60 60)"/>
+      </svg>
+      <div class="ring-percent">${toFa(stats.pct)}٪</div>
+      <div class="ring-label">پیشرفت کلی مطالعه</div>
+    </div>
+    <div class="stats-grid">
+      <div class="glass-card stat-box"><div class="sv" style="color:var(--muted);">${toFa(stats.remaining)}</div><div class="sl">باقی‌مانده</div></div>
+      <div class="glass-card stat-box"><div class="sv" style="color:var(--danger);">${toFa(stats.review)}</div><div class="sl">نیاز به مرور</div></div>
+      <div class="glass-card stat-box"><div class="sv" style="color:var(--primary);">${toFa(stats.learned)}</div><div class="sl">یادگرفته‌شده</div></div>
+    </div>
+
+    <div class="section-h">🗺️ وضعیت فصل‌ها</div>
+    <div class="heatmap-row">${heatRows}</div>
+
+    <div class="section-h">🎨 تم رنگی</div>
+    <div class="glass-card" style="padding:16px;">
+      <div class="theme-grid">${themeSwatches}</div>
+    </div>
+
+    <div class="section-h">🔠 اندازهٔ فونت</div>
+    <div class="glass-card" style="padding:10px;">
+      <div class="segmented">
+        <button data-fontsize="sm" class="${state.settings.fontSize==='sm'?'active':''}">کوچک</button>
+        <button data-fontsize="md" class="${state.settings.fontSize==='md'?'active':''}">متوسط</button>
+        <button data-fontsize="lg" class="${state.settings.fontSize==='lg'?'active':''}">بزرگ</button>
+        <button data-fontsize="xl" class="${state.settings.fontSize==='xl'?'active':''}">خیلی بزرگ</button>
+      </div>
+    </div>
+
+    <div class="glass-card" style="padding:6px 16px;">
+      <div class="toggle-row">
+        <div>
+          <div class="tr-label">✨ انیمیشن‌ها</div>
+          <div class="tr-desc">جلوه‌های ورود و گذار بین صفحات</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="animToggle" ${state.settings.animations?'checked':''}>
+          <span class="slider-switch"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="section-h">🗑️ داده‌ها</div>
+    <div class="glass-card" style="padding:16px;">
+      <div style="font-size:.78em; color:var(--muted); margin-bottom:8px;">همهٔ پیشرفت مطالعه، وضعیت نکات و تنظیمات این دستگاه پاک می‌شود. این کار غیرقابل بازگشت است.</div>
+      <button class="danger-btn" id="resetProgressBtn">پاک‌کردن کامل پیشرفت</button>
+    </div>
+  `;
+}
+
+function bindSettingsEvents(){
+  document.querySelectorAll("[data-theme-pick]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      state.settings.theme = el.dataset.themePick;
+      applySettings();
+      saveState();
+      render();
+    });
+  });
+  document.querySelectorAll("[data-fontsize]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      state.settings.fontSize = el.dataset.fontsize;
+      applySettings();
+      saveState();
+      render();
+    });
+  });
+  const animToggle = document.getElementById("animToggle");
+  if(animToggle) animToggle.addEventListener("change", ()=>{
+    state.settings.animations = animToggle.checked;
+    applySettings();
+    saveState();
+  });
+  const resetBtn = document.getElementById("resetProgressBtn");
+  if(resetBtn) resetBtn.addEventListener("click", ()=>{
+    if(confirm("آیا مطمئنی می‌خواهی همهٔ پیشرفت مطالعه پاک شود؟ این کار قابل بازگشت نیست.")){
+      state = defaultState();
+      applySettings();
+      saveState();
+      studyState = { chapterId: CHAPTERS[0].id, index:0, category:"all" };
+      toast("پیشرفت با موفقیت پاک شد");
+      render();
+    }
+  });
+}
+
+/* ================= APPLY SETTINGS ================= */
+function applySettings(){
+  document.documentElement.setAttribute("data-theme", state.settings.theme);
+  document.documentElement.setAttribute("data-fontsize", state.settings.fontSize);
+  document.body.classList.toggle("no-anim", !state.settings.animations);
+}
+
+/* ================= BIND EVENTS DISPATCH ================= */
+function bindTabEvents(){
+  if(currentTab === "study") bindStudyEvents();
+  else if(currentTab === "review") bindReviewEvents();
+  else if(currentTab === "search") bindSearchEvents();
+  else if(currentTab === "quiz") bindQuizEvents();
+  else if(currentTab === "settings") bindSettingsEvents();
+}
+
+/* ================= STUDY SESSION TIMER (top bar) ================= */
+let timerRunning = false;
+let timerHandle = null;
+
+function formatTimer(sec){
+  const m = Math.floor(sec/60), s = sec%60;
+  return toFa(String(m).padStart(2,'0')) + ":" + toFa(String(s).padStart(2,'0'));
+}
+
+function updateTimerDisplay(){
+  document.getElementById("timerDisplay").textContent = formatTimer(state.timerElapsed);
+}
+
+document.getElementById("timerToggleBtn").addEventListener("click", ()=>{
+  timerRunning = !timerRunning;
+  document.getElementById("timerToggleBtn").textContent = timerRunning ? "⏸" : "▶";
+  if(timerRunning){
+    timerHandle = setInterval(()=>{
+      state.timerElapsed++;
+      updateTimerDisplay();
+      if(state.timerElapsed % 10 === 0) saveState();
+    }, 1000);
+  } else {
+    clearInterval(timerHandle);
+    saveState();
+  }
+});
+
+document.getElementById("timerResetBtn").addEventListener("click", ()=>{
+  state.timerElapsed = 0;
+  updateTimerDisplay();
+  saveState();
+});
+
+/* ================= INIT ================= */
+function init(){
+  applySettings();
+  updateTimerDisplay();
+  render();
+}
+
+init();
+
+})();
+
+</script>
+</body>
+</html>

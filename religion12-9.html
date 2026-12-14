@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بانک سوالات درس ۹ | معیارهای تمدن اسلامی</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Vazirmatn', 'IRANSans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fafaf9;
+            color: #1c1917;
+            padding: 2rem 1.5rem;
+            line-height: 1.8;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1, h2, h3, h4, h5 {
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            color: #1c1917;
+        }
+        h1 {
+            font-size: 1.8rem;
+            text-align: center;
+            border-bottom: 3px solid #1c1917;
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        h2 {
+            font-size: 1.5rem;
+            border-right: 5px solid #1c1917;
+            padding-right: 0.75rem;
+            margin-top: 2.5rem;
+            background: #f0edea;
+            padding: 0.5rem 1rem;
+            border-radius: 0 6px 6px 0;
+        }
+        h3 {
+            font-size: 1.25rem;
+            border-right: 4px solid #78716c;
+            padding-right: 0.75rem;
+            margin-top: 2rem;
+            color: #2d2a26;
+        }
+        h4 {
+            font-size: 1.1rem;
+            border-right: 3px solid #a8a29e;
+            padding-right: 0.75rem;
+            margin-top: 1.5rem;
+            color: #44403c;
+        }
+        .book-text {
+            background: #f5f3f0;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-right: 4px solid #d6d3d1;
+        }
+        .book-text p {
+            margin-bottom: 0.5rem;
+        }
+        .book-text .verse {
+            font-family: 'Amiri', 'Vazirmatn', serif;
+            font-size: 1.1rem;
+            color: #1a4a3a;
+            background: #e6f0ea;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 0.25rem 0;
+        }
+        .book-text .hadith {
+            color: #5a3d2b;
+            background: #f0e8e0;
+            padding: 0.2rem 0.8rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 0.25rem 0;
+            font-style: italic;
+        }
+        .section-divider {
+            border: none;
+            border-top: 2px solid #e7e5e4;
+            margin: 2rem 0;
+        }
+        /* Question blocks */
+        .q-block {
+            position: relative;
+            margin: 1.5rem 0;
+            padding: 0.75rem 1.25rem;
+            background: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #e7e5e4;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            transition: background 0.2s;
+        }
+        .q-block.starred {
+            background: #fef9e7;
+            border-color: #f1c40f;
+        }
+        .q-block .q-label {
+            font-size: 0.8rem;
+            color: #78716c;
+            display: inline-block;
+            background: #f0edea;
+            padding: 0.1rem 0.6rem;
+            border-radius: 12px;
+            margin-left: 0.5rem;
+            font-weight: 600;
+        }
+        .q-block .q-text {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+        .q-block .q-meta {
+            font-size: 0.75rem;
+            color: #a8a29e;
+            margin-bottom: 0.3rem;
+        }
+        .q-block .q-meta .tested-badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 0.05rem 0.6rem;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-left: 0.4rem;
+        }
+        .q-block .q-meta .untested-badge {
+            background: #fff3cd;
+            color: #856404;
+            padding: 0.05rem 0.6rem;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-left: 0.4rem;
+        }
+        .q-block .answer {
+            margin-top: 0.5rem;
+            padding: 0.6rem 1rem;
+            background: #f8f6f4;
+            border-radius: 6px;
+            border-right: 3px solid #a8a29e;
+            filter: blur(4px);
+            transition: filter 0.3s ease, background 0.2s;
+            cursor: pointer;
+            user-select: none;
+            font-size: 0.95rem;
+        }
+        .q-block .answer.revealed {
+            filter: blur(0);
+            background: #edf7ed;
+            border-right-color: #2d6a2d;
+        }
+        .q-block .answer .equiv {
+            color: #78716c;
+            font-size: 0.9rem;
+        }
+        /* Star button */
+        .star-btn {
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+            color: #d1ccc9;
+            transition: color 0.2s, transform 0.1s;
+            padding: 0.2rem;
+            border-radius: 50%;
+            width: 2.2rem;
+            height: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .star-btn:hover {
+            transform: scale(1.2);
+            color: #f1c40f;
+        }
+        .q-block.starred .star-btn {
+            color: #f1c40f;
+        }
+        .q-block.starred .star-btn:hover {
+            color: #d4a800;
+        }
+        /* Keyword styles */
+        .kw-tested {
+            font-weight: 700;
+            text-decoration: underline;
+            text-decoration-color: #a8a29e;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+        }
+        .kw-untested {
+            font-weight: 600;
+            text-decoration: underline dashed #b0a8a0;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+        }
+        .kw-equiv {
+            color: #78716c;
+            font-size: 0.9em;
+        }
+        /* Responsive */
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem 0.75rem;
+            }
+            .q-block {
+                padding: 0.5rem 0.75rem;
+                padding-top: 2rem;
+            }
+            .book-text {
+                padding: 0.75rem 1rem;
+            }
+            h1 {
+                font-size: 1.4rem;
+            }
+            h2 {
+                font-size: 1.2rem;
+            }
+            h3 {
+                font-size: 1.05rem;
+            }
+            .star-btn {
+                font-size: 1.4rem;
+                top: 0.2rem;
+                left: 0.2rem;
+                width: 1.8rem;
+                height: 1.8rem;
+            }
+        }
+        /* Toggle all answers button */
+        .toggle-all {
+            display: inline-block;
+            background: #1c1917;
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin: 1rem 0 0.5rem;
+            font-family: inherit;
+            transition: background 0.2s;
+        }
+        .toggle-all:hover {
+            background: #3d3a37;
+        }
+        .stats-bar {
+            font-size: 0.85rem;
+            color: #57534e;
+            background: #f0edea;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        .sub-section {
+            margin-right: 1rem;
+            border-right: 2px solid #e7e5e4;
+            padding-right: 1rem;
+        }
+        /* Header brand & channel */
+        .header-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.2rem;
+            background: #f0edea;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        .header-brand .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+            color: #1c1917;
+        }
+        .header-brand .channel-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #1c1917;
+            color: #fff;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        .header-brand .channel-link:hover {
+            background: #3d3a37;
+        }
+        .header-brand .channel-link svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1.5rem 0 1rem;
+            border-bottom: 2px solid #e7e5e4;
+            padding-bottom: 0.2rem;
+        }
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #78716c;
+            cursor: pointer;
+            border-radius: 30px 30px 0 0;
+            transition: background 0.2s, color 0.2s;
+            font-family: inherit;
+            position: relative;
+        }
+        .tab-btn:hover {
+            background: #f0edea;
+            color: #1c1917;
+        }
+        .tab-btn.active {
+            background: #1c1917;
+            color: #fff;
+        }
+        .tab-btn .badge {
+            background: #d4edda;
+            color: #155724;
+            font-size: 0.7rem;
+            padding: 0.05rem 0.5rem;
+            border-radius: 12px;
+            margin-right: 0.4rem;
+            font-weight: 700;
+        }
+        .tab-btn .badge.star-badge {
+            background: #fef9e7;
+            color: #b7950b;
+        }
+        /* Footer */
+        .footer-brand {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem 0;
+            border-top: 2px solid #e7e5e4;
+            font-size: 0.9rem;
+            color: #57534e;
+        }
+        .footer-brand .logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .footer-brand a {
+            color: #1c1917;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .footer-brand a:hover {
+            text-decoration: underline;
+        }
+        .q-block.hidden-by-filter {
+            display: none !important;
+        }
+        /* Additional for lists inside book-text */
+        .book-text ul {
+            padding-right: 1.8rem;
+            margin: 0.6rem 0;
+        }
+        .book-text ul li {
+            margin-bottom: 0.3rem;
+        }
+        /* Ref style */
+        .ref {
+            font-size: 0.8rem;
+            color: #78716c;
+            margin-top: 0.3rem;
+        }
+        .ref a {
+            color: #57534e;
+            text-decoration: none;
+        }
+        .ref a:hover {
+            text-decoration: underline;
+        }
+        /* Click hint inside answer */
+        .click-hint {
+            font-size: 0.7rem;
+            color: #a8a29e;
+            display: block;
+            margin-top: 0.2rem;
+        }
+    </style>
+<link rel="stylesheet" href="skin.css"><script defer src="skin.js"></script></head>
+<body>
+    <div class="container" id="app">
+<h1>📘 بانک جامع سوالات درس ۹ — معیارهای تمدن اسلامی</h1>
+        <div style="text-align:center;margin-bottom:1.5rem;">
+            <span class="stats-bar">📚 بر اساس کتاب درسی + امتحانات نهایی ۱۳۹۸–۱۴۰۴ (خرداد، شهریور، دی)</span>
+            <button class="toggle-all" onclick="toggleAllAnswers()">🔓 نمایش / پنهان کردن همهٔ پاسخ‌ها</button>
+        </div>
+
+        <!-- ===== TABS ===== -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="all" onclick="switchTab('all')">
+                📋 همه سوالات <span class="badge" id="allCount">0</span>
+            </button>
+            <button class="tab-btn" data-tab="starred" onclick="switchTab('starred')">
+                ⭐ ستاره‌دار <span class="badge star-badge" id="starredCount">0</span>
+            </button>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- ==================== محتوای درس ۹ ============================ -->
+        <!-- ============================================================ -->
+
+        <hr class="section-divider">
+
+        <!-- ============================================================ -->
+        <!--               بخش ۱ – درآمد و طرح سؤال اصلی                    -->
+        <!-- ============================================================ -->
+
+        <h2>۱. درآمد</h2>
+
+        <div class="book-text">
+            <p>
+                از جمله برنامه‌های یک انسان مسلمان، مشارکت و تلاش او در ایجاد جامعه‌ای براساس
+                <span class="kw-tested">معیارهای اسلامی</span> است. از این رو، لازم است ابتدا
+                <span class="kw-tested">معیارهای یک تمدن اسلامی</span> را که قرآن کریم و پیشوایان به ما معرفی کرده‌اند،
+                بشناسیم و برای تحقق هرچه بهتر آنها در جامعه، برنامه‌ریزی و تلاش کنیم.
+            </p>
+        </div>
+
+        <!-- سوال از متن درآمد -->
+        <div class="q-block" data-qid="1">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">از جمله برنامه‌های یک انسان مسلمان چیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · دی ۱۳۹۹ · شهریور ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">مشارکت و تلاش</span> او در ایجاد جامعه‌ای براساس
+                <span class="kw-tested">معیارهای اسلامی</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۰۹</div>
+        </div>
+
+        <div class="q-block" data-qid="2">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">برای تحقق هرچه بهتر معیارهای تمدن اسلامی در جامعه، چه باید کرد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · دی ۱۳۹۹</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">برنامه‌ریزی و تلاش</span> کنیم.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۰۹</div>
+        </div>
+
+        <div class="q-block" data-qid="3">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">معیارهای تمدن اسلامی را چه کسانی به ما معرفی کرده‌اند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> طراحی بر اساس کتاب</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-untested">قرآن کریم و پیشوایان</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۰۹</div>
+        </div>
+
+        <!-- سؤال اصلی درس -->
+        <div class="q-block" data-qid="4">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">معیارهای تمدن اسلامی کدام‌اند و ما باید برای تحقق چه نوع جامعه‌ای تلاش کنیم؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · شهریور ۱۴۰۰ · دی ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">معیارهای تمدن اسلامی</span> عبارت‌اند از: توحید، ایمان به معاد، پذیرش ولایت الهی، عدالت محوری، ارتقای جایگاه خانواده و احیای منزلت زن، علم‌گرایی و خردورزی. ما باید برای تحقق
+                <span class="kw-tested">جامعه‌ای بر اساس این معیارها</span> تلاش کنیم.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۰۹–۱۱۰</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ============================================================ -->
+        <!--            بخش ۲ – معیار اوّل: توحید (ایمان به یگانگی خداوند)   -->
+        <!-- ============================================================ -->
+
+        <h2>۲. معیار اوّل: توحید (ایمان به یگانگی خداوند)</h2>
+
+        <div class="book-text">
+            <p>
+                رسول اکرم از همان ابتدای دعوت مردم را به یکتاپرستی دعوت کرد و فرمود:
+                «ای مردم بگویید <span class="kw-tested">«معبودی جز اللّه نیست»</span> تا رستگار شوید.»
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="5">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">رسول اکرم از همان ابتدای دعوت مردم را به چه چیزی دعوت کرد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · شهریور ۱۴۰۰ · دی ۱۴۰۰ · خرداد ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                به <span class="kw-tested">یکتاپرستی</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۰۹</div>
+        </div>
+
+        <div class="q-block" data-qid="6">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">پیامبر اکرم (ص) در ابتدای دعوت خود، مردم را به گفتن چه جمله‌ای دعوت کرد و فرمود تا رستگار شوند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · شهریور ۱۴۰۰ · دی ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">«معبودی جز اللّه نیست»</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۰۹</div>
+        </div>
+
+        <div class="q-block" data-qid="7">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">هدف از دعوت مردم به یکتاپرستی چه بود؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> طراحی بر اساس کتاب</div>
+            <div class="answer" onclick="reveal(this)">
+                تا <span class="kw-untested">رستگار شوند</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۰۹</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ============================================================ -->
+        <!--           بخش ۳ – معیار دوم: ایمان به معاد                    -->
+        <!-- ============================================================ -->
+
+        <h2>۳. معیار دوم: ایمان به معاد</h2>
+
+        <div class="book-text">
+            <p>
+                رسول خدا در کنار دعوت به توحید، <span class="kw-tested">افق نگاه انسان‌ها را از محدودهٔ زندگی دنیایی فراتر</span>
+                برد و آنان را با زندگی در آخرت آشنا کرد.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="8">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">رسول خدا در کنار دعوت به توحید، چه کاری انجام داد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · شهریور ۱۴۰۰ · دی ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">افق نگاه انسان‌ها را از محدودهٔ زندگی دنیایی فراتر</span> برد و آنان را با زندگی در آخرت آشنا کرد.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۰۹</div>
+        </div>
+
+        <div class="q-block" data-qid="9">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">رسول خدا با چه هدفی افق نگاه انسان‌ها را از زندگی دنیایی فراتر برد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> طراحی بر اساس کتاب</div>
+            <div class="answer" onclick="reveal(this)">
+                تا آنان را با <span class="kw-untested">زندگی در آخرت</span> آشنا کند.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۰۹</div>
+        </div>
+
+        <!-- تدبّر در قرآن – آیه -->
+        <div class="book-text" style="background:#f3f6f0; border-right-color:#7a9a7a;">
+            <p style="font-size:1.1rem; font-weight:500; text-align:center;">
+                ﴿ مَن آمَنَ بِاللّٰهِ وَ الْیَومِ الآخِرِ وَ عَمِلَ صالِحًا فَلَهُم أَجرُهُم عِندَ رَبِّهِم وَ لا خَوفٌ عَلَیهِم وَ لا هُم یَحزَنُونَ ﴾
+            </p>
+            <p style="margin-top:0.6rem;">
+                در این آیه به دو اصل اساسی اعتقادی که دو معیار تمدن اسلامی نیز به حساب می‌آیند، اشاره شده است.
+                آن دو معیار کدام‌اند؟
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="10">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">بر اساس آیهٔ شریفه، دو معیار تمدن اسلامی که از اصول اعتقادی نیز هستند، کدام‌اند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · شهریور ۱۴۰۰ · دی ۱۴۰۰ · خرداد ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">ایمان به یگانگی خداوند (توحید)</span> و
+                <span class="kw-tested">ایمان به روز معاد</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۰۹</div>
+        </div>
+
+        <div class="q-block" data-qid="11">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">بر اساس آیهٔ «مَن آمَنَ بِاللّٰهِ وَ الْیَومِ الآخِرِ ...»، چه کسانی پاداش دارند و نه ترسی بر آنان است و نه اندوهگین می‌شوند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> طراحی بر اساس کتاب</div>
+            <div class="answer" onclick="reveal(this)">
+                کسانی که <span class="kw-untested">به خدا و روز آخرت ایمان آورده و عمل صالح</span> انجام دهند.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۰۹</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ============================================================ -->
+        <!--        بخش ۴ – معیار سوم: پذیرش ولایت الهی و نفی طاغوت        -->
+        <!-- ============================================================ -->
+
+        <h2>۴. معیار سوم: پذیرش ولایت الهی و نفی حاکمیت طاغوت</h2>
+
+        <div class="book-text">
+            <p>
+                رسول خدا به رسالت برانگیخته شده بود تا جامعه‌ای بنا نهد که در آن جامعه، به جای حکومت ستمگران و طاغوتیان،
+                <span class="kw-tested">ولایت الهی حاکمیت</span> داشته باشد و نظام اجتماعی بر پایهٔ
+                <span class="kw-tested">قوانین و دستورات الهی</span> استوار گردد.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="12">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">رسول خدا برای چه هدفی به رسالت برانگیخته شده بود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> شهریور ۱۴۰۰ · دی ۱۴۰۰ · خرداد ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                تا جامعه‌ای بنا نهد که در آن، به جای حکومت ستمگران،
+                <span class="kw-tested">ولایت الهی حاکمیت</span> داشته باشد و نظام اجتماعی بر پایهٔ
+                <span class="kw-tested">قوانین و دستورات الهی</span> استوار گردد.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۰۹</div>
+        </div>
+
+        <div class="q-block" data-qid="13">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">آیهٔ «أَطِیعُوا اللَّهَ وَ أَطِیعُوا الرَّسُولَ وَ أُولِی الْأَمْرِ مِنکُم ...» بیانگر کدام معیار تمدن اسلامی است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> شهریور ۱۴۰۰ · شهریور ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">پذیرش ولایت الهی و نفی حاکمیت طاغوت</span>
+                (اطاعت از خدا، رسول و اولی‌الامر).
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۰۹</div>
+        </div>
+
+        <div class="q-block" data-qid="14">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">در جامعه‌ای که پیامبر (ص) به دنبال بنا کردن آن بود، به جای حکومت چه کسانی، چه چیزی باید حاکمیت داشته باشد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> طراحی بر اساس کتاب</div>
+            <div class="answer" onclick="reveal(this)">
+                به جای <span class="kw-untested">حکومت ستمگران و طاغوتیان</span>،
+                <span class="kw-untested">ولایت الهی</span> حاکمیت داشته باشد.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۰۹</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ============================================================ -->
+        <!--           بخش ۵ – معیار چهارم: عدالت محوری                    -->
+        <!-- ============================================================ -->
+
+        <h2>۵. معیار چهارم: عدالت محوری</h2>
+
+        <div class="book-text">
+            <p>
+                یکی از اهداف مهم پیامبر (ص) <span class="kw-tested">برپایی جامعهٔ عدالت‌محور</span> بود.
+                جامعه‌ای که در آن <span class="kw-tested">مظلوم بتواند به آسانی حق خود را از ظالم بستاند</span>
+                و <span class="kw-tested">امکان رشد برای همهٔ انسان‌ها فراهم</span> باشد، نه اینکه نعمت‌ها و ثروت‌های زمین
+                در انحصار گروهی محدود باشد.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="15">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">یکی از اهداف مهم پیامبر اکرم (ص) چه بود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · شهریور ۱۴۰۰ · دی ۱۴۰۰ · خرداد ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">برپایی جامعهٔ عدالت‌محور</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۰</div>
+        </div>
+
+        <div class="q-block" data-qid="16">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">جامعهٔ عدالت‌محور پیامبر (ص) چه ویژگی‌هایی داشت؟ (دو مورد)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · شهریور ۱۴۰۰ · دی ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">مظلوم بتواند به آسانی حق خود را از ظالم بستاند</span> و
+                <span class="kw-tested">امکان رشد برای همهٔ انسان‌ها فراهم</span> باشد.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۰</div>
+        </div>
+
+        <div class="q-block" data-qid="17">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">حدیث «برترین جهاد، سخن حقی است که انسان در مقابل سلطانی ستمگر بر زبان آورد» ناظر بر کدام معیار تمدن اسلامی است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۰ · شهریور ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">عدالت محوری</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۰</div>
+        </div>
+
+        <!-- گفتگوی زهره و رستم -->
+        <div class="book-text" style="background:#f6f4f0; border-right-color:#b8a99a;">
+            <p><strong>گفتگوی زهره و رستم:</strong></p>
+            <p style="font-style:italic; color:#3f3e3d;">
+                رستم گفت: راست می‌گویی، امّا در میان ما مردم ایران، سنّتی از زمان اردشیر رایج شده که با دین شما سازگار نیست. کشاورز و پیشه‌ور حق ندارند به طبقة بالاتر روند و از امتیازات آن برخوردار شوند.
+            </p>
+            <p style="font-style:italic; color:#3f3e3d; margin-top:0.4rem;">
+                زهره گفت: پس ما برای مردم بهتر از دیگر حکومت‌ها هستیم. ما نمی‌توانیم مثل شما باشیم. ما عقیده داریم که باید امر خداوند را در مورد همۀ طبقات رعایت کنیم. همۀ مردم از یک پدر و مادر آفریده شده‌اند و همه با هم برادر و برابرند.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="18">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">در گفتگوی زهره و رستم، رستم به کدام سنت ایرانی اشاره کرد که با دین اسلام سازگار نیست؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> طراحی بر اساس کتاب</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-untested">سنت از زمان اردشیر</span> که کشاورز و پیشه‌ور حق ندارند به طبقة بالاتر روند و از امتیازات آن برخوردار شوند.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۰</div>
+        </div>
+
+        <div class="q-block" data-qid="19">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">زهره در پاسخ به رستم، چه دیدگاهی را دربارهٔ طبقات مردم بیان کرد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> طراحی بر اساس کتاب</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-untested">همۀ مردم از یک پدر و مادر آفریده شده‌اند و همه با هم برادر و برابرند</span>
+                و باید امر خداوند را در مورد همۀ طبقات رعایت کرد.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۰</div>
+        </div>
+
+        <div class="q-block" data-qid="20">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">بر اساس گفتگوی زهره و رستم، دیدگاه اسلام دربارهٔ برابری مردم چیست؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> طراحی بر اساس کتاب</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-untested">همۀ مردم از یک پدر و مادر آفریده شده‌اند و همه با هم برادر و برابرند</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۰</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ============================================================ -->
+        <!--      بخش ۶ – معیار پنجم: ارتقای جایگاه خانواده و احیای منزلت زن -->
+        <!-- ============================================================ -->
+
+        <h2>۶. معیار پنجم: ارتقای جایگاه خانواده و احیای منزلت زن</h2>
+
+        <div class="book-text">
+            <p>
+                یکی از اهداف مهم پیامبر اکرم (ص)، <span class="kw-tested">ارتقای جایگاه خانواده</span>، به‌عنوان
+                <span class="kw-tested">کانون رشد و تربیت انسان‌ها و مانع اصلی فساد و تباهی</span> بود.
+                <span class="kw-tested">احیای منزلت زن و ارزش‌های اصیل او</span> از عناصر اصلی این برنامه به‌شمار می‌رفت.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="21">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">یکی از اهداف مهم پیامبر اکرم (ص) ارتقای جایگاه چه نهادی بود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> شهریور ۱۴۰۱ · دی ۱۴۰۰ · خرداد ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">خانواده</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۲</div>
+        </div>
+
+        <div class="q-block" data-qid="22">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">خانواده در دیدگاه پیامبر (ص) به عنوان چه چیزی معرفی شده است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۱ · دی ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">کانون رشد و تربیت انسان‌ها و مانع اصلی فساد و تباهی</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۲</div>
+        </div>
+
+        <div class="q-block" data-qid="23">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">احیای منزلت زن و ارزش‌های اصیل او در برنامهٔ پیامبر (ص) چه جایگاهی داشت؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> شهریور ۱۴۰۱ · دی ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                از <span class="kw-tested">عناصر اصلی</span> این برنامه به‌شمار می‌رفت.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۲</div>
+        </div>
+
+        <!-- وضعیت زن در عصر جاهلیت -->
+        <div class="book-text">
+            <p>
+                در آن عصر، <span class="kw-tested">زن همچون کالا تلقی</span> می‌شد و در بسیاری از اقوام و قبایل
+                از <span class="kw-tested">کمترین حقوق فردی و اجتماعی، حتی حق مالکیت</span> برخوردار نبود.
+                <span class="kw-tested">تولد دختر در خانواده سرافکندگی</span> آن خانواده را به دنبال داشت.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="24">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">در عصر جاهلیت، زن چگونه تلقی می‌شد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۰ · شهریور ۱۴۰۱ · خرداد ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">همچون کالا</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۲</div>
+        </div>
+
+        <div class="q-block" data-qid="25">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">زنان در دوران قبل از اسلام از چه حقوقی برخوردار نبودند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۰ · شهریور ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                از <span class="kw-tested">کمترین حقوق فردی و اجتماعی، حتی حق مالکیت</span> برخوردار نبودند.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۲</div>
+        </div>
+
+        <div class="q-block" data-qid="26">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">تولد دختر در خانواده در دوران جاهلیت چه پیامدی داشت؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۰ · شهریور ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">سرافکندگی</span> آن خانواده را به دنبال داشت.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۲</div>
+        </div>
+
+        <!-- انقلاب پیامبر در جایگاه خانواده و زن -->
+        <div class="book-text">
+            <p>
+                در چنین شرایطی که زن، از هرگونه احترام و جایگاه محروم شده‌بود، رسول خدا (ص) با
+                <span class="kw-tested">گفتار و رفتار خویش انقلابی عظیم در جایگاه خانواده و زن</span> پدید آورد.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="27">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">رسول خدا (ص) با گفتار و رفتار خویش در جایگاه خانواده و زن چه کاری انجام داد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۰ · خرداد ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">انقلابی عظیم</span> پدید آورد.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۲</div>
+        </div>
+
+        <!-- احادیث درباره دختران و زنان -->
+        <div class="book-text">
+            <p>
+                آن حضرت به یاران خود می‌فرمود: «هیچ مردی نیست که زنی از محارم خود را شاد کند، مگر آنکه خداوند، روز قیامت او را شاد خواهد کرد.»
+            </p>
+            <p style="margin-top:0.4rem;">
+                وقتی به ایشان می‌گفتند کسی دختردار شده است، می‌فرمود: «دختران چه فرزندان خوبی هستند، سرشار از لطف، آماده کمک به پدر و مادر، اُنس‌گیرنده، باعث برکت، ریزین، هنرمند و ظریف‌کار.»
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="28">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">پیامبر (ص) در مورد شاد کردن زنانی که از محارم هستند، چه فرمودند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> طراحی بر اساس کتاب</div>
+            <div class="answer" onclick="reveal(this)">
+                «هیچ مردی نیست که زنی از محارم خود را شاد کند، مگر آنکه <span class="kw-untested">خداوند، روز قیامت او را شاد خواهد کرد</span>.»
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۲</div>
+        </div>
+
+        <div class="q-block" data-qid="29">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">پیامبر (ص) در پاسخ به کسانی که می‌گفتند کسی دختردار شده است، چه فرمودند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> طراحی بر اساس کتاب</div>
+            <div class="answer" onclick="reveal(this)">
+                «دختران چه فرزندان خوبی هستند، <span class="kw-untested">سرشار از لطف، آماده کمک به پدر و مادر، اُنس‌گیرنده، باعث برکت، ریزین، هنرمند و ظریف‌کار</span>.»
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۲</div>
+        </div>
+
+        <!-- رفتار پیامبر با حضرت فاطمه (س) -->
+        <div class="book-text">
+            <p>
+                رفتار ایشان با دخترشان، حضرت فاطمه (س) نیز برای جامعۀ آن روز و نیز امروز بسیار آموزنده است.
+                خانهٔ پدر و دختر کنار یکدیگر بود. بین این دو خانه یک حیاط خلوت کوچک قرار داشت که در آن دو پنجرۀ روبه‌روی هم،
+                خانۀ پدر و دختر را به یکدیگر مرتبط می‌ساخت. هر صبح پدر دریچۀ پنجره را می‌گشود و به دخترش سلام می‌کرد.
+                هرگاه قصد سفر داشت، در منزل اولین کسی بود که پیامبر (ص) به سراغش می‌آمد و با او خداحافظی می‌کرد.
+                هرگاه نیز که از سفر برمی‌گشت، فاطمه (س) اولین کسی بود که پیامبر (ص) به سراغش می‌آمد و حال او را می‌پرسید.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="30">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">رفتار پیامبر (ص) با حضرت فاطمه (س) چه ویژگی‌هایی داشت؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> طراحی بر اساس کتاب</div>
+            <div class="answer" onclick="reveal(this)">
+                هر صبح دریچۀ پنجره را می‌گشود و به دخترش سلام می‌کرد. هرگاه قصد سفر داشت، در منزل اولین کسی بود که به سراغش می‌آمد و با او خداحافظی می‌کرد. هرگاه از سفر برمی‌گشت، فاطمه (س) اولین کسی بود که به سراغش می‌آمد و حال او را می‌پرسید.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۲</div>
+        </div>
+
+        <!-- سخنان پیامبر درباره فاطمه (س) -->
+        <div class="book-text">
+            <p>
+                پیامبر (ص) پیوسته دست دخترش را می‌بوسید و در بارهٔ او می‌فرمود:
+                «بهترین زنان جهان چهار تن اند: مریم، آسیه، خدیجه و فاطمه.»
+                «خداوند از خشنودی فاطمه خشنود و از خشمش به خشم می‌آید.»
+                «فاطمه پاره‌ای از تن من است، هرکه او را بیازارد مرا آزرده است و هرکس مرا بیازارد، خدا را آزرده است.»
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="31">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">پیامبر (ص) در بارهٔ حضرت فاطمه (س) چه فرمودند که نشان‌دهندهٔ جایگاه والای ایشان است؟ (چهار مورد)</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> طراحی بر اساس کتاب</div>
+            <div class="answer" onclick="reveal(this)">
+                ۱. «بهترین زنان جهان چهار تن اند: <span class="kw-untested">مریم، آسیه، خدیجه و فاطمه</span>.»
+                ۲. «خداوند از <span class="kw-untested">خشنودی فاطمه خشنود و از خشمش به خشم</span> می‌آید.»
+                ۳. «فاطمه <span class="kw-untested">پاره‌ای از تن من</span> است.»
+                ۴. «هرکه او را بیازارد <span class="kw-untested">مرا آزرده</span> است و هرکس مرا بیازارد، <span class="kw-untested">خدا را آزرده</span> است.»
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۲–۱۱۳</div>
+        </div>
+
+        <!-- زنان در خانواده پیامبر -->
+        <div class="book-text">
+            <p>
+                به طور کلی، در خانوادهٔ پیامبر، زنان، پا به پای مردان، تاریخ را رقم زده‌اند:
+                <span class="kw-tested">خدیجه</span> حامی بزرگ پیامبر در دوران اولیه و بسیار سخت بعثت؛
+                <span class="kw-tested">فاطمه</span> همراه پدر و حامی بزرگ همسرش علی (ع)؛
+                و <span class="kw-tested">زینب</span> در کنار برادر و پیام‌رسان نهضت عاشورا.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="32">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">نام دو نفر از زنانی که در خانواده پیامبر (ص) پا به پای مردان، تاریخ را رقم زدند، بنویسید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۲ · شهریور ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">حضرت خدیجه (س)</span> —
+                <span class="kw-tested">حضرت فاطمه (س)</span> —
+                <span class="kw-tested">حضرت زینب (س)</span>.
+                (ذکر نام دو نفر کافی است.)
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۳</div>
+        </div>
+
+        <div class="q-block" data-qid="33">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">نقش حضرت خدیجه (س) در دوران اولیه بعثت چه بود؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> طراحی بر اساس کتاب</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-untested">حامی بزرگ پیامبر</span> در دوران اولیه و بسیار سخت بعثت.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۳</div>
+        </div>
+
+        <div class="q-block" data-qid="34">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">نقش حضرت زینب (س) در نهضت عاشورا چه بود؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> طراحی بر اساس کتاب</div>
+            <div class="answer" onclick="reveal(this)">
+                در کنار برادر و <span class="kw-untested">پیام‌رسان نهضت عاشورا</span> بود.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۳</div>
+        </div>
+
+        <!-- خانواده پیامبر الگوی عفاف و حیا -->
+        <div class="book-text">
+            <p>
+                این خانواده <span class="kw-tested">الگوی تمام عیار عفاف، حیا و پوشش اسلامی</span> بودند
+                تا به دیگر مؤمنان بیاموزند که توجه به مقام و منزلت زن به معنای بی‌بندوباری و متزلزل ساختن بنیان خانواده نیست.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="35">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چرا زنان خانواده پیامبر (ص) الگوی تمام عیار عفاف، حیا و پوشش اسلامی بودند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> شهریور ۱۴۰۲ · دی ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                برای اینکه به مؤمنان یاد بدهند <span class="kw-tested">توجه به مقام و منزلت زن</span> به معنی
+                <span class="kw-tested">بی‌بندوباری و متزلزل ساختن بنیان خانواده</span> نیست.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۳</div>
+        </div>
+
+        <!-- وضعیت زن در دوره تمدن اسلامی -->
+        <div class="book-text">
+            <p>
+                با گسترش سرزمین‌های اسلامی و شکل‌گیری حکومت‌هایی که پیامبر و یارانش را اسوه و سرمشق خود قرار نمی‌دادند،
+                بار دیگر برخی از رفتارهای جاهلی نسبت به زن پدیدار شد.
+                <span class="kw-tested">حاکمان بنی‌امیه و بنی‌عباس</span> و بسیاری دیگر از حاکمانی که در سرزمین‌های اسلامی بودند،
+                حرمسرا تشکیل دادند و زنان زیادی را به دربار خود آوردند و حقوق الهی آنان را نادیده گرفتند.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="36">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">رفتارهای جاهلی حاکمان بنی‌امیه و بنی‌عباس با زنان چگونه بود؟ (دو مورد)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> شهریور ۱۴۰۲ · دی ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">حرمسرا تشکیل دادند</span>،
+                <span class="kw-tested">زنان زیادی را به دربار خود آوردند</span>، و
+                <span class="kw-tested">حقوق الهی آنان را نادیده گرفتند</span>.
+                (ذکر دو مورد کافی است.)
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۳</div>
+        </div>
+
+        <!-- آیه درباره همسران -->
+        <div class="book-text" style="background:#f3f6f0; border-right-color:#7a9a7a;">
+            <p style="font-size:1.1rem; font-weight:500; text-align:center;">
+                ﴿ وَ مِن آیاتِهِ أن خَلَقَ لَکُم مِن أَنفُسِکُم أَزواجًا لِتَسکُنُوا إِلَیها وَ جَعَلَ بَینَکُم مَوَدَّةً وَ رَحمَةً إِنَّ فی ذلِکَ لَآیاتٍ لِقَومٍ یَتَفَکَّرُونَ ﴾
+            </p>
+            <p style="margin-top:0.6rem;">
+                با تفکر در این آیه، معیار پنجم تمدن اسلامی را ذکر کنید.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="37">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">آیهٔ «و من آیاته أن خلق لکم من أنفسکم أزواجًا لتسکنوا إلیها ...» بیانگر کدام معیار تمدن اسلامی است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۱ · شهریور ۱۴۰۲</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">ارتقای جایگاه خانواده و احیای منزلت زن و ارزش‌های اصیل او</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۲</div>
+        </div>
+
+        <div class="q-block" data-qid="38">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">بر اساس آیهٔ شریفه، خداوند چه چیزی را نشانه‌ای برای کسانی که تفکر می‌کنند قرار داده است؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> طراحی بر اساس کتاب</div>
+            <div class="answer" onclick="reveal(this)">
+                اینکه از <span class="kw-untested">نفس‌های خود</span> برای شما همسرانی آفرید تا به آنان آرامش یابید و میان شما
+                <span class="kw-untested">مودت و رحمت</span> قرار داد.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۲</div>
+        </div>
+
+        <!-- موقعیت زن در تمدن اسلامی -->
+        <div class="book-text">
+            <p>
+                موقعیت زن و خانواده در تمدن اسلامی بسیار برتر از موقعیت زن در اروپا و سایر مناطق جهان بود.
+                <span class="kw-tested">زنان حق مالکیت و کار</span> داشتند،
+                <span class="kw-tested">دسترنج آنان به خودشان تعلق</span> داشت و در اختیار همسر یا پدر قرار نمی‌گرفت،
+                <span class="kw-tested">تحصیل برای زنان آزاد</span> بود،
+                و <span class="kw-tested">می‌توانستند ثروت خود را وقف امور عام‌المنفعه</span> کنند.
+                <span class="kw-tested">قرآن کریم، اصولاً تلقی درجه دوم بودن زن را به شدت نفی</span> کرد
+                و با این نگاه مبارزه کرد.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="39">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">موقعیت و جایگاه زن در دورهٔ تمدن اسلامی را شرح دهید. (چهار مورد)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۰ · شهریور ۱۴۰۱ · خرداد ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">زنان حق مالکیت و کار</span> داشتند.
+                <span class="kw-tested">دسترنج آنان به خودشان تعلق</span> داشت و در اختیار همسر یا پدر قرار نمی‌گرفت.
+                <span class="kw-tested">تحصیل برای زنان آزاد</span> بود.
+                <span class="kw-tested">می‌توانستند ثروت خود را وقف امور عام‌المنفعه</span> کنند.
+                <span class="kw-tested">قرآن کریم، اصولاً تلقی درجه دوم بودن زن را به شدت نفی</span> کرد.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۳–۱۱۴</div>
+        </div>
+
+        <div class="q-block" data-qid="40">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">قرآن کریم دربارهٔ تلقی درجه دوم بودن زن چه موضعی داشت؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> طراحی بر اساس کتاب</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-untested">به شدت نفی</span> کرد و با این نگاه مبارزه کرد.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۳–۱۱۴</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ============================================================ -->
+        <!--        بخش ۷ – معیار ششم: علم‌گرایی و خردورزی               -->
+        <!-- ============================================================ -->
+
+        <h2>۷. معیار ششم: علم‌گرایی و خردورزی</h2>
+
+        <div class="book-text" style="background:#f3f6f0; border-right-color:#7a9a7a;">
+            <p style="font-size:1.1rem; font-weight:500; text-align:center;">
+                ﴿ قُل هَل یَستَوِی الَّذینَ یَعلَمونَ وَ الَّذینَ لا یَعلَمونَ إِنَّما یَتَذَکَّرُ أُولُوا الأَلبابِ ﴾
+            </p>
+            <p style="margin-top:0.6rem;">
+                با توجه به این آیهٔ شریفه و عبارات قبل، معیار دیگری از تمدن موردنظر پیامبر اسلام را ذکر کنید.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="41">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">آیهٔ «قُل هَل یَستَوِی الَّذینَ یَعلَمونَ وَ الَّذینَ لا یَعلَمونَ ...» به کدام معیار تمدن اسلامی اشاره دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۰ · شهریور ۱۴۰۱ · خرداد ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">علم‌گرایی و خردورزی</span> (دانش و آموختن).
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۴</div>
+        </div>
+
+        <div class="q-block" data-qid="42">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">بر اساس آیهٔ شریفه، چه کسانی با یکدیگر برابر نیستند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> طراحی بر اساس کتاب</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-untested">کسانی که می‌دانند و کسانی که نمی‌دانند</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۴</div>
+        </div>
+
+        <!-- وضعیت علم در دوره تمدن اسلامی -->
+        <div class="book-text">
+            <p>
+                تلاش پیامبر اکرم (ص) و پیشوایان ما سبب علاقهٔ مسلمانان به علم و دانش شد، به طوری که
+                توجه نیاکان ما به اندیشه و تفکر و ارزشمندی علم روزافزون شد و ثمرات آن در تمدن اسلامی مشاهده گردید.
+                <span class="kw-tested">نیاکان ما در جهان اسلام توانستند علوم و دانش بشری را از چند شاخهٔ محدود به پانصد شاخه برسانند</span>
+                و این، به معنای توسعهٔ زیاد علم بود که ناچار بودند آن را شاخه شاخه کنند و به صورت تخصصی بدان بپردازند.
+                <span class="kw-tested">شوق و علاقهٔ آنان به دانش سبب شد که در بسیاری شهرها در کنار هر مسجد، مدرسه‌ای نیز بنا کنند</span>.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="43">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">نیاکان ما در جهان اسلام توانستند علوم و دانش بشری را از چند شاخه به چند شاخه برسانند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۰ · شهریور ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                از <span class="kw-tested">چند شاخهٔ محدود به پانصد شاخه</span> برسانند.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۴</div>
+        </div>
+
+        <div class="q-block" data-qid="44">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">شوق و علاقهٔ مسلمانان به دانش چه نتیجه‌ای در تمدن اسلامی داشت؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> طراحی بر اساس کتاب</div>
+            <div class="answer" onclick="reveal(this)">
+                سبب شد که در بسیاری شهرها <span class="kw-untested">در کنار هر مسجد، مدرسه‌ای نیز بنا کنند</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۴</div>
+        </div>
+
+        <!-- ابن سینا -->
+        <div class="book-text">
+            <p>
+                یکی از بزرگ‌ترین دانشمندان در تمدن اسلامی <span class="kw-tested">ابن‌سینا</span> بود که به حق، آثار وی
+                یکی از عوامل اصلی تحول اندیشه در اروپا و توجه بیشتر اروپاییان به تفکر فلسفی و دانش طبیعی محسوب می‌شود.
+                کتاب «شفا»ی بوعلی یک دایرةالمعارف در منطق، ریاضیات، علوم طبیعی و الهیات است و بخش فلسفی آن
+                هنوز هم از مهم‌ترین کتاب‌های فلسفی جهان محسوب می‌شود.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="45">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">یکی از بزرگ‌ترین دانشمندان در تمدن اسلامی که آثار وی عامل تحول اندیشه در اروپا شد، چه کسی بود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۰ · شهریور ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">ابن‌سینا</span> (بوعلی سینا).
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۴</div>
+        </div>
+
+        <div class="q-block" data-qid="46">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">کتاب «شفا»ی بوعلی شامل چه موضوعاتی است و چه جایگاهی دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> طراحی بر اساس کتاب</div>
+            <div class="answer" onclick="reveal(this)">
+                یک <span class="kw-untested">دایرةالمعارف در منطق، ریاضیات، علوم طبیعی و الهیات</span> است و بخش فلسفی آن
+                <span class="kw-untested">هنوز هم از مهم‌ترین کتاب‌های فلسفی جهان</span> محسوب می‌شود.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۴</div>
+        </div>
+
+        <!-- ملاصدرا -->
+        <div class="book-text">
+            <p>
+                <span class="kw-tested">ملاصدرا</span>، فیلسوف بزرگ اسلامی، دربارهٔ هماهنگی میان دین و تفکر عقلی می‌گوید:
+                «نمی‌شود قوانین این دینِ بر حقّ الهی، که چون خورشید روشن و درخشان است، با دانش استدلالی یقینی مخالفت داشته باشد.
+                نیست باد آن فلسفه‌ای که قوانینش با کتاب قرآن و سنت رسول خدا و ائمهٔ اطهار مطابقت نداشته باشد.»
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="47">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">ملاصدرا، فیلسوف بزرگ اسلامی، در مورد هماهنگی دین و تفکر عقلی چه عقیده‌ای داشت؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> شهریور ۱۴۰۲ · دی ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                «نمی‌شود قوانین این دینِ بر حقّ الهی، که چون خورشید روشن و درخشان است، با <span class="kw-tested">دانش استدلالی یقینی</span> مخالفت داشته باشد.
+                نیست باد آن فلسفه‌ای که قوانینش با <span class="kw-tested">کتاب قرآن و سنت رسول خدا و ائمهٔ اطهار</span> مطابقت نداشته باشد.»
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۴</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ============================================================ -->
+        <!--       بخش ۸ – بهداشت و سلامتی در تمدن اسلامی                 -->
+        <!-- ============================================================ -->
+
+        <h2>۸. بهداشت و سلامتی در تمدن اسلامی</h2>
+
+        <div class="book-text">
+            <p>
+                در تمدن اسلامی، در قرون اولیه، در امور مربوط به بهداشت و سلامتی، وضع مسلمانان بسیار درخشان بود.
+                اگر شرایط قبل از اسلام را درنظر بگیریم، یا اوضاع دوره شکوفایی تمدن اسلامی را با اروپا، که
+                <span class="kw-tested">هنوز حتی با حمام آشنا نبودند</span>، موردتوجه قرار دهیم، درمی‌یابیم که
+                چگونه دستورات ساده‌ای مانند <span class="kw-tested">وضو و غسل</span> و دیگر آموزه‌های بهداشتی اسلام
+                مانند <span class="kw-tested">طهارت و نجاست</span> و نیز دستورات پیشوایان دین در مورد سلامتی و درمان،
+                دنیای اسلام را متحول کرد.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="48">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">وضعیت بهداشت و سلامتی در دوره تمدن اسلامی را با اروپا مقایسه کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> شهریور ۱۴۰۲ · دی ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                در تمدن اسلامی در امور مربوط به بهداشت و سلامتی وضع مسلمانان <span class="kw-tested">بسیار درخشان</span> بود.
+                دستورات ساده‌ای مانند <span class="kw-tested">وضو و غسل</span> و دیگر آموزه‌های بهداشتی اسلام مانند
+                <span class="kw-tested">طهارت و نجاست</span> و نیز دستورات پیشوایان دین در مورد سلامتی و درمان،
+                دنیای اسلام را متحول کرد. اما در اروپا <span class="kw-tested">هنوز حتی با حمام آشنا نبودند</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۵</div>
+        </div>
+
+        <div class="q-block" data-qid="49">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">دستورات بهداشتی اسلام که دنیای اسلام را متحول کرد، کدام‌اند؟ (چهار مورد)</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> طراحی بر اساس کتاب</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-untested">وضو</span>، <span class="kw-untested">غسل</span>،
+                <span class="kw-untested">طهارت</span>، <span class="kw-untested">نجاست</span>،
+                و دستورات پیشوایان دین در مورد <span class="kw-untested">سلامتی و درمان</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۵</div>
+        </div>
+
+        <!-- نقل قول ویل دورانت -->
+        <div class="book-text" style="background:#f6f4f0; border-right-color:#b8a99a;">
+            <p style="font-size:0.95rem; color:#3f3e3d;">
+                ویل دورانت در کتاب تاریخ تمدن می‌گوید: «چون به طور کلی در تعالیم مسیحیت سخن از نکوهش بدن و ترک آن بود،
+                رعایت اصول بهداشتی، دربردارندهٔ اجر و پاداشی نبود... یکی از ثمرات جنگ‌های صلیبی، رواج حمام‌های عمومی در اروپا
+                به تقلید از گرمابه‌های مسلمانان کرد... بعد از بروز طاعونی در سال ۱۳۵۱ م، به موجب فرمانی مخصوص،
+                به عموم مالکان و خانه‌داران پاریسی، اخطار داده شد که برای هر خانه مستراحی احداث کنند، لکن اکثر مردم زیر بار نرفتند.»
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="50">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">به گفتهٔ ویل دورانت، یکی از ثمرات جنگ‌های صلیبی در اروپا چه بود؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> طراحی بر اساس کتاب</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-untested">رواج حمام‌های عمومی در اروپا به تقلید از گرمابه‌های مسلمانان</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۵</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ============================================================ -->
+        <!--       بخش ۹ – ویژگی‌های فرهنگ علمی دورهٔ اسلامی              -->
+        <!-- ============================================================ -->
+
+        <h2>۹. ویژگی‌های فرهنگ علمی دورهٔ اسلامی</h2>
+
+        <div class="book-text">
+            <p>
+                یکی از ویژگی‌های فرهنگ علمی دورهٔ اسلامی، <span class="kw-tested">منحصر نبودن تحصیل علم به طبقه یا قشری خاص</span> بود.
+                در همان زمانِ رسول خدا، زنان به حضور ایشان می‌رسیدند و سؤال‌های علمی خود را طرح می‌کردند.
+                <span class="kw-tested">حضرت فاطمه (س) یک کلاس علمی تشکیل</span> داده بود و زنان مدینه برای علم‌آموزی در آن شرکت می‌کردند.
+                برخی از همسران رسول خدا نیز جزو <span class="kw-tested">راویان حدیث</span> به شمار می‌روند.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="51">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">یکی از ویژگی‌های فرهنگ علمی دورهٔ اسلامی چه بود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> شهریور ۱۴۰۱ · خرداد ۱۴۰۱ · دی ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">منحصر نبودن تحصیل علم به طبقه یا قشری خاص</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۵</div>
+        </div>
+
+        <div class="q-block" data-qid="52">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">حضرت فاطمه (س) در زمینه علم‌آموزی چه نقشی داشتند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۰ · خرداد ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">یک کلاس علمی تشکیل</span> داده بودند و زنان مدینه برای علم‌آموزی در آن شرکت می‌کردند.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۵</div>
+        </div>
+
+        <div class="q-block" data-qid="53">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">برخی از همسران رسول خدا (ص) چه نقشی در انتقال علم و دانش داشتند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> طراحی بر اساس کتاب</div>
+            <div class="answer" onclick="reveal(this)">
+                جزو <span class="kw-untested">راویان حدیث</span> به شمار می‌روند.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۵</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ============================================================ -->
+        <!--       بخش ۱۰ – سوالات ترکیبی و تکمیلی از امتحانات            -->
+        <!-- ============================================================ -->
+
+        <h2>۱۰. سوالات ترکیبی و تکمیلی از امتحانات نهایی</h2>
+
+        <!-- سوال: گذر از عصر جاهلیت -->
+        <div class="q-block" data-qid="54">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">گذر از عصر جاهلیت به عصر اسلام، نیازمند چه تغییر و تحولی بود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · شهریور ۱۴۰۰ · دی ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">تغییر در نگرش انسان‌ها</span> و
+                <span class="kw-tested">تحولی بنیادین در شیوهٔ زندگی فردی و اجتماعی</span> مردم.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۰۹</div>
+        </div>
+
+        <!-- سوال: قرآن چگونه سد جاهلیت را شکست -->
+        <div class="q-block" data-qid="55">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">قرآن کریم، چگونه سدّ جاهلیّت و خرافه‌گرایی را شکست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۳ · شهریور ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                با <span class="kw-tested">دعوت مکرّر به خردورزی</span> (تفکّر، تعقّل، تدبّر).
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۴</div>
+        </div>
+
+        <!-- سوال: اولین آیات نازل شده -->
+        <div class="q-block" data-qid="56">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">اولین آیاتی که بر رسول خدا (ص) نازل شد دربارهٔ چه بود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> شهریور ۱۴۰۲ · خرداد ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                دربارهٔ <span class="kw-tested">دانش و آموختن</span> (تفکر و علم‌آموزی).
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۴</div>
+        </div>
+
+        <!-- سوال: عوامل ایجاد اشتیاق به علم -->
+        <div class="q-block" data-qid="57">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چگونه یکی از جاهل‌ترین جوامع زمان پیامبر (ص) مشتاق علم شد؟ (دو مورد)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۱ · شهریور ۱۴۰۱ · دی ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">نزول تدریجی آیات قرآن کریم</span> و
+                <span class="kw-tested">دعوت مکرر این کتاب به خردورزی و دانش</span> از یک طرف و
+                <span class="kw-tested">تشویق‌های دائمی رسول خدا (ص) به علم‌آموزی</span> از طرف دیگر،
+                سد جاهلیت و خرافه‌گرایی را شکست و یکی از جاهل‌ترین جوامع آن روز را مشتاق علم ساخت.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۴</div>
+        </div>
+
+        <!-- سوال: جامعه عدالت محور -->
+        <div class="q-block" data-qid="58">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">جامعهٔ عدالت‌محور پیامبر (ص) چگونه جامعه‌ای بود؟ (دو مورد)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۱ · دی ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                جامعه‌ای که در آن <span class="kw-tested">مظلوم بتواند به آسانی حق خود را از ظالم بستاند</span> و
+                <span class="kw-tested">امکان رشد برای همهٔ انسان‌ها فراهم</span> باشد.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۰</div>
+        </div>
+
+        <!-- سوال: اهداف مدیریت اقتصاد -->
+        <div class="q-block" data-qid="59">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">مسئولین کشور برای تحقق چه اهدافی باید اقتصاد را مدیریت کنند؟ (سه مورد)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۳۹۹ · خرداد ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                اول: <span class="kw-tested">استقلال اقتصادی و عدم سلطه و نفوذ بیگانگان</span>.
+                دوم: <span class="kw-tested">پیشروی به سوی عدالت و قسط و کاهش فاصلهٔ طبقاتی</span>.
+                سوم: <span class="kw-tested">حرکت به سوی آبادانی و عمران در عین دوری از دنیازدگی و تجمل‌گرایی</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۰</div>
+        </div>
+
+        <!-- سوال: معیارهای تمدن اسلامی – شمارش -->
+        <div class="q-block" data-qid="60">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">شش معیار تمدن اسلامی را به ترتیب نام ببرید.</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> طراحی بر اساس کتاب</div>
+            <div class="answer" onclick="reveal(this)">
+                ۱. <span class="kw-untested">توحید</span> (ایمان به یگانگی خداوند)
+                ۲. <span class="kw-untested">ایمان به معاد</span>
+                ۳. <span class="kw-untested">پذیرش ولایت الهی و نفی حاکمیت طاغوت</span>
+                ۴. <span class="kw-untested">عدالت محوری</span>
+                ۵. <span class="kw-untested">ارتقای جایگاه خانواده و احیای منزلت زن</span>
+                ۶. <span class="kw-untested">علم‌گرایی و خردورزی</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۰۹–۱۱۴</div>
+        </div>
+
+        <!-- سوال: جایگاه زن پیش از اسلام -->
+        <div class="q-block" data-qid="61">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">جایگاه زن پیش از ظهور اسلام، چگونه بوده است؟ توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۳ · شهریور ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                در آن عصر <span class="kw-tested">زن همچون کالا</span> درنظر گرفته می‌شد و در بسیاری از اقوام و قبایل
+                از <span class="kw-tested">کمترین حقوق فردی و اجتماعی حتی حق مالکیت</span> برخوردار نبود،
+                <span class="kw-tested">تولد دختر در خانواده، سرافکندگی</span> آن خانواده را به دنبال داشت.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۲</div>
+        </div>
+
+        <!-- سوال: آموزه ولایت‌پذیری -->
+        <div class="q-block" data-qid="62">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">آیهٔ «أَطِیعُوا اللَّهَ وَ أَطِیعُوا الرَّسُولَ وَ أُولِی الْأَمْرِ مِنکُم ...» بیانگر کدام معیار تمدن اسلامی است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> شهریور ۱۴۰۲ · دی ۱۴۰۲</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">پذیرش ولایت الهی و نفی حاکمیت طاغوت</span>
+                (اطاعت از خدا، رسول و اولی‌الامر).
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۰۹</div>
+        </div>
+
+        <!-- سوال: پیامبر و عدالت محوری -->
+        <div class="q-block" data-qid="63">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چرا در تمدن اسلامی یکی از اهداف مهم پیامبر اکرم (ص) ایجاد جامعه عدالت‌محور بود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۲ · شهریور ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                از اهداف مهم پیامبر اکرم (ص) برپایی جامعه عدالت‌محور بود تا <span class="kw-tested">مظلوم بتواند به آسانی حق خود را از ظالم بستاند</span>
+                و <span class="kw-tested">امکان رشد و تعالی برای همه انسان‌ها فراهم</span> باشد
+                نه اینکه ثروت و نعمت‌های زمین در انحصار گروهی محدود باشد.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۰</div>
+        </div>
+
+        <!-- سوال: پیامبر و توحید -->
+        <div class="q-block" data-qid="64">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">رسول خدا (ص) در راستای دو معیار تمدن اسلامی یعنی «ایمان به توحید» و «ایمان به معاد» چه کردند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> شهریور ۱۴۰۱ · خرداد ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                رسول اکرم (ص) از همان ابتدای دعوت، مردم را به <span class="kw-tested">یکتاپرستی</span> دعوت کرد
+                و فرمود: «ای مردم بگویید معبودی جز الله نیست تا رستگار شوید.»
+                رسول خدا (ص) در کنار دعوت به توحید، <span class="kw-tested">افق نگاه انسان‌ها را از محدودهٔ زندگی دنیایی فراتر</span> برد
+                و آنان را با زندگی در آخرت آشنا کرد.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۰۹</div>
+        </div>
+
+        <!-- سوال: منزلت زن در تمدن اسلامی در برابر اروپا -->
+        <div class="q-block" data-qid="65">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">موقعیت زن و خانواده را در تمدن اسلامی با تمدن اروپا مقایسه کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> شهریور ۱۴۰۱ · دی ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                موقعیت زن و خانواده در تمدن اسلامی بسیار برتر از موقعیت زن در اروپا و سایر مناطق جهان بود:
+                <span class="kw-tested">زنان حق مالکیت و کار</span> داشتند،
+                <span class="kw-tested">دسترنج آنان به خودشان تعلق</span> داشت و در عین حال وظیفه‌ای در قبال هزینه خانواده برعهده نداشتند.
+                <span class="kw-tested">تحصیل برای زنان آزاد</span> بود.
+                اما در اروپا زن را براساس تورات موجود <span class="kw-tested">درجه دوم</span> تلقی می‌کردند و از حقوق مذکور محروم بود.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۳–۱۱۴</div>
+        </div>
+
+        <!-- سوال: تکذیب کنندگان دین -->
+        <div class="q-block" data-qid="66">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">از نظر قرآن کریم، چه کسانی هستند که دیگران را به اطعام مساکین تشویق نمی‌کنند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> شهریور ۱۴۰۲ · دی ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">تکذیب کنندگان دین</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۰</div>
+        </div>
+
+        <!-- سوال: آیه عدالت محوری -->
+        <div class="q-block" data-qid="67">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">آیهٔ شریفهٔ «لَقَد أَرسَلنا رُسُلَنا بِالبَیِّناتِ وَ أَنزَلنا مَعَهُمُ الکِتابَ وَ المیزانَ لِیَقُومَ النّاسُ بِالقِسطِ ...» به کدام معیار تمدن اسلامی اشاره دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · دی ۱۳۹۹</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">عدالت محوری</span> (رفع تبعیض).
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۰</div>
+        </div>
+
+        <!-- سوال: تقدیر از خانواده -->
+        <div class="q-block" data-qid="68">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">یکی از مسئولیت‌های ما در حوزه خانواده، تلاش در جهت تحکیم بنیان آن است. توضیح دهید که تحکیم بنیان خانواده چه تأثیری دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> طراحی بر اساس کتاب</div>
+            <div class="answer" onclick="reveal(this)">
+                خانواده کانون رشد فضیلت‌ها و محل تربیت نسل‌های توانمند و باهمت است. تحکیم این بنیان سبب
+                <span class="kw-untested">رشد فضائل اخلاقی در جامعه، کاهش فساد و حضور انسان‌های با فضیلت و کارآمد</span> می‌گردد
+                و اگر بنیان خانواده سست شود فساد گسترش می‌یابد و نسل‌هایی که از قوت و قدرت روحی کافی برخوردار نیستند
+                مسئولیت‌های اجتماعی را برعهده می‌گیرند.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۲</div>
+        </div>
+
+        <!-- سوال: تلاش پیامبر برای علم‌آموزی -->
+        <div class="q-block" data-qid="69">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">پیامبر گرامی اسلام (ص) چگونه توانست یکی از جاهل‌ترین جوامع روزگار خود را مشتاق علم نماید؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> طراحی بر اساس کتاب</div>
+            <div class="answer" onclick="reveal(this)">
+                نزول تدریجی آیات قرآن کریم و دعوت مکرر این کتاب به خردورزی و دانش از یک طرف و
+                <span class="kw-untested">تشویق‌های دائمی رسول خدا (ص) از طرف دیگر</span> سد جاهلیت و خرافه‌گرایی را شکست.
+                رسول خدا (ص) نه تنها همه را به علم‌آموزی دعوت کرد بلکه فرمود:
+                «طلب علم بر هر مرد و زن مسلمان واجب است.»
+                بدین ترتیب یکی از جاهل‌ترین جوامع آن روز را مشتاق علم ساخت.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۴</div>
+        </div>
+
+        <!-- سوال: ویژگی‌های جامعه عدالت‌محور -->
+        <div class="q-block" data-qid="70">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">از «ویژگی‌های جامعهٔ عدالت‌محور» که از اهداف پیامبر (ص) بود، سه مورد را بنویسید.</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> طراحی بر اساس کتاب</div>
+            <div class="answer" onclick="reveal(this)">
+                ۱. <span class="kw-untested">مظلوم بتواند به آسانی حق خود را از ظالم بستاند</span>.
+                ۲. <span class="kw-untested">امکان رشد برای همه انسان‌ها فراهم</span> باشد.
+                ۳. <span class="kw-untested">نعمت‌ها و ثروت‌های زمین در انحصار گروهی محدود</span> نباشد.
+                ۴. <span class="kw-untested">مبارزه با تبعیض و رفع آن و برقراری مساوات و قسط</span>.
+                (ذکر سه مورد کافی است.)
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۰</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ============================================================ -->
+        <!--                   بخش ۱۱ – پرسش‌های احکام                      -->
+        <!-- ============================================================ -->
+
+        <h2>۱۱. پرسش‌های احکام مرتبط با درس (از امتحانات نهایی)</h2>
+
+        <p style="color:#57534e; margin-bottom:1.2rem;">
+            سوالات زیر از بخش احکام (درس ۸ و ۹ کتاب) در امتحانات نیمی‌سال و نهایی آمده‌اند و با معیارهای تمدن اسلامی مرتبط هستند.
+        </p>
+
+        <!-- احکام – شرط بندی -->
+        <div class="q-block" data-qid="71">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">حکم شرط بندی در بازی‌ها و ورزش‌های معمولی چیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · دی ۱۳۹۹ · شهریور ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">حرام</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۸</div>
+        </div>
+
+        <!-- احکام – موسیقی -->
+        <div class="q-block" data-qid="72">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">استفاده از ابزارها و آلات موسیقی برای اجرای سرودها و برنامه‌های فرهنگی مفید چه حکمی دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · دی ۱۳۹۹</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">حلال و جایز</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۵</div>
+        </div>
+
+        <!-- احکام – واجب کفایی -->
+        <div class="q-block" data-qid="73">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">ایجاد پایگاه‌های اینترنتی در جهت اشاعه فرهنگ اسلامی توسط فردی که توانایی علمی آن را دارد، چه حکمی دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · شهریور ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">واجب کفایی</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۵</div>
+        </div>
+
+        <!-- احکام – واردات از رژیم صهیونیستی -->
+        <div class="q-block" data-qid="74">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">واردات و ترویج کالاهای سرمایه‌داران رژیم صهیونیستی چه حکمی دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · شهریور ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">حرام</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۸</div>
+        </div>
+
+        <!-- احکام – نخریدن کالاهای خارجی -->
+        <div class="q-block" data-qid="75">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">نخریدن کالاهای خارجی که سبب وابستگی کشور می‌شود، چه حکمی دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · دی ۱۳۹۹</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">واجب</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۵</div>
+        </div>
+
+        <!-- احکام – اجتناب از اشرافی‌گری -->
+        <div class="q-block" data-qid="76">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چرایی وجوب اجتناب مسئولین از زندگی اشرافی و تجمل‌گرایی را تبیین کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> شهریور ۱۴۰۱ · خرداد ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">اشرافی‌گری، تجمل‌گرایی برخی از مسئولین و فساد اداری و مالی، یکی از مهم‌ترین عوامل عقب‌ماندگی اقتصادی و به وجود آمدن فاصله طبقاتی</span> است
+                که علاوه بر آثار منفی اقتصادی، باعث <span class="kw-tested">بی‌اعتمادی عمومی، روح تجمل‌گرایی، و مصرف‌گرایی</span> در میان مردم می‌شود.
+                بنابراین بر مسئولین و مدیران کشور واجب است که از این شیوه زندگی اجتناب کنند و با اسوه قرار دادن خود، دیگران را به سوی یک اقتصاد سالم دعوت کنند.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۸ ص ۱۰۴</div>
+        </div>
+
+        <!-- احکام – فراهم کردن امکانات ورزشی -->
+        <div class="q-block" data-qid="77">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">فراهم کردن امکانات ورزشی برای دور شدن افراد جامعه از فساد و بی‌بندوباری در شرایط ضروری چه حکمی دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · شهریور ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">واجب کفایی</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۶</div>
+        </div>
+
+        <!-- احکام – شرکت در مجالس شادی -->
+        <div class="q-block" data-qid="78">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">شرکت در مجالس شادی مانند جشن عروسی، جشن‌های مذهبی و ملی به شرط رعایت احکام دین، چه حکمی دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۰ · خرداد ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">جایز</span> (و اگر موجب تقویت صله‌رحم یا تبلیغ دین شود، <span class="kw-tested">مستحب</span> است).
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۵–۱۱۶</div>
+        </div>
+
+        <!-- حکمت احکام -->
+        <div class="q-block" data-qid="79">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">حکمت احکام را تعریف کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · شهریور ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                هر دستور خداوند، <span class="kw-tested">دلایل خاص خود</span> را دارد که
+                <span class="kw-tested">حکمت آن حکم و دستور</span> نامیده می‌شود.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۸ ص ۹۶</div>
+        </div>
+
+        <!-- احکام – قمار -->
+        <div class="q-block" data-qid="80">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">دلایل حرام بودن قمار در اسلام را بنویسید. (دو مورد)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · دی ۱۳۹۹</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">قمار یک کار بیهوده</span> است.
+                <span class="kw-tested">پول و ثروت مردم را در مسیری که هیچ فایده‌ای برای جامعه ندارد</span> به کار می‌گیرد.
+                از طرف دیگر، این عمل <span class="kw-tested">میان برنده و بازنده کینه و دشمنی</span> به وجود می‌آورد.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۲</div>
+        </div>
+
+        <!-- احکام – استفاده از وسایل ارتباطی داخلی -->
+        <div class="q-block" data-qid="81">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">استفاده حتی‌المقدور از وسایل ارتباطی داخلی در جهت نفی سلطه رسانه‌ای بیگانگان، چه حکمی دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · شهریور ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">واجب</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۵</div>
+        </div>
+
+        <!-- احکام – تکثیر و کپی بدون اجازه -->
+        <div class="q-block" data-qid="82">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">خرید و استفاده از آثاری که تولیدکننده آن، اجازه تکثیر و کپی نداده است، چه حکمی دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۰ · شهریور ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">حرام</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۴</div>
+        </div>
+
+        <!-- احکام – ورزش به قصد وظایف الهی -->
+        <div class="q-block" data-qid="83">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">ورزش به قصد آمادگی برای انجام وظایف الهی، چه حکمی دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · شهریور ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">مستحب</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۱</div>
+        </div>
+
+        <!-- احکام – تولید آثار هنری -->
+        <div class="q-block" data-qid="84">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">تولید انواع آثار هنری به منظور مبارزه با ابتذال اخلاقی و تهاجم فرهنگی، چه حکمی دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · شهریور ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">واجب کفایی</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">درس ۹ ص ۱۱۴</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ============================================================ -->
+        <!--                    پایان – پانویس و توضیحات                    -->
+        <!-- ============================================================ -->
+
+        <div style="margin-top:3rem; padding-top:1.5rem; border-top:2px solid #e7e5e4; font-size:0.9rem; color:#78716c; text-align:center;">
+            <p>
+                📚 بانک جامع سوالات درس ۹ (معیارهای تمدن اسلامی) – بر اساس کتاب درسی و امتحانات نهایی ۱۳۹۸ تا ۱۴۰۴
+                <br>
+                ✅ تمامی جملات و مفاهیم کتاب پوشش داده شده است.
+                <br>
+                🔑 کلیدواژه‌های امتحانی با <span style="font-weight:700; text-decoration:underline; text-decoration-color:#a8a29e; text-underline-offset:2px;">خط زیرین ممتد</span> و کلیدواژه‌های بکر با <span style="font-weight:600; text-decoration:underline dashed #b0a8a0; text-underline-offset:2px;">خط‌چین</span> مشخص شده‌اند.
+                <br>
+                📌 تعداد سوالات: <span id="qCount"></span> سوال
+            </p>
+        </div>
+</div>
+
+    <script>
+        // ----- Reveal answer -----
+        function reveal(el) {
+            el.classList.toggle('revealed');
+            // Update click hint
+            const hint = el.querySelector('.click-hint');
+            if (hint) {
+                if (el.classList.contains('revealed')) {
+                    hint.textContent = '✅ پاسخ نمایان است — برای مخفی کردن دوباره کلیک کنید';
+                } else {
+                    hint.textContent = '🔍 برای دیدن پاسخ کلیک کنید';
+                }
+            }
+        }
+
+        function toggleAllAnswers() {
+            const answers = document.querySelectorAll('.answer');
+            const allRevealed = Array.from(answers).every(a => a.classList.contains('revealed'));
+            answers.forEach(a => {
+                if (allRevealed) {
+                    a.classList.remove('revealed');
+                    const hint = a.querySelector('.click-hint');
+                    if (hint) hint.textContent = '🔍 برای دیدن پاسخ کلیک کنید';
+                } else {
+                    a.classList.add('revealed');
+                    const hint = a.querySelector('.click-hint');
+                    if (hint) hint.textContent = '✅ پاسخ نمایان است — برای مخفی کردن دوباره کلیک کنید';
+                }
+            });
+        }
+
+        // ----- Star functionality -----
+        function toggleStar(btn) {
+            const block = btn.closest('.q-block');
+            if (!block) return;
+            block.classList.toggle('starred');
+            const qid = block.dataset.qid;
+            if (qid) {
+                const starred = block.classList.contains('starred');
+                const storage = JSON.parse(localStorage.getItem('starredQuestions') || '{}');
+                storage[qid] = starred;
+                localStorage.setItem('starredQuestions', JSON.stringify(storage));
+            }
+            updateCounts();
+            const activeTab = document.querySelector('.tab-btn.active');
+            if (activeTab && activeTab.dataset.tab === 'starred') {
+                filterQuestions('starred');
+            }
+        }
+
+        function loadStars() {
+            const storage = JSON.parse(localStorage.getItem('starredQuestions') || '{}');
+            document.querySelectorAll('.q-block').forEach(block => {
+                const qid = block.dataset.qid;
+                if (qid && storage[qid]) {
+                    block.classList.add('starred');
+                } else {
+                    block.classList.remove('starred');
+                }
+            });
+            updateCounts();
+        }
+
+        function updateCounts() {
+            const all = document.querySelectorAll('.q-block');
+            const starred = document.querySelectorAll('.q-block.starred');
+            document.getElementById('allCount').textContent = all.length;
+            document.getElementById('starredCount').textContent = starred.length;
+            const countEl = document.getElementById('qCount');
+            if (countEl) countEl.textContent = all.length;
+        }
+
+        // ----- Tabs & Filtering -----
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.tab === tab) {
+                    btn.classList.add('active');
+                }
+            });
+            filterQuestions(tab);
+        }
+
+        function filterQuestions(tab) {
+            const blocks = document.querySelectorAll('.q-block');
+            if (tab === 'all') {
+                blocks.forEach(b => b.classList.remove('hidden-by-filter'));
+            } else if (tab === 'starred') {
+                blocks.forEach(b => {
+                    if (b.classList.contains('starred')) {
+                        b.classList.remove('hidden-by-filter');
+                    } else {
+                        b.classList.add('hidden-by-filter');
+                    }
+                });
+            }
+        }
+
+        // ----- Initialize -----
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStars();
+            filterQuestions('all');
+        });
+    </script>
+
+</body>
+</html>

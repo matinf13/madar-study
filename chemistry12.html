@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>بمب شیمیایی — مطالعه و سوالات کنکور</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--a:#fb923c;--bg:#070a14;--card:rgba(255,255,255,.055);--bd:rgba(255,255,255,.11);--tx:#eef1f6;--mut:#9aa3b8;--ok:#22c55e;--bad:#ef4444}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Vazirmatn','IRANSans',Tahoma,sans-serif;background:var(--bg);color:var(--tx);display:flex;flex-direction:column}
+#bar{flex:0 0 auto;display:flex;gap:8px;align-items:center;padding:8px 12px;background:rgba(10,14,28,.92);border-bottom:1px solid var(--bd);backdrop-filter:blur(14px)}
+#bar .tb{font:inherit;font-size:.86rem;font-weight:700;color:var(--mut);background:transparent;border:1px solid var(--bd);border-radius:999px;padding:7px 16px;cursor:pointer;transition:.2s}
+#bar .tb.on{color:#fff;background:linear-gradient(135deg,var(--a),color-mix(in srgb,var(--a) 55%,#000));border-color:transparent;box-shadow:0 6px 18px -8px var(--a)}
+#bar .sp{flex:1}
+#bar .tt{font-size:.74rem;color:var(--mut)}
+#stage{flex:1;position:relative;min-height:0}
+#study{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+#qb{position:absolute;inset:0;overflow-y:auto;padding:12px 12px 80px;scroll-behavior:smooth}
+.wrap{max-width:860px;margin:0 auto}
+.parts{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.parts button{flex:1;min-width:150px;font:inherit;font-size:.82rem;font-weight:700;line-height:1.5;color:var(--mut);background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:9px 12px;cursor:pointer;text-align:center}
+.parts button.on{color:#fff;border-color:var(--a);box-shadow:0 0 0 1px var(--a) inset,0 8px 24px -12px var(--a)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:9px 6px;text-align:center}
+.stat b{display:block;font-size:1.05rem;color:var(--a)}
+.stat span{font-size:.7rem;color:var(--mut)}
+.prog{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:12px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--a),color-mix(in srgb,var(--a) 50%,#fff));border-radius:99px;transition:width .4s}
+.ctl{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.ctl select,.ctl input{font:inherit;font-size:.82rem;color:var(--tx);background:#10152a;border:1px solid var(--bd);border-radius:12px;padding:9px 10px;outline:none;min-width:0}
+.ctl select{flex:2 1 220px}
+.ctl input{flex:1 1 110px}
+.btn{font:inherit;font-size:.82rem;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--a),color-mix(in srgb,var(--a) 55%,#000));border:0;border-radius:12px;padding:9px 16px;cursor:pointer}
+.btn.ghost{background:var(--card);border:1px solid var(--bd);color:var(--tx)}
+.btn:active{filter:brightness(.9)}
+.chips{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.chip{font:inherit;font-size:.76rem;color:var(--mut);background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chip.on{color:#fff;border-color:var(--a);background:color-mix(in srgb,var(--a) 22%,transparent)}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:12px;margin-bottom:14px;scroll-margin-top:8px}
+.q.flash{animation:fl 1.2s}
+@keyframes fl{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 2px var(--a),0 0 30px -4px var(--a)}}
+.qh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.num{min-width:34px;height:34px;padding:0 8px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:.9rem;color:#fff;background:linear-gradient(135deg,var(--a),color-mix(in srgb,var(--a) 50%,#000))}
+.secl{flex:1;font-size:.72rem;color:var(--mut);line-height:1.5;min-width:0}
+.st{font-size:1.25rem;line-height:1;background:none;border:0;color:#4b5268;cursor:pointer;padding:4px}
+.st.on{color:#facc15;filter:drop-shadow(0 0 6px #facc1588)}
+.qi{display:block;width:100%;height:auto;background:#fff;border-radius:12px;cursor:zoom-in}
+.opts{display:flex;gap:8px;margin-top:10px}
+.o{flex:1;font:inherit;font-weight:800;font-size:1rem;padding:9px 0;border-radius:12px;color:var(--tx);background:rgba(255,255,255,.07);border:1px solid var(--bd);cursor:pointer;transition:.15s}
+.o:hover:not(:disabled){border-color:var(--a)}
+.o.ok{background:rgba(34,197,94,.22);border-color:var(--ok);color:#bbf7d0}
+.o.bad{background:rgba(239,68,68,.22);border-color:var(--bad);color:#fecaca}
+.o.sel{background:color-mix(in srgb,var(--a) 28%,transparent);border-color:var(--a);color:#fff}
+.o:disabled{cursor:default;opacity:.95}
+.qf{display:flex;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap;font-size:.8rem}
+.qf .msg{flex:1;min-width:140px;font-weight:700}
+.qf .msg.g{color:#86efac}.qf .msg.r{color:#fca5a5}.qf .msg.n{color:#fde68a}
+.mini{font:inherit;font-size:.74rem;color:var(--mut);background:transparent;border:1px solid var(--bd);border-radius:10px;padding:4px 10px;cursor:pointer}
+.more{display:block;margin:6px auto 0}
+.empty{text-align:center;color:var(--mut);padding:40px 10px;font-size:.9rem}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:14px}
+.panel h3{font-size:1rem;margin-bottom:12px}
+.row{margin-bottom:14px}
+.row label{display:block;font-size:.78rem;color:var(--mut);margin-bottom:6px}
+.row .chips{margin-bottom:0}
+.sw{display:flex;align-items:center;gap:8px;font-size:.82rem;cursor:pointer}
+.exh{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.exh .tm{font-weight:800;font-size:1.05rem;color:var(--a);font-variant-numeric:tabular-nums}
+.exh .pg{flex:1;font-size:.82rem;color:var(--mut)}
+.grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.gc{width:34px;height:34px;border-radius:10px;font:inherit;font-size:.78rem;font-weight:700;color:var(--mut);background:rgba(255,255,255,.06);border:1px solid var(--bd);cursor:pointer}
+.gc.done{color:#fff;background:color-mix(in srgb,var(--a) 35%,transparent);border-color:var(--a)}
+.gc.cur{outline:2px solid #fff}
+.nav{display:flex;gap:8px;margin-top:12px}
+.nav .btn{flex:1}
+.res{text-align:center}
+.res .big{font-size:2.4rem;font-weight:800;color:var(--a);margin:6px 0}
+.res .sub{display:flex;gap:8px;justify-content:center;margin:12px 0;flex-wrap:wrap}
+.res .sub span{background:rgba(255,255,255,.07);border:1px solid var(--bd);border-radius:12px;padding:6px 14px;font-size:.82rem}
+.rv{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:10px;margin-bottom:10px;text-align:right}
+.rv .t{font-size:.8rem;margin-bottom:6px;font-weight:700}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);overflow:auto;padding:14px;cursor:zoom-out}
+#lb img{display:block;margin:0 auto;width:clamp(840px,100%,1300px);background:#fff;border-radius:10px}
+[hidden]{display:none!important}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}#bar .tt{display:none}}
+</style>
+<style>@font-face{font-family:Vazirmatn;src:url(fa.woff2);font-weight:100 900}body,button,input,select{font-family:Vazirmatn,Arial,sans-serif!important}button:focus-visible{outline:3px solid #899aff}</style><script>onkeydown=e=>{if(e.key==='Escape'&&!e.defaultPrevented&&parent!==window)parent.location.hash=''}</script><style>button:active{transform:scale(.97)}@media(prefers-reduced-motion:no-preference){button{transition:background-color .18s,transform .14s}body{animation:enterLesson .22s ease-out}@keyframes enterLesson{from{opacity:.45}}}</style><link rel="stylesheet" href="skin.css"><script defer src="skin.js"></script></head>
+<body>
+<div id="bar">
+  <button class="tb" id="tStudy">📖 مطالعه</button>
+  <button class="tb" id="tQb">📝 سوالات کنکور</button>
+  <span class="sp"></span>
+  <span class="tt">بمب شیمیایی</span>
+</div>
+<div id="stage">
+  <iframe id="study" title="مطالعه"></iframe>
+  <div id="qb" hidden></div>
+</div>
+<div id="lb" hidden><img loading="lazy" decoding="async" alt=""></div>
+<script>
+const CFG = {"key": "chemistry", "parts": [{"id": "chem1", "label": "فصل ۱ و ۲ — تندرستی و الکتروشیمی", "key": [4, 2, 3, 4, 2, 1, 2, 2, 1, 3, 2, 4, 1, 4, 1, 2, 2, 3, 4, 4, 4, 1, 1, 4, 4, 3, 4, 3, 1, 2, 2, 4, 4, 4, 1, 3, 3, 4, 3, 2, 2, 2, 2, 2, 4, 4, 2, 3, 2, 4, 4, 4, 4, 4, 3, 4, 1, 2, 1, 2, 4, 2, 2, 4, 1, 1, 4, 3, 3, 4, 1, 2, 1, 1, 3, 4, 3, 2, 1, 4, 4, 2, 3, 3, 4, 4, 1, 2, 2, 2, 2, 1, 2, 4, 4, 1, 4, 2, 1, 1, 2, 4, 3, 2, 4, 3, 2, 3, 1, 3, 3, 4, 3, 1, 4, 4, 1, 4, 2, 2, 3, 1, 4, 2, 1, 1, 1, 1, 3, 1, 3, 2, 1, 3, 4, 1, 2, 1, 3, 2, 3, 2, 4, 3, 1, 2, 2, 3, 1, 1, 4, 3, 3, 4, 3, 1, 2, 2, 1, 2, 4, 4, 2, 1, 1, 4, 4, 1, 4, 4, 4, 2, 3, 1, 3, 3, 2, 3, 3, 3, 1, 1, 2, 4, 3, 3, 1, 2, 3, 1, 3, 3, 4, 4, 3, 3, 3, 3, 2, 1, 1, 4, 3, 2, 4, 1, 3, 4, 4, 4, 1], "sections": [{"f": 1, "t": "مقدمه"}, {"f": 2, "t": "پاک‌کننده‌ها: انحلال مواد"}, {"f": 3, "t": "چربی‌ها"}, {"f": 4, "t": "صابون"}, {"f": 10, "t": "انواع مخلوط‌ها"}, {"f": 14, "t": "پاک‌کنندهٔ غیرصابونی"}, {"f": 18, "t": "پاک‌کنندهٔ خورنده"}, {"f": 21, "t": "اسید و باز آرنیوس"}, {"f": 24, "t": "رسانایی الکتریکی محلول‌ها"}, {"f": 27, "t": "درجهٔ یونش اسیدها"}, {"f": 30, "t": "مفهوم تعادل و برگشت‌پذیری"}, {"f": 32, "t": "قدرت اسیدی و مفهوم Ka"}, {"f": 39, "t": "مسائل Ka"}, {"f": 44, "t": "مفاهیم pH و خودیونش آب"}, {"f": 55, "t": "مسائل pH محلول‌های اسیدی"}, {"f": 82, "t": "محلول‌های بازی و قدرت بازی"}, {"f": 84, "t": "مسائل ثابت یونش بازی"}, {"f": 86, "t": "مسائل pH محلول‌های بازی"}, {"f": 91, "t": "خنثی‌سازی: مسائل کلی"}, {"f": 96, "t": "خنثی‌سازی کامل اسید و باز"}, {"f": 103, "t": "خنثی‌سازی ناقص اسید و باز"}, {"f": 105, "t": "اکسایش و کاهش، اکسنده و کاهنده"}, {"f": 107, "t": "استوکیومتری واکنش‌های اکسایش–کاهش"}, {"f": 109, "t": "سلول‌های گالوانی: مفاهیم کلی"}, {"f": 110, "t": "سری الکتروشیمیایی و پتانسیل کاهشی استاندارد"}, {"f": 118, "t": "محاسبهٔ ولتاژ سلول‌های گالوانی"}, {"f": 123, "t": "سؤالات ترکیبی سلول‌های گالوانی"}, {"f": 137, "t": "استوکیومتری سلول‌های گالوانی"}, {"f": 140, "t": "لیتیم و باتری‌ها"}, {"f": 142, "t": "سلول‌های سوختی"}, {"f": 145, "t": "محاسبهٔ عدد اکسایش و دامنهٔ تغییرات"}, {"f": 167, "t": "عدد اکسایش در واکنش‌ها"}, {"f": 184, "t": "سلول‌های الکترولیتی و برقکافت"}, {"f": 186, "t": "برقکافت آب و تولید هیدروژن"}, {"f": 191, "t": "تهیهٔ سدیم و منیزیم به روش برقکافت"}, {"f": 194, "t": "سؤال‌ها و مسائل ترکیبی برقکافت"}, {"f": 195, "t": "خوردگی و زنگ‌زدن آهن"}, {"f": 202, "t": "فداکاری فلزها برای حفاظت از آهن"}, {"f": 205, "t": "آبکاری"}, {"f": 208, "t": "فرآیند هال و مسائل آن"}, {"f": 210, "t": "سؤالات ترکیبی"}], "chapters": [{"f": 1, "no": 1, "n": "مولکول‌ها در خدمت تندرستی"}, {"f": 105, "no": 2, "n": "آسایش و رفاه در سایهٔ شیمی"}]}, {"id": "chem2", "label": "فصل ۳ و ۴ — جامدها، تعادل و صنعت", "key": [4, 4, 4, 1, 4, 2, 2, 1, 1, 4, 2, 3, 1, 4, 3, 1, 1, 2, 3, 3, 3, 4, 4, 4, 1, 3, 3, 4, 3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 4, 3, 1, 3, 4, 3, 4, 2, 4, 4, 4, 3, 3, 2, 2, 4, 4, 4, 2, 3, 2, 3, 1, 4, 4, 2, 4, 4, 4, 1, 1, 2, 1, 1, 4, 2, 2, 3, 4, 2, 2, 1, 3, 3, 4, 1, 3, 4, 3, 1, 2, 3, 4, 1, 1, 1, 4, 4, 4, 1, 3, 3, 3, 2, 4, 3, 1, 2, 2, 4, 2, 1, 4, 2, 1, 1, 1, 1, 4, 3, 2, 1, 3, 2, 1, 1, 3, 2, 1, 4, 2, 2, 4, 3, 1, 3, 4, 1, 4, 1, 1, 2, 4, 3, 1, 1, 3, 2, 3, 3], "sections": [{"f": 1, "t": "مقدمه و انواع جامدها: درصد جرمی"}, {"f": 2, "t": "جامدهای کووالانسی: سیلیس"}, {"f": 4, "t": "گرافیت، الماس و گرافن"}, {"f": 6, "t": "سیلیسیم و سیلیسیم کربید"}, {"f": 7, "t": "سازه‌های یخی"}, {"f": 8, "t": "مقایسهٔ مواد مولکولی و کووالانسی"}, {"f": 11, "t": "رفتار مولکول‌ها و توزیع الکترون‌ها"}, {"f": 29, "t": "ترکیب‌های یونی و ویژگی‌هایشان"}, {"f": 30, "t": "ساختار و ویژگی‌های ترکیب‌های یونی"}, {"f": 31, "t": "مقایسهٔ شعاع و چگالی بار یون‌ها"}, {"f": 40, "t": "آنتالپی فروپاشی شبکهٔ بلور"}, {"f": 54, "t": "سؤالات ترکیبی ترکیب‌های یونی"}, {"f": 59, "t": "فلزها و شبکهٔ بلوری آن‌ها"}, {"f": 61, "t": "مقایسهٔ انواع جامدهای بلوری"}, {"f": 62, "t": "رنگ، نماد زیبایی"}, {"f": 67, "t": "تیتانیم و خواص آن"}, {"f": 70, "t": "انرژی فعال‌سازی در واکنش‌ها"}, {"f": 77, "t": "نقش کاتالیزگر"}, {"f": 82, "t": "مبدل‌های کاتالیستی"}, {"f": 91, "t": "تعادل شیمیایی: مسائل ثابت تعادل"}, {"f": 110, "t": "اصل لوشاتلیه: اثر تغییر غلظت"}, {"f": 113, "t": "اثر حجم و فشار بر تعادل گازی"}, {"f": 116, "t": "اثر دما بر جابه‌جایی تعادل"}, {"f": 122, "t": "ترکیبی عوامل مؤثر بر تعادل"}, {"f": 132, "t": "ترکیبی ثابت تعادل و لوشاتلیه"}, {"f": 133, "t": "تولید آمونیاک به روش هابر"}, {"f": 135, "t": "گروه عاملی و سنتز مولکول‌های آلی"}, {"f": 137, "t": "ساخت بطری آب"}, {"f": 144, "t": "بازیافت PET و متانول"}], "chapters": [{"f": 1, "no": 3, "n": "شیمی جلوه‌ای از هنر، زیبایی و ماندگاری"}, {"f": 70, "no": 4, "n": "شیمی، راهی به سوی آیندهٔ روشن‌تر"}]}]};
+const STUDY_B64 = "chemistry12-1.html";
+(function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const FA = '۰۱۲۳۴۵۶۷۸۹';
+const fa = n => String(n).replace(/\d/g, d => FA[d]);
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+};
+function b64ToUtf8(b){ const bin=atob(b), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i); return new TextDecoder('utf-8').decode(u); }
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+/* ---------- parts / sections ---------- */
+const parts = CFG.parts;
+parts.forEach(p=>{
+  p.n = p.key.length;
+  p.secs = p.sections.map((s,i)=>({i,from:s.f,title:s.t,to:(i+1<p.sections.length?p.sections[i+1].f-1:p.n)}));
+  p.chs = p.chapters.map((c,i)=>({i,from:c.f,name:c.n,to:(i+1<p.chapters.length?p.chapters[i+1].f-1:p.n),no:c.no}));
+  p.secOf = n => { for(let i=p.secs.length-1;i>=0;i--) if(n>=p.secs[i].from) return p.secs[i]; return p.secs[0]; };
+});
+let pid = store.get('qb:part:'+CFG.key, parts[0].id);
+if(!parts.some(p=>p.id===pid)) pid = parts[0].id;
+const P = () => parts.find(p=>p.id===pid);
+const cache = {};
+const S = () => cache[pid] || (cache[pid] = store.get('qb:v1:'+pid, {a:{},s:{},r:{}}));
+const save = () => store.set('qb:v1:'+pid, S());
+const imgSrc = (id,n) => "q/"+id+"-"+n+".webp";
+
+/* ---------- tabs ---------- */
+const study = $('#study'), qb = $('#qb');
+let tab = store.get('qb:tab:'+CFG.key, 'study');
+function showTab(t){
+  tab = t; store.set('qb:tab:'+CFG.key, t);
+  $('#tStudy').classList.toggle('on', t==='study');
+  $('#tQb').classList.toggle('on', t==='qb');
+  if(t==='study'){
+    if(!study.getAttribute('data-ready')){ study.src = STUDY_B64; study.setAttribute('data-ready','1'); }
+    study.hidden = false; qb.hidden = true;
+  } else {
+    study.hidden = true; qb.hidden = false;
+    if(!qb.firstChild) render();
+  }
+}
+$('#tStudy').onclick = () => showTab('study');
+$('#tQb').onclick = () => showTab('qb');
+
+/* ---------- ui state ---------- */
+const ui = {mode:'list', sec:'all', f:'all', lim:10, setup:{scope:'all', pool:'all', cnt:20, tpq:0, neg:true}, ex:null};
+let timer = null;
+
+function visible(){
+  const p=P(), s=S(); let from=1, to=p.n;
+  if(ui.sec!=='all'){ const sc=p.secs[+ui.sec]; from=sc.from; to=sc.to; }
+  const out=[];
+  for(let n=from;n<=to;n++){
+    const a=s.a[n], k=p.key[n-1];
+    if(ui.f==='new' && (a!=null||s.r[n])) continue;
+    if(ui.f==='ok' && !(a!=null&&a===k)) continue;
+    if(ui.f==='bad' && !(a!=null&&a!==k)) continue;
+    if(ui.f==='star' && !s.s[n]) continue;
+    out.push(n);
+  }
+  return out;
+}
+
+function cardHTML(n){
+  const p=P(), s=S(), k=p.key[n-1], a=s.a[n], rev=!!s.r[n]&&a==null;
+  const done = a!=null || rev;
+  let msg='', mc='n';
+  if(a!=null){ if(a===k){ msg='✅ درسته! گزینهٔ '+fa(k); mc='g'; } else { msg='❌ گزینهٔ درست: '+fa(k); mc='r'; } }
+  else if(rev){ msg='پاسخ: گزینهٔ '+fa(k); }
+  let ob='';
+  for(let j=1;j<=4;j++){
+    let c='';
+    if(done){ if(j===k) c='ok'; else if(j===a) c='bad'; }
+    ob+='<button class="o '+c+'" data-act="pick" data-k="'+j+'"'+(done?' disabled':'')+'>'+fa(j)+'</button>';
+  }
+  const sc=p.secOf(n);
+  return '<div class="q" id="q'+n+'" data-n="'+n+'">'
+   +'<div class="qh"><span class="num">'+fa(n)+'</span><span class="secl">'+esc(sc.title)+'</span>'
+   +'<button class="st'+(s.s[n]?' on':'')+'" data-act="star" aria-label="ستاره">★</button></div>'
+   +'<img loading="lazy" decoding="async" class="qi" data-act="zoom" alt="سوال '+n+'" src="'+imgSrc(p.id,n)+'">'
+   +'<div class="opts">'+ob+'</div>'
+   +'<div class="qf"><span class="msg '+mc+'">'+msg+'</span>'
+   +(done?'':'<button class="mini" data-act="reveal">نمایش پاسخ</button>')
+   +(done?'<button class="mini" data-act="clear">تلاش دوباره</button>':'')
+   +'</div></div>';
+}
+
+/* ---------- main render ---------- */
+function render(){
+  clearInterval(timer);
+  if(ui.mode==='setup') return renderSetup();
+  if(ui.mode==='exam') return renderExam();
+  if(ui.mode==='result') return renderResult();
+  const p=P();
+  let h='<div class="wrap">';
+  if(parts.length>1) h+='<div class="parts">'+parts.map(x=>'<button data-part="'+x.id+'" class="'+(x.id===pid?'on':'')+'">'+esc(x.label)+'<br><small>'+fa(x.key.length)+' سوال</small></button>').join('')+'</div>';
+  h+='<div class="stats" id="stats"></div><div class="prog"><i id="pbar"></i></div><div style="font-size:.72rem;color:var(--mut);margin:-4px 2px 10px">💡 برای بزرگ‌نمایی، روی تصویر سوال بزن.</div>';
+  h+='<div class="ctl"><select id="secSel"><option value="all">همهٔ مباحث ('+fa(p.n)+' سوال)</option>';
+  p.chs.forEach(c=>{
+    h+='<optgroup label="'+esc('فصل '+fa(c.no)+' — '+c.name)+'">';
+    p.secs.filter(s=>s.from>=c.from&&s.from<=c.to).forEach(s=>{ h+='<option value="'+s.i+'"'+(String(ui.sec)===String(s.i)?' selected':'')+'>'+esc(s.title)+' ('+fa(s.from)+'–'+fa(s.to)+')</option>'; });
+    h+='</optgroup>';
+  });
+  h+='</select><input id="jump" inputmode="numeric" placeholder="شمارهٔ سوال…"><button class="btn" id="exBtn">🎯 آزمون</button></div>';
+  const F=[['all','همه'],['new','حل‌نشده'],['ok','درست'],['bad','غلط'],['star','⭐ ستاره‌دار']];
+  h+='<div class="chips">'+F.map(f=>'<button class="chip'+(ui.f===f[0]?' on':'')+'" data-f="'+f[0]+'">'+f[1]+'</button>').join('')+'</div>';
+  h+='<div id="list"></div></div>';
+  qb.innerHTML=h;
+  $('#secSel').value = String(ui.sec);
+  renderList(); renderStats();
+}
+function renderList(){
+  const L=visible(), box=$('#list');
+  if(!L.length){ box.innerHTML='<div class="empty">سوالی با این فیلتر پیدا نشد 🌱</div>'; return; }
+  let h=L.slice(0,ui.lim).map(cardHTML).join('');
+  if(L.length>ui.lim) h+='<button class="btn ghost more" data-act="more">نمایش سوال‌های بعدی ('+fa(L.length-ui.lim)+' مانده)</button>';
+  box.innerHTML=h;
+}
+function renderStats(){
+  const p=P(), s=S(); let ans=0, ok=0, st=0;
+  for(const n in s.a){ ans++; if(s.a[n]===p.key[n-1]) ok++; }
+  for(const n in s.s) if(s.s[n]) st++;
+  const el=$('#stats'); if(!el) return;
+  el.innerHTML='<div class="stat"><b>'+fa(ans)+'/'+fa(p.n)+'</b><span>پاسخ‌داده‌شده</span></div>'
+   +'<div class="stat"><b>'+fa(ans?Math.round(ok*100/ans):0)+'٪</b><span>درصد درستی</span></div>'
+   +'<div class="stat"><b>'+fa(ans-ok)+'</b><span>غلط</span></div>'
+   +'<div class="stat"><b>'+fa(st)+'</b><span>ستاره‌دار</span></div>';
+  $('#pbar').style.width=(ans*100/p.n)+'%';
+}
+function refreshCard(n){
+  const old=document.getElementById('q'+n); if(!old) return;
+  const t=document.createElement('div'); t.innerHTML=cardHTML(n); old.replaceWith(t.firstChild);
+  renderStats();
+}
+
+/* ---------- list events ---------- */
+qb.addEventListener('click', e=>{
+  const t=e.target;
+  const pb=t.closest('[data-part]');
+  if(pb){ pid=pb.dataset.part; store.set('qb:part:'+CFG.key,pid); ui.sec='all'; ui.f='all'; ui.lim=10; qb.innerHTML=''; render(); return; }
+  const fb=t.closest('[data-f]');
+  if(fb){ ui.f=fb.dataset.f; ui.lim=10; render(); return; }
+  if(t.closest('#exBtn')){ ui.mode='setup'; render(); return; }
+  const act=t.closest('[data-act]'); if(!act) return;
+  const card=act.closest('.q'); const n=card?+card.dataset.n:0;
+  const p=P(), s=S();
+  switch(act.dataset.act){
+    case 'pick': s.a[n]=+act.dataset.k; delete s.r[n]; save(); refreshCard(n); break;
+    case 'reveal': s.r[n]=1; save(); refreshCard(n); break;
+    case 'clear': delete s.a[n]; delete s.r[n]; save(); refreshCard(n); break;
+    case 'star': if(s.s[n]) delete s.s[n]; else s.s[n]=1; save(); refreshCard(n); break;
+    case 'zoom': $('#lb img').src=act.src; $('#lb').hidden=false; break;
+    case 'more': ui.lim+=10; renderList(); break;
+    case 'resetall': break;
+  }
+});
+qb.addEventListener('change', e=>{
+  if(e.target.id==='secSel'){ ui.sec=e.target.value; ui.lim=10; renderList(); }
+});
+qb.addEventListener('keydown', e=>{
+  if(e.target.id==='jump' && e.key==='Enter'){
+    const n=parseInt(e.target.value.replace(/[۰-۹]/g,d=>FA.indexOf(d)),10), p=P();
+    if(!(n>=1&&n<=p.n)) return;
+    ui.sec='all'; ui.f='all'; ui.lim=Math.max(ui.lim,n+2); render();
+    const el=document.getElementById('q'+n);
+    if(el){ el.scrollIntoView({block:'start'}); el.classList.add('flash'); }
+  }
+});
+$('#lb').onclick = () => { $('#lb').hidden = true; };
+
+/* ---------- exam ---------- */
+function poolFor(){
+  const p=P(), s=S(), su=ui.setup; let from=1, to=p.n;
+  if(su.scope[0]==='c'){ const c=p.chs[+su.scope.slice(1)]; from=c.from; to=c.to; }
+  else if(su.scope[0]==='s'){ const c=p.secs[+su.scope.slice(1)]; from=c.from; to=c.to; }
+  const out=[];
+  for(let n=from;n<=to;n++){
+    const a=s.a[n];
+    if(su.pool==='new' && (a!=null)) continue;
+    if(su.pool==='bad' && !(a!=null&&a!==p.key[n-1])) continue;
+    if(su.pool==='star' && !s.s[n]) continue;
+    out.push(n);
+  }
+  return out;
+}
+function chipsHTML(name, arr, cur){
+  return '<div class="chips">'+arr.map(a=>'<button class="chip'+(String(cur)===String(a[0])?' on':'')+'" data-su="'+name+'" data-v="'+a[0]+'">'+a[1]+'</button>').join('')+'</div>';
+}
+function renderSetup(){
+  const p=P(), su=ui.setup, pool=poolFor();
+  let sc='<select id="suScope"><option value="all">کل بانک ('+fa(p.n)+' سوال)</option>';
+  sc+=p.chs.map(c=>'<option value="c'+c.i+'">فصل '+fa(c.no)+' — '+esc(c.name)+'</option>').join('');
+  sc+='<optgroup label="مبحث‌ها">'+p.secs.map(s=>'<option value="s'+s.i+'">'+esc(s.title)+'</option>').join('')+'</optgroup></select>';
+  const cnt=Math.min(su.cnt,pool.length);
+  qb.innerHTML='<div class="wrap"><div class="panel"><h3>🎯 ساخت آزمون</h3>'
+   +'<div class="row"><label>محدودهٔ سوال‌ها</label><div class="ctl" style="margin:0">'+sc+'</div></div>'
+   +'<div class="row"><label>کدام سوال‌ها؟</label>'+chipsHTML('pool',[['all','همه'],['new','فقط حل‌نشده‌ها'],['bad','فقط غلط‌ها'],['star','ستاره‌دارها']],su.pool)+'</div>'
+   +'<div class="row"><label>تعداد سوال</label>'+chipsHTML('cnt',[[10,fa(10)],[20,fa(20)],[30,fa(30)],[50,fa(50)],[100,fa(100)]],su.cnt)+'</div>'
+   +'<div class="row"><label>زمان برای هر سوال</label>'+chipsHTML('tpq',[[0,'بدون زمان'],[1,fa(1)+' دقیقه'],[1.5,fa('1.5').replace('.','٫')+' دقیقه'],[2,fa(2)+' دقیقه']],su.tpq)+'</div>'
+   +'<div class="row"><label class="sw"><input type="checkbox" id="suNeg" '+(su.neg?'checked':'')+'> نمرهٔ منفی (هر غلط = ⅓ نمرهٔ یک درست، مثل کنکور)</label></div>'
+   +'<div class="row" style="color:var(--mut);font-size:.8rem">سوال در دسترس: <b style="color:var(--a)">'+fa(pool.length)+'</b> — آزمون با <b style="color:var(--a)">'+fa(cnt)+'</b> سوال ساخته می‌شود.</div>'
+   +'<div class="nav"><button class="btn ghost" id="suBack">بازگشت</button><button class="btn" id="suGo"'+(pool.length?'':' disabled')+'>شروع آزمون</button></div></div></div>';
+  $('#suScope').value=su.scope;
+}
+qb.addEventListener('click', e=>{
+  const t=e.target;
+  const c=t.closest('[data-su]');
+  if(c){ const k=c.dataset.su; let v=c.dataset.v; ui.setup[k]=(k==='pool')?v:parseFloat(v); renderSetup(); return; }
+  if(t.id==='suBack'){ ui.mode='list'; render(); return; }
+  if(t.id==='suGo'){ startExam(); return; }
+  const g=t.closest('[data-go]'); if(g && ui.ex){ ui.ex.i=+g.dataset.go; renderExam(); return; }
+  const nv=t.closest('[data-nav]'); if(nv && ui.ex){
+    const d=nv.dataset.nav;
+    if(d==='prev') ui.ex.i=Math.max(0,ui.ex.i-1);
+    else if(d==='next') ui.ex.i=Math.min(ui.ex.ids.length-1,ui.ex.i+1);
+    else if(d==='skip'){ delete ui.ex.picks[ui.ex.ids[ui.ex.i]]; }
+    else if(d==='end'){ if(confirm('آزمون تموم بشه؟')) finishExam(); return; }
+    renderExam(); return;
+  }
+  const xp=t.closest('[data-xp]'); if(xp && ui.ex){ ui.ex.picks[ui.ex.ids[ui.ex.i]]=+xp.dataset.xp; renderExam(); return; }
+  if(t.id==='rsBack'){ ui.mode='list'; ui.ex=null; render(); return; }
+  if(t.id==='rsAgain'){ ui.mode='setup'; ui.ex=null; render(); return; }
+});
+qb.addEventListener('change', e=>{
+  if(e.target.id==='suScope'){ ui.setup.scope=e.target.value; renderSetup(); }
+  if(e.target.id==='suNeg'){ ui.setup.neg=e.target.checked; }
+});
+function startExam(){
+  const su=ui.setup, ids=shuffle(poolFor()).slice(0,su.cnt);
+  if(!ids.length) return;
+  ui.ex={ids,i:0,picks:{},neg:su.neg,endAt:su.tpq?Date.now()+ids.length*su.tpq*60000:0};
+  ui.mode='exam'; render();
+}
+function fmt(ms){ const s=Math.max(0,Math.round(ms/1000)); return fa(String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')); }
+function renderExam(){
+  const ex=ui.ex, p=P(), n=ex.ids[ex.i], pk=ex.picks[n];
+  let ob=''; for(let j=1;j<=4;j++) ob+='<button class="o'+(pk===j?' sel':'')+'" data-xp="'+j+'">'+fa(j)+'</button>';
+  let gr=ex.ids.map((m,i)=>'<button class="gc'+(ex.picks[m]!=null?' done':'')+(i===ex.i?' cur':'')+'" data-go="'+i+'">'+fa(i+1)+'</button>').join('');
+  qb.innerHTML='<div class="wrap"><div class="exh"><span class="pg">سوال '+fa(ex.i+1)+' از '+fa(ex.ids.length)+' — پاسخ‌داده: '+fa(Object.keys(ex.picks).length)+'</span>'
+   +(ex.endAt?'<span class="tm" id="tm">'+fmt(ex.endAt-Date.now())+'</span>':'')
+   +'<button class="mini" data-nav="end">پایان</button></div>'
+   +'<div class="q"><div class="qh"><span class="num">'+fa(ex.i+1)+'</span><span class="secl">'+esc(p.secOf(n).title)+'</span></div>'
+   +'<img loading="lazy" decoding="async" class="qi" data-act="zoom" src="'+imgSrc(p.id,n)+'"><div class="opts">'+ob+'</div>'
+   +'<div class="nav"><button class="btn ghost" data-nav="prev">قبلی</button><button class="btn ghost" data-nav="skip">پاک‌کردن</button><button class="btn" data-nav="next">بعدی</button></div></div>'
+   +'<div class="grid">'+gr+'</div></div>';
+  clearInterval(timer);
+  if(ex.endAt) timer=setInterval(()=>{ const r=ex.endAt-Date.now(); const el=$('#tm'); if(el) el.textContent=fmt(r); if(r<=0){ clearInterval(timer); finishExam(); } },1000);
+}
+function finishExam(){
+  clearInterval(timer);
+  const ex=ui.ex, p=P(), s=S(); let ok=0, bad=0, blank=0;
+  ex.ids.forEach(n=>{ const a=ex.picks[n]; if(a==null) blank++; else { s.a[n]=a; delete s.r[n]; if(a===p.key[n-1]) ok++; else bad++; } });
+  save();
+  ex.res={ok,bad,blank,pct:(ex.neg?(ok-bad/3):ok)*100/ex.ids.length};
+  ui.mode='result'; render();
+}
+function renderResult(){
+  const ex=ui.ex, p=P(), r=ex.res;
+  const pct=Math.round(r.pct*10)/10;
+  let rv='';
+  ex.ids.forEach((n,i)=>{
+    const a=ex.picks[n], k=p.key[n-1]; if(a===k) return;
+    rv+='<div class="rv"><div class="t">سوال '+fa(n)+' — '+(a==null?'⚪ بی‌پاسخ':'❌ پاسخ شما: '+fa(a))+' | ✅ درست: '+fa(k)+'</div><img loading="lazy" decoding="async" class="qi" data-act="zoom" src="'+imgSrc(p.id,n)+'"></div>';
+  });
+  qb.innerHTML='<div class="wrap"><div class="panel res"><h3>🏁 نتیجهٔ آزمون</h3><div class="big">'+fa(pct).replace('.','٫')+'٪</div>'
+   +'<div class="sub"><span>✅ درست: '+fa(r.ok)+'</span><span>❌ غلط: '+fa(r.bad)+'</span><span>⚪ نزده: '+fa(r.blank)+'</span></div>'
+   +'<div style="color:var(--mut);font-size:.78rem">'+(ex.neg?'با احتساب نمرهٔ منفی':'بدون نمرهٔ منفی')+'</div>'
+   +'<div class="nav"><button class="btn ghost" id="rsBack">بازگشت به بانک</button><button class="btn" id="rsAgain">آزمون جدید</button></div></div>'
+   +(rv?'<h3 style="margin:14px 2px 10px;font-size:.92rem">مرور اشتباه‌ها و نزده‌ها</h3>'+rv:'<div class="empty">🎉 همه رو درست زدی!</div>')+'</div>';
+  qb.scrollTop=0;
+}
+
+showTab(tab);
+})();
+</script>
+</body>
+</html>

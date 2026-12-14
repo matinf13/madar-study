@@ -1,0 +1,3406 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>بمب اتم</title>
+    
+
+    <style>
+        /* ===== متغیرهای تم شیشه‌ای (پیش‌فرض) ===== */
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.11);
+            --glass-border: rgba(255, 255, 255, 0.14);
+            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.51);
+            --glass-blur: 29px;
+            --text: #f0f0f0;
+            --text2: rgba(255, 255, 255, 0.55);
+            --text3: rgba(255, 255, 255, 0.75);
+            --primary: rgba(100, 200, 255, 0.55);
+            --primary-hover: rgba(100, 200, 255, 0.55);
+            --success: rgba(100, 255, 150, 0.55);
+            --danger: rgba(255, 80, 80, 0.55);
+            --card-bg: rgba(255, 255, 255, 0.09);
+            --card-border: rgba(255, 255, 255, 0.11);
+            --input-bg: rgba(255, 255, 255, 0.09);
+            --input-border: rgba(255, 255, 255, 0.11);
+            --tab-bg: rgba(255, 255, 255, 0.09);
+            --tag-bg: rgba(255, 255, 255, 0.11);
+            --filter-bg: rgba(255, 255, 255, 0.09);
+            --filter-border: rgba(255, 255, 255, 0.11);
+            --filter-text: rgba(255, 255, 255, 0.65);
+            --filter-active: rgba(100, 200, 255, 0.41);
+            --stats-bg: rgba(255, 255, 255, 0.09);
+            --progress-bg: rgba(255, 255, 255, 0.11);
+            --progress-fill: linear-gradient(90deg, rgba(100, 200, 255, 0.55), rgba(100, 255, 150, 0.55));
+            --hint-color: rgba(255, 255, 255, 0.41);
+            --modal-bg: rgba(30, 30, 60, 0.55);
+            --modal-border: rgba(255, 255, 255, 0.11);
+            --splash-bg: rgba(30, 30, 60, 0.55);
+            --splash-border: rgba(255, 255, 255, 0.11);
+            --credit-color: rgba(255, 255, 255, 0.51);
+            --credit-span: rgba(100, 200, 255, 0.6);
+            --badge-bg: rgba(100, 200, 255, 0.26);
+            --channel-bg: rgba(255, 255, 255, 0.11);
+            --channel-border: rgba(100, 200, 255, 0.31);
+            --channel-text: rgba(100, 200, 255, 0.6);
+            --channel-hover: rgba(100, 200, 255, 0.18);
+            --rt-btn-bg: rgba(255, 255, 255, 0.09);
+            --rt-btn-border: rgba(255, 255, 255, 0.11);
+            --rt-btn-text: rgba(255, 255, 255, 0.55);
+            --rt-btn-active: rgba(100, 255, 150, 0.31);
+            --list-item-border: rgba(255, 255, 255, 0.09);
+            --list-item-q: rgba(100, 200, 255, 0.75);
+            --list-item-a: rgba(255, 255, 255, 0.65);
+            --verb-label-bg: rgba(255, 255, 255, 0.11);
+            --verb-label-text: rgba(255, 255, 255, 0.55);
+            --verb-past: rgba(255, 200, 50, 0.7);
+            --verb-pp: rgba(100, 200, 255, 0.7);
+            --verb-meaning: rgba(100, 255, 150, 0.6);
+            --word-color: rgba(100, 200, 255, 0.85);
+            --meaning-color: rgba(255, 255, 255, 0.75);
+            --btn-outline-border: rgba(255, 255, 255, 0.11);
+            --btn-outline-text: rgba(255, 255, 255, 0.55);
+            --btn-outline-hover: rgba(255, 255, 255, 0.07);
+            --scrollbar-thumb: rgba(255, 255, 255, 0.11);
+            --splash-overlay: rgba(0, 0, 0, 0.55);
+            --backdrop: blur(24px);
+            --watermark-opacity: 0.035;
+            --watermark-color: rgba(255, 255, 255, 0.26);
+            --bg-body: #0a0a1a;
+            --retry-color: #ff6b6b;
+            --retry-shadow: rgba(255, 80, 80, 0.51);
+            --lesson-bg: rgba(255, 255, 255, 0.07);
+            --lesson-border: rgba(255, 255, 255, 0.11);
+            --example-bg: rgba(255, 255, 255, 0.07);
+            --example-border: rgba(255, 255, 255, 0.09);
+            --table-border: rgba(255, 255, 255, 0.14);
+            --table-header: rgba(255, 255, 255, 0.11);
+            --code-bg: rgba(255, 255, 255, 0.11);
+            --timer-bg: rgba(255, 255, 255, 0.09);
+            --timer-border: rgba(255, 255, 255, 0.14);
+            --timer-text: rgba(255, 255, 255, 0.85);
+        }
+
+        /* ===== تم‌های رنگی (خلاصه) ===== */
+        [data-theme="blue-dark"] {
+            --bg-body: #0a1628;
+            --watermark-color: rgba(59, 130, 246, 0.1);
+            --primary: rgba(59, 130, 246, 0.35);
+            --primary-hover: rgba(59, 130, 246, 0.55);
+            --filter-active: rgba(59, 130, 246, 0.25);
+            --progress-fill: linear-gradient(90deg, rgba(59, 130, 246, 0.5), rgba(96, 165, 250, 0.4));
+            --word-color: rgba(96, 165, 250, 0.85);
+            --list-item-q: rgba(96, 165, 250, 0.75);
+            --channel-text: rgba(96, 165, 250, 0.6);
+            --channel-border: rgba(59, 130, 246, 0.15);
+            --badge-bg: rgba(59, 130, 246, 0.12);
+            --credit-span: rgba(96, 165, 250, 0.6);
+            --verb-pp: rgba(96, 165, 250, 0.7);
+            --glass-border: rgba(59, 130, 246, 0.06);
+            --lesson-border: rgba(59, 130, 246, 0.08);
+            --table-header: rgba(59, 130, 246, 0.12);
+        }
+        [data-theme="blue-light"] {
+            --bg-body: #e8f4fd;
+            --watermark-color: rgba(59, 130, 246, 0.05);
+            --text: #0a2647;
+            --text2: #2a5a8a;
+            --text3: #1a4a7a;
+            --primary: rgba(26, 115, 232, 0.25);
+            --primary-hover: rgba(26, 115, 232, 0.45);
+            --filter-active: rgba(26, 115, 232, 0.15);
+            --filter-text: #0a2647;
+            --progress-fill: linear-gradient(90deg, rgba(26, 115, 232, 0.5), rgba(79, 195, 247, 0.4));
+            --word-color: #1a73e8;
+            --list-item-q: #1a73e8;
+            --channel-text: #1a73e8;
+            --channel-border: rgba(26, 115, 232, 0.15);
+            --badge-bg: rgba(26, 115, 232, 0.12);
+            --credit-span: #1a73e8;
+            --verb-pp: #1a73e8;
+            --glass-border: rgba(26, 115, 232, 0.06);
+            --card-bg: rgba(255, 255, 255, 0.25);
+            --card-border: rgba(26, 115, 232, 0.06);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --splash-overlay: rgba(0, 0, 0, 0.1);
+            --retry-color: #dc2626;
+            --retry-shadow: rgba(220, 38, 38, 0.2);
+            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+            --lesson-border: rgba(26, 115, 232, 0.1);
+            --table-header: rgba(26, 115, 232, 0.15);
+            --code-bg: rgba(26, 115, 232, 0.06);
+            --example-bg: rgba(26, 115, 232, 0.04);
+            --timer-text: #0a2647;
+        }
+        [data-theme="blackout"] {
+            --bg-body: #000000;
+            --watermark-color: rgba(255, 255, 255, 0.02);
+            --text: #cccccc;
+            --text2: #666666;
+            --text3: #888888;
+            --primary: rgba(100, 100, 100, 0.3);
+            --primary-hover: rgba(120, 120, 120, 0.5);
+            --filter-active: rgba(100, 100, 100, 0.2);
+            --filter-text: #999999;
+            --progress-fill: linear-gradient(90deg, rgba(100, 100, 100, 0.4), rgba(150, 150, 150, 0.3));
+            --word-color: #aaaaaa;
+            --list-item-q: #999999;
+            --channel-text: #888888;
+            --channel-border: rgba(100, 100, 100, 0.15);
+            --badge-bg: rgba(100, 100, 100, 0.1);
+            --credit-span: #888888;
+            --verb-pp: #999999;
+            --glass-border: rgba(255, 255, 255, 0.03);
+            --card-bg: rgba(255, 255, 255, 0.01);
+            --card-border: rgba(255, 255, 255, 0.02);
+            --glass-bg: rgba(255, 255, 255, 0.01);
+            --splash-overlay: rgba(0, 0, 0, 0.95);
+            --retry-color: #666666;
+            --retry-shadow: rgba(255, 255, 255, 0.05);
+            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.9);
+            --btn-outline-border: rgba(255, 255, 255, 0.05);
+            --btn-outline-text: #888888;
+            --lesson-border: rgba(255, 255, 255, 0.03);
+            --table-header: rgba(255, 255, 255, 0.03);
+            --code-bg: rgba(255, 255, 255, 0.02);
+            --timer-text: #cccccc;
+        }
+        [data-theme="pink-dark"] {
+            --bg-body: #1a0a1a;
+            --watermark-color: rgba(236, 72, 153, 0.1);
+            --primary: rgba(236, 72, 153, 0.35);
+            --primary-hover: rgba(236, 72, 153, 0.55);
+            --filter-active: rgba(236, 72, 153, 0.25);
+            --progress-fill: linear-gradient(90deg, rgba(236, 72, 153, 0.5), rgba(244, 114, 182, 0.4));
+            --word-color: rgba(244, 114, 182, 0.85);
+            --list-item-q: rgba(244, 114, 182, 0.75);
+            --channel-text: rgba(244, 114, 182, 0.6);
+            --channel-border: rgba(236, 72, 153, 0.15);
+            --badge-bg: rgba(236, 72, 153, 0.12);
+            --credit-span: rgba(244, 114, 182, 0.6);
+            --verb-pp: rgba(244, 114, 182, 0.7);
+            --glass-border: rgba(236, 72, 153, 0.06);
+            --lesson-border: rgba(236, 72, 153, 0.08);
+            --table-header: rgba(236, 72, 153, 0.12);
+        }
+        [data-theme="green-dark"] {
+            --bg-body: #0a1a0a;
+            --watermark-color: rgba(34, 197, 94, 0.1);
+            --primary: rgba(34, 197, 94, 0.35);
+            --primary-hover: rgba(34, 197, 94, 0.55);
+            --filter-active: rgba(34, 197, 94, 0.25);
+            --progress-fill: linear-gradient(90deg, rgba(34, 197, 94, 0.5), rgba(74, 222, 128, 0.4));
+            --word-color: rgba(74, 222, 128, 0.85);
+            --list-item-q: rgba(74, 222, 128, 0.75);
+            --channel-text: rgba(74, 222, 128, 0.6);
+            --channel-border: rgba(34, 197, 94, 0.15);
+            --badge-bg: rgba(34, 197, 94, 0.12);
+            --credit-span: rgba(74, 222, 128, 0.6);
+            --verb-pp: rgba(74, 222, 128, 0.7);
+            --glass-border: rgba(34, 197, 94, 0.06);
+            --lesson-border: rgba(34, 197, 94, 0.08);
+            --table-header: rgba(34, 197, 94, 0.12);
+        }
+        [data-theme="yellow-dark"] {
+            --bg-body: #1a1a0a;
+            --watermark-color: rgba(234, 179, 8, 0.1);
+            --primary: rgba(234, 179, 8, 0.35);
+            --primary-hover: rgba(234, 179, 8, 0.55);
+            --filter-active: rgba(234, 179, 8, 0.25);
+            --progress-fill: linear-gradient(90deg, rgba(234, 179, 8, 0.5), rgba(250, 204, 21, 0.4));
+            --word-color: rgba(250, 204, 21, 0.85);
+            --list-item-q: rgba(250, 204, 21, 0.75);
+            --channel-text: rgba(250, 204, 21, 0.6);
+            --channel-border: rgba(234, 179, 8, 0.15);
+            --badge-bg: rgba(234, 179, 8, 0.12);
+            --credit-span: rgba(250, 204, 21, 0.6);
+            --verb-pp: rgba(250, 204, 21, 0.7);
+            --glass-border: rgba(234, 179, 8, 0.06);
+            --lesson-border: rgba(234, 179, 8, 0.08);
+            --table-header: rgba(234, 179, 8, 0.12);
+        }
+        [data-theme="purple-dark"] {
+            --bg-body: #1a0a2a;
+            --watermark-color: rgba(168, 85, 247, 0.1);
+            --primary: rgba(168, 85, 247, 0.35);
+            --primary-hover: rgba(168, 85, 247, 0.55);
+            --filter-active: rgba(168, 85, 247, 0.25);
+            --progress-fill: linear-gradient(90deg, rgba(168, 85, 247, 0.5), rgba(192, 132, 252, 0.4));
+            --word-color: rgba(192, 132, 252, 0.85);
+            --list-item-q: rgba(192, 132, 252, 0.75);
+            --channel-text: rgba(192, 132, 252, 0.6);
+            --channel-border: rgba(168, 85, 247, 0.15);
+            --badge-bg: rgba(168, 85, 247, 0.12);
+            --credit-span: rgba(192, 132, 252, 0.6);
+            --verb-pp: rgba(192, 132, 252, 0.7);
+            --glass-border: rgba(168, 85, 247, 0.06);
+            --lesson-border: rgba(168, 85, 247, 0.08);
+            --table-header: rgba(168, 85, 247, 0.12);
+        }
+
+        /* ===== استایل عمومی ===== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Vazirmatn', -apple-system, 'Segoe UI', Tahoma, sans-serif;
+            background: var(--bg-body);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 16px;
+            -webkit-text-size-adjust: 100%;
+            position: relative;
+            overflow-x: hidden;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+/* Splash */
+        #splashOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--splash-overlay);
+            backdrop-filter: var(--backdrop);
+            -webkit-backdrop-filter: var(--backdrop);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            transition: opacity 0.6s ease, visibility 0.6s ease, background 0.4s ease;
+        }
+        #splashOverlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .splash-box {
+            max-width: 420px;
+            width: 100%;
+            background: var(--splash-bg);
+            backdrop-filter: blur(36px);
+            -webkit-backdrop-filter: blur(36px);
+            border-radius: 32px;
+            padding: 36px 28px 28px;
+            text-align: center;
+            border: 1px solid var(--splash-border);
+            box-shadow: var(--glass-shadow);
+            transition: background 0.4s ease, border 0.4s ease;
+        }
+        .splash-box .logo {
+            font-size: 64px;
+            margin-bottom: 8px;
+        }
+        .splash-box h1 {
+            color: var(--word-color);
+            font-size: 24px;
+            margin-bottom: 4px;
+            font-weight: 800;
+        }
+        .splash-box .sub {
+            color: var(--text2);
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+        .splash-box .channel-link {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: 0.2s;
+            margin: 8px 0 16px;
+            width: 100%;
+        }
+        .splash-box .channel-link:active {
+            background: var(--primary-hover);
+            transform: scale(0.97);
+        }
+        .splash-box .btn-enter {
+            background: transparent;
+            border: 1px solid var(--rt-btn-border);
+            color: var(--text);
+            padding: 14px 28px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            -webkit-tap-highlight-color: transparent;
+            backdrop-filter: blur(14px);
+        }
+        .splash-box .btn-enter:active {
+            background: var(--btn-outline-hover);
+            transform: scale(0.97);
+        }
+        .splash-box .credit {
+            margin-top: 20px;
+            font-size: 13px;
+            color: var(--credit-color);
+            border-top: 1px solid var(--splash-border);
+            padding-top: 16px;
+        }
+        .splash-box .credit span {
+            color: var(--credit-span);
+            font-weight: 700;
+        }
+
+        /* App */
+        .app {
+            max-width: 700px;
+            width: 100%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border-radius: 28px;
+            padding: 20px 16px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            position: relative;
+            z-index: 1;
+            transition: background 0.4s ease, border 0.4s ease, box-shadow 0.4s ease;
+        }
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .app-header h1 {
+            font-size: 20px;
+            color: var(--word-color);
+            transition: color 0.4s ease;
+        }
+        .app-header .badge {
+            font-size: 11px;
+            background: var(--badge-bg);
+            padding: 4px 12px;
+            border-radius: 20px;
+            color: #fff;
+            font-weight: 600;
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+        }
+        .sub {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text2);
+            margin-bottom: 14px;
+            transition: color 0.4s ease;
+        }
+
+        /* Theme selector */
+        .theme-selector {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+        .theme-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid var(--glass-border);
+            cursor: pointer;
+            transition: 0.2s;
+            -webkit-tap-highlight-color: transparent;
+            padding: 0;
+            flex-shrink: 0;
+        }
+        .theme-btn:active {
+            transform: scale(0.9);
+        }
+        .theme-btn.active {
+            border-color: var(--word-color);
+            box-shadow: 0 0 16px var(--primary);
+        }
+        .theme-btn[data-theme="glass"] {
+            background: linear-gradient(135deg, rgba(30, 30, 60, 0.4), rgba(60, 60, 120, 0.2));
+        }
+        .theme-btn[data-theme="blue-dark"] {
+            background: #0a1628;
+        }
+        .theme-btn[data-theme="blue-light"] {
+            background: #e8f4fd;
+        }
+        .theme-btn[data-theme="pink-dark"] {
+            background: #1a0a1a;
+        }
+        .theme-btn[data-theme="pink-light"] {
+            background: #fdf0f8;
+        }
+        .theme-btn[data-theme="green-dark"] {
+            background: #0a1a0a;
+        }
+        .theme-btn[data-theme="green-light"] {
+            background: #e8f8ed;
+        }
+        .theme-btn[data-theme="yellow-dark"] {
+            background: #1a1a0a;
+        }
+        .theme-btn[data-theme="yellow-light"] {
+            background: #fdf8e8;
+        }
+        .theme-btn[data-theme="purple-dark"] {
+            background: #1a0a2a;
+        }
+        .theme-btn[data-theme="purple-light"] {
+            background: #f0e8f8;
+        }
+        .theme-btn[data-theme="blackout"] {
+            background: #000000;
+        }
+
+        /* ===== نوار تب بالایی ===== */
+        .top-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 8px;
+        }
+        .top-tab {
+            flex: 1;
+            padding: 10px 4px;
+            text-align: center;
+            border-radius: 14px;
+            background: var(--tab-bg);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+            -webkit-tap-highlight-color: transparent;
+            color: var(--text2);
+            backdrop-filter: blur(14px);
+            border: 1px solid transparent;
+        }
+        .top-tab.active {
+            background: var(--filter-active);
+            border-color: var(--glass-border);
+            color: #fff;
+        }
+        .top-tab:active {
+            opacity: 0.7;
+        }
+
+        /* ===== بخش اصلی (لغات و افعال) ===== */
+        #mainContent {
+            display: block;
+        }
+        #grammarContent {
+            display: none;
+        }
+        #grammarContent.active {
+            display: block;
+        }
+        #mainContent.hidden {
+            display: none;
+        }
+
+        /* ===== تایمر ===== */
+        .timer-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: var(--timer-bg);
+            border: 1px solid var(--timer-border);
+            border-radius: 16px;
+            padding: 8px 14px;
+            margin-bottom: 12px;
+            backdrop-filter: blur(14px);
+            transition: background 0.3s, border 0.3s;
+        }
+        .timer-display {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--timer-text);
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 1px;
+            min-width: 80px;
+            text-align: center;
+        }
+        .timer-btns {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .timer-btn {
+            background: var(--filter-bg);
+            border: 1px solid var(--filter-border);
+            color: var(--filter-text);
+            padding: 6px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            -webkit-tap-highlight-color: transparent;
+            backdrop-filter: blur(10px);
+        }
+        .timer-btn:active {
+            transform: scale(0.95);
+        }
+        .timer-btn.start {
+            background: var(--success);
+            border-color: var(--success);
+            color: #fff;
+        }
+        .timer-btn.stop {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: #fff;
+        }
+        .timer-btn.reset {
+            background: var(--rt-btn-bg);
+            border-color: var(--rt-btn-border);
+        }
+
+        /* ===== سایر اجزاء (بدون تغییر) ===== */
+        .main-filter {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+        .main-filter .mf-btn {
+            padding: 8px 20px;
+            border: 1px solid var(--filter-border);
+            background: var(--filter-bg);
+            color: var(--filter-text);
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            -webkit-tap-highlight-color: transparent;
+            backdrop-filter: blur(14px);
+        }
+        .main-filter .mf-btn.active {
+            background: var(--filter-active);
+            border-color: var(--filter-active);
+            color: #fff;
+        }
+        .main-filter .mf-btn:active {
+            opacity: 0.7;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        .filter-bar .filter-btn {
+            padding: 5px 12px;
+            border: 1px solid var(--filter-border);
+            background: var(--filter-bg);
+            color: var(--filter-text);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            -webkit-tap-highlight-color: transparent;
+            backdrop-filter: blur(14px);
+        }
+        .filter-bar .filter-btn.active {
+            background: var(--filter-active);
+            border-color: var(--filter-active);
+            color: #fff;
+        }
+
+        .reverse-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .reverse-toggle .rt-btn {
+            padding: 6px 18px;
+            border: 1px solid var(--rt-btn-border);
+            background: var(--rt-btn-bg);
+            color: var(--rt-btn-text);
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            -webkit-tap-highlight-color: transparent;
+            backdrop-filter: blur(14px);
+        }
+        .reverse-toggle .rt-btn.active {
+            background: var(--rt-btn-active);
+            border-color: var(--rt-btn-active);
+            color: #fff;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            background: var(--stats-bg);
+            padding: 6px 12px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            transition: background 0.4s ease, border 0.4s ease;
+        }
+        .stats span {
+            padding: 2px 0;
+        }
+        .progress {
+            background: var(--progress-bg);
+            height: 6px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            border: 1px solid var(--glass-border);
+            transition: background 0.4s ease;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--progress-fill);
+            transition: width 0.4s ease;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 30px 16px;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-bottom: 16px;
+            transition: 0.3s ease, background 0.4s ease, border 0.4s ease;
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+            backdrop-filter: blur(14px);
+        }
+        .card:active {
+            transform: scale(0.98);
+        }
+        .word {
+            font-size: 26px;
+            font-weight: bold;
+            color: var(--word-color);
+            margin-bottom: 4px;
+            text-align: center;
+            line-height: 1.4;
+            transition: color 0.4s ease;
+        }
+        .word-sub {
+            font-size: 16px;
+            color: var(--text2);
+            margin-bottom: 2px;
+            text-align: center;
+            transition: color 0.4s ease;
+        }
+        .meaning {
+            font-size: 18px;
+            color: var(--meaning-color);
+            display: none;
+            margin-top: 4px;
+            text-align: center;
+            line-height: 1.6;
+            transition: color 0.4s ease;
+        }
+        .meaning .verb-label {
+            display: inline-block;
+            background: var(--verb-label-bg);
+            padding: 2px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            color: var(--verb-label-text);
+            margin: 2px 4px;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+        .meaning .verb-past {
+            color: var(--verb-past);
+        }
+        .meaning .verb-pp {
+            color: var(--verb-pp);
+        }
+        .meaning .verb-meaning {
+            color: var(--verb-meaning);
+        }
+        .hint {
+            font-size: 11px;
+            color: var(--hint-color);
+            position: absolute;
+            bottom: 8px;
+            transition: color 0.4s ease;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .btn {
+            border: none;
+            padding: 14px 0;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            flex: 1;
+            transition: 0.2s;
+            -webkit-tap-highlight-color: transparent;
+            backdrop-filter: blur(14px);
+        }
+        .btn-success {
+            background: var(--success);
+            border: 1px solid var(--glass-border);
+        }
+        .btn-success:active {
+            opacity: 0.8;
+        }
+        .btn-danger {
+            background: var(--danger);
+            border: 1px solid var(--glass-border);
+        }
+        .btn-danger:active {
+            opacity: 0.8;
+        }
+        .btn-primary {
+            background: var(--primary);
+            border: 1px solid var(--glass-border);
+            width: 100%;
+        }
+        .btn-primary:active {
+            background: var(--primary-hover);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--btn-outline-border);
+            color: var(--btn-outline-text);
+        }
+        .btn-outline:active {
+            background: var(--btn-outline-hover);
+        }
+
+        /* تب‌های پایین */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-top: 18px;
+            border-top: 1px solid var(--glass-border);
+            padding-top: 12px;
+            flex-wrap: wrap;
+        }
+        .tab {
+            flex: 1;
+            min-width: 60px;
+            padding: 10px 0;
+            text-align: center;
+            border-radius: 12px;
+            background: var(--tab-bg);
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.2s;
+            -webkit-tap-highlight-color: transparent;
+            color: var(--text);
+            backdrop-filter: blur(14px);
+            border: 1px solid transparent;
+        }
+        .tab.active {
+            background: var(--filter-active);
+            border-color: var(--glass-border);
+            color: #fff;
+        }
+        .tab:active {
+            opacity: 0.7;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 8px;
+            margin: 12px 0 10px;
+        }
+        .search-box input {
+            flex: 1;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--input-border);
+            background: var(--input-bg);
+            color: var(--text);
+            font-size: 14px;
+            -webkit-appearance: none;
+            backdrop-filter: blur(14px);
+            transition: background 0.4s ease, border 0.4s ease, color 0.4s ease;
+        }
+        .search-box input:focus {
+            outline: 2px solid var(--primary);
+            border: none;
+        }
+        .search-box input::placeholder {
+            color: var(--text2);
+        }
+
+        .list-container {
+            max-height: 360px;
+            overflow-y: auto;
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 8px;
+            margin-top: 8px;
+            -webkit-overflow-scrolling: touch;
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            transition: background 0.4s ease, border 0.4s ease;
+        }
+        .list-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .list-container::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-thumb);
+            border-radius: 10px;
+        }
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--list-item-border);
+            font-size: 13px;
+            align-items: center;
+        }
+        .list-item .q {
+            color: var(--list-item-q);
+            font-weight: 600;
+            transition: color 0.4s ease;
+        }
+        .list-item .a {
+            color: var(--list-item-a);
+            transition: color 0.4s ease;
+        }
+        .list-item .tag-sm {
+            font-size: 10px;
+            padding: 2px 10px;
+            border-radius: 10px;
+            background: var(--tag-bg);
+            color: var(--text2);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+        .mt-12 {
+            margin-top: 12px;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .text-sm {
+            font-size: 13px;
+            color: var(--text2);
+            transition: color 0.4s ease;
+        }
+.modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--splash-overlay);
+            backdrop-filter: var(--backdrop);
+            -webkit-backdrop-filter: var(--backdrop);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+            transition: background 0.4s ease;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-box {
+            background: var(--modal-bg);
+            max-width: 380px;
+            width: 100%;
+            padding: 28px 20px 20px;
+            border-radius: 24px;
+            box-shadow: var(--glass-shadow);
+            text-align: center;
+            position: relative;
+            border: 1px solid var(--modal-border);
+            backdrop-filter: blur(36px);
+            -webkit-backdrop-filter: blur(36px);
+            transition: background 0.4s ease, border 0.4s ease;
+        }
+        .modal-box h2 {
+            color: var(--word-color);
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        .modal-box p {
+            color: var(--text2);
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+        .modal-box .channel-link {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 17px;
+            transition: 0.2s;
+            margin-bottom: 14px;
+        }
+        .modal-box .channel-link:active {
+            background: var(--primary-hover);
+            transform: scale(0.97);
+        }
+        .modal-close {
+            position: absolute;
+            top: 8px;
+            left: 14px;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--text2);
+            background: none;
+            border: none;
+            -webkit-tap-highlight-color: transparent;
+            transition: color 0.4s ease;
+        }
+        .modal-close:active {
+            color: var(--retry-color);
+        }
+
+        /* ===== درسنامه ===== */
+        .lesson-content {
+            padding: 8px 4px;
+        }
+        .lesson-block {
+            background: var(--lesson-bg);
+            border: 1px solid var(--lesson-border);
+            border-radius: 18px;
+            padding: 16px 14px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(14px);
+            transition: background 0.3s, border 0.3s;
+        }
+        .lesson-block h3 {
+            color: var(--word-color);
+            font-size: 18px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid var(--lesson-border);
+            padding-bottom: 6px;
+        }
+        .lesson-block h4 {
+            color: var(--text3);
+            font-size: 16px;
+            margin: 12px 0 6px;
+        }
+        .lesson-block p {
+            color: var(--text2);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+        .lesson-block .example {
+            background: var(--example-bg);
+            border-right: 3px solid var(--primary);
+            padding: 10px 14px;
+            border-radius: 12px;
+            margin: 8px 0 12px;
+            font-size: 14px;
+            color: var(--text);
+            border-left: none;
+        }
+        .lesson-block .example strong {
+            color: var(--word-color);
+        }
+        .lesson-block .ex-trans {
+            color: var(--text2);
+            font-size: 13px;
+            margin-top: 2px;
+        }
+        .lesson-block ul,
+        .lesson-block ol {
+            padding-right: 20px;
+            color: var(--text2);
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 6px 0 10px;
+        }
+        .lesson-block ul li,
+        .lesson-block ol li {
+            margin-bottom: 4px;
+        }
+        .lesson-block table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 13px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .lesson-block table th {
+            background: var(--table-header);
+            color: var(--text);
+            padding: 8px 10px;
+            text-align: center;
+            border-bottom: 2px solid var(--table-border);
+        }
+        .lesson-block table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--table-border);
+            color: var(--text2);
+            text-align: center;
+        }
+        .lesson-block table tr:last-child td {
+            border-bottom: none;
+        }
+        .lesson-block .code {
+            background: var(--code-bg);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 14px;
+            color: var(--word-color);
+            display: inline-block;
+            margin: 2px 0;
+        }
+        .lesson-block .badge-lesson {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 2px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .proverb-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .proverb-item {
+            background: var(--example-bg);
+            border-radius: 12px;
+            padding: 10px 12px;
+            border: 1px solid var(--lesson-border);
+            font-size: 13px;
+            color: var(--text2);
+        }
+        .proverb-item .en {
+            color: var(--word-color);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 2px;
+        }
+        .proverb-item .fa {
+            color: var(--text);
+            font-size: 13px;
+        }
+        @media (max-width: 500px) {
+            .proverb-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== ریسپانسیو ===== */
+        @media (max-width: 500px) {
+            .word {
+                font-size: 20px;
+            }
+            .filter-bar .filter-btn {
+                font-size: 11px;
+                padding: 4px 10px;
+            }
+            .stats {
+                font-size: 11px;
+            }
+            .splash-box {
+                padding: 28px 18px 20px;
+            }
+            .splash-box .logo {
+                font-size: 48px;
+            }
+            .main-filter .mf-btn {
+                font-size: 12px;
+                padding: 6px 14px;
+            }
+            .word-sub {
+                font-size: 14px;
+            }
+            .meaning {
+                font-size: 16px;
+            }
+            .app-header h1 {
+                font-size: 17px;
+            }
+            body::before {
+                font-size: 40px;
+                transform: translate(-50%, -50%) rotate(-20deg) scale(2);
+            }
+            .theme-btn {
+                width: 24px;
+                height: 24px;
+            }
+            .lesson-block {
+                padding: 12px 10px;
+            }
+            .lesson-block h3 {
+                font-size: 16px;
+            }
+            .lesson-block p,
+            .lesson-block ul,
+            .lesson-block ol {
+                font-size: 13px;
+            }
+            .lesson-block table {
+                font-size: 12px;
+            }
+            .lesson-block table th,
+            .lesson-block table td {
+                padding: 6px 6px;
+            }
+            .tabs .tab {
+                font-size: 11px;
+                padding: 8px 4px;
+                min-width: 50px;
+            }
+            .top-tab {
+                font-size: 12px;
+                padding: 8px 4px;
+            }
+            .timer-wrap {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 6px;
+            }
+            .timer-display {
+                font-size: 20px;
+            }
+            .timer-btns {
+                justify-content: center;
+            }
+        }
+        @media (max-width: 400px) {
+            .app {
+                padding: 12px 8px;
+            }
+            .lesson-block {
+                padding: 10px 6px;
+            }
+            .proverb-item {
+                font-size: 12px;
+                padding: 8px 10px;
+            }
+        }
+    
+/* ================= NIKAN GLASS BOOST ================= */
+button, .btn, [class*="btn-"], [class^="btn"] {
+  backdrop-filter: blur(24px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  border-width: 1px !important;
+  border-color: rgba(255,255,255,0.24) !important;
+  box-shadow: 0 8px 22px -10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.16) !important;
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, border-color .25s ease, filter .2s ease !important;
+}
+button:hover, .btn:hover, [class*="btn-"]:hover, [class^="btn"]:hover {
+  transform: translateY(-3px) scale(1.015) !important;
+  border-color: rgba(255,255,255,0.45) !important;
+  filter: brightness(1.14) saturate(1.2);
+  box-shadow: 0 16px 32px -10px rgba(0,0,0,0.55), 0 0 26px -4px var(--primary, rgba(120,190,255,.55)), inset 0 1px 0 rgba(255,255,255,0.28) !important;
+}
+button:active, .btn:active, [class*="btn-"]:active, [class^="btn"]:active {
+  transform: translateY(-1px) scale(0.975) !important;
+  filter: brightness(1.02);
+}
+[class*="card"], [class*="panel"], [class*="modal"], [class*="stats"],
+[class*="channel"], [class*="badge"], [class*="timer"], [class*="tab-"],
+[class*="filter"], .subject-card {
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+}
+input, select, textarea {
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+}
+/* ============== end NIKAN GLASS BOOST ============== */
+</style>
+<style>@font-face{font-family:Vazirmatn;src:url(fa.woff2);font-weight:100 900}body,button,input,select{font-family:Vazirmatn,Arial,sans-serif!important}button:focus-visible{outline:3px solid #899aff}</style><script>onkeydown=e=>{if(e.key==='Escape'&&!e.defaultPrevented&&parent!==window)parent.location.hash=''}</script><style>button:active{transform:scale(.97)}@media(prefers-reduced-motion:no-preference){button{transition:background-color .18s,transform .14s}body{animation:enterLesson .22s ease-out}@keyframes enterLesson{from{opacity:.45}}}</style><link rel="stylesheet" href="skin.css"><script defer src="skin.js"></script></head>
+<body>
+
+    <!-- ===== Splash ===== -->
+    <div id="splashOverlay">
+        <div class="splash-box">
+            <div class="logo">💣</div>
+            <h1>بمب اتم</h1>
+            <div class="sub">لغات · افعال بی‌قاعده · درسنامه</div>
+<button class="btn-enter" onclick="enterApp()">🚀 ورود به برنامه</button>
+        </div>
+    </div>
+
+    <!-- ===== App ===== -->
+    <div class="app" id="app">
+        <div class="app-header">
+            <h1>💣 بمب اتم</h1>
+</div>
+        <div class="sub">لغات درس ۱ تا ۳ · افعال بی‌قاعده · درسنامه</div>
+
+        <!-- Theme selector -->
+        <div class="theme-selector" id="themeSelector">
+            <button class="theme-btn active" data-theme="glass" onclick="setTheme('glass')" title="شیشه‌ای"></button>
+            <button class="theme-btn" data-theme="blue-dark" onclick="setTheme('blue-dark')" title="آبی شب"></button>
+            <button class="theme-btn" data-theme="blue-light" onclick="setTheme('blue-light')" title="آبی روز"></button>
+            <button class="theme-btn" data-theme="pink-dark" onclick="setTheme('pink-dark')" title="صورتی شب"></button>
+            <button class="theme-btn" data-theme="pink-light" onclick="setTheme('pink-light')" title="صورتی روز"></button>
+            <button class="theme-btn" data-theme="green-dark" onclick="setTheme('green-dark')" title="سبز شب"></button>
+            <button class="theme-btn" data-theme="green-light" onclick="setTheme('green-light')" title="سبز روز"></button>
+            <button class="theme-btn" data-theme="yellow-dark" onclick="setTheme('yellow-dark')" title="زرد شب"></button>
+            <button class="theme-btn" data-theme="yellow-light" onclick="setTheme('yellow-light')" title="زرد روز"></button>
+            <button class="theme-btn" data-theme="purple-dark" onclick="setTheme('purple-dark')" title="بنفش شب"></button>
+            <button class="theme-btn" data-theme="purple-light" onclick="setTheme('purple-light')" title="بنفش روز"></button>
+            <button class="theme-btn" data-theme="blackout" onclick="setTheme('blackout')" title="مشکی مطلق"></button>
+        </div>
+
+        <!-- ===== نوار تب بالایی (لغات / افعال / درسنامه) ===== -->
+        <div class="top-tabs">
+            <div class="top-tab active" data-toptab="vocab" onclick="switchTopTab('vocab')">📖 لغات</div>
+            <div class="top-tab" data-toptab="verbs" onclick="switchTopTab('verbs')">🔤 افعال</div>
+            <div class="top-tab" data-toptab="grammar" onclick="switchTopTab('grammar')">📘 درسنامه</div>
+        </div>
+
+        <!-- ===== بخش اصلی (لغات و افعال) ===== -->
+        <div id="mainContent">
+            <!-- فیلتر درس (فقط لغات) -->
+            <div class="filter-bar" id="lessonFilter">
+                <button class="filter-btn active" data-filter="lesson" data-value="all">همه دروس</button>
+                <button class="filter-btn" data-filter="lesson" data-value="l1">درس ۱</button>
+                <button class="filter-btn" data-filter="lesson" data-value="l2">درس ۲</button>
+                <button class="filter-btn" data-filter="lesson" data-value="l3">درس ۳</button>
+            </div>
+
+            <!-- دکمه معکوس (فقط لغات) -->
+            <div class="reverse-toggle" id="reverseToggle">
+                <button class="rt-btn active" data-reverse="false" onclick="setReverse(false)">🇬🇧 English → فارسی</button>
+                <button class="rt-btn" data-reverse="true" onclick="setReverse(true)">🇮🇷 فارسی → English</button>
+            </div>
+
+            <!-- تایمر -->
+            <div class="timer-wrap">
+                <div class="timer-display" id="timerDisplay">00:00</div>
+                <div class="timer-btns">
+                    <button class="timer-btn start" id="timerStart">▶ شروع</button>
+                    <button class="timer-btn stop" id="timerStop">⏸ توقف</button>
+                    <button class="timer-btn reset" id="timerReset">↺ ریست</button>
+                </div>
+            </div>
+
+            <div class="stats">
+                <span id="statRemaining">باقی‌مانده: ۰</span>
+                <span id="statRetry">تکرار: ۰</span>
+                <span id="statDone">یادگرفته: ۰</span>
+            </div>
+            <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+
+            <div class="card" id="cardBox" onclick="toggleMeaning()">
+                <div id="wordText" class="word">بارگذاری...</div>
+                <div id="wordSub" class="word-sub"></div>
+                <div id="meaningText" class="meaning">معنی</div>
+                <div class="hint">👆 برای دیدن پاسخ کلیک کنید</div>
+            </div>
+
+            <div id="actionArea">
+                <button class="btn btn-primary" onclick="toggleMeaning()">نمایش پاسخ</button>
+            </div>
+
+            <!-- تب‌های پایین (یادگیری / همه / جستجو) -->
+            <div class="tabs">
+                <div class="tab active" data-tab="learn" onclick="switchTab('learn')">📖 یادگیری</div>
+                <div class="tab" data-tab="list" onclick="switchTab('list')">📋 همه</div>
+                <div class="tab" data-tab="search" onclick="switchTab('search')">🔍 جستجو</div>
+            </div>
+
+            <div id="tabLearn" class="tab-content"></div>
+            <div id="tabList" class="tab-content hidden">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="جستجو..." oninput="renderList()">
+                </div>
+                <div class="list-container" id="listContainer"></div>
+            </div>
+            <div id="tabSearch" class="tab-content hidden">
+                <div class="search-box">
+                    <input type="text" id="searchInput2" placeholder="جستجو..." oninput="renderList2()">
+                </div>
+                <div class="list-container" id="listContainer2"></div>
+            </div>
+        </div>
+
+        <!-- ===== درسنامه ===== -->
+        <div id="grammarContent">
+            <div class="lesson-content">
+                <!-- محتوای درسنامه (همان‌طور که قبلاً بود) -->
+                <div class="lesson-block">
+                    <span class="badge-lesson">📘 درس ۱</span>
+                    <h3>🔹 جملات مجهول (Passive Voice)</h3>
+                    <p>در جملهٔ مجهول، <strong>مفعول</strong> به جای فاعل در ابتدای جمله می‌آید و فعل به شکل <span class="code">be + p.p.</span> (قسمت سوم فعل) ساخته می‌شود. ترجمهٔ آن معمولاً با «... شدن» همراه است.</p>
+                    <div class="example">
+                        <strong>مثال:</strong> The book was written by Mr. Ahmadi.<br>
+                        <span class="ex-trans">📌 کتاب توسط آقای احمدی نوشته شد.</span>
+                    </div>
+                    <h4>🕒 زمان‌های مهم مجهول</h4>
+                    <table>
+                        <thead><tr><th>زمان</th><th>ساختار</th><th>مثال</th></tr></thead>
+                        <tbody>
+                            <tr><td>حال ساده</td><td>am/is/are + p.p.</td><td>Is written</td></tr>
+                            <tr><td>گذشته ساده</td><td>was/were + p.p.</td><td>Were written</td></tr>
+                            <tr><td>آینده ساده</td><td>will be + p.p.</td><td>Will be written</td></tr>
+                            <tr><td>حال کامل</td><td>has/have been + p.p.</td><td>Has been written</td></tr>
+                            <tr><td>گذشته بعید</td><td>had been + p.p.</td><td>Had been written</td></tr>
+                        </tbody>
+                    </table>
+                    <p><strong>نکته:</strong> برای تبدیل جملهٔ معلوم به مجهول، مفعول را اول بیاورید، فعل را به <span class="code">be+p.p.</span> تبدیل کنید و فاعل را با <span class="code">by</span> در انتها بیاورید (اختیاری).</p>
+                    <div class="example">
+                        <strong>مثال:</strong> Mary speaks Italian well. → Italian is spoken well (by Mary).<br>
+                        <span class="ex-trans">ایتالیایی توسط مری به خوبی صحبت می‌شود.</span>
+                    </div>
+
+                    <h3>🔸 سؤال کوتاه با ضمیمه (Tag Question)</h3>
+                    <p>برای گرفتن تأیید از مخاطب، یک پرسش کوتاه و <strong>متضاد</strong> با جملهٔ اصلی می‌سازیم.</p>
+                    <ul>
+                        <li>جملهٔ مثبت → ضمیمهٔ منفی</li>
+                        <li>جملهٔ منفی → ضمیمهٔ مثبت</li>
+                    </ul>
+                    <div class="example">
+                        <strong>مثال:</strong> Aida has a lot of close friends, <strong>doesn’t she?</strong><br>
+                        <span class="ex-trans">آیدا دوستان صمیمی زیادی دارد، نه؟</span>
+                    </div>
+                    <ul>
+                        <li>فعل کمکی را از جمله اصلی انتخاب کنید (do/does/did/will/have/…).</li>
+                        <li>اگر در جمله کلماتی مثل <strong>never, hardly, rarely, nothing, nobody</strong> باشد، جمله منفی محسوب می‌شود و ضمیمهٔ مثبت می‌آید.</li>
+                        <li>در جملات با <strong>there</strong>، از <strong>there</strong> به عنوان فاعل استفاده کنید.</li>
+                    </ul>
+                    <div class="example">
+                        <strong>مثال:</strong> I found nothing there, <strong>did I?</strong><br>
+                        <span class="ex-trans">آنجا هیچ چیزی پیدا نکردم، نه؟</span>
+                    </div>
+
+                    <h3>🔹 جملات مرکب (Compound Sentences)</h3>
+                    <p>با حروف ربط <strong>and, but, or, so</strong> دو جملهٔ ساده را به هم وصل می‌کنیم.</p>
+                    <ul>
+                        <li><strong>and</strong> → اضافه کردن اطلاعات مشابه</li>
+                        <li><strong>but</strong> → تضاد</li>
+                        <li><strong>or</strong> → انتخاب</li>
+                        <li><strong>so</strong> → نتیجه</li>
+                    </ul>
+                    <div class="example">
+                        <strong>مثال:</strong> Kate saw Sofia, <strong>but</strong> she didn’t speak to her.<br>
+                        <span class="ex-trans">کیت صوفیا را دید، اما با او صحبت نکرد.</span>
+                    </div>
+                </div>
+
+                <div class="lesson-block">
+                    <span class="badge-lesson">📘 درس ۲</span>
+                    <h3>🔸 جملات وصفی (Relative Clauses)</h3>
+                    <p>برای توصیف اسم (انسان یا غیرانسان) از ضمایر موصولی استفاده می‌کنیم.</p>
+                    <ul>
+                        <li><strong>who / that</strong> → برای انسان (فاعل)</li>
+                        <li><strong>whom / that</strong> → برای انسان (مفعول)</li>
+                        <li><strong>which / that</strong> → برای غیرانسان</li>
+                        <li><strong>whose</strong> → برای مالکیت</li>
+                    </ul>
+                    <div class="example">
+                        <strong>مثال:</strong> The students <strong>who</strong> solved the problem were clever.<br>
+                        <span class="ex-trans">دانش‌آموزانی که مسئله را حل کردند، باهوش بودند.</span>
+                    </div>
+                    <div class="example">
+                        <strong>مثال:</strong> The boy <strong>whom</strong> we met last week is coming to dinner.<br>
+                        <span class="ex-trans">پسری که هفتهٔ پیش ملاقات کردیم، برای شام می‌آید.</span>
+                    </div>
+                    <div class="example">
+                        <strong>مثال:</strong> This is the umbrella <strong>which</strong> I lost three days ago.<br>
+                        <span class="ex-trans">این چتری است که سه روز پیش گم کردم.</span>
+                    </div>
+                    <p><strong>نکته:</strong> در جملات وصفی می‌توان به جای <span class="code">whom</span> از <span class="code">who</span> یا <span class="code">that</span> استفاده کرد (در نقش مفعول).</p>
+
+                    <h3>🔹 عبارت شرطی نوع دوم (Conditional Type 2)</h3>
+                    <p>برای موقعیت‌های <strong>غیرواقعی</strong> یا <strong>خیالی</strong> در زمان حال یا آینده.</p>
+                    <div class="code" style="display:block;text-align:center;padding:8px;margin:6px 0;">
+                        If + past simple, … would/could/might + base verb
+                    </div>
+                    <div class="example">
+                        <strong>مثال:</strong> If I spoke to him directly, I <strong>might convince</strong> him.<br>
+                        <span class="ex-trans">اگر مستقیماً با او صحبت می‌کردم، شاید قانعش می‌کردم.</span>
+                    </div>
+                    <ul>
+                        <li>در جملهٔ شرطی، همیشه از <strong>past simple</strong> استفاده می‌شود (حتی برای زمان حال).</li>
+                        <li>برای <strong>was</strong> در حالت غیررسمی می‌توان از <strong>were</strong> برای همهٔ اشخاص استفاده کرد.</li>
+                    </ul>
+                    <div class="example">
+                        <strong>مثال:</strong> If I <strong>were</strong> you, I would sell the old house.<br>
+                        <span class="ex-trans">اگر جای تو بودم، خانهٔ قدیمی را می‌فروختم.</span>
+                    </div>
+
+                    <h3>🔸 پاراگراف و اجزای آن</h3>
+                    <ul>
+                        <li><strong>Topic Sentence (جملهٔ موضوع):</strong> اولین جمله، ایدهٔ اصلی را بیان می‌کند.</li>
+                        <li><strong>Supporting Sentences (جملات پشتیبان):</strong> با مثال، توضیح، آمار و ... از ایدهٔ اصلی حمایت می‌کنند.</li>
+                        <li><strong>Concluding Sentence (جملهٔ نتیجه‌گیری):</strong> در انتها، خلاصه‌ای از مطلب یا نتیجه‌گیری نهایی.</li>
+                    </ul>
+                    <div class="example">
+                        <strong>مثال:</strong> Canada is one of the best countries in the world. First, it has an excellent health care system. Second, it has a high standard of education. <em>As a result, many people like to live in Canada.</em><br>
+                        <span class="ex-trans">(جملهٔ موضوع: اول، جملات پشتیبان: دوم و سوم، جملهٔ نتیجه‌گیری: مورب)</span>
+                    </div>
+
+                    <h3>🔹 کلمات هم‌خانواده (Word Family)</h3>
+                    <p>تشخیص ریشهٔ کلمات و پیشوند/پسوند به فهم معنی کمک می‌کند.</p>
+                    <table>
+                        <thead><tr><th>ریشه</th><th>مشتقات</th></tr></thead>
+                        <tbody>
+                            <tr><td>act</td><td>active, activity, action, inactive</td></tr>
+                            <tr><td>repeat</td><td>repetition, repetitive, repeatedly</td></tr>
+                            <tr><td>sense</td><td>sensible, sensitive, sensation, sensibility</td></tr>
+                            <tr><td>appreciate</td><td>appreciation, appreciative, appreciable</td></tr>
+                            <tr><td>support</td><td>supporting, supportive, supportable</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="lesson-block">
+                    <span class="badge-lesson">📘 درس ۳</span>
+                    <h3>🔸 مجهول با افعال وجهی (Passive with Modals)</h3>
+                    <p>افعال وجهی مانند <strong>must, may, can, should, will</strong> در مجهول به شکل زیر ساخته می‌شوند:</p>
+                    <div class="code" style="display:block;text-align:center;padding:8px;margin:6px 0;">
+                        modal + be + p.p.
+                    </div>
+                    <div class="example">
+                        <strong>مثال:</strong> The project <strong>must be finished</strong> by tomorrow.<br>
+                        <span class="ex-trans">پروژه باید تا فردا تمام شود.</span>
+                    </div>
+                    <div class="example">
+                        <strong>مثال:</strong> New workers <strong>will be employed</strong> by the factory in two weeks.<br>
+                        <span class="ex-trans">کارگران جدید تا دو هفتهٔ دیگر استخدام خواهند شد.</span>
+                    </div>
+
+                    <h3>🔹 گذشتهٔ بعید (Past Perfect)</h3>
+                    <p>برای عملی که <strong>قبل از</strong> عمل دیگری در گذشته انجام شده است.</p>
+                    <div class="code" style="display:block;text-align:center;padding:8px;margin:6px 0;">
+                        had + p.p.
+                    </div>
+                    <div class="example">
+                        <strong>مثال:</strong> I <strong>had brushed</strong> my teeth before I went to bed.<br>
+                        <span class="ex-trans">قبل از اینکه بخوابم، دندان‌هایم را مسواک زده بودم.</span>
+                    </div>
+
+                    <h3>🔸 اصول پاراگراف‌نویسی (مرور)</h3>
+                    <p>پاراگراف مانند یک <strong>ساندویچ همبرگر</strong> است:</p>
+                    <ul>
+                        <li><strong>نان بالا:</strong> Topic Sentence (جملهٔ موضوع)</li>
+                        <li><strong>وسط:</strong> Supporting Sentences (جملات پشتیبان)</li>
+                        <li><strong>نان پایین:</strong> Concluding Sentence (جملهٔ نتیجه‌گیری)</li>
+                    </ul>
+                    <p>در جملهٔ نتیجه‌گیری، ایدهٔ جدیدی اضافه نکنید؛ فقط خلاصه کنید یا نظر خود را بگویید.</p>
+                    <p><strong>عبارات مفید برای نتیجه‌گیری:</strong> in conclusion, hence, consequently, as a result, in sum</p>
+
+                    <h3>🔹 ضرب‌المثل‌های مهم (Proverbs)</h3>
+                    <div class="proverb-grid">
+                        <div class="proverb-item"><span class="en">Actions speak louder than words.</span><span class="fa">دو صد گفته چون نیم کردار نیست.</span></div>
+                        <div class="proverb-item"><span class="en">Birds of a feather flock together.</span><span class="fa">کبوتر با کبوتر، باز با باز.</span></div>
+                        <div class="proverb-item"><span class="en">The early bird catches the worm.</span><span class="fa">سحرخیز باش تا کامروا شوی.</span></div>
+                        <div class="proverb-item"><span class="en">Too many cooks spoil the broth.</span><span class="fa">آشپز که دو تا شد، آش یا شور می‌شود یا بی‌نمک.</span></div>
+                        <div class="proverb-item"><span class="en">Out of sight, out of mind.</span><span class="fa">از دل برود هر آنکه از دیده برفت.</span></div>
+                        <div class="proverb-item"><span class="en">Cut your coat according to your cloth.</span><span class="fa">پایت را اندازهٔ گلیمت دراز کن.</span></div>
+                        <div class="proverb-item"><span class="en">Don’t look a gift horse in the mouth.</span><span class="fa">دندان اسب پیشکشی را نمی‌شمرند.</span></div>
+                        <div class="proverb-item"><span class="en">Kill two birds with one stone.</span><span class="fa">با یک تیر دو نشان زدن.</span></div>
+                        <div class="proverb-item"><span class="en">A burnt child dreads the fire.</span><span class="fa">مارگزیده از ریسمان سیاه و سفید می‌ترسد.</span></div>
+                        <div class="proverb-item"><span class="en">Easy come, easy go.</span><span class="fa">بادآورده را باد می‌برد.</span></div>
+                        <div class="proverb-item"><span class="en">Don’t count your chickens before they hatch.</span><span class="fa">جوجه را آخر پاییز می‌شمرند.</span></div>
+                        <div class="proverb-item"><span class="en">God helps those who help themselves.</span><span class="fa">از تو حرکت، از خدا برکت.</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-12 text-center text-sm">
+            <button class="btn btn-outline" onclick="resetProgress()" style="padding:8px 18px; border-radius:10px;">🔄 شروع مجدد</button>
+        </div>
+    </div>
+
+    <!-- Channel float -->
+<script>
+        // ================================================================
+        // 0. ورود + تم
+        // ================================================================
+
+        function enterApp() {
+            document.getElementById('splashOverlay').classList.add('hidden');
+        }
+
+        var currentTheme = localStorage.getItem('bomb_theme') || 'glass';
+
+        function setTheme(theme) {
+            currentTheme = theme;
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('bomb_theme', theme);
+            document.querySelectorAll('.theme-btn').forEach(function(b) {
+                b.classList.toggle('active', b.dataset.theme === theme);
+            });
+        }
+
+        setTheme(currentTheme);
+
+        // ================================================================
+        // 1. داده‌ها - لغات (فشرده) و افعال بی‌قاعده
+        // ================================================================
+
+        var l1Words = [
+            { word: "sign", meaning: "نشانه، علامت؛ تابلو" },
+            { word: "creation", meaning: "خلق، آفرینش؛ ایجاد" },
+            { word: "create", meaning: "خلق کردن، آفریدن؛ ایجاد کردن" },
+            { word: "creator", meaning: "خالق، آفریننده" },
+            { word: "creative", meaning: "خلاق؛ خلاقانه" },
+            { word: "heaven", meaning: "بهشت؛ (ادبی) آسمان" },
+            { word: "also", meaning: "همچنین، هم، نیز" },
+            { word: "variation", meaning: "تنوع، گوناگونی" },
+            { word: "verily", meaning: "(قدیمی) به راستی" },
+            { word: "knowledge", meaning: "دانش" },
+            { word: "sense", meaning: "حس، احساس" },
+            { word: "appreciation", meaning: "قدردانی، سپاسگزاری" },
+            { word: "appreciate", meaning: "قدردان بودن" },
+            { word: "interesting", meaning: "جالب" },
+            { word: "interested", meaning: "علاقمند" },
+            { word: "interest", meaning: "علاقه؛ سود" },
+            { word: "lower", meaning: "پایین آوردن" },
+            { word: "blood", meaning: "خون" },
+            { word: "pressure", meaning: "فشار" },
+            { word: "kindness", meaning: "مهربانی" },
+            { word: "kind", meaning: "مهربان؛ نوع" },
+            { word: "boost", meaning: "تقویت کردن" },
+            { word: "strength", meaning: "قدرت" },
+            { word: "strong", meaning: "قدرتمند" },
+            { word: "elderly", meaning: "پیر، مسن" },
+            { word: "teenager", meaning: "نوجوان" },
+            { word: "successful", meaning: "موفق" },
+            { word: "success", meaning: "موفقیت" },
+            { word: "succeed", meaning: "موفق شدن" },
+            { word: "advice", meaning: "توصیه" },
+            { word: "advise", meaning: "توصیه کردن" },
+            { word: "improve", meaning: "بهبود بخشیدن" },
+            { word: "lives", meaning: "زندگی‌ها" },
+            { word: "take care of", meaning: "مراقبت کردن از" },
+            { word: "grandchild", meaning: "نوه" },
+            { word: "grandson", meaning: "نوه پسر" },
+            { word: "granddaughter", meaning: "نوه دختر" },
+            { word: "increase", meaning: "افزایش" },
+            { word: "decrease", meaning: "کاهش" },
+            { word: "brain", meaning: "مغز" },
+            { word: "function", meaning: "عملکرد" },
+            { word: "memory", meaning: "حافظه" },
+            { word: "match", meaning: "جفت کردن؛ مسابقه" },
+            { word: "the following", meaning: "موارد زیر" },
+            { word: "follow", meaning: "دنبال کردن" },
+            { word: "respect", meaning: "احترام" },
+            { word: "have to", meaning: "مجبور بودن" },
+            { word: "member", meaning: "عضو" },
+            { word: "each other", meaning: "یکدیگر" },
+            { word: "donate", meaning: "اهدا کردن" },
+            { word: "famous", meaning: "مشهور" },
+            { word: "appropriate", meaning: "مناسب" },
+            { word: "then", meaning: "سپس" },
+            { word: "check", meaning: "چک کردن" },
+            { word: "positive", meaning: "مثبت" },
+            { word: "negative", meaning: "منفی" },
+            { word: "polite", meaning: "مؤدب" },
+            { word: "politely", meaning: "مؤدبانه" },
+            { word: "impolite", meaning: "بی‌ادب" },
+            { word: "lazy", meaning: "تنبل" },
+            { word: "loving", meaning: "با محبت" },
+            { word: "lovely", meaning: "دوست‌داشتنی" },
+            { word: "cruel", meaning: "بی‌رحم" },
+            { word: "careful", meaning: "مراقب" },
+            { word: "careless", meaning: "بی‌دقت" },
+            { word: "medical", meaning: "پزشکی" },
+            { word: "catch", meaning: "گرفتن" },
+            { word: "terrible", meaning: "افتضاح" },
+            { word: "flu", meaning: "آنفولانزا" },
+            { word: "while", meaning: "در حالی که" },
+            { word: "temperature", meaning: "دما" },
+            { word: "take sb's temperature", meaning: "تب کسی را گرفتن" },
+            { word: "ever", meaning: "تا به حال" },
+            { word: "guess", meaning: "حدس" },
+            { word: "physician", meaning: "پزشک" },
+            { word: "receive", meaning: "دریافت کردن" },
+            { word: "diploma", meaning: "مدرک" },
+            { word: "abroad", meaning: "خارج از کشور" },
+            { word: "medicine", meaning: "پزشکی؛ دارو" },
+            { word: "homeland", meaning: "وطن" },
+            { word: "found", meaning: "تأسیس کردن" },
+            { word: "close", meaning: "نزدیک؛ بستن" },
+            { word: "generous", meaning: "سخاوتمند" },
+            { word: "spare no pains", meaning: "از هیچ تلاشی دریغ نکردن" },
+            { word: "pain", meaning: "درد" },
+            { word: "painful", meaning: "دردناک" },
+            { word: "cure", meaning: "درمان" },
+            { word: "sick", meaning: "بیمار" },
+            { word: "friendly", meaning: "دوستانه" },
+            { word: "helpful", meaning: "مفید" },
+            { word: "not surprisingly", meaning: "تعجبی ندارد" },
+            { word: "surprisingly", meaning: "به‌طور تعجب‌آوری" },
+            { word: "surprising", meaning: "تعجب‌آور" },
+            { word: "surprised", meaning: "متعجب" },
+            { word: "surprise", meaning: "تعجب" },
+            { word: "regard", meaning: "به شمار آوردن" },
+            { word: "dedicated", meaning: "متعهد" },
+            { word: "dedicate", meaning: "وقف کردن" },
+            { word: "pity", meaning: "مایه تأسف" },
+            { word: "such", meaning: "چنین" },
+            { word: "such as", meaning: "مانند" },
+            { word: "distinguished", meaning: "برجسته" },
+            { word: "distinguish", meaning: "تشخیص دادن" },
+            { word: "disease", meaning: "بیماری" },
+            { word: "taught", meaning: "past of teach" },
+            { word: "thought", meaning: "past of think" },
+            { word: "by the way", meaning: "راستی" },
+            { word: "orally", meaning: "شفاهی" },
+            { word: "series", meaning: "سری" },
+            { word: "TV series", meaning: "سریال" },
+            { word: "expression", meaning: "اصطلاح" },
+            { word: "express", meaning: "بیان کردن" },
+            { word: "sofa", meaning: "مبل" },
+            { word: "all the time", meaning: "همیشه" },
+            { word: "feed", meaning: "غذا دادن" },
+            { word: "pigeon", meaning: "کبوتر" },
+            { word: "shout", meaning: "فریاد زدن" },
+            { word: "shout at sb", meaning: "سر کسی داد زدن" },
+            { word: "homework", meaning: "تکلیف" },
+            { word: "hard of hearing", meaning: "کم‌شنوا" },
+            { word: "be born", meaning: "متولد شدن" },
+            { word: "be born into", meaning: "در خانواده به دنیا آمدن" },
+            { word: "hug", meaning: "بغل کردن" },
+            { word: "lap", meaning: "بغل" },
+            { word: "burst into tears", meaning: "زیر گریه زدن" },
+            { word: "burst into laughter", meaning: "زیر خنده زدن" },
+            { word: "burst", meaning: "ترکیدن" },
+            { word: "tear", meaning: "اشک" },
+            { word: "suddenly", meaning: "ناگهان" },
+            { word: "sudden", meaning: "ناگهانی" },
+            { word: "score", meaning: "نمره" },
+            { word: "repeatedly", meaning: "مکرراً" },
+            { word: "repeated", meaning: "تکراری" },
+            { word: "forgive", meaning: "بخشیدن" },
+            { word: "angry", meaning: "عصابانی" },
+            { word: "angry with sb", meaning: "عصابانی از دست کسی" },
+            { word: "vase", meaning: "گلدان" },
+            { word: "calmly", meaning: "با آرامش" },
+            { word: "calm", meaning: "آرام" },
+            { word: "quiet", meaning: "ساکت" },
+            { word: "diary", meaning: "دفتر خاطرات" },
+            { word: "keep a diary", meaning: "خاطرات نوشتن" },
+            { word: "record", meaning: "ثبت" },
+            { word: "thought", meaning: "فکر" },
+            { word: "feeling", meaning: "احساس" },
+            { word: "feel", meaning: "احساس کردن" },
+            { word: "happen", meaning: "اتفاق افتادن" },
+            { word: "reply", meaning: "پاسخ" },
+            { word: "just", meaning: "فقط" },
+            { word: "after a little while", meaning: "بعد از مدتی" },
+            { word: "for a while", meaning: "برای مدتی" },
+            { word: "keep", meaning: "نگه داشتن" },
+            { word: "same", meaning: "همان" },
+            { word: "again and again", meaning: "بارها" },
+            { word: "bought", meaning: "past of buy" },
+            { word: "brought", meaning: "past of bring" },
+            { word: "ask", meaning: "پرسیدن" },
+            { word: "ask (sb) for sth", meaning: "چیزی از کسی خواستن" },
+            { word: "aloud", meaning: "بلند" },
+            { word: "loudly", meaning: "با صدای بلند" },
+            { word: "at all", meaning: "اصلاً" },
+            { word: "actually", meaning: "در واقع" },
+            { word: "actual", meaning: "واقعی" },
+            { word: "kiss", meaning: "بوسیدن" },
+            { word: "care for", meaning: "مراقبت کردن" },
+            { word: "once", meaning: "یک بار" },
+            { word: "strategy", meaning: "استراتژی" },
+            { word: "generation", meaning: "نسل" },
+            { word: "generate", meaning: "تولید کردن" },
+            { word: "comprehension", meaning: "درک" },
+            { word: "whereby", meaning: "که از طریق آن" },
+            { word: "meaningful", meaning: "بامعنی" },
+            { word: "meaning", meaning: "معنی" },
+            { word: "mean", meaning: "معنی داشتن" },
+            { word: "means", meaning: "وسیله" },
+            { word: "by means of", meaning: "به وسیله" },
+            { word: "point", meaning: "نکته" },
+            { word: "main", meaning: "اصلی" },
+            { word: "mainly", meaning: "عمدتاً" },
+            { word: "own", meaning: "خود" },
+            { word: "their own questions", meaning: "سؤالات خودشان" },
+            { word: "rather than", meaning: "به جای" },
+            { word: "provide", meaning: "فراهم کردن" },
+            { word: "provide sth for sb", meaning: "چیزی را برای کسی فراهم کردن" },
+            { word: "provide sb with sth", meaning: "چیزی را در اختیار کسی قرار دادن" },
+            { word: "step", meaning: "قدم" },
+            { word: "common", meaning: "رایج" },
+            { word: "along with", meaning: "همراه با" },
+            { word: "possible", meaning: "ممکن" },
+            { word: "impossible", meaning: "غیرممکن" },
+            { word: "possibly", meaning: "احتمالاً" },
+            { word: "possibility", meaning: "امکان" },
+            { word: "as follows", meaning: "به شرح زیر" },
+            { word: "person", meaning: "شخص" },
+            { word: "personality", meaning: "شخصیت" },
+            { word: "object", meaning: "شیء؛ مفعول" },
+            { word: "subject", meaning: "موضوع؛ فاعل" },
+            { word: "description", meaning: "توصیف" },
+            { word: "describe", meaning: "توصیف کردن" },
+            { word: "process", meaning: "فرآیند" },
+            { word: "reason", meaning: "دلیل" },
+            { word: "quantity", meaning: "کمیت" },
+            { word: "quality", meaning: "کیفیت" },
+            { word: "at least", meaning: "حداقل" },
+            { word: "least", meaning: "کمترین" },
+            { word: "less", meaning: "کمتر" },
+            { word: "skim", meaning: "سرسری خواندن" },
+            { word: "refer to", meaning: "اشاره کردن به" },
+            { word: "reference", meaning: "مرجع" },
+            { word: "development", meaning: "توسعه" },
+            { word: "develop", meaning: "توسعه دادن" },
+            { word: "collocation", meaning: "هم‌آیند" },
+            { word: "often", meaning: "اغلب" },
+            { word: "together", meaning: "با هم" },
+            { word: "go together", meaning: "با هم بودن" },
+            { word: "combination", meaning: "ترکیب" },
+            { word: "combine", meaning: "ترکیب کردن" },
+            { word: "sound", meaning: "صدا" },
+            { word: "look", meaning: "نگاه کردن" },
+            { word: "native", meaning: "بومی" },
+            { word: "on the other hand", meaning: "از طرف دیگر" },
+            { word: "unnatural", meaning: "غیرطبیعی" },
+            { word: "natural", meaning: "طبیعی" },
+            { word: "nature", meaning: "طبیعت" },
+            { word: "fast food", meaning: "فست فود" },
+            { word: "quick meal", meaning: "غذای سریع" },
+            { word: "meal", meaning: "وعده غذایی" },
+            { word: "strong wind", meaning: "باد شدید" },
+            { word: "heavy rain", meaning: "باران شدید" },
+            { word: "make a mistake", meaning: "اشتباه کردن" },
+            { word: "do exercise", meaning: "ورزش کردن" },
+            { word: "column", meaning: "ستون" },
+            { word: "classmate", meaning: "هم‌کلاسی" },
+            { word: "look for", meaning: "جستجو کردن" },
+            { word: "poet", meaning: "شاعر" },
+            { word: "poetry", meaning: "شعر و شاعری" },
+            { word: "poem", meaning: "شعر" },
+            { word: "sometime", meaning: "یک زمانی" },
+            { word: "sometimes", meaning: "بعضی وقت‌ها" },
+            { word: "A.D.", meaning: "بعد از میلاد" },
+            { word: "date", meaning: "تاریخ" },
+            { word: "birth", meaning: "تولد" },
+            { word: "birthday", meaning: "روز تولد" },
+            { word: "Christ", meaning: "مسیح" },
+            { word: "childhood", meaning: "کودکی" },
+            { word: "religious", meaning: "مذهبی" },
+            { word: "religion", meaning: "دین" },
+            { word: "education", meaning: "آموزش" },
+            { word: "holy", meaning: "مقدس" },
+            { word: "heart", meaning: "قلب" },
+            { word: "learn sth by heart", meaning: "حفظ کردن" },
+            { word: "know sth by heart", meaning: "حفظ بودن" },
+            { word: "mostly", meaning: "عمدتاً" },
+            { word: "remember", meaning: "به یاد آوردن" },
+            { word: "type", meaning: "نوع" },
+            { word: "emotion", meaning: "عاطفه" },
+            { word: "emotional", meaning: "عاطفی" },
+            { word: "ethic", meaning: "اخلاق" },
+            { word: "collection", meaning: "مجموعه" },
+            { word: "collect", meaning: "جمع‌آوری کردن" },
+            { word: "translate", meaning: "ترجمه کردن" },
+            { word: "translation", meaning: "ترجمه" },
+            { word: "translator", meaning: "مترجم" },
+            { word: "countless", meaning: "بی‌شمار" },
+            { word: "count", meaning: "شمردن" },
+            { word: "countable", meaning: "قابل‌شمارش" },
+            { word: "uncountable", meaning: "غیرقابل‌شمارش" },
+            { word: "discount", meaning: "تخفیف" },
+            { word: "including", meaning: "شامل" },
+            { word: "include", meaning: "شامل بودن" },
+            { word: "inspiration", meaning: "الهام" },
+            { word: "inspire", meaning: "الهام بخشیدن" },
+            { word: "author", meaning: "نویسنده" },
+            { word: "active", meaning: "فعال" },
+            { word: "passive", meaning: "مجهول" },
+            { word: "fix", meaning: "تعمیر کردن" },
+            { word: "discover", meaning: "کشف کردن" },
+            { word: "cover", meaning: "پوشاندن" },
+            { word: "scientist", meaning: "دانشمند" },
+            { word: "science", meaning: "علم" },
+            { word: "solution", meaning: "راه‌حل" },
+            { word: "solve", meaning: "حل کردن" },
+            { word: "cancer", meaning: "سرطان" },
+            { word: "passive voice", meaning: "وجه مجهول" },
+            { word: "active voice", meaning: "وجه معلوم" },
+            { word: "underline", meaning: "زیر خط کشیدن" },
+            { word: "choose", meaning: "انتخاب کردن" },
+            { word: "choice", meaning: "انتخاب" },
+            { word: "form", meaning: "فرم" },
+            { word: "product", meaning: "محصول" },
+            { word: "produce", meaning: "تولید کردن" },
+            { word: "production", meaning: "تولید" },
+            { word: "light bulb", meaning: "لامپ" },
+            { word: "invent", meaning: "اختراع کردن" },
+            { word: "invention", meaning: "اختراع" },
+            { word: "inventor", meaning: "مخترع" },
+            { word: "smartphone", meaning: "تلفن هوشمند" },
+            { word: "smart", meaning: "هوشمند" },
+            { word: "accident", meaning: "تصادف" },
+            { word: "by accident", meaning: "تصادفی" },
+            { word: "instance", meaning: "مورد" },
+            { word: "for instance", meaning: "برای مثال" },
+            { word: "quite", meaning: "کاملاً" },
+            { word: "bacteria", meaning: "باکتری‌ها" },
+            { word: "bacterium", meaning: "باکتری" },
+            { word: "microwave", meaning: "مایکروویو" },
+            { word: "oven", meaning: "فر" },
+            { word: "during", meaning: "در طول" },
+            { word: "experiment", meaning: "آزمایش" },
+            { word: "tool", meaning: "ابزار" },
+            { word: "dishwasher", meaning: "ماشین ظرف‌شویی" },
+            { word: "washing machine", meaning: "ماشین لباس‌شویی" },
+            { word: "ordinary", meaning: "عادی" },
+            { word: "housewife", meaning: "خانه‌دار" },
+            { word: "pair", meaning: "جفت" },
+            { word: "pair up", meaning: "جفت شدن" },
+            { word: "in pairs", meaning: "دو به دو" },
+            { word: "past", meaning: "گذشته" },
+            { word: "present", meaning: "حال" },
+            { word: "future", meaning: "آینده" },
+            { word: "mention", meaning: "ذکر کردن" },
+            { word: "doer", meaning: "انجام‌دهنده" },
+            { word: "tag question", meaning: "سؤال دنباله‌دار" },
+            { word: "tag", meaning: "برچسب" },
+            { word: "weave", meaning: "بافتن" },
+            { word: "carpet", meaning: "فرش" },
+            { word: "pass", meaning: "عبور کردن" },
+            { word: "pass away", meaning: "وفات کردن" },
+            { word: "elicit", meaning: "بیرون کشیدن" },
+            { word: "agreement", meaning: "موافقت" },
+            { word: "agree", meaning: "موافق بودن" },
+            { word: "disagree", meaning: "مخالف بودن" },
+            { word: "signal", meaning: "علامت" },
+            { word: "uncertainty", meaning: "عدم اطمینان" },
+            { word: "uncertain", meaning: "نامطمئن" },
+            { word: "certain", meaning: "مطمئن" },
+            { word: "certainty", meaning: "اطمینان" },
+            { word: "certainly", meaning: "مطمئناً" },
+            { word: "confirm", meaning: "تأیید کردن" },
+            { word: "health", meaning: "سلامتی" },
+            { word: "healthy", meaning: "سالم" },
+            { word: "unhealthy", meaning: "ناسالم" },
+            { word: "condition", meaning: "شرط" },
+            { word: "conditional", meaning: "شرطی" },
+            { word: "serious", meaning: "جدی" },
+            { word: "I hope not", meaning: "امیدوارم این‌طور نباشد" },
+            { word: "I hope so", meaning: "امیدوارم این‌طور باشد" },
+            { word: "leave", meaning: "ترک کردن" },
+            { word: "seem", meaning: "به نظر رسیدن" },
+            { word: "project", meaning: "پروژه" },
+            { word: "responsibility", meaning: "مسئولیت" },
+            { word: "need", meaning: "نیاز" },
+            { word: "need to", meaning: "باید" },
+            { word: "consider", meaning: "در نظر گرفتن" },
+            { word: "topic", meaning: "موضوع" },
+            { word: "weather", meaning: "هوا" },
+            { word: "I don't think so", meaning: "این‌طور فکر نمی‌کنم" },
+            { word: "I think so", meaning: "این‌طور فکر می‌کنم" },
+            { word: "depend on", meaning: "بستگی داشتن" },
+            { word: "prefer", meaning: "ترجیح دادن" },
+            { word: "honestly", meaning: "صادقانه" },
+            { word: "honest", meaning: "صادق" },
+            { word: "to be honest", meaning: "راستش را بخواهی" },
+            { word: "chess", meaning: "شطرنج" },
+            { word: "see", meaning: "دیدن" },
+            { word: "plan", meaning: "برنامه" },
+            { word: "compound", meaning: "مرکب" },
+            { word: "simple", meaning: "ساده" },
+            { word: "simply", meaning: "به سادگی" },
+            { word: "connecting", meaning: "ربط‌دهنده" },
+            { word: "connect", meaning: "وصل کردن" },
+            { word: "addition", meaning: "اضافه" },
+            { word: "add", meaning: "اضافه کردن" },
+            { word: "similar", meaning: "مشابه" },
+            { word: "activity", meaning: "فعالیت" },
+            { word: "get up", meaning: "بلند شدن" },
+            { word: "wake up", meaning: "بیدار شدن" },
+            { word: "contrast", meaning: "تضاد" },
+            { word: "difference", meaning: "تفاوت" },
+            { word: "different", meaning: "متفاوت" },
+            { word: "boring", meaning: "کسل‌کننده" },
+            { word: "bored", meaning: "خسته" },
+            { word: "complete", meaning: "کامل" },
+            { word: "wonderful", meaning: "شگفت‌انگیز" },
+            { word: "wonder", meaning: "شگفتی" },
+            { word: "enjoy", meaning: "لذت بردن" },
+            { word: "enjoyable", meaning: "لذت‌بخش" },
+            { word: "wear", meaning: "پوشیدن" },
+            { word: "put on", meaning: "به تن کردن" },
+            { word: "result", meaning: "نتیجه" },
+            { word: "as a result", meaning: "در نتیجه" },
+            { word: "as a result of", meaning: "در نتیجه" },
+            { word: "result from", meaning: "ناشی شدن" },
+            { word: "result in", meaning: "منجر شدن" },
+            { word: "rest", meaning: "استراحت" },
+            { word: "take a rest", meaning: "استراحت کردن" },
+            { word: "expensive", meaning: "گران" },
+            { word: "cheap", meaning: "ارزان" },
+            { word: "comfortable", meaning: "راحت" },
+            { word: "rarely", meaning: "به ندرت" },
+            { word: "replace", meaning: "جایگزین کردن" },
+            { word: "suitable", meaning: "مناسب" },
+            { word: "hate", meaning: "متنفر بودن" },
+            { word: "install", meaning: "نصب کردن" },
+            { word: "circle", meaning: "دایره" },
+            { word: "interview", meaning: "مصاحبه" },
+            { word: "interviewer", meaning: "مصاحبه‌کننده" },
+            { word: "elder", meaning: "بزرگ‌تر" },
+            { word: "first of all", meaning: "اول از همه" },
+            { word: "care", meaning: "مراقبت" },
+            { word: "accept", meaning: "پذیرفتن" },
+            { word: "wisdom", meaning: "خرد" },
+            { word: "wise", meaning: "عاقل" },
+            { word: "wisely", meaning: "عاقلانه" },
+            { word: "experience", meaning: "تجربه" },
+            { word: "ups and downs", meaning: "فراز و نشیب" },
+            { word: "face", meaning: "چهره" },
+            { word: "definitely", meaning: "قطعیاً" },
+            { word: "gain", meaning: "به دست آوردن" },
+            { word: "worth", meaning: "ارزش" },
+            { word: "be worth", meaning: "ارزش داشتن" },
+            { word: "worthy", meaning: "ارزشمند" },
+            { word: "hide", meaning: "پنهان کردن" },
+            { word: "go through", meaning: "پشت سر گذاشتن" },
+            { word: "insight", meaning: "بینش" },
+            { word: "situation", meaning: "وضعیت" },
+            { word: "based on", meaning: "بر اساس" },
+            { word: "base", meaning: "پایه" },
+            { word: "write down", meaning: "یادداشت کردن" },
+            { word: "the rest", meaning: "بقیه" },
+            { word: "yet another", meaning: "یکی دیگر" },
+            { word: "yet", meaning: "هنوز" },
+            { word: "heritage", meaning: "میراث" },
+            { word: "culture", meaning: "فرهنگ" },
+            { word: "cultural", meaning: "فرهنگی" },
+            { word: "regarding", meaning: "در مورد" },
+            { word: "proud", meaning: "مفتخر" },
+            { word: "be proud of", meaning: "افتخار کردن" },
+            { word: "belong", meaning: "متعلق بودن" },
+            { word: "sense of belonging", meaning: "احساس تعلق" },
+            { word: "identity", meaning: "هویت" },
+            { word: "protect", meaning: "محافظت کردن" },
+            { word: "role", meaning: "نقش" },
+            { word: "moral", meaning: "اخلاقی" },
+            { word: "value", meaning: "ارزش" },
+            { word: "valuable", meaning: "ارزشمند" },
+            { word: "principle", meaning: "اصل" },
+            { word: "either … or …", meaning: "یا ... یا ..." },
+            { word: "bring up", meaning: "بزرگ کردن" },
+            { word: "set", meaning: "مجموعه" },
+            { word: "willing", meaning: "مایل" },
+            { word: "be willing to do sth", meaning: "مایل بودن" },
+            { word: "rule", meaning: "قانون" },
+            { word: "guideline", meaning: "رهنمود" },
+            { word: "guide", meaning: "راهنما" },
+            { word: "hopefully", meaning: "امیدوارانه" },
+            { word: "hopeful", meaning: "امیدوار" },
+            { word: "peaceful", meaning: "آرام" },
+            { word: "peace", meaning: "صلح" },
+            { word: "tense", meaning: "زمان" },
+            { word: "blessing", meaning: "نعمت" },
+            { word: "note", meaning: "یادداشت" },
+            { word: "kid", meaning: "بچه" },
+            { word: "grow", meaning: "رشد کردن" },
+            { word: "grow up", meaning: "بزرگ شدن" },
+            { word: "grow old", meaning: "پیر شدن" },
+            { word: "hence", meaning: "بنابراین" },
+            { word: "a few years hence", meaning: "چند سال بعد" },
+            { word: "carry", meaning: "حمل کردن" },
+            { word: "as well (as)", meaning: "همچنین" },
+            { word: "share", meaning: "به اشتراک گذاشتن" },
+            { word: "shared", meaning: "مشترک" },
+            { word: "failure", meaning: "شکست" },
+            { word: "fail", meaning: "شکست خوردن" },
+            { word: "thus", meaning: "پس" },
+            { word: "deserve", meaning: "لیاقت داشتن" },
+            { word: "no matter", meaning: "مهم نیست" },
+            { word: "matter", meaning: "موضوع" },
+            { word: "unconditionally", meaning: "بی‌قیدوشرط" },
+            { word: "honor", meaning: "احترام" },
+            { word: "feel honored", meaning: "افتخار کردن" },
+            { word: "duty", meaning: "وظیفه" },
+            { word: "handle", meaning: "رسیدگی کردن" },
+            { word: "on their own", meaning: "به تنهایی" },
+            { word: "curious", meaning: "کنجکاو" },
+            { word: "challenge", meaning: "چالش" },
+            { word: "suggest", meaning: "پیشنهاد کردن" },
+            { word: "suggestion", meaning: "پیشنهاد" },
+            { word: "title", meaning: "عنوان" },
+            { word: "antonym", meaning: "متضاد" },
+            { word: "synonym", meaning: "مترادف" },
+            { word: "unreal", meaning: "غیرواقعی" },
+            { word: "definition", meaning: "تعریف" },
+            { word: "define", meaning: "تعریف کردن" },
+            { word: "within", meaning: "درون" },
+            { word: "society", meaning: "جامعه" },
+            { word: "social", meaning: "اجتماعی" },
+            { word: "sociable", meaning: "معاشرتی" },
+            { word: "socialize", meaning: "معاشرت کردن" },
+            { word: "lack", meaning: "کمبود" },
+            { word: "grateful", meaning: "سپاسگزار" },
+            { word: "fill", meaning: "پر کردن" },
+            { word: "fill in", meaning: "پر کردن" },
+            { word: "blank", meaning: "جای خالی" },
+            { word: "necessary", meaning: "ضروری" },
+            { word: "change", meaning: "تغییر" },
+            { word: "make a change", meaning: "تغییر ایجاد کردن" },
+            { word: "attempt", meaning: "تلاش" },
+            { word: "climb", meaning: "بالا رفتن" },
+            { word: "end in", meaning: "منجر شدن" },
+            { word: "hunter", meaning: "شکارچی" },
+            { word: "hunt", meaning: "شکار کردن" },
+            { word: "gazelle", meaning: "غزال" },
+            { word: "butter", meaning: "کره" },
+            { word: "fridge", meaning: "یخچال" },
+            { word: "inform", meaning: "مطلع کردن" },
+            { word: "inform sb of/about sth", meaning: "کسی را مطلع کردن" },
+            { word: "information", meaning: "اطلاعات" },
+            { word: "correct", meaning: "درست" },
+            { word: "correctly", meaning: "به‌درستی" },
+            { word: "robber", meaning: "دزد" },
+            { word: "parrot", meaning: "طوطی" },
+            { word: "cage", meaning: "قفس" },
+            { word: "steal", meaning: "دزدیدن" },
+            { word: "invite", meaning: "دعوت کردن" },
+            { word: "invitation", meaning: "دعوت" },
+            { word: "sing", meaning: "خواندن" },
+            { word: "draw", meaning: "نقاشی کشیدن" },
+            { word: "drawing", meaning: "نقاشی" },
+            { word: "attend", meaning: "شرکت کردن" }
+        ];
+
+        var l2Words = [
+            { word: "look up", meaning: "جستجو کردن" },
+            { word: "look for", meaning: "دنبال گشتن" },
+            { word: "look after", meaning: "مراقبت کردن" },
+            { word: "look at", meaning: "نگاه کردن" },
+            { word: "compile", meaning: "گردآوری کردن" },
+            { word: "take", meaning: "طول کشیدن" },
+            { word: "magnifying glass", meaning: "ذره‌بین" },
+            { word: "magnify", meaning: "بزرگنمایی" },
+            { word: "by", meaning: "در (ابعاد)" },
+            { word: "education", meaning: "آموزش" },
+            { word: "educational", meaning: "آموزشی" },
+            { word: "higher education", meaning: "آموزش عالی" },
+            { word: "educate", meaning: "آموزش دادن" },
+            { word: "educator", meaning: "معلم" },
+            { word: "educated", meaning: "تحصیل کرده" },
+            { word: "educated guess", meaning: "حدس قریب به یقین" },
+            { word: "accent", meaning: "لهجه" },
+            { word: "instruction", meaning: "دستورالعمل" },
+            { word: "stage", meaning: "مرحله" },
+            { word: "classical", meaning: "کلاسیک" },
+            { word: "further", meaning: "بیشتر" },
+            { word: "monolingual", meaning: "تک‌زبانه" },
+            { word: "bilingual", meaning: "دوزبانه" },
+            { word: "quit", meaning: "ترک کردن" },
+            { word: "search", meaning: "جستجو" },
+            { word: "research", meaning: "تحقیق" },
+            { word: "researcher", meaning: "محقق" },
+            { word: "destroy", meaning: "نابود کردن" },
+            { word: "destruction", meaning: "نابودی" },
+            { word: "destructive", meaning: "مخرب" },
+            { word: "action", meaning: "عمل" },
+            { word: "actions speak louder than words", meaning: "اعمال بلندتر از کلمات هستند" },
+            { word: "act", meaning: "عمل کردن" },
+            { word: "actor", meaning: "بازیگر" },
+            { word: "pronunciation", meaning: "تلفظ" },
+            { word: "pronounce", meaning: "تلفظ کردن" },
+            { word: "etc.", meaning: "و غیره" },
+            { word: "break", meaning: "زنگ تفریح" },
+            { word: "wonder", meaning: "تعجب" },
+            { word: "if", meaning: "اگر" },
+            { word: "recommend", meaning: "توصیه کردن" },
+            { word: "design", meaning: "طراحی" },
+            { word: "foreign", meaning: "خارجی" },
+            { word: "foreigner", meaning: "خارجی" },
+            { word: "in fact", meaning: "در واقع" },
+            { word: "suppose", meaning: "فرض کردن" },
+            { word: "usually", meaning: "معمولاً" },
+            { word: "usual", meaning: "معمول" },
+            { word: "elementary", meaning: "مقدماتی" },
+            { word: "intermediate", meaning: "متوسط" },
+            { word: "advanced", meaning: "پیشرفته" },
+            { word: "advance", meaning: "پیشرفت" },
+            { word: "pocket", meaning: "جیب" },
+            { word: "wherever", meaning: "هر جا" },
+            { word: "whenever", meaning: "هر وقت" },
+            { word: "whatever", meaning: "هرچه" },
+            { word: "PC", meaning: "کامپیوتر شخصی" },
+            { word: "app", meaning: "برنامه کاربردی" },
+            { word: "factor", meaning: "عامل" },
+            { word: "avoid", meaning: "اجتناب کردن" },
+            { word: "prevent", meaning: "پیشگیری کردن" },
+            { word: "contain", meaning: "حاوی بودن" },
+            { word: "fat", meaning: "چربی" },
+            { word: "entry", meaning: "مدخل" },
+            { word: "enter", meaning: "وارد شدن" },
+            { word: "purpose", meaning: "هدف" },
+            { word: "symbol", meaning: "نماد" },
+            { word: "stand for", meaning: "مخفف بودن" },
+            { word: "figure out", meaning: "فهمیدن" },
+            { word: "arrange", meaning: "مرتب کردن" },
+            { word: "arrangement", meaning: "چینش" },
+            { word: "particular", meaning: "خاص" },
+            { word: "in particular", meaning: "خصوصاً" },
+            { word: "order", meaning: "ترتیب" },
+            { word: "in order", meaning: "به ترتیب" },
+            { word: "in a particular order", meaning: "به ترتیب خاص" },
+            { word: "letter", meaning: "حرف" },
+            { word: "introduction", meaning: "مقدمه" },
+            { word: "introduce", meaning: "معرفی کردن" },
+            { word: "general", meaning: "کلی" },
+            { word: "generally", meaning: "به طور کلی" },
+            { word: "effectively", meaning: "به طور مؤثر" },
+            { word: "effective", meaning: "مؤثر" },
+            { word: "effect", meaning: "تأثیر" },
+            { word: "achieve", meaning: "دست یافتن" },
+            { word: "be able to", meaning: "توانستن" },
+            { word: "able", meaning: "قادر" },
+            { word: "unable", meaning: "ناتوان" },
+            { word: "ability", meaning: "توانایی" },
+            { word: "disability", meaning: "معلولیت" },
+            { word: "neat", meaning: "مرتب" },
+            { word: "attractive", meaning: "جذاب" },
+            { word: "attract", meaning: "جذب کردن" },
+            { word: "attraction", meaning: "جاذبه" },
+            { word: "useful", meaning: "مفید" },
+            { word: "use", meaning: "استفاده" },
+            { word: "jump into", meaning: "پرش به" },
+            { word: "decide", meaning: "تصمیم گرفتن" },
+            { word: "decision", meaning: "تصمیم" },
+            { word: "user", meaning: "کاربر" },
+            { word: "spelling", meaning: "املاء" },
+            { word: "spell", meaning: "هجی کردن" },
+            { word: "therefore", meaning: "بنابراین" },
+            { word: "essential", meaning: "ضروری" },
+            { word: "tip", meaning: "نکته" },
+            { word: "identify", meaning: "شناسایی کردن" },
+            { word: "identity", meaning: "هویت" },
+            { word: "meet", meaning: "ملاقات کردن" },
+            { word: "section", meaning: "بخش" },
+            { word: "explain", meaning: "توضیح دادن" },
+            { word: "explanation", meaning: "توضیح" },
+            { word: "issue", meaning: "مسئله" },
+            { word: "offer", meaning: "پیشنهاد" },
+            { word: "abbreviation", meaning: "مخفف" },
+            { word: "throughout", meaning: "در سراسر" },
+            { word: "confusing", meaning: "گیج‌کننده" },
+            { word: "confused", meaning: "گیج" },
+            { word: "confuse", meaning: "گیج کردن" },
+            { word: "distinct", meaning: "متمایز" },
+            { word: "etymology", meaning: "ریشه‌شناسی" },
+            { word: "immediately", meaning: "فوراً" },
+            { word: "immediate", meaning: "فوری" },
+            { word: "difficult", meaning: "دشوار" },
+            { word: "once", meaning: "یک بار" },
+            { word: "at once", meaning: "فوراً" },
+            { word: "exact", meaning: "دقیق" },
+            { word: "exactly", meaning: "دقیقاً" },
+            { word: "part of speech", meaning: "مقوله دستوری" },
+            { word: "speech", meaning: "سخنرانی" },
+            { word: "probably", meaning: "احتمالاً" },
+            { word: "probable", meaning: "محتمل" },
+            { word: "origin", meaning: "اصل" },
+            { word: "original", meaning: "اصلی" },
+            { word: "originally", meaning: "در اصل" },
+            { word: "single", meaning: "تک" },
+            { word: "through", meaning: "از طریق" },
+            { word: "expand", meaning: "گسترش دادن" },
+            { word: "highlight", meaning: "برجسته کردن" },
+            { word: "minor", meaning: "جزئی" },
+            { word: "detail", meaning: "جزئیات" },
+            { word: "phrase", meaning: "عبارت" },
+            { word: "instead of", meaning: "به جای" },
+            { word: "instead", meaning: "به جای آن" },
+            { word: "entire", meaning: "کل" },
+            { word: "shark", meaning: "کوسه" },
+            { word: "nearly", meaning: "نزدیک به" },
+            { word: "attack", meaning: "حمله" },
+            { word: "average", meaning: "میانگین" },
+            { word: "an average of", meaning: "به طور متوسط" },
+            { word: "compare", meaning: "مقایسه کردن" },
+            { word: "comparison", meaning: "مقایسه" },
+            { word: "snake", meaning: "مار" },
+            { word: "forget", meaning: "فراموش کردن" },
+            { word: "claim", meaning: "ادعا" },
+            { word: "familiar", meaning: "آشنا" },
+            { word: "support", meaning: "حمایت" },
+            { word: "unknown", meaning: "ناشناخته" },
+            { word: "known", meaning: "شناخته شده" },
+            { word: "relationship", meaning: "رابطه" },
+            { word: "relation", meaning: "رابطه" },
+            { word: "even", meaning: "حتی" },
+            { word: "understanding", meaning: "درک" },
+            { word: "understand", meaning: "فهمیدن" },
+            { word: "allow", meaning: "اجازه دادن" },
+            { word: "read on", meaning: "ادامه خواندن" },
+            { word: "recognize", meaning: "شناختن" },
+            { word: "related", meaning: "مرتبط" },
+            { word: "be related to", meaning: "مرتبط بودن" },
+            { word: "technique", meaning: "تکنیک" },
+            { word: "complicated", meaning: "پیچیده" },
+            { word: "complicate", meaning: "پیچیده کردن" },
+            { word: "prefix", meaning: "پیشوند" },
+            { word: "suffix", meaning: "پسوند" },
+            { word: "work out", meaning: "فهمیدن" },
+            { word: "workout", meaning: "ورزش" },
+            { word: "bold", meaning: "پررنگ" },
+            { word: "increasingly", meaning: "به طور فزاینده" },
+            { word: "increasing", meaning: "فزاینده" },
+            { word: "communicative", meaning: "خوش‌صحبت" },
+            { word: "communication", meaning: "ارتباط" },
+            { word: "communicate", meaning: "ارتباط برقرار کردن" },
+            { word: "keep to oneself", meaning: "در خود فرو رفتن" },
+            { word: "police", meaning: "پلیس" },
+            { word: "believe", meaning: "باور کردن" },
+            { word: "belief", meaning: "باور" },
+            { word: "accidentally", meaning: "تصادفی" },
+            { word: "accidental", meaning: "تصادفی" },
+            { word: "pollution", meaning: "آلودگی" },
+            { word: "pollute", meaning: "آلوده کردن" },
+            { word: "polluted", meaning: "آلوده" },
+            { word: "endanger", meaning: "به خطر انداختن" },
+            { word: "endangered", meaning: "در معرض خطر" },
+            { word: "danger", meaning: "خطر" },
+            { word: "dangerous", meaning: "خطرناک" },
+            { word: "crop", meaning: "محصول" },
+            { word: "unsuccessfully", meaning: "ناموفق" },
+            { word: "unsuccessful", meaning: "ناموفق" },
+            { word: "disconnection", meaning: "قطع ارتباط" },
+            { word: "disconnect", meaning: "قطع کردن" },
+            { word: "connection", meaning: "اتصال" },
+            { word: "unsystematically", meaning: "نامنظم" },
+            { word: "unsystematic", meaning: "نامنظم" },
+            { word: "systematic", meaning: "منظم" },
+            { word: "system", meaning: "سیستم" },
+            { word: "incomprehensible", meaning: "غیرقابل‌درک" },
+            { word: "comprehensible", meaning: "قابل‌درک" },
+            { word: "comprehend", meaning: "درک کردن" },
+            { word: "unexpectedly", meaning: "غیرمنتظره" },
+            { word: "unexpected", meaning: "غیرمنتظره" },
+            { word: "expected", meaning: "مورد انتظار" },
+            { word: "expect", meaning: "انتظار داشتن" },
+            { word: "international", meaning: "بین‌المللی" },
+            { word: "national", meaning: "ملی" },
+            { word: "nationality", meaning: "ملیت" },
+            { word: "nation", meaning: "ملت" },
+            { word: "unchangeable", meaning: "غیرقابل‌تغییر" },
+            { word: "changeable", meaning: "قابل‌تغییر" },
+            { word: "still", meaning: "هنوز" },
+            { word: "publish", meaning: "منتشر کردن" },
+            { word: "century", meaning: "قرن" },
+            { word: "according to", meaning: "طبق" },
+            { word: "widely", meaning: "به طور گسترده" },
+            { word: "wide", meaning: "گسترده" },
+            { word: "several", meaning: "چندین" },
+            { word: "treasure", meaning: "گنج" },
+            { word: "lose", meaning: "از دست دادن" },
+            { word: "relative clause", meaning: "جمله موصولی" },
+            { word: "relative", meaning: "موصولی" },
+            { word: "clause", meaning: "بند" },
+            { word: "relative pronoun", meaning: "ضمیر موصولی" },
+            { word: "station", meaning: "ایستگاه" },
+            { word: "crowded", meaning: "شلوغ" },
+            { word: "crowd", meaning: "جمعیت" },
+            { word: "borrow", meaning: "قرض گرفتن" },
+            { word: "lend", meaning: "قرض دادن" },
+            { word: "stand", meaning: "ایستادن" },
+            { word: "although", meaning: "اگرچه" },
+            { word: "guy", meaning: "پسر" },
+            { word: "spend", meaning: "صرف کردن" },
+            { word: "ostrich", meaning: "شترمرغ" },
+            { word: "paper", meaning: "کاغذ" },
+            { word: "imaginary", meaning: "خیالی" },
+            { word: "imagination", meaning: "تخیل" },
+            { word: "imagine", meaning: "تصور کردن" },
+            { word: "try", meaning: "سعی کردن" },
+            { word: "hope", meaning: "امید" },
+            { word: "wish", meaning: "آرزو" },
+            { word: "wing", meaning: "بال" },
+            { word: "but", meaning: "اما" },
+            { word: "as far as", meaning: "تا جایی که" },
+            { word: "move", meaning: "حرکت کردن" },
+            { word: "neighborhood", meaning: "محله" },
+            { word: "neighbor", meaning: "همسایه" },
+            { word: "unfortunately", meaning: "متأسفانه" },
+            { word: "fortunately", meaning: "خوشبختانه" },
+            { word: "fortunate", meaning: "خوشبخت" },
+            { word: "available", meaning: "موجود" },
+            { word: "till", meaning: "تا" },
+            { word: "clue", meaning: "سرنخ" },
+            { word: "save", meaning: "نجات دادن" },
+            { word: "trouble", meaning: "مشکل" },
+            { word: "be in trouble", meaning: "دچار مشکل شدن" },
+            { word: "if you were in my shoes", meaning: "اگر جای من بودی" },
+            { word: "emergency", meaning: "اورژانس" },
+            { word: "indeed", meaning: "واقعاً" },
+            { word: "opinion", meaning: "نظر" },
+            { word: "format", meaning: "قالب" },
+            { word: "shape", meaning: "شکل" },
+            { word: "group", meaning: "گروه" },
+            { word: "one after another", meaning: "یکی پس از دیگری" },
+            { word: "capital", meaning: "پایتخت" },
+            { word: "period", meaning: "دوره" },
+            { word: "question mark", meaning: "علامت سؤال" },
+            { word: "mark", meaning: "علامت" },
+            { word: "exclamation point", meaning: "علامت تعجب" },
+            { word: "exclamation", meaning: "فریاد" },
+            { word: "below", meaning: "زیر" },
+            { word: "ocean", meaning: "اقیانوس" },
+            { word: "lake", meaning: "دریاچه" },
+            { word: "common", meaning: "متداول" },
+            { word: "have sth in common", meaning: "وجه مشترک داشتن" },
+            { word: "body", meaning: "بدن" },
+            { word: "body of water", meaning: "توده آب" },
+            { word: "salt", meaning: "نمک" },
+            { word: "salt water", meaning: "آب شور" },
+            { word: "fresh", meaning: "تازه" },
+            { word: "fresh water", meaning: "آب شیرین" },
+            { word: "surround", meaning: "احاطه کردن" },
+            { word: "land", meaning: "زمین" },
+            { word: "landing", meaning: "فرود" },
+            { word: "continent", meaning: "قاره" },
+            { word: "whereas", meaning: "در حالی که" },
+            { word: "control", meaning: "کنترل" },
+            { word: "controlling", meaning: "کنترل‌کننده" },
+            { word: "controlled", meaning: "تحت کنترل" },
+            { word: "focus", meaning: "تمرکز" },
+            { word: "wild", meaning: "وحشی" },
+            { word: "wildlife", meaning: "حیات وحش" },
+            { word: "vision", meaning: "بینایی" },
+            { word: "percent", meaning: "درصد" },
+            { word: "habit", meaning: "عادت" },
+            { word: "addiction", meaning: "اعتیاد" },
+            { word: "addict", meaning: "معتاد" },
+            { word: "harmful", meaning: "مضر" },
+            { word: "harm", meaning: "آسیب" },
+            { word: "skill", meaning: "مهارت" },
+            { word: "skillful", meaning: "ماهر" },
+            { word: "handicraft", meaning: "صنایع دستی" },
+            { word: "ant", meaning: "مورچه" },
+            { word: "anthill", meaning: "لانه مورچه" },
+            { word: "hill", meaning: "تپه" },
+            { word: "hardworking", meaning: "سخت‌کوش" },
+            { word: "insect", meaning: "حشره" },
+            { word: "sweet", meaning: "شیرین" },
+            { word: "floor", meaning: "کف" },
+            { word: "stick", meaning: "چسبیدن" },
+            { word: "colour", meaning: "رنگ" },
+            { word: "red, black, etc. in colour", meaning: "به رنگ قرمز و ..." },
+            { word: "tiny", meaning: "ریز" },
+            { word: "far away", meaning: "دور" },
+            { word: "ancient", meaning: "باستان" },
+            { word: "pattern", meaning: "الگو" },
+            { word: "World Wide Web", meaning: "شبکه جهانی" },
+            { word: "worldwide", meaning: "جهانی" },
+            { word: "web", meaning: "تار عنکبوت" },
+            { word: "access", meaning: "دسترسی" },
+            { word: "have access to", meaning: "دسترسی داشتن" },
+            { word: "browser", meaning: "مرورگر" },
+            { word: "browse", meaning: "مرور کردن" },
+            { word: "mobile", meaning: "موبایل" },
+            { word: "device", meaning: "دستگاه" },
+            { word: "primarily", meaning: "عمدتاً" },
+            { word: "primary", meaning: "اصلی" },
+            { word: "term", meaning: "اصطلاح" },
+            { word: "in terms of", meaning: "از نظر" },
+            { word: "site", meaning: "سایت" },
+            { word: "direct", meaning: "مستقیم" },
+            { word: "indirect", meaning: "غیرمستقیم" },
+            { word: "directly", meaning: "مستقیماً" },
+            { word: "direction", meaning: "جهت" },
+            { word: "database", meaning: "پایگاه داده" },
+            { word: "plus", meaning: "به علاوه" },
+            { word: "a host of", meaning: "تعداد زیادی" },
+            { word: "host", meaning: "میزبان" },
+            { word: "guest", meaning: "مهمان" },
+            { word: "suffer", meaning: "رنج کشیدن" },
+            { word: "suffer from", meaning: "مبتلا بودن" },
+            { word: "loss", meaning: "زیان" },
+            { word: "magnet", meaning: "آهنربا" },
+            { word: "aid", meaning: "کمک" },
+            { word: "convert", meaning: "تبدیل کردن" },
+            { word: "convert sth to/into sth", meaning: "چیزی را به چیزی تبدیل کردن" },
+            { word: "convert to/into sth", meaning: "تبدیل شدن" },
+            { word: "vibration", meaning: "ارتعاش" },
+            { word: "transmit", meaning: "انتقال دادن" },
+            { word: "transport", meaning: "حمل و نقل" },
+            { word: "inner", meaning: "داخلی" },
+            { word: "inner ear", meaning: "گوش داخلی" },
+            { word: "cause", meaning: "علت" },
+            { word: "infection", meaning: "عفونت" },
+            { word: "middle", meaning: "وسط" },
+            { word: "middle ear", meaning: "گوش میانی" },
+            { word: "item", meaning: "مورد" },
+            { word: "forest", meaning: "جنگل" },
+            { word: "firefighter", meaning: "آتش‌نشان" },
+            { word: "fight", meaning: "جنگیدن" },
+            { word: "report", meaning: "گزارش" },
+            { word: "machine", meaning: "ماشین" },
+            { word: "visit", meaning: "بازدید" },
+            { word: "maybe", meaning: "شاید" },
+            { word: "frightened", meaning: "ترسیده" },
+            { word: "be/feel frightened", meaning: "ترسیدن" },
+            { word: "frightening", meaning: "ترسناک" },
+            { word: "frighten", meaning: "ترساندن" },
+            { word: "jungle", meaning: "جنگل" },
+            { word: "take note of sth", meaning: "یادداشت کردن" },
+            { word: "superhuman", meaning: "ابرانسانی" },
+            { word: "invisible", meaning: "نامرئی" },
+            { word: "visible", meaning: "مرئی" },
+            { word: "mind", meaning: "ذهن" },
+            { word: "astronaut", meaning: "فضانورد" },
+            { word: "if clause", meaning: "جمله شرطی" },
+            { word: "alphabetical", meaning: "الفبایی" },
+            { word: "alphabet", meaning: "الفبا" },
+            { word: "in alphabetical order", meaning: "به ترتیب الفبا" },
+            { word: "biography", meaning: "زندگی‌نامه" },
+            { word: "biographical", meaning: "زندگی‌نامه‌ای" },
+            { word: "technical", meaning: "فنی" },
+            { word: "phonetic", meaning: "آوایی" },
+            { word: "International Phonetic Alphabet", meaning: "الفبای آوایی" },
+            { word: "volume", meaning: "جلد" },
+            { word: "find out", meaning: "پی بردن" },
+            { word: "opposite", meaning: "متضاد" },
+            { word: "present", meaning: "حاضر" },
+            { word: "absent", meaning: "غایب" },
+            { word: "absence", meaning: "غیبت" },
+            { word: "gift", meaning: "هدیه" },
+            { word: "exist", meaning: "وجود داشتن" },
+            { word: "list", meaning: "لیست" },
+            { word: "behind", meaning: "پشت" },
+            { word: "pajamas", meaning: "پیژامه" },
+            { word: "bazaar", meaning: "بازار" },
+            { word: "paradise", meaning: "بهشت" },
+            { word: "dictator", meaning: "دیکتاتور" },
+            { word: "dictatorial", meaning: "دیکتاتوری" },
+            { word: "diction", meaning: "طرز بیان" },
+            { word: "manner", meaning: "شیوه" },
+            { word: "adverb of manner", meaning: "قید حالت" },
+            { word: "corresponding", meaning: "متناظر" },
+            { word: "correspond", meaning: "مطابقت داشتن" },
+            { word: "false", meaning: "غلط" },
+            { word: "appear", meaning: "ظاهر شدن" },
+            { word: "disappear", meaning: "ناپدید شدن" }
+        ];
+
+        var l3Words = [
+            { word: "renewable", meaning: "تجدیدپذیر" },
+            { word: "nonrenewable", meaning: "تجدیدناپذیر" },
+            { word: "renew", meaning: "تجدید کردن" },
+            { word: "BC", meaning: "قبل از میلاد" },
+            { word: "AD", meaning: "بعد از میلاد" },
+            { word: "turbine", meaning: "توربین" },
+            { word: "power", meaning: "قدرت" },
+            { word: "source", meaning: "منبع" },
+            { word: "resource", meaning: "منبع" },
+            { word: "three times", meaning: "سه بار" },
+            { word: "fossil", meaning: "فسیل" },
+            { word: "fuel", meaning: "سوخت" },
+            { word: "fossil fuel", meaning: "سوخت فسیلی" },
+            { word: "win", meaning: "برنده شدن" },
+            { word: "prize", meaning: "جایزه" },
+            { word: "Nobel Prize", meaning: "جایزه نوبل" },
+            { word: "solar", meaning: "خورشیدی" },
+            { word: "solar power/energy", meaning: "انرژی خورشیدی" },
+            { word: "the solar system", meaning: "منظومه شمسی" },
+            { word: "above", meaning: "بالا" },
+            { word: "below", meaning: "زیر" },
+            { word: "hydropower", meaning: "انرژی آبی" },
+            { word: "running water", meaning: "آب جاری" },
+            { word: "sunshine", meaning: "آفتاب" },
+            { word: "shine", meaning: "درخشیدن" },
+            { word: "shiny", meaning: "درخشان" },
+            { word: "heat", meaning: "گرما" },
+            { word: "cool", meaning: "خنک" },
+            { word: "light", meaning: "نور" },
+            { word: "kinetic", meaning: "جنبشی" },
+            { word: "kinetic energy", meaning: "انرژی جنبشی" },
+            { word: "mechanical", meaning: "مکانیکی" },
+            { word: "mechanical power", meaning: "انرژی مکانیکی" },
+            { word: "place", meaning: "مکان" },
+            { word: "next to", meaning: "کنار" },
+            { word: "so", meaning: "پس" },
+            { word: "cost", meaning: "هزینه" },
+            { word: "last", meaning: "آخرین" },
+            { word: "string", meaning: "رشته" },
+            { word: "string light", meaning: "لامپ رشته‌ای" },
+            { word: "monitor", meaning: "مانیتور" },
+            { word: "blow", meaning: "وزیدن" },
+            { word: "fan", meaning: "پنکه" },
+            { word: "wind power", meaning: "انرژی بادی" },
+            { word: "windy", meaning: "بادی" },
+            { word: "sunlight", meaning: "نور خورشید" },
+            { word: "remind", meaning: "یادآوری کردن" },
+            { word: "remind sb about sth", meaning: "یاد کسی انداختن" },
+            { word: "remind sb of sth", meaning: "یاد کسی انداختن" },
+            { word: "remember", meaning: "به یاد آوردن" },
+            { word: "tower", meaning: "برج" },
+            { word: "electrical", meaning: "برقی" },
+            { word: "air conditioner", meaning: "تهویه مطبوع" },
+            { word: "excellent", meaning: "عالی" },
+            { word: "That's OK with sb", meaning: "از نظر کسی ایرادی ندارد" },
+            { word: "oil", meaning: "نفت" },
+            { word: "coal", meaning: "زغال سنگ" },
+            { word: "gas", meaning: "گاز" },
+            { word: "gas station", meaning: "پمپ بنزین" },
+            { word: "rich", meaning: "ثروتمند" },
+            { word: "rich in sth", meaning: "غنی از" },
+            { word: "factory", meaning: "کارخانه" },
+            { word: "consume", meaning: "مصرف کردن" },
+            { word: "balcony", meaning: "بالکن" },
+            { word: "variety", meaning: "تنوع" },
+            { word: "a variety of", meaning: "انواعی از" },
+            { word: "various", meaning: "متنوع" },
+            { word: "vary", meaning: "متفاوت بودن" },
+            { word: "fitness", meaning: "تناسب اندام" },
+            { word: "chemical", meaning: "شیمیایی" },
+            { word: "nuclear", meaning: "هسته‌ای" },
+            { word: "environment", meaning: "محیط زیست" },
+            { word: "be gone", meaning: "رفتن" },
+            { word: "recent", meaning: "اخیر" },
+            { word: "recently", meaning: "اخیراً" },
+            { word: "reduce", meaning: "کاهش دادن" },
+            { word: "radiation", meaning: "تشعشع" },
+            { word: "reach", meaning: "رسیدن به" },
+            { word: "material", meaning: "ماده" },
+            { word: "nowadays", meaning: "امروزه" },
+            { word: "swimming pool", meaning: "استخر" },
+            { word: "panel", meaning: "صفحه" },
+            { word: "roof", meaning: "سقف" },
+            { word: "collector", meaning: "جمع‌کننده" },
+            { word: "highway", meaning: "بزرگراه" },
+            { word: "space station", meaning: "ایستگاه فضایی" },
+            { word: "review", meaning: "مرور" },
+            { word: "magic", meaning: "جادو" },
+            { word: "formula", meaning: "فرمول" },
+            { word: "however", meaning: "با این حال" },
+            { word: "margin", meaning: "حاشیه" },
+            { word: "separate", meaning: "جدا کردن" },
+            { word: "measure", meaning: "اندازه‌گیری" },
+            { word: "heartbeat", meaning: "ضربان قلب" },
+            { word: "beat", meaning: "ضربه" },
+            { word: "illness", meaning: "بیماری" },
+            { word: "ill", meaning: "بیمار" },
+            { word: "basis", meaning: "اساس" },
+            { word: "on the basis of", meaning: "بر اساس" },
+            { word: "proverb", meaning: "ضرب‌المثل" },
+            { word: "well-known", meaning: "معروف" },
+            { word: "practical", meaning: "عملی" },
+            { word: "practice", meaning: "تمرین" },
+            { word: "whether … or …", meaning: "چه ... چه" },
+            { word: "weather", meaning: "هوا" },
+            { word: "likelihood", meaning: "احتمال" },
+            { word: "likely", meaning: "محتمل" },
+            { word: "equivalent", meaning: "معادل" },
+            { word: "worm", meaning: "کرم" },
+            { word: "feather", meaning: "پر" },
+            { word: "flock", meaning: "گله" },
+            { word: "flock together", meaning: "جمع شدن" },
+            { word: "good at sth", meaning: "ماهر در" },
+            { word: "cook", meaning: "آشپز" },
+            { word: "spoil", meaning: "خراب کردن" },
+            { word: "broth", meaning: "سوپ" },
+            { word: "lead", meaning: "رهبری کردن" },
+            { word: "lead to", meaning: "منجر شدن" },
+            { word: "leader", meaning: "رهبر" },
+            { word: "cooperate", meaning: "همکاری کردن" },
+            { word: "operate", meaning: "عمل کردن" },
+            { word: "come up with", meaning: "ارائه کردن" },
+            { word: "hatch", meaning: "از تخم درآمدن" },
+            { word: "until", meaning: "تا" },
+            { word: "already", meaning: "قبلاً" },
+            { word: "sight", meaning: "دید" },
+            { word: "no longer", meaning: "دیگر نه" },
+            { word: "cloth", meaning: "پارچه" },
+            { word: "clothes", meaning: "لباس" },
+            { word: "burnt", meaning: "سوخته" },
+            { word: "burn", meaning: "سوزاندن" },
+            { word: "dread", meaning: "ترسیدن" },
+            { word: "stone", meaning: "سنگ" },
+            { word: "fond", meaning: "علاقمند" },
+            { word: "be fond of sb/sth", meaning: "علاقمند بودن" },
+            { word: "grow fond of sb/sth", meaning: "علاقمند شدن" },
+            { word: "Easy come, easy go", meaning: "بادآورده را باد می‌برد" },
+            { word: "Two heads are better than one", meaning: "یک دست صدا ندارد" },
+            { word: "Don't count your chickens before they hatch", meaning: "جوجه را آخر پاییز می‌شمارند" },
+            { word: "Out of sight, out of mind", meaning: "از دل برود هر آنکه از دیده برفت" },
+            { word: "Cut your coat according to your cloth", meaning: "پایت را به اندازه گلیمت دراز کن" },
+            { word: "A burnt child dreads the fire", meaning: "مارگزیده از ریسمان می‌ترسد" },
+            { word: "Kill two birds with one stone", meaning: "با یک تیر دو نشان" },
+            { word: "Don't look a gift horse in the mouth", meaning: "دندان اسب پیش‌کشی را نمی‌شمارند" },
+            { word: "Money does not grow on trees", meaning: "پول علف خرس نیست" },
+            { word: "There's no place like home", meaning: "هیچ جا مثل خانه نیست" },
+            { word: "Absence makes the heart grow fonder", meaning: "دوری و دوستی" },
+            { word: "A friend in need is a friend indeed", meaning: "دوست آن باشد که گیرد دست دوست" },
+            { word: "No pain, no gain", meaning: "نابرده رنج، گنج میسر نمی‌شود" },
+            { word: "change sth to/into sth", meaning: "تبدیل کردن" },
+            { word: "waste", meaning: "زباله" },
+            { word: "garbage", meaning: "زباله" },
+            { word: "truck", meaning: "کامیون" },
+            { word: "landfill", meaning: "محل دفن زباله" },
+            { word: "pay", meaning: "پرداخت کردن" },
+            { word: "voluntary", meaning: "داوطلبانه" },
+            { word: "volunteer", meaning: "داوطلب" },
+            { word: "delivery", meaning: "تحویل" },
+            { word: "alone", meaning: "تنها" },
+            { word: "come over", meaning: "آمدن" },
+            { word: "miss", meaning: "دلتنگ شدن" },
+            { word: "defense", meaning: "دفاع" },
+            { word: "defend", meaning: "دفاع کردن" },
+            { word: "midnight", meaning: "نیمه شب" },
+            { word: "midday", meaning: "ظهر" },
+            { word: "apply for", meaning: "درخواست دادن" },
+            { word: "song", meaning: "آهنگ" },
+            { word: "futsal", meaning: "فوتسال" },
+            { word: "component", meaning: "جزء" },
+            { word: "namely", meaning: "یعنی" },
+            { word: "conclude", meaning: "نتیجه‌گیری" },
+            { word: "conclusion", meaning: "نتیجه" },
+            { word: "cross out", meaning: "خط زدن" },
+            { word: "cross", meaning: "صلیب" },
+            { word: "strange", meaning: "عجیب" },
+            { word: "joint", meaning: "مشترک" },
+            { word: "join", meaning: "پیوستن" },
+            { word: "racehorse", meaning: "اسب مسابقه" },
+            { word: "race", meaning: "مسابقه" },
+            { word: "videophone", meaning: "تلفن تصویری" },
+            { word: "favorite", meaning: "محبوب" },
+            { word: "farm", meaning: "مزرعه" },
+            { word: "farming", meaning: "کشاورزی" },
+            { word: "farmer", meaning: "کشاورز" },
+            { word: "grey", meaning: "خاکستری" },
+            { word: "distance", meaning: "فاصله" },
+            { word: "distant", meaning: "دور" },
+            { word: "herd", meaning: "گله" },
+            { word: "stable", meaning: "اصطبل" },
+            { word: "run", meaning: "دویدن" },
+            { word: "require", meaning: "نیاز داشتن" },
+            { word: "load", meaning: "بار" },
+            { word: "pound", meaning: "پوند" },
+            { word: "weigh", meaning: "وزن کردن" },
+            { word: "weight", meaning: "وزن" },
+            { word: "up to", meaning: "تا" },
+            { word: "unscramble", meaning: "مرتب کردن" },
+            { word: "scramble", meaning: "به هم ریختن" },
+            { word: "consist of", meaning: "تشکیل شدن از" },
+            { word: "centre", meaning: "مرکز" },
+            { word: "revolve", meaning: "چرخیدن" },
+            { word: "revolve around sth", meaning: "دور چیزی چرخیدن" },
+            { word: "atmosphere", meaning: "اتمسفر" },
+            { word: "in short", meaning: "خلاصه" },
+            { word: "supply", meaning: "تأمین" },
+            { word: "supply sb with sth", meaning: "تأمین کردن" },
+            { word: "everyday", meaning: "روزمره" },
+            { word: "every day", meaning: "هر روز" },
+            { word: "pull over", meaning: "کنار کشیدن" },
+            { word: "pull", meaning: "کشیدن" },
+            { word: "wave", meaning: "موج" },
+            { word: "wave at sb", meaning: "دست تکان دادن" },
+            { word: "client", meaning: "مشتری" },
+            { word: "upset", meaning: "ناراحت" },
+            { word: "worried", meaning: "نگران" },
+            { word: "worry", meaning: "نگرانی" },
+            { word: "document", meaning: "سند" },
+            { word: "suitcase", meaning: "چمدان" },
+            { word: "finally", meaning: "سرانجام" },
+            { word: "final", meaning: "نهایی" },
+            { word: "apologize", meaning: "عذرخواهی کردن" },
+            { word: "apology", meaning: "عذرخواهی" },
+            { word: "anger", meaning: "خشم" },
+            { word: "since then", meaning: "از آن موقع" },
+            { word: "gasoline", meaning: "بنزین" },
+            { word: "benefit", meaning: "مزیت" },
+            { word: "economy", meaning: "اقتصاد" },
+            { word: "digest", meaning: "هضم" },
+            { word: "make arrangements", meaning: "ترتیب دادن" },
+            { word: "constantly", meaning: "مدام" },
+            { word: "constant", meaning: "ثابت" },
+            { word: "background", meaning: "پیشینه" },
+            { word: "local", meaning: "محلی" },
+            { word: "community", meaning: "جامعه" },
+            { word: "aluminum", meaning: "آلومینیوم" },
+            { word: "other than", meaning: "به غیر از" },
+            { word: "fall asleep", meaning: "خوابیدن" },
+            { word: "asleep", meaning: "خواب" },
+            { word: "sleep", meaning: "خواب" },
+            { word: "figure", meaning: "شکل" },
+            { word: "snack", meaning: "میان‌وعده" },
+            { word: "select", meaning: "انتخاب کردن" },
+            { word: "alternative", meaning: "جایگزین" },
+            { word: "vegies", meaning: "سبزیجات" },
+            { word: "charity", meaning: "خیریه" }
+        ];
+
+        var irregularVerbs = [
+            { base: "be", past: "was / were", pp: "been", meaning: "بودن" },
+            { base: "become", past: "became", pp: "become", meaning: "شدن" },
+            { base: "begin", past: "began", pp: "begun", meaning: "شروع کردن" },
+            { base: "bite", past: "bit", pp: "bitten", meaning: "گاز گرفتن" },
+            { base: "bleed", past: "bled", pp: "bled", meaning: "خونریزی کردن" },
+            { base: "blow", past: "blew", pp: "blown", meaning: "وزیدن" },
+            { base: "break", past: "broke", pp: "broken", meaning: "شکستن" },
+            { base: "bring", past: "brought", pp: "brought", meaning: "آوردن" },
+            { base: "broadcast", past: "broadcast", pp: "broadcast", meaning: "پخش کردن" },
+            { base: "build", past: "built", pp: "built", meaning: "ساختن" },
+            { base: "burn", past: "burned / burnt", pp: "burned / burnt", meaning: "سوزاندن" },
+            { base: "buy", past: "bought", pp: "bought", meaning: "خریدن" },
+            { base: "catch", past: "caught", pp: "caught", meaning: "گرفتن" },
+            { base: "choose", past: "chose", pp: "chosen", meaning: "انتخاب کردن" },
+            { base: "come", past: "came", pp: "come", meaning: "آمدن" },
+            { base: "cost", past: "cost", pp: "cost", meaning: "قیمت داشتن" },
+            { base: "cut", past: "cut", pp: "cut", meaning: "بریدن" },
+            { base: "do", past: "did", pp: "done", meaning: "انجام دادن" },
+            { base: "draw", past: "drew", pp: "drawn", meaning: "نقاشی کشیدن" },
+            { base: "drink", past: "drank", pp: "drunk", meaning: "نوشیدن" },
+            { base: "eat", past: "ate", pp: "eaten", meaning: "خوردن" },
+            { base: "fall", past: "fell", pp: "fallen", meaning: "افتادن" },
+            { base: "feed", past: "fed", pp: "fed", meaning: "غذا دادن" },
+            { base: "feel", past: "felt", pp: "felt", meaning: "احساس کردن" },
+            { base: "fight", past: "fought", pp: "fought", meaning: "جنگیدن" },
+            { base: "find", past: "found", pp: "found", meaning: "پیدا کردن" },
+            { base: "fly", past: "flew", pp: "flown", meaning: "پرواز کردن" },
+            { base: "forget", past: "forgot", pp: "forgotten", meaning: "فراموش کردن" },
+            { base: "forgive", past: "forgave", pp: "forgiven", meaning: "بخشیدن" },
+            { base: "get", past: "got", pp: "gotten", meaning: "گرفتن" },
+            { base: "give", past: "gave", pp: "given", meaning: "دادن" },
+            { base: "go", past: "went", pp: "gone", meaning: "رفتن" },
+            { base: "grow", past: "grew", pp: "grown", meaning: "رشد کردن" },
+            { base: "hang", past: "hung", pp: "hung", meaning: "آویزان کردن" },
+            { base: "have", past: "had", pp: "had", meaning: "داشتن" },
+            { base: "hear", past: "heard", pp: "heard", meaning: "شنیدن" },
+            { base: "hide", past: "hid", pp: "hidden", meaning: "پنهان کردن" },
+            { base: "hit", past: "hit", pp: "hit", meaning: "زدن" },
+            { base: "hold", past: "held", pp: "held", meaning: "نگه داشتن" },
+            { base: "hurt", past: "hurt", pp: "hurt", meaning: "صدمه زدن" },
+            { base: "keep", past: "kept", pp: "kept", meaning: "نگه داشتن" },
+            { base: "know", past: "knew", pp: "known", meaning: "دانستن" },
+            { base: "lead", past: "led", pp: "led", meaning: "رهبری کردن" },
+            { base: "learn", past: "learned / learnt", pp: "learned / learnt", meaning: "یاد گرفتن" },
+            { base: "leave", past: "left", pp: "left", meaning: "ترک کردن" },
+            { base: "lend", past: "lent", pp: "lent", meaning: "قرض دادن" },
+            { base: "let", past: "let", pp: "let", meaning: "اجازه دادن" },
+            { base: "lie", past: "lay", pp: "lain", meaning: "دراز کشیدن" },
+            { base: "lose", past: "lost", pp: "lost", meaning: "از دست دادن" },
+            { base: "make", past: "made", pp: "made", meaning: "ساختن" },
+            { base: "mean", past: "meant", pp: "meant", meaning: "منظور داشتن" },
+            { base: "meet", past: "met", pp: "met", meaning: "ملاقات کردن" },
+            { base: "pay", past: "paid", pp: "paid", meaning: "پرداخت کردن" },
+            { base: "put", past: "put", pp: "put", meaning: "گذاشتن" },
+            { base: "quit", past: "quit", pp: "quit", meaning: "ترک کردن" },
+            { base: "read", past: "read", pp: "read", meaning: "خواندن" },
+            { base: "ride", past: "rode", pp: "ridden", meaning: "سواری کردن" },
+            { base: "ring", past: "rang", pp: "rung", meaning: "زنگ زدن" },
+            { base: "rise", past: "rose", pp: "risen", meaning: "بالا آمدن" },
+            { base: "run", past: "ran", pp: "run", meaning: "دویدن" },
+            { base: "say", past: "said", pp: "said", meaning: "گفتن" },
+            { base: "see", past: "saw", pp: "seen", meaning: "دیدن" },
+            { base: "seek", past: "sought", pp: "sought", meaning: "جستجو کردن" },
+            { base: "sell", past: "sold", pp: "sold", meaning: "فروختن" },
+            { base: "send", past: "sent", pp: "sent", meaning: "فرستادن" },
+            { base: "set", past: "set", pp: "set", meaning: "قرار دادن" },
+            { base: "shake", past: "shook", pp: "shaken", meaning: "تکان دادن" },
+            { base: "shoot", past: "shot", pp: "shot", meaning: "شلیک کردن" },
+            { base: "show", past: "showed", pp: "shown / showed", meaning: "نشان دادن" },
+            { base: "shut", past: "shut", pp: "shut", meaning: "بستن" },
+            { base: "sing", past: "sang", pp: "sung", meaning: "آواز خواندن" },
+            { base: "sink", past: "sank", pp: "sunk", meaning: "غرق شدن" },
+            { base: "sit", past: "sat", pp: "sat", meaning: "نشستن" },
+            { base: "sleep", past: "slept", pp: "slept", meaning: "خوابیدن" },
+            { base: "speak", past: "spoke", pp: "spoken", meaning: "صحبت کردن" },
+            { base: "spend", past: "spent", pp: "spent", meaning: "صرف کردن" },
+            { base: "stand", past: "stood", pp: "stood", meaning: "ایستادن" },
+            { base: "steal", past: "stole", pp: "stolen", meaning: "دزدیدن" },
+            { base: "swim", past: "swam", pp: "swum", meaning: "شنا کردن" },
+            { base: "swing", past: "swang", pp: "swung", meaning: "تاب خوردن" },
+            { base: "take", past: "took", pp: "taken", meaning: "گرفتن" },
+            { base: "teach", past: "taught", pp: "taught", meaning: "درس دادن" },
+            { base: "tell", past: "told", pp: "told", meaning: "گفتن" },
+            { base: "think", past: "thought", pp: "thought", meaning: "فکر کردن" },
+            { base: "throw", past: "threw", pp: "thrown", meaning: "انداختن" },
+            { base: "understand", past: "understood", pp: "understood", meaning: "فهمیدن" },
+            { base: "wake", past: "woke", pp: "woken", meaning: "بیدار شدن" },
+            { base: "wear", past: "wore", pp: "worn", meaning: "پوشیدن" },
+            { base: "weave", past: "wove", pp: "woven", meaning: "بافتن" },
+            { base: "win", past: "won", pp: "won", meaning: "برنده شدن" },
+            { base: "write", past: "wrote", pp: "written", meaning: "نوشتن" }
+        ];
+
+        // ================================================================
+        // 2. ساخت آیتم‌ها
+        // ================================================================
+        var allVocabItems = [];
+        var vocabIdCounter = 0;
+
+        function addVocab(data, lesson) {
+            for (var i = 0; i < data.length; i++) {
+                allVocabItems.push({
+                    id: vocabIdCounter++,
+                    lesson: lesson,
+                    question: data[i].word,
+                    answer: data[i].meaning,
+                    type: 'vocab',
+                    reverseQuestion: data[i].meaning,
+                    reverseAnswer: data[i].word
+                });
+            }
+        }
+
+        addVocab(l1Words, 'l1');
+        addVocab(l2Words, 'l2');
+        addVocab(l3Words, 'l3');
+
+        var verbItems = [];
+        var verbIdCounter = 0;
+        for (var i = 0; i < irregularVerbs.length; i++) {
+            var v = irregularVerbs[i];
+            verbItems.push({
+                id: verbIdCounter++,
+                type: 'verb',
+                base: v.base,
+                past: v.past,
+                pp: v.pp,
+                meaning: v.meaning,
+                question: v.base,
+                fullAnswer: '<span class="verb-label">📌 Base Form:</span> ' + v.base +
+                    '<br><span class="verb-label">🕒 Past Simple:</span> <span class="verb-past">' + v.past + '</span>' +
+                    '<br><span class="verb-label">✅ Past Perfect:</span> <span class="verb-pp">' + v.pp + '</span>' +
+                    '<br><span class="verb-label">📖 معنی:</span> <span class="verb-meaning">' + v.meaning + '</span>',
+                reverseQuestion: v.meaning,
+                reverseAnswer: '<span class="verb-label">📌 Base Form:</span> ' + v.base +
+                    '<br><span class="verb-label">🕒 Past Simple:</span> <span class="verb-past">' + v.past + '</span>' +
+                    '<br><span class="verb-label">✅ Past Perfect:</span> <span class="verb-pp">' + v.pp + '</span>'
+            });
+        }
+
+        // ================================================================
+        // 3. حالت و صف‌ها
+        // ================================================================
+        var learnedIds = [];
+        var retryIds = [];
+        var queue = [];
+        var filterLesson = 'all';
+        var currentTab = 'learn';
+        var currentMode = 'vocab';
+        var isReverse = false;
+        var topTab = 'vocab'; // 'vocab' | 'verbs' | 'grammar'
+
+        function getStorageKeys() {
+            var mode = currentMode;
+            var reverse = isReverse ? '_rev' : '';
+            return {
+                learned: 'bomb_learned_' + mode + reverse,
+                retry: 'bomb_retry_' + mode + reverse
+            };
+        }
+
+        function saveToStorage(key, data) {
+            try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) {}
+        }
+
+        function loadFromStorage(key) {
+            try { var raw = localStorage.getItem(key); if (raw) return JSON.parse(raw); } catch (e) {}
+            return null;
+        }
+
+        function loadState() {
+            var keys = getStorageKeys();
+            var savedLearned = loadFromStorage(keys.learned);
+            var savedRetry = loadFromStorage(keys.retry);
+            learnedIds = savedLearned || [];
+            retryIds = savedRetry || [];
+            var validIds = getCurrentItems().map(function(it) { return it.id; });
+            learnedIds = learnedIds.filter(function(id) { return validIds.indexOf(id) !== -1; });
+            retryIds = retryIds.filter(function(id) { return validIds.indexOf(id) !== -1; });
+            saveState();
+        }
+
+        function saveState() {
+            var keys = getStorageKeys();
+            saveToStorage(keys.learned, learnedIds);
+            saveToStorage(keys.retry, retryIds);
+        }
+
+        function getCurrentItems() {
+            if (currentMode === 'vocab') {
+                return allVocabItems;
+            } else {
+                return verbItems;
+            }
+        }
+
+        function getFilteredIds() {
+            var items = getCurrentItems();
+            var result = [];
+            for (var i = 0; i < items.length; i++) {
+                var item = items[i];
+                if (currentMode === 'vocab') {
+                    if (filterLesson !== 'all' && item.lesson !== filterLesson) continue;
+                }
+                if (learnedIds.indexOf(item.id) !== -1) continue;
+                result.push(item.id);
+            }
+            return result;
+        }
+
+        function buildQueue() {
+            var filtered = getFilteredIds();
+            var validRetry = [];
+            for (var i = 0; i < retryIds.length; i++) {
+                if (filtered.indexOf(retryIds[i]) !== -1) validRetry.push(retryIds[i]);
+            }
+            var others = [];
+            for (var j = 0; j < filtered.length; j++) {
+                if (validRetry.indexOf(filtered[j]) === -1) others.push(filtered[j]);
+            }
+            for (var k = others.length - 1; k > 0; k--) {
+                var r = Math.floor(Math.random() * (k + 1));
+                var temp = others[k];
+                others[k] = others[r];
+                others[r] = temp;
+            }
+            queue = validRetry.concat(others);
+            retryIds = validRetry;
+            saveState();
+        }
+
+        function getItemById(id) {
+            var items = getCurrentItems();
+            for (var i = 0; i < items.length; i++) {
+                if (items[i].id === id) return items[i];
+            }
+            return null;
+        }
+
+        // ================================================================
+        // 4. نمایش کارت
+        // ================================================================
+
+        function updateCard() {
+            if (queue.length === 0) buildQueue();
+            if (queue.length === 0) {
+                document.getElementById('cardBox').style.display = 'none';
+                document.getElementById('actionArea').innerHTML =
+                    '<div class="text-center" style="padding:30px 0;"><h2 style="color:#22c55e;">🎉 تبریک! همه موارد این بخش را یاد گرفتی!</h2><p style="color:var(--text2);">می‌توانی فیلتر را عوض کنی یا ادامه بدهی.</p><button class="btn btn-primary" onclick="resetProgress()" style="margin-top:12px;">شروع مجدد</button></div>';
+                updateStatsAndProgress();
+                return;
+            }
+            var currentId = queue[0];
+            var item = getItemById(currentId);
+            if (!item) { queue.shift(); saveState(); updateCard(); return; }
+
+            document.getElementById('cardBox').style.display = 'flex';
+            document.getElementById('wordSub').innerHTML = '';
+
+            if (isReverse) {
+                document.getElementById('wordText').innerText = item.reverseQuestion || item.meaning;
+                if (item.type === 'verb') {
+                    document.getElementById('meaningText').innerHTML = item.reverseAnswer;
+                } else {
+                    document.getElementById('meaningText').innerHTML = item.reverseAnswer;
+                }
+            } else {
+                if (item.type === 'verb') {
+                    document.getElementById('wordText').innerText = item.base;
+                    document.getElementById('meaningText').innerHTML = item.fullAnswer;
+                } else {
+                    document.getElementById('wordText').innerText = item.question;
+                    document.getElementById('meaningText').innerHTML = item.answer;
+                }
+            }
+
+            document.getElementById('meaningText').style.display = 'none';
+            document.getElementById('actionArea').innerHTML =
+                '<button class="btn btn-primary" onclick="toggleMeaning()">نمایش پاسخ</button>';
+            updateStatsAndProgress();
+        }
+
+        function updateStatsAndProgress() {
+            var remaining = queue.length;
+            var retryCount = retryIds.length;
+            var doneCount = learnedIds.length;
+            var items = getCurrentItems();
+            var total = 0;
+            for (var i = 0; i < items.length; i++) {
+                var it = items[i];
+                if (currentMode === 'vocab') {
+                    if (filterLesson !== 'all' && it.lesson !== filterLesson) continue;
+                }
+                total++;
+            }
+            document.getElementById('statRemaining').innerText = 'باقی‌مانده: ' + remaining;
+            document.getElementById('statRetry').innerText = 'تکرار: ' + retryCount;
+            document.getElementById('statDone').innerText = 'یادگرفته: ' + doneCount;
+            var progress = total > 0 ? (doneCount / total) * 100 : 0;
+            document.getElementById('progressFill').style.width = Math.min(progress, 100) + '%';
+        }
+
+        function toggleMeaning() {
+            var m = document.getElementById('meaningText');
+            if (m.style.display === 'none' || m.style.display === '') {
+                m.style.display = 'block';
+                document.getElementById('actionArea').innerHTML =
+                    '<div class="btn-group"><button class="btn btn-danger" onclick="handleAnswer(false)">❌ بلد نبودم</button><button class="btn btn-success" onclick="handleAnswer(true)">✅ بلد بودم</button></div>';
+            }
+        }
+
+        function handleAnswer(isCorrect) {
+            if (queue.length === 0) return;
+            var id = queue.shift();
+            var item = getItemById(id);
+            if (!item) { updateCard(); return; }
+            if (isCorrect) {
+                if (learnedIds.indexOf(id) === -1) learnedIds.push(id);
+                retryIds = retryIds.filter(function(rid) { return rid !== id; });
+            } else {
+                var idx = learnedIds.indexOf(id);
+                if (idx !== -1) learnedIds.splice(idx, 1);
+                if (retryIds.indexOf(id) === -1) retryIds.push(id);
+            }
+            saveState();
+            if (queue.length === 0) buildQueue();
+            updateCard();
+        }
+
+        // ================================================================
+        // 5. تنظیمات و فیلترها
+        // ================================================================
+
+        // تابع تغییر تب بالا
+        function switchTopTab(tab) {
+            topTab = tab;
+            document.querySelectorAll('.top-tab').forEach(function(b) {
+                b.classList.toggle('active', b.dataset.toptab === tab);
+            });
+
+            var mainContent = document.getElementById('mainContent');
+            var grammarContent = document.getElementById('grammarContent');
+
+            if (tab === 'grammar') {
+                mainContent.classList.add('hidden');
+                grammarContent.classList.add('active');
+                // مخفی کردن فیلترهای پایین
+                document.getElementById('lessonFilter').style.display = 'none';
+                document.getElementById('reverseToggle').style.display = 'none';
+                // تایمر را در درسنامه هم نشان می‌دهیم (دستکاری نکنیم)
+            } else {
+                mainContent.classList.remove('hidden');
+                grammarContent.classList.remove('active');
+                if (tab === 'vocab') {
+                    currentMode = 'vocab';
+                    document.querySelector('.mf-btn[data-mode="vocab"]').classList.add('active');
+                    document.querySelector('.mf-btn[data-mode="verbs"]').classList.remove('active');
+                    document.getElementById('lessonFilter').style.display = 'flex';
+                    document.getElementById('reverseToggle').style.display = 'flex';
+                } else { // verbs
+                    currentMode = 'verbs';
+                    document.querySelector('.mf-btn[data-mode="verbs"]').classList.add('active');
+                    document.querySelector('.mf-btn[data-mode="vocab"]').classList.remove('active');
+                    document.getElementById('lessonFilter').style.display = 'none';
+                    document.getElementById('reverseToggle').style.display = 'none';
+                }
+                // بارگذاری مجدد داده‌ها
+                loadState();
+                buildQueue();
+                if (currentTab === 'learn') updateCard();
+                renderList();
+                renderList2();
+            }
+        }
+
+        // تابع تغییر زیرتب (یادگیری/همه/جستجو) برای بخش لغات و افعال
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+            var activeTab = document.querySelector('.tab[data-tab="' + tab + '"]');
+            if (activeTab) activeTab.classList.add('active');
+
+            document.getElementById('tabLearn').classList.add('hidden');
+            document.getElementById('tabList').classList.add('hidden');
+            document.getElementById('tabSearch').classList.add('hidden');
+
+            if (tab === 'learn') {
+                document.getElementById('tabLearn').classList.remove('hidden');
+                updateCard();
+            } else if (tab === 'list') {
+                document.getElementById('tabList').classList.remove('hidden');
+                renderList();
+            } else if (tab === 'search') {
+                document.getElementById('tabSearch').classList.remove('hidden');
+                renderList2();
+            }
+        }
+
+        // فیلتر درس
+        function setMode(mode) {
+            // این تابع فقط برای دکمه‌های پایین (لغات/افعال) است که در تب بالا جایگزین شده
+            // اما برای سازگاری با کد قدیمی نگه می‌داریم
+            if (topTab === 'grammar') return;
+            if (mode === 'vocab') {
+                switchTopTab('vocab');
+            } else {
+                switchTopTab('verbs');
+            }
+        }
+
+        function setReverse(val) {
+            isReverse = val;
+            document.querySelectorAll('.rt-btn').forEach(function(b) {
+                b.classList.toggle('active', b.dataset.reverse === String(val));
+            });
+            loadState();
+            buildQueue();
+            if (currentTab === 'learn') updateCard();
+            renderList();
+            renderList2();
+        }
+
+        function applyFilters() {
+            loadState();
+            buildQueue();
+            if (currentTab === 'learn') updateCard();
+            renderList();
+            renderList2();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // دکمه‌های فیلتر درس
+            var lessonBtns = document.querySelectorAll('.filter-btn[data-filter="lesson"]');
+            for (var i = 0; i < lessonBtns.length; i++) {
+                (function(btn) {
+                    btn.addEventListener('click', function() {
+                        var value = this.dataset.value;
+                        document.querySelectorAll('.filter-btn[data-filter="lesson"]').forEach(function(b) {
+                            b.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                        filterLesson = value;
+                        applyFilters();
+                    });
+                })(lessonBtns[i]);
+            }
+
+            // تب‌های پایین
+            var tabs = document.querySelectorAll('.tab');
+            for (var t = 0; t < tabs.length; t++) {
+                (function(tab) {
+                    tab.addEventListener('click', function() {
+                        var tabName = this.dataset.tab;
+                        switchTab(tabName);
+                    });
+                })(tabs[t]);
+            }
+
+            // مقداردهی اولیه
+            currentMode = 'vocab';
+            isReverse = false;
+            topTab = 'vocab';
+            document.querySelector('.top-tab[data-toptab="vocab"]').classList.add('active');
+            document.getElementById('lessonFilter').style.display = 'flex';
+            document.getElementById('reverseToggle').style.display = 'flex';
+            document.querySelector('.rt-btn[data-reverse="false"]').classList.add('active');
+
+            loadState();
+            buildQueue();
+            document.getElementById('tabLearn').classList.remove('hidden');
+            document.getElementById('tabList').classList.add('hidden');
+            document.getElementById('tabSearch').classList.add('hidden');
+            var _tgEl = document.getElementById('tabGrammar');
+            if (_tgEl) _tgEl.classList.add('hidden');
+            updateCard();
+            renderList();
+            renderList2();
+        });
+
+        // ================================================================
+        // 6. لیست و جستجو
+        // ================================================================
+
+        function renderList() {
+            var container = document.getElementById('listContainer');
+            var input = document.getElementById('searchInput');
+            var query = input.value.trim().toLowerCase();
+
+            var items = getCurrentItems();
+            var filtered = [];
+            for (var i = 0; i < items.length; i++) {
+                var item = items[i];
+                if (currentMode === 'vocab') {
+                    if (filterLesson !== 'all' && item.lesson !== filterLesson) continue;
+                }
+                var searchText = (item.question + ' ' + item.answer + ' ' + (item.base || '') + ' ' + (item.past || '') + ' ' + (item.pp || '')).toLowerCase();
+                if (query && searchText.indexOf(query) === -1) continue;
+                filtered.push(item);
+            }
+
+            container.innerHTML = '';
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="text-sm" style="padding:20px; text-align:center;">موردی یافت نشد</div>';
+                return;
+            }
+            for (var j = 0; j < filtered.length; j++) {
+                var it = filtered[j];
+                var div = document.createElement('div');
+                div.className = 'list-item';
+                var learned = (learnedIds.indexOf(it.id) !== -1) ? '✅' : '⬜';
+                var label = '';
+                if (currentMode === 'vocab') {
+                    label = it.lesson === 'l1' ? 'درس ۱' : (it.lesson === 'l2' ? 'درس ۲' : 'درس ۳');
+                } else {
+                    label = 'فعل';
+                }
+                var displayText = it.question;
+                if (it.type === 'verb') {
+                    displayText = it.base + ' | ' + it.past + ' | ' + it.pp;
+                }
+                div.innerHTML = '<span class="q">' + displayText + '</span><span class="a">' + it.answer +
+                    ' <span class="tag-sm">' + label + ' ' + learned + '</span></span>';
+                container.appendChild(div);
+            }
+        }
+
+        function renderList2() {
+            var container = document.getElementById('listContainer2');
+            var input = document.getElementById('searchInput2');
+            var query = input.value.trim().toLowerCase();
+
+            var items = getCurrentItems();
+            var filtered = [];
+            for (var i = 0; i < items.length; i++) {
+                var item = items[i];
+                var searchText = (item.question + ' ' + item.answer + ' ' + (item.base || '') + ' ' + (item.past || '') + ' ' + (item.pp || '')).toLowerCase();
+                if (query && searchText.indexOf(query) === -1) continue;
+                filtered.push(item);
+            }
+
+            container.innerHTML = '';
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="text-sm" style="padding:20px; text-align:center;">موردی یافت نشد</div>';
+                return;
+            }
+            for (var j = 0; j < filtered.length; j++) {
+                var it = filtered[j];
+                var div = document.createElement('div');
+                div.className = 'list-item';
+                var learned = (learnedIds.indexOf(it.id) !== -1) ? '✅' : '⬜';
+                var label = '';
+                if (currentMode === 'vocab') {
+                    label = it.lesson === 'l1' ? 'درس ۱' : (it.lesson === 'l2' ? 'درس ۲' : 'درس ۳');
+                } else {
+                    label = 'فعل';
+                }
+                var displayText = it.question;
+                if (it.type === 'verb') {
+                    displayText = it.base + ' | ' + it.past + ' | ' + it.pp;
+                }
+                div.innerHTML = '<span class="q">' + displayText + '</span><span class="a">' + it.answer +
+                    ' <span class="tag-sm">' + label + ' ' + learned + '</span></span>';
+                container.appendChild(div);
+            }
+        }
+
+        // ================================================================
+        // 7. ریست
+        // ================================================================
+
+        function resetProgress() {
+            if (confirm('همه پیشرفت حذف می‌شود. مطمئنی؟')) {
+                var keys = getStorageKeys();
+                try { localStorage.removeItem(keys.learned); } catch (e) {}
+                try { localStorage.removeItem(keys.retry); } catch (e) {}
+                learnedIds = [];
+                retryIds = [];
+                saveState();
+                buildQueue();
+                updateCard();
+                renderList();
+                renderList2();
+            }
+        }
+// ================================================================
+        // 9. تایمر
+        // ================================================================
+        var timerSeconds = 0;
+        var timerInterval = null;
+        var timerRunning = false;
+
+        function updateTimerDisplay() {
+            var mins = Math.floor(timerSeconds / 60);
+            var secs = timerSeconds % 60;
+            document.getElementById('timerDisplay').innerText =
+                String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+        }
+
+        document.getElementById('timerStart').addEventListener('click', function() {
+            if (timerRunning) return;
+            timerRunning = true;
+            timerInterval = setInterval(function() {
+                timerSeconds++;
+                updateTimerDisplay();
+            }, 1000);
+        });
+
+        document.getElementById('timerStop').addEventListener('click', function() {
+            if (!timerRunning) return;
+            timerRunning = false;
+            clearInterval(timerInterval);
+            timerInterval = null;
+        });
+
+        document.getElementById('timerReset').addEventListener('click', function() {
+            timerRunning = false;
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            timerSeconds = 0;
+            updateTimerDisplay();
+        });
+    </script>
+</body>
+</html>

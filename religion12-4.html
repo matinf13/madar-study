@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بانک سوالات درس ۴ (اخلاص) – امتحانات نهایی ۱۳۹۸ تا ۱۴۰۴</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Vazirmatn', 'IRANSans', 'Segoe UI', Tahoma, sans-serif;
+            background: #fafaf9;
+            color: #1c1917;
+            padding: 2rem 1.5rem;
+            line-height: 1.8;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1, h2, h3, h4, h5 {
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            color: #1c1917;
+        }
+        h1 {
+            font-size: 1.8rem;
+            text-align: center;
+            border-bottom: 3px solid #1c1917;
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        h2 {
+            font-size: 1.5rem;
+            border-right: 5px solid #1c1917;
+            padding-right: 0.75rem;
+            margin-top: 2.5rem;
+            background: #f0edea;
+            padding: 0.5rem 1rem;
+            border-radius: 0 6px 6px 0;
+        }
+        h3 {
+            font-size: 1.25rem;
+            border-right: 4px solid #78716c;
+            padding-right: 0.75rem;
+            margin-top: 2rem;
+            color: #2d2a26;
+        }
+        h4 {
+            font-size: 1.1rem;
+            border-right: 3px solid #a8a29e;
+            padding-right: 0.75rem;
+            margin-top: 1.5rem;
+            color: #44403c;
+        }
+        h5 {
+            font-size: 1rem;
+            color: #44403c;
+            margin-top: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .book-text {
+            background: #f5f3f0;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-right: 4px solid #d6d3d1;
+        }
+        .book-text p {
+            margin-bottom: 0.5rem;
+        }
+        .book-text ul, .book-text ol {
+            padding-right: 1.8rem;
+            margin: 0.5rem 0;
+        }
+        .book-text .poem {
+            background: #f2f0ec;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            margin: 0.8rem 0;
+            font-size: 0.95rem;
+            line-height: 2.1;
+            text-align: center;
+            color: #3b3a36;
+        }
+        .book-text .verse {
+            font-family: 'Amiri', 'Vazirmatn', serif;
+            font-size: 1.1rem;
+            color: #1a4a3a;
+            background: #e6f0ea;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 0.25rem 0;
+            line-height: 2.2;
+            text-align: center;
+            width: 100%;
+        }
+        .book-text .verse-ref {
+            display: block;
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 0.2rem;
+        }
+        .book-text .hadith {
+            color: #5a3d2b;
+            background: #f0e8e0;
+            padding: 0.2rem 0.8rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 0.25rem 0;
+            font-style: italic;
+        }
+        .section-divider {
+            border: none;
+            border-top: 2px solid #e7e5e4;
+            margin: 2rem 0;
+        }
+        /* Question blocks */
+        .q-block {
+            position: relative;
+            margin: 1.5rem 0;
+            padding: 0.75rem 1.25rem;
+            background: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #e7e5e4;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            transition: background 0.2s;
+        }
+        .q-block.starred {
+            background: #fef9e7;
+            border-color: #f1c40f;
+        }
+        .q-block .q-label {
+            font-size: 0.8rem;
+            color: #78716c;
+            display: inline-block;
+            background: #f0edea;
+            padding: 0.1rem 0.6rem;
+            border-radius: 12px;
+            margin-left: 0.5rem;
+            font-weight: 600;
+        }
+        .q-block .q-text {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+        .q-block .q-meta {
+            font-size: 0.75rem;
+            color: #a8a29e;
+            margin-bottom: 0.3rem;
+        }
+        .q-block .q-meta .tested-badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 0.05rem 0.6rem;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-left: 0.4rem;
+        }
+        .q-block .q-meta .untested-badge {
+            background: #fff3cd;
+            color: #856404;
+            padding: 0.05rem 0.6rem;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-left: 0.4rem;
+        }
+        .q-block .answer {
+            margin-top: 0.5rem;
+            padding: 0.6rem 1rem;
+            background: #f8f6f4;
+            border-radius: 6px;
+            border-right: 3px solid #a8a29e;
+            filter: blur(4px);
+            transition: filter 0.3s ease, background 0.2s;
+            cursor: pointer;
+            user-select: none;
+            font-size: 0.95rem;
+        }
+        .q-block .answer.revealed {
+            filter: blur(0);
+            background: #edf7ed;
+            border-right-color: #2d6a2d;
+        }
+        .q-block .answer .kw-equiv {
+            color: #78716c;
+            font-size: 0.9rem;
+            display: block;
+            margin-top: 0.3rem;
+        }
+        /* Star button */
+        .star-btn {
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+            color: #d1ccc9;
+            transition: color 0.2s, transform 0.1s;
+            padding: 0.2rem;
+            border-radius: 50%;
+            width: 2.2rem;
+            height: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .star-btn:hover {
+            transform: scale(1.2);
+            color: #f1c40f;
+        }
+        .q-block.starred .star-btn {
+            color: #f1c40f;
+        }
+        .q-block.starred .star-btn:hover {
+            color: #d4a800;
+        }
+        /* Keyword styles */
+        .kw-tested {
+            font-weight: 700;
+            text-decoration: underline;
+            text-decoration-color: #a8a29e;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+        }
+        .kw-untested {
+            font-weight: 600;
+            text-decoration: underline dashed #b0a8a0;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+        }
+        /* Responsive */
+        @media (max-width: 640px) {
+            body { padding: 1rem 0.75rem; }
+            .q-block { padding: 0.5rem 0.75rem; padding-top: 2rem; }
+            .book-text { padding: 0.75rem 1rem; }
+            h1 { font-size: 1.4rem; }
+            h2 { font-size: 1.2rem; }
+            h3 { font-size: 1.05rem; }
+            .star-btn { font-size: 1.4rem; top: 0.2rem; left: 0.2rem; width: 1.8rem; height: 1.8rem; }
+        }
+        /* Toggle all answers button */
+        .toggle-all {
+            display: inline-block;
+            background: #1c1917;
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin: 1rem 0 0.5rem;
+            font-family: inherit;
+            transition: background 0.2s;
+        }
+        .toggle-all:hover { background: #3d3a37; }
+        .stats-bar {
+            font-size: 0.85rem;
+            color: #57534e;
+            background: #f0edea;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        /* Header logo & channel */
+        .header-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.2rem;
+            background: #f0edea;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        .header-brand .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+            color: #1c1917;
+        }
+        .header-brand .channel-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #1c1917;
+            color: #fff;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        .header-brand .channel-link:hover { background: #3d3a37; }
+        .header-brand .channel-link svg { width: 18px; height: 18px; fill: currentColor; }
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1.5rem 0 1rem;
+            border-bottom: 2px solid #e7e5e4;
+            padding-bottom: 0.2rem;
+        }
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #78716c;
+            cursor: pointer;
+            border-radius: 30px 30px 0 0;
+            transition: background 0.2s, color 0.2s;
+            font-family: inherit;
+            position: relative;
+        }
+        .tab-btn:hover { background: #f0edea; color: #1c1917; }
+        .tab-btn.active { background: #1c1917; color: #fff; }
+        .tab-btn .badge {
+            background: #d4edda;
+            color: #155724;
+            font-size: 0.7rem;
+            padding: 0.05rem 0.5rem;
+            border-radius: 12px;
+            margin-right: 0.4rem;
+            font-weight: 700;
+        }
+        .tab-btn .badge.star-badge { background: #fef9e7; color: #b7950b; }
+        /* Footer */
+        .footer-brand {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem 0;
+            border-top: 2px solid #e7e5e4;
+            font-size: 0.9rem;
+            color: #57534e;
+        }
+        .footer-brand .logo { font-weight: 700; font-size: 1.1rem; }
+        .footer-brand a { color: #1c1917; text-decoration: none; font-weight: 600; }
+        .footer-brand a:hover { text-decoration: underline; }
+        .q-block.hidden-by-filter { display: none !important; }
+    </style>
+<link rel="stylesheet" href="skin.css"><script defer src="skin.js"></script></head>
+<body>
+    <div class="container" id="app">
+<h1>📘 بانک جامع سوالات درس ۴: اخلاص در بندگی</h1>
+        <div style="text-align:center;margin-bottom:1.5rem;">
+            <span class="stats-bar">📚 بر اساس کتاب درسی + امتحانات نهایی ۱۳۹۸–۱۴۰۴ (خرداد، شهریور، دی)</span>
+            <button class="toggle-all" onclick="toggleAllAnswers()">🔓 نمایش / پنهان کردن همهٔ پاسخ‌ها</button>
+        </div>
+
+        <!-- ===== TABS ===== -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="all" onclick="switchTab('all')">
+                📋 همه سوالات <span class="badge" id="allCount">0</span>
+            </button>
+            <button class="tab-btn" data-tab="starred" onclick="switchTab('starred')">
+                ⭐ ستاره‌دار <span class="badge star-badge" id="starredCount">0</span>
+            </button>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- متن کامل درس -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 متن کامل درس ۴ — اخلاص در بندگی</h2>
+
+        <div class="book-text">
+            <p class="verse">«بگو همانا نماز و عبادت‌هایم و زندگی و مرگم فقط برای خداست که پروردگار جهانیان است»</p>
+            <p>در درس گذشته با سبک زندگی توحیدی و نیز آثار سوء شرک در زندگی آشنا شدیم. اکنون شایسته است بدانیم چگونه می‌توان به سوی پرستش خالصانۀ این خدای بی‌همتا گام نهاد و یک زندگی توحیدی را تجربه نمود و آن‌گونه که خداوند می‌پسندد، زندگی کرد.</p>
+            <p>پیش‌تر آموختیم که هدف خلقت انسان تقرّب به خداست و این تقرّب بدون تلاش خود انسان به دست نمی‌آید. انسان، همواره بر سر دوراهی بندگی خداوند و بندگی هوای نفس و شیطان قرار دارد و زندگی، صحنهٔ انتخاب یکی از این دو راه است. آن کس که راه توحید را بر می‌گزیند و در پی آن اندیشه و دل و عمل خویش را برای رضای حضرت دوست قرار می‌دهد، خطراتی او را تهدید می‌کند که راهیابی و احتمال انحراف از توحید برای او هست.</p>
+            <p class="hadith">در روایتی از پیامبر اکرم (ص) آمده است که شرک به دلِ انسان از راه رفتن مورچه‌ای سیاه در شب تاریک بر تخته سنگی سیاه پنهان‌تر است.</p>
+            <p>پس باید ببینیم چگونه از حریم دل پاسبانی کنیم تا آفت شرک به آن راه نیابد و عمل ما خالص برای خداوند انجام شود.</p>
+            <div class="poem">
+                <p>همه شب همه شب پاسبان حرم دل شدم<br>تا در این پرده جز اندیشهٔ او نگذارم</p>
+            </div>
+            
+            <h3>تدبّر در قرآن</h3>
+            <p class="verse">قُلْ إِنَّمَا أَعِظُكُمْ بِوَاحِدَةٍ أَنْ تَقُومُوا لِلَّهِ مَثْنَىٰ وَفُرَادَىٰ … <span class="verse-ref">(سبأ، ۴۶)</span></p>
+            <p>خدای بی‌نیاز که جز کمال و سعادت بندگانش را نمی‌خواهد، در کلامی به پیامبر می‌فرماید: «به بندگانم بگو شما را فقط یک موعظه می‌کنم، [و آن] اینکه به صورت گروهی و فردی برای خدا قیام کنید…»</p>
+            <p class="verse">أَلَمْ أَعْهَدْ إِلَيْكُمْ يَا بَنِي آدَمَ أَنْ لَا تَعْبُدُوا الشَّيْطَانَ إِنَّهُ لَكُمْ عَدُوٌّ مُبِينٌ • وَأَنِ اعْبُدُونِي هَٰذَا صِرَاطٌ مُسْتَقِيمٌ <span class="verse-ref">(یس، ۶۰-۶۱)</span></p>
+            <p>«ای فرزندان آدم، آیا از شما پیمان نگرفته بودم که شیطان را نپرستید که او دشمن آشکار شماست؟ و اینکه مرا بپرستید [که] این راه مستقیم است؟»</p>
+
+            <h3>اخلاص در بندگی</h3>
+            <p><span class="kw-tested">اخلاص</span> به معنی <span class="kw-tested">خالص کردن</span> و <span class="kw-tested">پاک کردن یک چیز از غیر آن</span> است. این کلمه در کاربرد دینی بدین معناست که شخص عملش را فقط برای <span class="kw-tested">رضای خداوند</span> و همان گونه که او دستور داده است، انجام دهد.</p>
+            <p>در اسلام، <span class="kw-tested">اخلاص شرط قبولی</span> تمامی اعمالی است که فرد به درگاه خداوند عرضه می‌دارد.</p>
+            <p>اخلاص مانند دوست داشتن، سخاوت و شجاعت <span class="kw-tested">درجات و مراتبی</span> دارد. همان گونه که در ارزش‌گذاری طلا، عیار یا درصد خلوص آن اهمیت دارد، اعمال انسان نیز هرچه با اخلاص بالاتری همراه باشد، <span class="kw-tested">ارزش بیشتری</span> دارد. مهم این است که انسان تلاش کند تا عمل خود را روز به روز برای خداوند خالص‌تر گرداند.</p>
+            <p class="hadith">پیامبر اکرم (ص) می‌فرماید: «مؤمنان، با توجه به <span class="kw-tested">مراتب اخلاص</span>شان، بر یکدیگر برتری پیدا می‌کنند.»</p>
+
+            <h4>دو جزء عمل: نیّت و شکل</h4>
+            <p>توجه کنیم که هر عملی از دو جزء تشکیل شده است؛ اول: <span class="kw-tested">نیّت</span> که به آن هدف یا قصد نیز می‌گوییم. دوم: <span class="kw-tested">شکل و ظاهر</span> عمل.</p>
+            <p>قصد و نیّت به منزلۀ <span class="kw-tested">روح عمل</span> است و شکل عمل نیز در حکم <span class="kw-tested">بدن و کالبد</span> آن روح می‌باشد. بنابراین: عمل بدون نیت، <span class="kw-tested">کالبد بی‌جانی</span> بیش نیست.</p>
+            <p class="hadith">رسول خدا (ص) می‌فرماید: «نیت مؤمن از عمل او برتر است.»<br>و نیز به خاطر همین جایگاه مهم و ارزشمند نیت است که ایشان فرمود: «همانا اعمال انسان وابسته به نیت‌های اوست.»</p>
+            <p class="hadith">«فَاعِلُ الْخَيْرِ خَيْرٌ مِنْهُ؛ وَ فَاعِلُ الشَّرِّ شَرٌّ مِنْهُ»<br><span style="font-size:0.9rem;color:#57534e;">انجام‌دهندۀ کار نیک، از آن کار بهتر است و انجام‌دهندۀ کار شر، از آن شر بدتر است.</span></p>
+
+            <h4>حسن فاعلی و حسن فعلی</h4>
+            <p>انسان مؤمن، علاوه بر اینکه می‌کوشد نیّت خود را خالص کند و عمل را به خاطر خدا انجام دهد، تلاش می‌کند عمل را به همان صورت که خداوند دستور داده است، انجام دهد؛ یعنی عمل را از جهت <span class="kw-tested">کمّیت، کیفیت، زمان، مکان و شیوه</span> همان‌گونه انجام دهد که خداوند می‌خواهد.</p>
+            <p>پس در هر عملی باید دو «حُسن» موجود باشد: <span class="kw-tested">حُسن فاعلی</span> و <span class="kw-tested">حُسن فعلی</span>.</p>
+            <p><span class="kw-tested">حسن فاعلی</span> بدین معناست که <span class="kw-tested">انجام‌دهندهٔ کار، دارای نیّت الهی</span> باشد.</p>
+            <p><span class="kw-tested">حسن فعلی</span> نیز بدین معناست که <span class="kw-tested">کار به درستی و به همان صورت که خداوند فرمان داده است</span> انجام شود.</p>
+
+            <h4>راه‌های تقویت اخلاص</h4>
+            <p>برای تقویت اخلاص در وجود خود راه‌هایی وجود دارد که چند مورد از آن را در اینجا می‌آوریم:</p>
+            
+            <h5>۱. افزایش معرفت و شناخت نسبت به خداوند</h5>
+            <p><span class="kw-tested">پیوند محکمی</span> میان معرفت به خداوند و ایمان به او وجود دارد. همچنین <span class="kw-tested">ارتباط دقیقی</span> میان ایمان به خدا و اخلاص برقرار است. بنابراین، هر قدر که معرفت ما به خداوند بیشتر شود به <span class="kw-tested">افزایش درجه اخلاص</span> کمک خواهد کرد. پس خوب است ساعاتی را صرف <span class="kw-tested">تفکر در آیات و نشانه‌های الهی</span> کنیم تا بیشتر دریابیم که:</p>
+            <div class="poem">
+                آفرینش همه تنبیه خداوند دل است / دل ندارد که ندارد به خداوند اقرار<br>
+                این همه نقش عجب بر در و دیوار وجود / هر که فکرت نکند نقش بود بر دیوار
+            </div>
+            <p>البته اگر کسی گرفتار غفلت شد و چشم اندیشه را به روی جهان بست، آیات الهی را نخواهد یافت و دل به مهر او نخواهد داد.</p>
+            <div class="poem">
+                مهر رخسار تو می‌تابد ز ذرات جهان / هر دو عالم پر ز نور و دیده نابینا، چه سود
+            </div>
+            <p><span class="kw-tested">نکته مهم:</span> اساس <span class="kw-tested">معرفت و آگاهی</span> بسیار ارزشمندتر و مقدس‌تر از عملی است که در آن معرفتی نیست یا با معرفت اندکی صورت می‌گیرد. نمازی که با معرفت انجام بگیرد، نزد خداوند بسیار ارزشمندتر از نمازی است که به‌جا آورندهٔ آن نمی‌داند چه می‌گوید و برای چه می‌گوید. حتی گاه پیش می‌آید که انسان‌های نادان به تصور اینکه کار خیر می‌کنند، مرتکب گناهان بزرگ می‌شوند.</p>
+
+            <h5>۲. راز و نیاز با خداوند و کمک خواستن از او</h5>
+            <p><span class="kw-tested">نیایش و عرض نیاز</span> به پیشگاه خداوند و <span class="kw-tested">یاری جستن</span> از او برای رسیدن به اخلاص، <span class="kw-tested">غفلت از خداوند</span> را کم می‌کند، <span class="kw-tested">محبت او</span> را در قلب تقویت می‌سازد و انسان را از <span class="kw-tested">کمک‌های الهی</span> بهره‌مند می‌نماید.</p>
+
+            <h5>۳. دوری از گناه و تلاش برای انجام واجبات</h5>
+            <p class="hadith">امام علی (ع) می‌فرمایند: «خداوند بدان جهت روزه را واجب کرد تا اخلاص مردم را بیازماید.»</p>
+            <p>دوری از گناه و تلاش برای انجام واجبات، تأثیر ویژه‌ای در تقویت اخلاص دارد. حضرت علی (ع) فرمود: «تمام اخلاص در دوری از گناهان جمع شده است.» زیرا <span class="kw-tested">گناه ریشهٔ درخت اخلاص و بندگی را می‌سوزاند</span>.</p>
+
+            <h4>میوه‌های درخت اخلاص</h4>
+            
+            <h5>۱. دستیابی به درجاتی از حکمت</h5>
+            <p><span class="kw-tested">حکمت</span> به معنای <span class="kw-tested">علم محکم و استوار و به دور از خطا</span> است که <span class="kw-tested">هدف درست و راه رسیدن به آن</span> را نشان می‌دهد و مانع لغزش‌ها و تباهی‌ها می‌شود. انسان حکیم به درجاتی از <span class="kw-tested">بصیرت و روشن‌بینی</span> رسیده که می‌تواند در شرایط سخت، حق را از باطل تشخیص دهد و گرفتار باطل نشود.</p>
+
+            <h5>۲. نفوذناپذیری در برابر وسوسه‌های شیطان</h5>
+            <p>اگر انسان در اخلاص پیش رود، به مرحله‌ای می‌رسد که دیگر <span class="kw-tested">فریب وسوسه‌های شیطان</span> را نمی‌خورد، چرا که شیطان خود اقرار کرده است که توانایی فریب دادن <span class="kw-tested">مؤمنان با اخلاص</span> را ندارد.</p>
+            <div class="poem">برو این دام بر مرغی دگر نه / که عنقا را بلند است آشیانه</div>
+
+            <h5>۳. دریافت پاداش‌های وصف‌نشدنی</h5>
+            <p><span class="kw-tested">بندگی خالصانهٔ خداوند</span> پاداش‌هایی دارد که چه بسا در ذهن ما نگنجد و از تصوّر و تخیّل ما فراتر رود. از جملهٔ این پاداش‌های وصف‌نشدنی، <span class="kw-tested">دیدار محبوب حقیقی</span> و <span class="kw-tested">تقرب به پیشگاه</span> کسی است که بنا به تعبیر امیرالمؤمنین، «نهایت آرزوی عارفان، دوست دل‌های صادقان، ولیّ مؤمنان و معبود جهانیان است.»</p>
+            <p>کافی است به زندگی زیبای رسول خدا و امیرالمؤمنین علی و فاطمه زهرا (ع) و دیگر پیشوایان خود نظر بیفکنیم و ببینیم که چگونه از راه بندگی خالصانهٔ خدا، این همه خوبی و زیبایی و آن مقام قرب و نزدیکی به محبوب را به دست آورده‌اند.</p>
+
+            <h4>بررسی داستان حضرت یوسف (ع)</h4>
+            <p>یکی از اوصافی که خداوند در قرآن برای حضرت یوسف (ع) ذکر کرده، داشتن اخلاص و رسیدن به مقام <span class="kw-tested">مخلَصین</span> است.</p>
+            <p>با بررسی آیات ۳۲ تا ۳۴ سورهٔ یوسف بگویید شیطان چه دامی برای حضرت یوسف گسترده بود و او چگونه توانست از این دام نجات یابد؟</p>
+        </div>
+
+        <hr class="section-divider">
+        <h2>🔹 بانک سوالات درس ۴</h2>
+
+        <!-- ====== ۱. تعریف اخلاص و مفاهیم پایه ====== -->
+        <h3>۱. تعریف اخلاص و مفاهیم پایه</h3>
+
+        <div class="q-block" data-qid="1">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱</div>
+            <div class="q-text">واژه <span class="kw-tested">اخلاص</span> را <span class="kw-tested">تعریف</span> کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (بسیار تکراری: ۱۴۰۴ تا ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">اخلاص</span> به معنی <span class="kw-tested">خالص کردن</span> و <span class="kw-tested">پاک کردن یک چیز از غیر آن</span> است. این کلمه در کاربرد دینی بدین معناست که شخص عملش را فقط برای <span class="kw-tested">رضای خداوند</span> و همان گونه که او دستور داده است، انجام دهد.
+                <span class="kw-equiv">📌 پاسخنامه‌های کلیدی: «اخلاص به معنی خالص کردن و پاک کردن یک چیز از غیر آن است» + «در کاربرد دینی: شخص عملش را فقط برای رضای خدا و همان‌گونه که او دستور داده انجام دهد»</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="2">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲</div>
+            <div class="q-text"><span class="kw-tested">اخلاص در کاربرد دینی</span> را توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۴، دی ۱۴۰۳، شهریور ۱۴۰۳، خرداد ۱۴۰۳، دی ۱۴۰۲، شهریور ۱۴۰۲، خرداد ۱۴۰۲، دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">اخلاص در کاربرد دینی</span> بدین معناست که <span class="kw-tested">شخص عملش را فقط برای رضای خداوند و همان گونه که او دستور داده است، انجام دهد.</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="3">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳</div>
+            <div class="q-text">درستی یا نادرستی گزارۀ زیر را مشخص کنید:<br />«<span class="kw-tested">دیدار محبوب حقیقی</span>» از جمله پاداش‌های وصف‌نشدنی اخلاص است.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۴، شهریور ۱۴۰۳، خرداد ۱۴۰۳، دی ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">صحیح</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="4">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴</div>
+            <div class="q-text">حدیث شریف حضرت علی (ع) که می‌فرمایند: «خداوند بدان جهت روزه را واجب کرد تا اخلاص مردم را بیازماید» به کدام‌یک از «<span class="kw-tested">راه‌های تقویت اخلاص</span>» اشاره دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۴، دی ۱۴۰۲، دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">دوری از گناه و تلاش برای انجام واجبات</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="5">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵</div>
+            <div class="q-text">راز و نیاز با خداوند و کمک خواستن از او، چگونه سبب <span class="kw-tested">تقویت اخلاص</span> می‌گردد؟ توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۴، شهریور ۱۴۰۳، خرداد ۱۴۰۲، دی ۱۴۰۱، شهریور ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">نیایش و عرض نیاز</span> به پیشگاه خداوند و <span class="kw-tested">یاری جستن</span> از او برای رسیدن به اخلاص، <span class="kw-tested">غفلت از خداوند</span> را کم می‌کند، <span class="kw-tested">محبت او</span> را در قلب تقویت می‌سازد و انسان را از <span class="kw-tested">کمک‌های الهی</span> بهره‌مند می‌نماید.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="6">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶</div>
+            <div class="q-text"><span class="kw-tested">حُسن فاعلی</span> و <span class="kw-tested">حُسن فعلی</span> به چه معناست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (بسیار تکراری)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">حسن فاعلی:</span> بدین معناست که <span class="kw-tested">انجام‌دهنده کار، دارای نیت الهی</span> باشد.<br />
+                <span class="kw-tested">حسن فعلی:</span> بدین معناست که <span class="kw-tested">کار به درستی و به همان صورت که خداوند فرمان داده است</span>، انجام شود.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="7">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۷</div>
+            <div class="q-text">«کمک به نیازمندان در حضور دیگران» در چه صورتی مصداق <span class="kw-tested">ریا</span> و در چه صورتی مصداق <span class="kw-tested">اخلاص</span> است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">
+                در صورتی‌که برای <span class="kw-tested">رضای خدا</span> انجام شود مصداق <span class="kw-tested">اخلاص</span>، و در صورتی‌که برای <span class="kw-tested">نشان دادن به دیگران</span> و به نیت غیر رضای خدا انجام پذیرد، مصداق <span class="kw-tested">ریا</span> است.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="8">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۸</div>
+            <div class="q-text">واژه <span class="kw-tested">حُسن فاعلی</span> را تعریف کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (تکراری)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">حسن فاعلی</span> بدین معناست که <span class="kw-tested">انجام‌دهنده کار، دارای نیت الهی</span> باشد.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="9">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۹</div>
+            <div class="q-text"><span class="kw-tested">حسن فعلی</span> را تعریف کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳، تیر ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">حسن فعلی</span> بدین معناست که <span class="kw-tested">کار به درستی و به همان صورت که خداوند فرمان داده است</span> انجام شود.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="10">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۰</div>
+            <div class="q-text">کدام گزینه از <span class="kw-tested">آثار اخلاص</span> نیست؟<br />
+                ۱) افزایش معرفت به خداوند<br />
+                ۲) دستیابی به درجاتی از حکمت<br />
+                ۳) دریافت پاداش‌های وصف‌ناشدنی<br />
+                ۴) برو این دام بر مرغی دگر نه / که عنقا را بلند است آشیانه</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۳، خرداد ۱۴۰۳، دی ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">
+                گزینه <span class="kw-tested">۱</span> پاسخ صحیح است. (افزایش معرفت به خداوند از <span class="kw-tested">راه‌های تقویت اخلاص</span> است، نه از آثار آن.)
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="11">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۱</div>
+            <div class="q-text">هر یک از عبارت‌های سمت راست با کدام‌یک از عبارت‌های سمت چپ ارتباط دارد؟ (در ستون سمت چپ یک مورد اضافی است).<br />
+                <span style="font-weight:600;">راست:</span> ۱) راز و نیاز با خداوند &nbsp; ۲) نفوذناپذیری در برابر وسوسه‌های شیطان &nbsp; ۳) دستیابی به درجاتی از حکمت &nbsp; ۴) مراتب اخلاص<br />
+                <span style="font-weight:600;">چپ:</span> الف) تشخیص حق از باطل &nbsp; ب) سوزانده ریشه درخت اخلاص &nbsp; ج) برتری مومنان بر یکدیگر &nbsp; د) بهره‌مندی انسان از کمک‌های الهی
+            </div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">
+                ۱ ← د &nbsp; (بهره‌مندی انسان از کمک‌های الهی)<br />
+                ۲ ← الف &nbsp; (تشخیص حق از باطل)<br />
+                ۳ ← الف &nbsp; (تشخیص حق از باطل) <br />
+                ۴ ← ج &nbsp; (برتری مومنان بر یکدیگر)
+                <span class="kw-equiv">📌 در پاسخنامه: ۱-د ، ۲-الف ، ۳-الف ، ۴-ج</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="12">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۲</div>
+            <div class="q-text">آثار <span class="kw-tested">راز و نیاز با خداوند و کمک خواستن از او</span> بر تقویت اخلاص را بنویسید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">غفلت از خداوند</span> را کم می‌کند، <span class="kw-tested">محبت او</span> را در قلب تقویت می‌کند، انسان را از <span class="kw-tested">کمک‌های الهی</span> بهره‌مند می‌سازد.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="13">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۳</div>
+            <div class="q-text">درستی یا نادرستی گزاره‌ی زیر را مشخص کنید.<br />«<span class="kw-tested">دستیابی به درجاتی از حکمت</span> از راه‌های تقویت اخلاص است.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">نادرست</span> (دستیابی به درجاتی از حکمت از <span class="kw-tested">میوه‌های درخت اخلاص</span> است، نه راه‌های تقویت آن.)
+            </div>
+        </div>
+
+        <!-- ====== ۲. حسن فاعلی و حسن فعلی — تطبیق و مصادیق ====== -->
+        <h3>۲. حسن فاعلی و حسن فعلی — تطبیق و مصادیق</h3>
+
+        <div class="q-block" data-qid="14">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۴</div>
+            <div class="q-text"><span class="kw-tested">به‌جا آوردن نماز صبح به صورت دو رکعت و قبل از طلوع آفتاب</span> بدون نیت الهی، دارای <span class="kw-tested">حسن فاعلی</span> است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۳، خرداد ۱۴۰۲، دی ۱۴۰۰، دی ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">غلط</span> — این عمل <span class="kw-tested">حسن فعلی</span> دارد (چون مطابق دستور است) اما <span class="kw-tested">حسن فاعلی</span> ندارد (چون نیت الهی وجود ندارد).
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="15">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۵</div>
+            <div class="q-text"><span class="kw-tested">اقامهٔ نماز مطابق موازین شرع با نیت کسب رضایت الهی</span>، دارای دو حسن <span class="kw-tested">فعلی و فاعلی</span> است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۳، خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">صحیح</span> — هم <span class="kw-tested">حسن فعلی</span> (مطابق شرع) و هم <span class="kw-tested">حسن فاعلی</span> (نیت الهی) دارد.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="16">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۶</div>
+            <div class="q-text"><span class="kw-tested">به‌جا آوردن نماز صبح در دو رکعت و قبل از طلوع آفتاب</span>، به کدام <span class="kw-tested">حسن</span> عمل اشاره دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">حسن فعلی</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="17">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۷</div>
+            <div class="q-text">در هریک از موارد زیر، وجود <span class="kw-tested">حسن فاعلی</span> یا <span class="kw-tested">حسن فعلی</span> را مشخص کنید:<br />
+                انجام ندادن مبطلات روزه از اذان صبح تا اذان مغرب <span class="kw-tested">به نیت سلامت بدن</span></div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">حسن فعلی</span> دارد اما <span class="kw-tested">حسن فاعلی</span> ندارد. (چون عمل از نظر شکلی صحیح است اما نیت الهی ندارد.)
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="18">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۸</div>
+            <div class="q-text">درستی یا نادرستی گزاره‌ی زیر را مشخص کنید.<br />«<span class="kw-tested">حسن فاعلی</span> بدین معناست که کار به درستی و به همان صورت که خداوند فرمان داده انجام شود.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۰، شهریور ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">غلط</span> — این تعریف <span class="kw-tested">حسن فعلی</span> است، نه حسن فاعلی.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="19">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۹</div>
+            <div class="q-text">عملی که از جهت <span class="kw-tested">کمیت، زمان و مکان</span> مطابق فرمان الهی انجام شود، دارای <span class="kw-tested">حُسن</span> ……… می‌باشد.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱، دی ۱۴۰۰، شهریور ۱۴۰۰، خرداد ۱۴۰۰، دی ۱۳۹۹، شهریور ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">حسن فعلی</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="20">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۰</div>
+            <div class="q-text">تلاش برای انجام کار به درستی و به همان صورت که خداوند فرمان داده است دارای کدام <span class="kw-tested">حُسن</span> می‌باشد؟<br />
+                ۱) فاعلی &nbsp; ۲) فعلی</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۳۹۹، خرداد ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">
+                گزینه <span class="kw-tested">۲</span> (فعلی) پاسخ صحیح است.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="21">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۱</div>
+            <div class="q-text"><span class="kw-tested">نیت خالص</span> در عمل انسان مؤمن به کدام <span class="kw-tested">حُسن</span> اشاره دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">حسن فاعلی</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="22">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۲</div>
+            <div class="q-text">انجام عملی با <span class="kw-tested">نیت الهی</span>، به کدام <span class="kw-tested">حُسن</span> اشاره می‌کند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۳۹۸، شهریور ۱۳۹۸، تیر ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">حسن فاعلی</span>
+            </div>
+        </div>
+
+        <!-- ====== ۳. راه‌های تقویت اخلاص ====== -->
+        <h3>۳. راه‌های تقویت اخلاص</h3>
+
+        <div class="q-block" data-qid="23">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۳</div>
+            <div class="q-text">«دوری از گناه و تلاش برای انجام واجبات» یکی از راه‌های ……… است.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۳، دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">تقویت اخلاص</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="24">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۴</div>
+            <div class="q-text">«<span class="kw-tested">تفکر در آیات و نشانه‌های الهی</span>» چگونه به افزایش درجهٔ <span class="kw-tested">اخلاص</span> منجر خواهد شد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲، شهریور ۱۴۰۲، دی ۱۴۰۰، شهریور ۱۴۰۰، دی ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">
+                هر قدر معرفت ما به خدا از طریق <span class="kw-tested">تفکر در آیات و نشانه‌های الهی</span> بیشتر شود، موجب <span class="kw-tested">افزایش ایمان</span> و در نتیجه موجب <span class="kw-tested">افزایش درجهٔ اخلاص</span> ما خواهد شد.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="25">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۵</div>
+            <div class="q-text">درستی یا نادرستی عبارت زیر را مشخص کنید.<br />«<span class="kw-tested">نفوذناپذیری در برابر وسوسه‌های شیطان</span>، یکی از <span class="kw-tested">راه‌های تقویت اخلاص</span> است.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲، شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">غلط</span> — نفوذناپذیری در برابر وسوسه‌های شیطان از <span class="kw-tested">میوه‌های درخت اخلاص</span> است، نه از راه‌های تقویت آن.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="26">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۶</div>
+            <div class="q-text">در میان <span class="kw-tested">واجبات</span>، ……… تأثیر خاصی در <span class="kw-tested">تقویت اخلاص</span> دارد.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲، شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">روزه</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="27">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۷</div>
+            <div class="q-text">حضرت علی (ع) فرمود: «تمام <span class="kw-tested">اخلاص</span> در دوری از ……… جمع شده است.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲، دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">گناهان</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="28">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۸</div>
+            <div class="q-text">بنا به فرمایش امام علی (ع) چرا <span class="kw-tested">تمام اخلاص در دوری از گناهان</span> جمع شده است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲، شهریور ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">
+                زیرا <span class="kw-tested">گناه ریشهٔ درخت اخلاص و بندگی را می‌سوزاند</span> (زیرا گناه به تدریج اخلاص را از بین می‌برد).
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="29">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۹</div>
+            <div class="q-text">برای این‌که <span class="kw-tested">معرفت به خدا</span>، موجب افزایش درجهٔ <span class="kw-tested">اخلاص</span> شود چه اقدامی لازم است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲، خرداد ۱۴۰۲، دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                ساعاتی را صرف <span class="kw-tested">تفکر در آیات و نشانه‌های الهی</span> کنیم.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="30">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۰</div>
+            <div class="q-text">دو مورد از <span class="kw-tested">راه‌های تقویت اخلاص</span> را بنویسید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲، دی ۱۴۰۰، شهریور ۱۴۰۰، دی ۱۳۹۹، شهریور ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">
+                ۱. <span class="kw-tested">افزایش معرفت و شناخت نسبت به خداوند</span><br />
+                ۲. <span class="kw-tested">راز و نیاز با خداوند و کمک خواستن از او</span><br />
+                ۳. <span class="kw-tested">دوری از گناه و تلاش برای انجام واجبات</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="31">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۱</div>
+            <div class="q-text"><span class="kw-tested">نیایش و راز و نیاز با خدا</span>، چگونه موجب <span class="kw-tested">تقویت اخلاص</span> در انسان می‌شود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲، دی ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">نیایش و عرض نیاز</span> به پیشگاه خداوند و <span class="kw-tested">یاری جستن</span> از او برای رسیدن به اخلاص، <span class="kw-tested">غفلت از خداوند</span> را کم می‌کند، <span class="kw-tested">محبت او</span> را در قلب تقویت می‌سازد و انسان را از <span class="kw-tested">کمک‌های الهی</span> بهره‌مند می‌نماید.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="32">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۲</div>
+            <div class="q-text">جمله‌ی زیر را با کلمه‌ی مناسب تکمیل کنید.<br />حضور در <span class="kw-tested">نماز جماعت</span> بدون اخلاص، موجب ……… می‌شود.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲، خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">ریا</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="33">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۳</div>
+            <div class="q-text">برای تقویت اخلاص از راه <span class="kw-tested">افزایش شناخت خدا</span>، خوب است ساعاتی را صرف ……… در آیات الهی کنیم.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲، شهریور ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">تفکر</span>
+            </div>
+        </div>
+
+        <!-- ====== ۴. میوه‌های درخت اخلاص ====== -->
+        <h3>۴. میوه‌های درخت اخلاص</h3>
+
+        <div class="q-block" data-qid="34">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۴</div>
+            <div class="q-text">از <span class="kw-tested">میوه‌های درخت اخلاص</span> «<span class="kw-tested">دریافت پاداش‌های وصف‌نشدنی</span>» را همراه با ذکر نمونه توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱، شهریور ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">بندگی خالصانهٔ خداوند</span> پاداش‌هایی دارد که چه بسا در ذهن ما نگنجد و از تصوّر و تخیّل ما فراتر رود. از جملهٔ این پاداش‌های وصف‌نشدنی، <span class="kw-tested">دیدار محبوب حقیقی</span> و <span class="kw-tested">تقرب به پیشگاه</span> خداوند است.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="35">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۵</div>
+            <div class="q-text">بیت «برو این دام بر مرغی دگر نه / که عنقا را بلند است آشیانه»، بیانگر کدام <span class="kw-tested">میوهٔ درخت اخلاص</span> است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۳، خرداد ۱۴۰۳، دی ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">نفوذناپذیری در برابر وسوسه‌های شیطان</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="36">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۶</div>
+            <div class="q-text">«<span class="kw-tested">سوزانندهٔ درخت اخلاص</span>» و «<span class="kw-tested">عامل ارزشمندی یک عمل</span>»، به‌ترتیب در کدام گزینه آمده است؟<br />
+                ۱) گناه — معرفت و آگاهی<br />
+                ۲) تمایلات دانی — راز و نیاز با خداوند</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳، شهریور ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">
+                گزینه <span class="kw-tested">۱</span> پاسخ صحیح است.<br />
+                <span class="kw-tested">سوزانندهٔ درخت اخلاص</span> ← <span class="kw-tested">گناه</span><br />
+                <span class="kw-tested">عامل ارزشمندی یک عمل</span> ← <span class="kw-tested">معرفت و آگاهی</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="37">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۷</div>
+            <div class="q-text">بنا بر اقرار <span class="kw-tested">شیطان</span>، او توانایی فریب دادن چه کسانی را ندارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳، دی ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">مؤمنان با اخلاص</span> (مخلصین یا بندگان با اخلاص)
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="38">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۸</div>
+            <div class="q-text">واژه <span class="kw-tested">حکمت</span> را توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳، دی ۱۴۰۲، شهریور ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">حکمت</span> به معنای <span class="kw-tested">علم محکم و استوار و به دور از خطا</span> است که <span class="kw-tested">هدف درست و راه رسیدن به آن</span> را نشان می‌دهد و <span class="kw-tested">مانع لغزش‌ها و تباهی‌ها</span> می‌شود.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="39">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۹</div>
+            <div class="q-text">پاداش اخلاص که فراتر از تصور ماست و در ذهن ما نگنجد، کدام است؟<br />
+                ۱) <span class="kw-tested">دیدار محبوب حقیقی</span> &nbsp; ۲) رهایی از سلطة شیطانی &nbsp; ۳) تشخیص حق و باطل در شرایط پیچیده</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">
+                گزینه <span class="kw-tested">۱</span> پاسخ صحیح است. (<span class="kw-tested">دیدار محبوب حقیقی</span>)
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="40">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۰</div>
+            <div class="q-text">کدام‌یک از <span class="kw-tested">ثمرات اخلاص</span> مانع لغزش‌ها و تباهی‌ها می‌شود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲، دی ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">دستیابی به درجاتی از حکمت</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="41">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۱</div>
+            <div class="q-text"><span class="kw-tested">نفوذناپذیری و مقاومت</span> در برابر <span class="kw-tested">دام‌های شیطان</span>، نیازمند چیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲، خرداد ۱۴۰۲، دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">روی آوردن به پیشگاه خدا</span> و <span class="kw-tested">پذیرش خالصانهٔ فرمان‌های او</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="42">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۲</div>
+            <div class="q-text">از <span class="kw-tested">میوه‌های درخت اخلاص</span> «<span class="kw-tested">نفوذناپذیری در برابر وسوسه‌های شیطان</span>» را شرح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱، شهریور ۱۴۰۰، شهریور ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">
+                اگر انسان در اخلاص پیش رود، به مرحله‌ای می‌رسد که دیگر <span class="kw-tested">فریب وسوسه‌های شیطان</span> را نمی‌خورد، چرا که شیطان خود اقرار کرده است که توانایی فریب دادن <span class="kw-tested">مؤمنان با اخلاص</span> را ندارد.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="43">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۳</div>
+            <div class="q-text">یکی از <span class="kw-tested">میوه‌های درخت اخلاص</span>، <span class="kw-tested">دستیابی به درجاتی از حکمت</span> است، آن را شرح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱، خرداد ۱۴۰۰، دی ۱۳۹۹، شهریور ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">حکمت</span> به معنای <span class="kw-tested">علم محکم و استوار و به دور از خطا</span> است که <span class="kw-tested">هدف درست و راه رسیدن به آن</span> را نشان می‌دهد و <span class="kw-tested">مانع لغزش‌ها</span> می‌شود. انسان حکیم به درجاتی از <span class="kw-tested">بصیرت و روشن‌بینی</span> رسیده که می‌تواند در شرایط سخت، حق را از باطل تشخیص داده و گرفتار آن نشود.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="44">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۴</div>
+            <div class="q-text">بیت «برو این دام بر مرغی دگر نه / که عنقا را بلند است آشیانه» بیانگر کدام <span class="kw-tested">میوهٔ درخت اخلاص</span> است؟ (توضیح دهید.)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱، خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">نفوذناپذیری در برابر وسوسه‌های شیطان</span> — اگر انسان در اخلاص پیش رود به مرحله‌ای می‌رسد که دیگر <span class="kw-tested">فریب وسوسه‌های شیطان</span> را نمی‌خورد، چرا که شیطان خود اقرار کرده است که توانایی فریب دادن <span class="kw-tested">مؤمنان با اخلاص</span> را ندارد.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="45">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۵</div>
+            <div class="q-text"><span class="kw-tested">شیطان</span> در نزد خداوند اقرار کرده است که توانایی فریب کدام گروه از <span class="kw-tested">مؤمنان</span> را ندارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱، شهریور ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">مؤمنان با اخلاص</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="46">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۶</div>
+            <div class="q-text"><span class="kw-tested">شیطان</span> در پیشگاه خداوند اقرار کرده است که توانایی فریب چه افرادی را ندارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱، دی ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">مؤمنان با اخلاص</span>
+            </div>
+        </div>
+
+        <!-- ====== ۵. مفاهیم کلیدی و تطبیق ====== -->
+        <h3>۵. مفاهیم کلیدی، تطبیق و موارد تکمیلی</h3>
+
+        <div class="q-block" data-qid="47">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۷</div>
+            <div class="q-text">مفهوم «<span class="kw-untested">حسن فاعلی</span>» در قرآن با کدام عبارت بیان شده است؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                «<span class="kw-untested">إِنَّمَا يَتَقَبَّلُ اللَّهُ مِنَ الْمُتَّقِينَ</span>» و «<span class="kw-untested">وَمَا أُمِرُوا إِلَّا لِيَعْبُدُوا اللَّهَ مُخْلِصِينَ لَهُ الدِّينَ</span>» که بر <span class="kw-untested">اخلاص و نیت الهی</span> تأکید دارد.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="48">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۸</div>
+            <div class="q-text">تفاوت <span class="kw-untested">حسن فاعلی</span> و <span class="kw-untested">حسن فعلی</span> را با یک مثال توضیح دهید.</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-untested">حسن فاعلی</span> به <span class="kw-untested">نیت و قصد</span> انجام‌دهنده بازمی‌گردد؛ مثلاً کسی که روزه می‌گیرد <span class="kw-untested">برای رضای خدا</span>.<br />
+                <span class="kw-untested">حسن فعلی</span> به <span class="kw-untested">شکل و ظاهر</span> عمل بازمی‌گردد؛ مثلاً روزه‌دار از اذان صبح تا اذان مغرب از خوردن و آشامیدن خودداری می‌کند.<br />
+                ممکن است عملی <span class="kw-untested">حسن فعلی</span> داشته باشد اما <span class="kw-untested">حسن فاعلی</span> نداشته باشد (مثل روزه برای سلامت) و برعکس.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="49">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۹</div>
+            <div class="q-text">اساس <span class="kw-untested">معرفت و آگاهی</span> چه نقشی در <span class="kw-untested">ارزش عمل</span> دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                اساس <span class="kw-untested">معرفت و آگاهی</span> بسیار ارزشمندتر و مقدس‌تر از عملی است که در آن معرفتی نیست یا با معرفت اندکی صورت می‌گیرد. نمازی که با معرفت انجام بگیرد، نزد خداوند بسیار ارزشمندتر از نمازی است که به‌جا آورندهٔ آن نمی‌داند چه می‌گوید و برای چه می‌گوید.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="50">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۰</div>
+            <div class="q-text">پیامبر اکرم (ص) درباره <span class="kw-untested">مراتب اخلاص</span> و <span class="kw-untested">برتری مؤمنان</span> چه فرموده‌اند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                پیامبر اکرم (ص) می‌فرماید: «<span class="kw-untested">مؤمنان، با توجه به مراتب اخلاصشان، بر یکدیگر برتری پیدا می‌کنند.</span>»
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="51">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۱</div>
+            <div class="q-text">آیا میان عبارت «<span class="kw-untested">أَنِ اعْبُدُونِي</span>» و «<span class="kw-untested">أَنْ تَقُومُوا لِلَّهِ</span>» رابطه‌ای وجود دارد؟ توضیح دهید.</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                بله، «<span class="kw-untested">أَنِ اعْبُدُونِي</span>» به <span class="kw-untested">عبادت خالصانه</span> اشاره دارد و «<span class="kw-untested">أَنْ تَقُومُوا لِلَّهِ</span>» به <span class="kw-untested">قیام برای خدا</span> که همان <span class="kw-untested">اقامهٔ عبادت و بندگی</span> است. هر دو بیانگر <span class="kw-untested">اخلاص در عمل</span> و <span class="kw-untested">توجه کامل به خداوند</span> هستند.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="52">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۲</div>
+            <div class="q-text">مقصود از <span class="kw-untested">قیام گروهی</span> و <span class="kw-untested">قیام فردی</span> برای خدا چیست؟ برای هر کدام نمونه‌ای ذکر کنید.</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-untested">قیام گروهی</span> یعنی <span class="kw-untested">همراه با دیگران</span> برای خدا قیام کردن؛ مانند <span class="kw-untested">نماز جماعت</span> یا <span class="kw-untested">جهاد دسته‌جمعی</span>.<br />
+                <span class="kw-untested">قیام فردی</span> یعنی <span class="kw-untested">تنها و به‌طور شخصی</span> برای خدا قیام کردن؛ مانند <span class="kw-untested">نماز شب</span> یا <span class="kw-untested">ذکر فردی</span>.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="53">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۳</div>
+            <div class="q-text"><span class="kw-untested">شرط قبولی</span> تمامی اعمالی که فرد به درگاه خداوند عرضه می‌دارد در اسلام چیست؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                در اسلام، <span class="kw-untested">اخلاص شرط قبولی</span> تمامی اعمالی است که فرد به درگاه خداوند عرضه می‌دارد.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="54">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۴</div>
+            <div class="q-text">عمل بدون <span class="kw-untested">نیت</span> به چه چیزی تشبیه شده است و چرا؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                عمل بدون نیت، <span class="kw-untested">کالبد بی‌جانی</span> بیش نیست. (چون نیت روح عمل است و شکل عمل بدن آن.)
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="55">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۵</div>
+            <div class="q-text">رسول خدا (ص) درباره <span class="kw-untested">نیت</span> چه فرموده‌اند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                رسول خدا (ص) می‌فرماید: «<span class="kw-untested">نیت مؤمن از عمل او برتر است.</span>» و نیز فرمود: «<span class="kw-untested">همانا اعمال انسان وابسته به نیت‌های اوست.</span>»
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="56">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۶</div>
+            <div class="q-text">حدیث «<span class="kw-untested">فَاعِلُ الْخَيْرِ خَيْرٌ مِنْهُ؛ وَ فَاعِلُ الشَّرِّ شَرٌّ مِنْهُ</span>» شرط قبولی اعمال را در چه چیزی می‌داند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-untested">داشتن اخلاص</span> (نیت الهی یا خالص). زیرا انجام‌دهندهٔ کار نیک به دلیل <span class="kw-untested">نیت خالص</span> از خود کار بهتر است.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="57">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۷</div>
+            <div class="q-text">بر اساس آیات ۳۲ تا ۳۴ سورهٔ یوسف، <span class="kw-untested">شیطان</span> چه <span class="kw-untested">دامی</span> برای حضرت یوسف (ع) گسترده بود و او چگونه توانست از آن نجات یابد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                شیطان از طریق <span class="kw-untested">زلیخا و وسوسهٔ گناه</span> دامی برای یوسف (ع) گسترده بود. یوسف (ع) با <span class="kw-untested">اخلاص و پناه بردن به خدا</span> و <span class="kw-untested">ترس از خدا</span> توانست از این دام نجات یابد و به مقام <span class="kw-untested">مخلَصین</span> دست یابد.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="58">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۸</div>
+            <div class="q-text">خداوند در قرآن برای حضرت یوسف (ع) کدام صفت را ذکر کرده است که نشان‌دهندهٔ <span class="kw-untested">اخلاص</span> اوست؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                خداوند برای حضرت یوسف (ع) صفت <span class="kw-untested">اخلاص</span> و رسیدن به مقام <span class="kw-untested">مخلَصین</span> را ذکر کرده است.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="59">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۹</div>
+            <div class="q-text">چه <span class="kw-untested">ارتباطی</span> میان <span class="kw-untested">ایمان به خدا</span> و <span class="kw-untested">اخلاص</span> وجود دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-untested">ارتباط دقیقی</span> میان ایمان به خدا و اخلاص برقرار است. هر قدر معرفت ما به خداوند بیشتر شود، ایمان افزایش یافته و در نتیجه درجهٔ اخلاص افزایش می‌یابد.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="60">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۰</div>
+            <div class="q-text"><span class="kw-untested">گناه</span> چه تأثیری بر <span class="kw-untested">اخلاص</span> دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-untested">گناه ریشهٔ درخت اخلاص و بندگی را می‌سوزاند</span> و به تدریج اخلاص را از بین می‌برد. به همین دلیل حضرت علی (ع) فرمود: «تمام اخلاص در دوری از گناهان جمع شده است.»
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="61">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۱</div>
+            <div class="q-text">حضرت علی (ع) درباره <span class="kw-untested">روزه</span> و <span class="kw-untested">اخلاص</span> چه فرموده‌اند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                حضرت علی (ع) می‌فرمایند: «<span class="kw-untested">خداوند بدان جهت روزه را واجب کرد تا اخلاص مردم را بیازماید.</span>»
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="62">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۲</div>
+            <div class="q-text"><span class="kw-untested">حکمت</span> چگونه انسان را به <span class="kw-untested">بصیرت</span> می‌رساند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                حکمت به معنای علم محکم و استوار است که هدف درست و راه رسیدن به آن را نشان می‌دهد. انسان حکیم به درجاتی از <span class="kw-untested">بصیرت و روشن‌بینی</span> رسیده که می‌تواند در شرایط سخت، حق را از باطل تشخیص دهد و گرفتار باطل نشود.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="63">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۳</div>
+            <div class="q-text"><span class="kw-untested">پاداش‌های وصف‌نشدنی</span> اخلاص چه ویژگی‌ای دارند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-untested">بندگی خالصانهٔ خداوند</span> پاداش‌هایی دارد که چه بسا در ذهن ما نگنجد و از تصوّر و تخیّل ما فراتر رود. از جملهٔ این پاداش‌ها، <span class="kw-untested">دیدار محبوب حقیقی</span> و <span class="kw-untested">تقرب به پیشگاه</span> خداوند است.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="64">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۴</div>
+            <div class="q-text">در درس ۴ به چه خطری برای <span class="kw-untested">جوانان مسلمان</span> که از <span class="kw-untested">معرفت صحیح دینی</span> بی‌بهره‌اند اشاره شده است؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                اشاره شده که جریان‌های افراطی و انحرافی، جوانانی را که فقط تعصب دینی داشتند اما از <span class="kw-untested">معرفت صحیح دینی</span> بی‌بهره بودند، به سوی خود جذب کردند و از آنها برای کشتن مسلمانان و تبدیل سرزمین‌های اسلامی به ویرانه استفاده کردند.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="65">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۵</div>
+            <div class="q-text"><span class="kw-untested">نیّت</span> در عمل به چه چیزی تشبیه شده است و چرا؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                قصد و نیّت به منزلۀ <span class="kw-untested">روح عمل</span> است و شکل عمل نیز در حکم <span class="kw-untested">بدن و کالبد</span> آن روح می‌باشد. بنابراین عمل بدون نیت، <span class="kw-untested">کالبد بی‌جانی</span> بیش نیست.
+            </div>
+        </div>
+
+        <!-- ====== ۶. تطبیق و جدول‌های ترکیبی ====== -->
+        <h3>۶. تطبیق و جدول‌های ترکیبی</h3>
+
+        <div class="q-block" data-qid="66">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۶</div>
+            <div class="q-text">هریک از موارد سمت راست با کدام‌یک از موارد سمت چپ ارتباط دارد؟ (در سمت چپ یک مورد اضافی است).<br />
+                <span style="font-weight:600;">راست:</span> الف) تاثیر روزه در تقویت اخلاص &nbsp; ب) برو این دام بر مرغی دگر نه &nbsp; ج) آفرینش همه تنبیه خداوند دل است.<br />
+                <span style="font-weight:600;">چپ:</span> ۱) افزایش معرفت نسبت به خدا &nbsp; ۲) دریافت پاداش وصف‌ناشدنی &nbsp; ۳) دوری از گناه و تلاش برای انجام واجبات &nbsp; ۴) نفوذناپذیری در برابر وسوسه‌های شیطان
+            </div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                الف) <span class="kw-tested">۳</span> (دوری از گناه و تلاش برای انجام واجبات)<br />
+                ب) <span class="kw-tested">۴</span> (نفوذناپذیری در برابر وسوسه‌های شیطان)<br />
+                ج) <span class="kw-tested">۱</span> (افزایش معرفت نسبت به خدا)
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="67">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۷</div>
+            <div class="q-text">طبق فرمایش امام علی (ع) «تمام ……… در دوری از گناهان جمع شده است.»<br />
+                الف) معرفت &nbsp; ب) <span class="kw-tested">اخلاص</span></div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                گزینه <span class="kw-tested">ب</span> (اخلاص)
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="68">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۸</div>
+            <div class="q-text">مطابق فرمایش پیامبر (ص) «مؤمنان با توجه به مراتب ……… بر یکدیگر برتری پیدا می‌کنند.»<br />
+                الف) رفتارشان &nbsp; ب) <span class="kw-tested">اخلاص</span>شان</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">
+                گزینه <span class="kw-tested">ب</span> (اخلاص‌شان)
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="69">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۹</div>
+            <div class="q-text">آیهٔ «<span class="kw-untested">أَلَمْ أَعْهَدْ إِلَيْكُمْ يَا بَنِي آدَمَ أَنْ لَا تَعْبُدُوا الشَّيْطَانَ</span>» به کدام نوع از <span class="kw-untested">توحید</span> اشاره دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                به <span class="kw-untested">توحید عملی</span> اشاره دارد؛ یعنی <span class="kw-untested">پرستش خالصانهٔ خدا</span> و دوری از <span class="kw-untested">اطاعت شیطان</span>.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="70">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۷۰</div>
+            <div class="q-text">در آیهٔ «<span class="kw-untested">أَنِ اعْبُدُونِي هَٰذَا صِرَاطٌ مُسْتَقِيمٌ</span>» تعبیر <span class="kw-untested">صراط مستقیم</span> بیانگر چه نوع <span class="kw-untested">توحیدی</span> است؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-untested">توحید عملی</span> — یعنی <span class="kw-untested">عبادت خالصانهٔ خدا</span> و پیروی از دستورات او، راه مستقیم و بدون انحراف است.
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- پایان بانک سوالات -->
+        <!-- ============================================================ -->
+
+        <hr class="section-divider">
+        <div style="text-align:center;font-size:0.85rem;color:#78716c;margin-top:2rem;">
+            📚 بانک جامع سوالات درس چهارم (اخلاص) – بر اساس کتاب درسی و امتحانات نهایی ۱۳۹۸ تا ۱۴۰۴<br>
+            ✅ تمامی جملات و مفاهیم کتاب پوشش داده شده است.<br>
+            🔑 کلیدواژه‌های امتحانی با <span style="font-weight:700;text-decoration:underline;text-decoration-color:#a8a29e;">خط زیرین ممتد</span> و کلیدواژه‌های بکر با <span style="font-weight:600;text-decoration:underline dashed #b0a8a0;">خط‌چین</span> مشخص شده‌اند.
+        </div>
+</div>
+
+    <script>
+        function reveal(el) {
+            el.classList.toggle('revealed');
+        }
+
+        function toggleAllAnswers() {
+            const answers = document.querySelectorAll('.answer');
+            const allRevealed = Array.from(answers).every(a => a.classList.contains('revealed'));
+            answers.forEach(a => {
+                if (allRevealed) {
+                    a.classList.remove('revealed');
+                } else {
+                    a.classList.add('revealed');
+                }
+            });
+        }
+
+        // ----- Star functionality -----
+        function toggleStar(btn) {
+            const block = btn.closest('.q-block');
+            if (!block) return;
+            block.classList.toggle('starred');
+            // Save state to localStorage
+            const qid = block.dataset.qid;
+            if (qid) {
+                const starred = block.classList.contains('starred');
+                const storage = JSON.parse(localStorage.getItem('starredQuestions_lesson4') || '{}');
+                storage[qid] = starred;
+                localStorage.setItem('starredQuestions_lesson4', JSON.stringify(storage));
+            }
+            updateCounts();
+            // If we're in starred tab, re-filter
+            const activeTab = document.querySelector('.tab-btn.active');
+            if (activeTab && activeTab.dataset.tab === 'starred') {
+                filterQuestions('starred');
+            }
+        }
+
+        function loadStars() {
+            const storage = JSON.parse(localStorage.getItem('starredQuestions_lesson4') || '{}');
+            document.querySelectorAll('.q-block').forEach(block => {
+                const qid = block.dataset.qid;
+                if (qid && storage[qid]) {
+                    block.classList.add('starred');
+                } else {
+                    block.classList.remove('starred');
+                }
+            });
+            updateCounts();
+        }
+
+        function updateCounts() {
+            const all = document.querySelectorAll('.q-block');
+            const starred = document.querySelectorAll('.q-block.starred');
+            document.getElementById('allCount').textContent = all.length;
+            document.getElementById('starredCount').textContent = starred.length;
+        }
+
+        // ----- Tabs & Filtering -----
+        function switchTab(tab) {
+            // Update active tab button
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.tab === tab) {
+                    btn.classList.add('active');
+                }
+            });
+            filterQuestions(tab);
+        }
+
+        function filterQuestions(tab) {
+            const blocks = document.querySelectorAll('.q-block');
+            if (tab === 'all') {
+                blocks.forEach(b => b.classList.remove('hidden-by-filter'));
+            } else if (tab === 'starred') {
+                blocks.forEach(b => {
+                    if (b.classList.contains('starred')) {
+                        b.classList.remove('hidden-by-filter');
+                    } else {
+                        b.classList.add('hidden-by-filter');
+                    }
+                });
+            }
+        }
+
+        // ----- Initialize -----
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStars();
+            // Default tab: all
+            filterQuestions('all');
+        });
+    </script>
+</body>
+</html>

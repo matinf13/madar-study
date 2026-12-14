@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بانک سوالات درس دهم (تمدن جدید) – امتحانات نهایی ۱۳۹۸ تا ۱۴۰۴</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Vazirmatn', 'IRANSans', 'Segoe UI', Tahoma, sans-serif;
+            background: #fafaf9;
+            color: #1c1917;
+            padding: 2rem 1.5rem;
+            line-height: 1.8;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            color: #1c1917;
+        }
+        h1 {
+            font-size: 1.8rem;
+            text-align: center;
+            border-bottom: 3px solid #1c1917;
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        h2 {
+            font-size: 1.5rem;
+            border-right: 5px solid #1c1917;
+            padding-right: 0.75rem;
+            margin-top: 2.5rem;
+            background: #f0edea;
+            padding: 0.5rem 1rem;
+            border-radius: 0 6px 6px 0;
+        }
+        h3 {
+            font-size: 1.25rem;
+            border-right: 4px solid #78716c;
+            padding-right: 0.75rem;
+            margin-top: 2rem;
+            color: #2d2a26;
+        }
+        h4 {
+            font-size: 1.1rem;
+            border-right: 3px solid #a8a29e;
+            padding-right: 0.75rem;
+            margin-top: 1.5rem;
+            color: #44403c;
+        }
+        .book-text {
+            background: #f5f3f0;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-right: 4px solid #d6d3d1;
+        }
+        .book-text p {
+            margin-bottom: 0.5rem;
+        }
+        .book-text .verse {
+            font-family: 'Amiri', 'Vazirmatn', serif;
+            font-size: 1.1rem;
+            color: #1a4a3a;
+            background: #e6f0ea;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 0.25rem 0;
+        }
+        .book-text .hadith {
+            color: #5a3d2b;
+            background: #f0e8e0;
+            padding: 0.2rem 0.8rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 0.25rem 0;
+            font-style: italic;
+        }
+        .section-divider {
+            border: none;
+            border-top: 2px solid #e7e5e4;
+            margin: 2rem 0;
+        }
+        /* Question blocks */
+        .q-block {
+            position: relative;
+            margin: 1.5rem 0;
+            padding: 0.75rem 1.25rem;
+            background: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #e7e5e4;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            transition: background 0.2s;
+        }
+        .q-block.starred {
+            background: #fef9e7;
+            border-color: #f1c40f;
+        }
+        .q-block .q-label {
+            font-size: 0.8rem;
+            color: #78716c;
+            display: inline-block;
+            background: #f0edea;
+            padding: 0.1rem 0.6rem;
+            border-radius: 12px;
+            margin-left: 0.5rem;
+            font-weight: 600;
+        }
+        .q-block .q-text {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+        .q-block .q-meta {
+            font-size: 0.75rem;
+            color: #a8a29e;
+            margin-bottom: 0.3rem;
+        }
+        .q-block .q-meta .tested-badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 0.05rem 0.6rem;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-left: 0.4rem;
+        }
+        .q-block .q-meta .untested-badge {
+            background: #fff3cd;
+            color: #856404;
+            padding: 0.05rem 0.6rem;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-left: 0.4rem;
+        }
+        .q-block .answer {
+            margin-top: 0.5rem;
+            padding: 0.6rem 1rem;
+            background: #f8f6f4;
+            border-radius: 6px;
+            border-right: 3px solid #a8a29e;
+            filter: blur(4px);
+            transition: filter 0.3s ease, background 0.2s;
+            cursor: pointer;
+            user-select: none;
+            font-size: 0.95rem;
+        }
+        .q-block .answer.revealed {
+            filter: blur(0);
+            background: #edf7ed;
+            border-right-color: #2d6a2d;
+        }
+        .q-block .answer .kw-equiv {
+            color: #78716c;
+            font-size: 0.9rem;
+        }
+        /* Star button */
+        .star-btn {
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+            color: #d1ccc9;
+            transition: color 0.2s, transform 0.1s;
+            padding: 0.2rem;
+            border-radius: 50%;
+            width: 2.2rem;
+            height: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .star-btn:hover {
+            transform: scale(1.2);
+            color: #f1c40f;
+        }
+        .q-block.starred .star-btn {
+            color: #f1c40f;
+        }
+        .q-block.starred .star-btn:hover {
+            color: #d4a800;
+        }
+        /* Keyword styles */
+        .kw-tested {
+            font-weight: 700;
+            text-decoration: underline;
+            text-decoration-color: #a8a29e;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+        }
+        .kw-untested {
+            font-weight: 600;
+            text-decoration: underline dashed #b0a8a0;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+        }
+        /* Responsive */
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem 0.75rem;
+            }
+            .q-block {
+                padding: 0.5rem 0.75rem;
+                padding-top: 2rem;
+            }
+            .book-text {
+                padding: 0.75rem 1rem;
+            }
+            h1 {
+                font-size: 1.4rem;
+            }
+            h2 {
+                font-size: 1.2rem;
+            }
+            h3 {
+                font-size: 1.05rem;
+            }
+            .star-btn {
+                font-size: 1.4rem;
+                top: 0.2rem;
+                left: 0.2rem;
+                width: 1.8rem;
+                height: 1.8rem;
+            }
+        }
+        /* Toggle all answers button */
+        .toggle-all {
+            display: inline-block;
+            background: #1c1917;
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin: 1rem 0 0.5rem;
+            font-family: inherit;
+            transition: background 0.2s;
+        }
+        .toggle-all:hover {
+            background: #3d3a37;
+        }
+        .stats-bar {
+            font-size: 0.85rem;
+            color: #57534e;
+            background: #f0edea;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        /* Header logo & channel */
+        .header-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.2rem;
+            background: #f0edea;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        .header-brand .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+            color: #1c1917;
+        }
+        .header-brand .channel-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #1c1917;
+            color: #fff;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        .header-brand .channel-link:hover {
+            background: #3d3a37;
+        }
+        .header-brand .channel-link svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1.5rem 0 1rem;
+            border-bottom: 2px solid #e7e5e4;
+            padding-bottom: 0.2rem;
+        }
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #78716c;
+            cursor: pointer;
+            border-radius: 30px 30px 0 0;
+            transition: background 0.2s, color 0.2s;
+            font-family: inherit;
+            position: relative;
+        }
+        .tab-btn:hover {
+            background: #f0edea;
+            color: #1c1917;
+        }
+        .tab-btn.active {
+            background: #1c1917;
+            color: #fff;
+        }
+        .tab-btn .badge {
+            background: #d4edda;
+            color: #155724;
+            font-size: 0.7rem;
+            padding: 0.05rem 0.5rem;
+            border-radius: 12px;
+            margin-right: 0.4rem;
+            font-weight: 700;
+        }
+        .tab-btn .badge.star-badge {
+            background: #fef9e7;
+            color: #b7950b;
+        }
+        /* Footer */
+        .footer-brand {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem 0;
+            border-top: 2px solid #e7e5e4;
+            font-size: 0.9rem;
+            color: #57534e;
+        }
+        .footer-brand .logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .footer-brand a {
+            color: #1c1917;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .footer-brand a:hover {
+            text-decoration: underline;
+        }
+        .q-block.hidden-by-filter {
+            display: none !important;
+        }
+    </style>
+<link rel="stylesheet" href="skin.css"><script defer src="skin.js"></script></head>
+<body>
+    <div class="container" id="app">
+<h1>📘 بانک جامع سوالات درس دهم: تمدن جدید</h1>
+        <div style="text-align:center;margin-bottom:1.5rem;">
+            <span class="stats-bar">📚 بر اساس کتاب درسی + امتحانات نهایی ۱۳۹۸–۱۴۰۴ (خرداد، شهریور، دی)</span>
+            <button class="toggle-all" onclick="toggleAllAnswers()">🔓 نمایش / پنهان کردن همهٔ پاسخ‌ها</button>
+        </div>
+
+        <!-- ===== TABS ===== -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="all" onclick="switchTab('all')">
+                📋 همه سوالات <span class="badge" id="allCount">0</span>
+            </button>
+            <button class="tab-btn" data-tab="starred" onclick="switchTab('starred')">
+                ⭐ ستاره‌دار <span class="badge star-badge" id="starredCount">0</span>
+            </button>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۱ – مقدمه: تمدن جدید و سه تمدن بزرگ اروپا                  -->
+        <!-- ============================================================ -->
+
+        <hr class="section-divider">
+        <h2>🔹 ۱. مقدمه: تمدن جدید اروپا و سه تمدن بزرگ</h2>
+
+        <div class="q-block" data-qid="1">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">اروپا تاکنون شاهد چند تمدن بزرگ بوده است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲، شهریور ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">اروپا تاکنون حداقل شاهد <span class="kw-tested">سه تمدن بزرگ</span> بوده است که آخرین آن یا همان تمدن جدید، تقریباً تمامی جوامع جهان امروز را تحت تأثیر خود قرار داده است.</div>
+        </div>
+
+        <div class="q-block" data-qid="2">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">تمدن جدید چه تأثیری بر جوامع جهان امروز داشته است؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">تمدن جدید تقریباً <span class="kw-untested">تمامی جوامع جهان امروز</span> را تحت تأثیر خود قرار داده است و آثار آن در عرصه‌های مختلف فرهنگی، اجتماعی، اقتصادی و... به‌خوبی نمایان است.</div>
+        </div>
+
+        <div class="q-block" data-qid="3">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">تمدن جدید مانند هر تمدن دیگری دارای چه ویژگی‌هایی است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲، خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">این تمدن، مانند هر تمدن دیگری، دارای <span class="kw-tested">نقاط قوت و ضعف</span> است.</div>
+        </div>
+
+        <div class="q-block" data-qid="4">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">آشنا شدن با نقاط قوت و ضعف تمدن جدید اروپا از چه جهاتی برای ما مسلمانان مطلوب است؟ (ذکر دو جهت)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲، شهریور ۱۴۰۱، خرداد ۱۴۰۰، دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                <strong>جهت اول:</strong> ما مسلمانان مانند سایر ملت‌ها، با این تمدن <span class="kw-tested">ارتباط مستقیم</span> داریم، بنابراین، هم تحت‌تأثیر آن قرار می‌گیریم و هم می‌توانیم بر آن اثر بگذاریم؛ هر قدر آگاهی و هوشیاری ما بیشتر باشد، <span class="kw-tested">قدرت تأثیرگذاری</span> ما بیشتر خواهد بود.<br>
+                <strong>جهت دوم:</strong> بررسی ضعف‌ها و قوت‌های این تمدن در عرصه‌های مختلف، این کمک را به ما می‌کند که در راستای <span class="kw-tested">احیای تمدن اسلامی</span>، از نقاط قوت این تمدن بهره‌مند شویم و با عبرت گرفتن از ضعف‌ها و آسیب‌های آن، بتوانیم <span class="kw-tested">برنامه‌ریزی درست و کم‌اشتباهی</span> را برای سامان‌دهی تمدن اسلامی داشته باشیم.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="5">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">بررسی ضعف‌ها و قوت‌های تمدن جدید در عرصه‌های مختلف چه کمکی به ما می‌کند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲، شهریور ۱۴۰۱، خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">بررسی ضعف‌ها و قوت‌های این تمدن در عرصه‌های مختلف، این کمک را به ما می‌کند که در راستای <span class="kw-tested">احیای تمدن اسلامی</span>، از نقاط قوت این تمدن بهره‌مند شویم و با عبرت گرفتن از ضعف‌ها و آسیب‌های آن، بتوانیم <span class="kw-tested">برنامه‌ریزی درست و کم‌اشتباهی</span> را برای سامان‌دهی تمدن اسلامی داشته باشیم.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۲ – زمینه‌های پیدایش تمدن جدید                           -->
+        <!-- ============================================================ -->
+
+        <hr class="section-divider">
+        <h2>🔹 ۲. زمینه‌های پیدایش تمدن جدید</h2>
+        
+        <h3>۲-۱. کلیسا و تعالیم تحریف شده</h3>
+
+        <div class="q-block" data-qid="6">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">تمدن دوم اروپا به چه نامی مشهور است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">تمدن دوم اروپا که به تمدن دورۀ <span class="kw-tested">قرون وسطی</span> مشهور است، با کنار گذاشتن اعتقادات باستانی و بت‌پرستی و روی آوردن به مسیحیت آغاز شد.</div>
+        </div>
+
+        <div class="q-block" data-qid="7">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">تمدن دورۀ قرون وسطی با چه اتفاقی آغاز شد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">تمدن دوم اروپا که به تمدن دورۀ قرون وسطی مشهور است، با <span class="kw-tested">کنار گذاشتن اعتقادات باستانی و بت‌پرستی</span> و <span class="kw-tested">روی آوردن به مسیحیت</span> آغاز شد.</div>
+        </div>
+
+        <div class="q-block" data-qid="8">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">تمدن قرون وسطی برای اروپایی‌ها چه نوع حرکتی محسوب می‌شد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">این تمدن، برای اروپایی که قرن‌ها گرفتار بت‌پرستی بود، یک <span class="kw-untested">حرکت رو به جلو</span> محسوب می‌شد.</div>
+        </div>
+
+        <div class="q-block" data-qid="9">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">آثار مثبت تمدن دوره قرون وسطی را برای مردم اروپا بنویسید. (ذکر سه مورد کافی است.)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">کنار گذاشتن اعتقادات باستانی و بت‌پرستی</span> و از بین رفتن بت‌ها و بت‌خانه‌ها – <span class="kw-tested">روی آوردن به مسیحیت</span> که یک دین الهی است – <span class="kw-tested">حاکم شدن اتحاد</span> در سرزمین اروپا – ساخته شدن بناهای باشکوه مذهبی – نگارش کتاب‌هایی در اخلاق، معنویت و فرهنگ – به وجود آمدن آثار هنری بزرگ. (از موارد بالا، سه مورد نوشته شود کافی است)
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="10">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">مبلغان مسیحی چه نوع اعتقاداتی را تبلیغ می‌کردند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">مبلغان مسیحی <span class="kw-untested">اعتقادات نادرستی</span> را که از نظر خودشان اعتقادات رسمی مسیحیت بود، تبلیغ می‌کردند.</div>
+        </div>
+
+        <div class="q-block" data-qid="11">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">از باورهای نادرست مبلغان مسیحی «گناه نخستین» و «ضرورت غسل تعمید کودکان» را توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳، خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">آنان معتقد بودند که <span class="kw-tested">آدم در بهشت اولیه مرتکب گناه شده است</span> و این گناه به فرزندان آدم نیز سرایت کرده است و هرکسی با <span class="kw-tested">گناه اولیه</span> به دنیا می‌آید، بنابراین هر کودکی پس از تولد باید <span class="kw-tested">غسل ویژه‌ای به نام تعمید</span> داده شود تا از آن گناه پاک گردد.</div>
+        </div>
+
+        <div class="q-block" data-qid="12">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">آیین اعتراف به گناه در مسیحیت چگونه بود و چه نتیجه‌ای داشت؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳، خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">برای این کار، اتاق ویژه‌ای در کلیسا ساخته شد که محل <span class="kw-tested">اعتراف و توبه</span> کردن بود. آنان معتقد بودند که با <span class="kw-tested">اعتراف گناهکار در برابر کشیش</span> توبه‌کننده آمرزیده می‌شود و عفو ابدی را به دست می‌آورد.</div>
+        </div>
+
+        <div class="q-block" data-qid="13">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">از آثار زیان‌بار آیین «اعتراف به گناه» در مسیحیت، یک مورد را بنویسید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">سبب <span class="kw-tested">سست شدن ارتباط شخصی و پیوستۀ انسان با خدا</span> می‌شد. <span class="kw-equiv">[یا واسطه قرار گرفتن کشیشان میان خداوند و بندگان او]</span></div>
+        </div>
+
+        <div class="q-block" data-qid="14">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">از تعالیم و اعتقادات نادرست کلیسا دو مورد را بنویسید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">
+                ۱- <span class="kw-tested">اعتقاد به گناه اولیه و فطری حضرت آدم (ع) و فرزندانش</span> که نیازمند انجام غسل ویژه‌ای به نام تعمید است<br>
+                ۲- <span class="kw-tested">اعتراف به گناهان در حضور کشیش</span><br>
+                ۳- ازدواج مسیحی که معتقدند پس از ازدواج امکان جدایی زن و شوهر نبوده و پیوندشان ابدی است<br>
+                ۴- کشیشان حق ازدواج ندارند<br>
+                ۵- زن حق مالکیت ندارد حتی نام خانوادگی او نیز به نام شوهر تغییر پیدا می‌کند<br>
+                ۶- عبادت و راز و نیاز با خدا فقط در یک روز مشخص، محل کلیسا و در حضور کشیشان انجام می‌شود.
+            </div>
+        </div>
+
+        <h3>۲-۲. بهره‌گیری از تجربیات سایر تمدن‌ها</h3>
+
+        <div class="q-block" data-qid="15">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">آیین‌ها و اعتقادات ساخته کلیسا چه پیامدی برای اروپا داشت؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">این آیین‌ها و اعتقادات و آداب و رسوم ساختۀ کلیسا به تدریج اروپا را با <span class="kw-untested">فساد، عقب‌ماندگی و مشکلات دیگر</span> دست به گریبان کرد.</div>
+        </div>
+
+        <div class="q-block" data-qid="16">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چه کسانی به دنبال چاره برای مشکلات اروپا برآمدند و چه اقداماتی انجام دادند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">برخی از <span class="kw-untested">رهبران روشنفکر کلیسا</span> و بسیاری از <span class="kw-untested">دانشمندان</span> به دنبال چاره برآمدند و برای رسیدن به راه حل مناسب به <span class="kw-untested">مطالعه و تحقیق</span> دست زدند.</div>
+        </div>
+
+        <div class="q-block" data-qid="17">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">تمدن اسلامی در چه قرنی متولد شد و در چه مدتی به شکوفایی رسید؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">حدود <span class="kw-untested">قرن هفتم میلادی</span> و در اواسط قرون وسطی، در همسایگی سرزمین اروپا، تمدن اسلامی متولد شد و طی <span class="kw-untested">دو تا سه قرن</span> به مرحلۀ شکوفایی رسید و بر محیط‌های پیرامون خود پرتو افکند.</div>
+        </div>
+
+        <div class="q-block" data-qid="18">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">اندیشمندان اروپایی چگونه از تمدن اسلامی بهره‌برداری کردند؟ (ذکر چند مورد)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۱، شهریور ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">وقتی اندیشمندان و دلسوزان اروپایی آشنایی اندکی با تمدّن مسلمانان پیدا کردند، با <span class="kw-tested">شور و شوق فراوان</span> برای تحول در جامعۀ خود از <span class="kw-tested">ثمرات تمدن اسلامی</span> بهره‌برداری نمودند. <span class="kw-tested">کتاب‌های دانشمندان مسلمان به سرعت ترجمه شد</span>، علاقه به پژوهش و آزمایش و تجربه افزایش یافت، نقد رهبران کلیسا شروع شد، حقوق و قانون مورد توجه واقع گردید و خردورزی در دستور کار قرار گرفت.</div>
+        </div>
+
+        <div class="q-block" data-qid="19">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">مونتگمری وات، اسلام‌شناس انگلیسی، در مورد تأثیرپذیری تمدن جدید از تمدن اسلامی چه می‌گوید؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">مونتگمری وات، اسلام‌شناس انگلیسی در خصوص تأثیرپذیری تمدن جدید از تمدن اسلامی می‌گوید: «<span class="kw-untested">علم و فلسفه در اروپا بدون کمک گرفتن از فرهنگ اسلامی توسعه نمی‌یافت</span>؛... اسلام نه‌تنها در تولیدات مادی و اختراعات اروپا شریک است، بلکه اروپا را واداشت تا تصویر جدیدی از خود داشته باشد. اما از آنجا که اروپا در حال حاضر علیه اسلام عکس‌العمل نشان می‌دهد، تأثیر مسلمانان [بر تمدن غرب] را بی‌اهمیت جلوه می‌دهد. وظیفه مهم ما اروپاییان این است که این اشتباه را اصلاح کنیم و به مدیون بودن عمیق خودمان به جهان اسلام اعتراف کنیم.»</div>
+        </div>
+
+        <div class="q-block" data-qid="20">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">ویل دورانت در مورد تأثیر مسلمانان بر هنرها و فنون اروپایی چه نظری دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">ویل دورانت نیز بسیاری از هنرها و فنون برجستۀ اروپایی همچون <span class="kw-untested">معماری، اسلحه‌سازی</span> و ... را مدیون <span class="kw-untested">صنعتگران مسلمان</span> می‌داند.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۳ – آثار تمدن جدید در حوزه‌های مختلف                       -->
+        <!-- ============================================================ -->
+
+        <hr class="section-divider">
+        <h2>🔹 ۳. آثار تمدن جدید در حوزه‌های مختلف</h2>
+        
+        <h3>۳-الف. حوزۀ علم — آثار مثبت</h3>
+        
+        <h4>رشد سریع علم</h4>
+
+        <div class="q-block" data-qid="21">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">از آثار مثبت تمدن جدید در حوزه علم، «رشد سریع علم» را توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲، خرداد ۱۴۰۱، دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">تولید علم در قرون اخیر جهشی فوق‌العاده</span> داشته است؛ به طوری که <span class="kw-tested">رشد سریع علم</span> از آثار مثبت تمدن جدید در حوزه علم محسوب می‌شود.</div>
+        </div>
+
+        <h4>توانایی بهره‌مندی بیشتر از طبیعت</h4>
+
+        <div class="q-block" data-qid="22">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">از آثار مثبت حوزه علم، «توانایی بهره‌مندی بیشتر از طبیعت» را توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۱، خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">علم و تکنولوژی</span> سبب شد که آدمی بتواند در طبیعت تصرف فوق‌العاده کند و تغییراتی را در آن به وجود آورد. <span class="kw-tested">نفت را از اعماق زمین بیرون بکشد</span>، معادن را استخراج کند، کوه‌ها را برای ساختن تونل بشکافد، با سدهای بزرگ آب‌ها را مهار نماید و قدرت و توانایی خود را به رخ طبیعت بکشد.</div>
+        </div>
+
+        <div class="q-block" data-qid="23">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">کدام گزینه از آثار مثبت علم در تمدن جدید می‌باشد؟ الف) مشارکت مردم در تشکیل حکومت &nbsp; ب) توانایی بهره‌مندی بیشتر از طبیعت</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">پاسخ: <span class="kw-tested">گزینه ب</span> <span class="kw-equiv">[توانایی بهره‌مندی بیشتر از طبیعت]</span></div>
+        </div>
+
+        <div class="q-block" data-qid="24">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">دو مورد از آثار مثبت و دو مورد از آثار منفی تمدن جدید در حوزه علم را بنویسید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳، دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                <strong>آثار مثبت:</strong> ۱) <span class="kw-tested">رشد سریع علم</span> ۲) <span class="kw-tested">توانایی بهره‌مندی بیشتر از طبیعت</span><br>
+                <strong>آثار منفی:</strong> ۱) <span class="kw-tested">مصرف‌زدگی</span> ۲) <span class="kw-tested">نابودی طبیعت</span> ۳) <span class="kw-tested">علم‌زدگی</span> (ذکر ۲ مورد)
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="25">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«توانایی بهره‌مندی بیشتر از طبیعت»، از آثار مثبت تمدن جدید در حوزه .... است.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱، خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">علم</span></div>
+        </div>
+
+        <div class="q-block" data-qid="26">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">درستی یا نادرستی گزاره‌ی زیر را مشخص کنید: «توانایی بهره‌مندی بیشتر از طبیعت» از آثار منفی تمدّن جدید در حوزۀ علم می‌باشد.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳، خرداد ۱۴۰۲، خرداد ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">نادرست</span> <span class="kw-equiv">[غلط]</span></div>
+        </div>
+
+        <h3>۳-الف. حوزۀ علم — آثار منفی</h3>
+        
+        <h4>مصرف‌زدگی</h4>
+
+        <div class="q-block" data-qid="27">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">جدی‌ترین آسیب مصرف‌زدگی بر رشد و تعالی انسان چیست؟ چرا؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱، شهریور ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">جدی‌ترین آسیب <span class="kw-tested">مصرف‌زدگی</span>، <span class="kw-tested">تغییر الگوی زندگی و دل‌مشغولی دائمی مردم به کالاهای متنوع</span> است که همه روزه وارد بازار می‌شوند و افکار را به خود مشغول می‌کند و در نتیجه، انسان را از اساسی‌ترین نیاز خود، یعنی <span class="kw-tested">پرورش و تکامل بعد معنوی خویش</span> غافل می‌سازد.</div>
+        </div>
+
+        <div class="q-block" data-qid="28">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">جملهٔ زیر را با کلمهٔ مناسب تکمیل کنید: «جدی‌ترین آسیب ...... ، تغییر الگوی زندگی و دل‌مشغولی دائمی مردم به کالاهای گوناگون است.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">مصرف‌زدگی</span></div>
+        </div>
+
+        <h4>نابودی طبیعت</h4>
+
+        <div class="q-block" data-qid="29">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">افزایش توان علمی بشر در تمدن جدید، چگونه موجب «نابودی طبیعت» گردید؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">افزایش توان علمی بشر و دستیابی وی به ابزارهای نوین، توانایی وی برای بهره‌برداری از منابع طبیعی را به سرعت افزایش داد و به <span class="kw-tested">تخریب ساختار طبیعی محیط زیست</span> انجامید، منابع معدنی که نتیجه میلیون‌ها سال فعالیت موجودات بوده، رو به پایان گذاشته، محیط دریاها و اقیانوس‌ها آلوده شده، تعادل ترکیبی گازهای جوی بر هم خورده، بسیاری از جنگل‌ها از بین رفته و ده‌ها بحران زیست‌محیطی برای انسان به وجود آمده است.</div>
+        </div>
+
+        <div class="q-block" data-qid="30">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">درستی یا نادرستی گزاره‌ی زیر را با (ص / غ) مشخص کنید: «تخریب ساختار طبیعی محیط زیست» از آثار منفی تمدّن جدید اروپا در حوزۀ علم است.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">ص</span> <span class="kw-equiv">[صحیح]</span></div>
+        </div>
+
+        <div class="q-block" data-qid="31">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">کدام گزینه از آثار منفی تمدن جدید در حوزه علم است؟ ۱) توجه به قانون ۲) عدم توجه به عقلانیت ۳) نابودی طبیعت</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">پاسخ: <span class="kw-tested">گزینه ۳</span> <span class="kw-equiv">[نابودی طبیعت]</span></div>
+        </div>
+
+        <h4>علم‌زدگی</h4>
+
+        <div class="q-block" data-qid="32">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">ظهور مکاتب و فرقه‌های عرفانی مربوط به کدام دسته از آثار تمدن جدید در غرب است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">مکاتب عرفانی و معنوی در غرب مربوط به دستهٔ <span class="kw-tested">علم‌زدگی</span> از آثار تمدن جدید است.</div>
+        </div>
+
+        <div class="q-block" data-qid="33">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چگونه بسیاری از مردم در جوامع غربی دریافتند که نمی‌توان سعادت را تنها در «علم تجربی» جستجو کرد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">با <span class="kw-tested">شکست‌های پی‌درپی جوامع غربی در عرصۀ اخلاق</span> و <span class="kw-tested">ظهور بحران‌های اخلاقی</span> در این جوامع، بسیاری دریافتند که علم تجربی نمی‌تواند پاسخگوی همۀ نیازهای آنان باشد و نمی‌توان سعادت را تنها در این علم جست‌وجو کرد.</div>
+        </div>
+
+        <div class="q-block" data-qid="34">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">مکاتب عرفانی و معنوی در غرب، موجب سردرگمی بشر امروز شده‌اند؛ زیرا ......</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">پاسخ: <span class="kw-tested">الف</span> <span class="kw-equiv">[برآمده از آموزه‌های وحیانی نیستند]</span></div>
+        </div>
+
+        <div class="q-block" data-qid="35">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">هدف مکاتب عرفانی و معنوی نوظهور در جوامع غربی چیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">برخی افراد و گروه‌ها با هدف <span class="kw-tested">کسب مقام و شهرت</span>، مکاتب و فرقه‌هایی را به‌نام مکاتب عرفانی و معنوی ایجاد کردند.</div>
+        </div>
+
+        <div class="q-block" data-qid="36">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">علت ظهور مکاتب عرفانی و معنوی در غرب چیست و چرا نتیجه‌ای جز سردرگمی برای بشر نداشته است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">چون جوامع غربی با گذشت چند قرن و شکست‌های پی‌درپی دریافتند که <span class="kw-tested">علم تجربی نمی‌تواند پاسخگوی همه‌ی نیازهای انسان باشد</span>، پس این نیاز انسان غربی به معنویت باعث ایجاد مکاتب عرفانی و معنوی شد. اما به دلیل آن که <span class="kw-tested">برآمده از آموزه‌های وحیانی نیستند</span>، نتیجه‌ای جز سردرگمی برای بشر نداشته‌اند.</div>
+        </div>
+
+        <div class="q-block" data-qid="37">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">جای خالی گزاره‌ی زیر را با کلمات مناسب کامل کنید: «دور شدن انسان از تکامل بُعد معنوی و متعالی خویش از آثار منفی ...... در حوزه علم است.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">تمدن جدید</span> <span class="kw-equiv">[تمدن غرب]</span></div>
+        </div>
+
+        <div class="q-block" data-qid="38">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">درستی یا نادرستی گزاره‌ی زیر را مشخص کنید: «نتیجهٔ مصرف‌گرایی در تمدن جدید، غافل شدن انسان از تکامل بعد معنوی خویش است.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">صحیح</span></div>
+        </div>
+
+        <h3>۳-ب. حوزۀ عدل و قسط — آثار مثبت</h3>
+        
+        <h4>مشارکت مردم در تشکیل حکومت</h4>
+
+        <div class="q-block" data-qid="39">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">از آثار مثبت تمدن جدید در حوزه عدل و قسط «مشارکت مردم در تشکیل حکومت» را توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳، شهریور ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">حق تعیین سرنوشت و دخالت مردم در امور خود</span>، یکی از گام‌های مثبتی بود که در تمدن جدید برداشته شد و باعث شد برخی <span class="kw-tested">حکومت‌های استبدادی و موروثی</span> حاکم بر کشورهای اروپایی از صحنه خارج شوند.</div>
+        </div>
+
+        <h4>توجه به قانون</h4>
+
+        <div class="q-block" data-qid="40">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">توجه به قانون یکی از آثار مثبت تمدن جدید در حوزهٔ عدل است، آن را شرح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">پس از قرون وسطی در کشورهای اروپایی <span class="kw-tested">توجه به قانون</span> عموماً <span class="kw-tested">عکس‌العملی در برابر حاکمیت نامطلوب کلیسا</span> بود. آگاهی به قانون ابتدا با <span class="kw-tested">ترجمه‌ی آثار اسلامی</span> اتفاق افتاد و فوایدی برای تمدن جدید داشت. <span class="kw-tested">مردم با حقوق خود در مقابل دولت‌ها آشنا شدند</span> و به تدوین قوانین حقوقی پرداختند و برای حفظ آن سازمان‌هایی را تأسیس کردند.</div>
+        </div>
+
+        <div class="q-block" data-qid="41">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">توجه به ساختار حکومت در اروپا عکس‌العمل در برابر چه چیزی بوده است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">حاکمیت نامطلوب کلیسا</span> در قرون وسطی.</div>
+        </div>
+
+        <div class="q-block" data-qid="42">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">توجه گسترده به قانون، ساختار حکومت و دولت در تمدن جدید مربوط به آثار مثبت در حوزۀ ...... است.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">عدل و قسط</span></div>
+        </div>
+
+        <div class="q-block" data-qid="43">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">کدام‌یک از موارد زیر، از آثار مثبت تمدن جدید اروپا در حوزۀ عدل و قسط است؟<br>۱) به رسمیت شناخته شدن حقوق متقابل زن و مرد &nbsp; ۲) به وجود آمدن برخی حکومت‌های موروثی &nbsp; ۳) ظهور پدیدۀ استعمار &nbsp; ۴) غنی‌تر شدن بخش‌هایی از جهان</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">پاسخ: <span class="kw-tested">گزینه ۱</span> <span class="kw-equiv">[به رسمیت شناخته شدن حقوق متقابل زن و مرد]</span></div>
+        </div>
+
+        <div class="q-block" data-qid="44">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">حق تعیین سرنوشت و دخالت مردم در امور خود، مربوط به کدام حوزه از تمدن جدید است؟<br>خانواده &nbsp; علم &nbsp; عدل و قسط</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">پاسخ: <span class="kw-tested">عدل و قسط</span></div>
+        </div>
+
+        <h3>۳-ب. حوزۀ عدل و قسط — آثار منفی</h3>
+        
+        <h4>ظهور ظلم فراگیر و پدیدهٔ استعمار</h4>
+
+        <div class="q-block" data-qid="45">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«جهان نظامی شده و محصور در تسلیحات» از آثار منفی تمدن جدید در حوزه عدل و قسط را شرح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">امروزه، مردم جهان هر لحظه در مخاطره به کار افتادن <span class="kw-tested">سلاح‌هایی</span> هستند که می‌توانند چندین بار، تمامی جمعیت بشر و <span class="kw-tested">امکانات موجود روی کره زمین را نابود کنند</span>. انبارهای اسلحه، انباشته از پیچیده‌ترین سلاح‌های کشتار جمعی، از جمله <span class="kw-tested">سلاح‌های شیمیایی و میکروبی</span> است که به کمک دانش جدید ساخته شده است.</div>
+        </div>
+
+        <h4>افزایش فاصله میان فقیر و غنی</h4>
+
+        <div class="q-block" data-qid="46">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«افزایش فاصله میان انسان‌های فقیر و غنی در جهان» از آثار منفی تمدن جدید در حوزۀ عدل و قسط را شرح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲، خرداد ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">شکل‌گیری نظام‌های سیاسی جدید، بر پایۀ <span class="kw-tested">قدرت سرمایه‌داران و نفع‌طلبی فزایندۀ آنان</span> بود. <span class="kw-tested">صاحبان سرمایه و صنعت</span>، منابع طبیعی اکثر نقاط جهان را به بهایی بسیار اندک خریدند و یا با قدرت نظامی خود تاراج کردند و کالاهای خود را با قیمت‌هایی بسیار سنگین به مردم همان سرزمین‌ها فروختند. بدین ترتیب، <span class="kw-tested">بخش کوچکی از جهان روز به روز غنی‌تر شد</span> ولی بخش اعظم آن در فقر و تنگدستی فرو رفت.</div>
+        </div>
+
+        <div class="q-block" data-qid="47">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">کدام مورد از آثار منفی تمدن جدید در حوزه‌ی «عدل و قسط» می‌باشد؟<br>۱) افزایش فاصله میان انسان‌های فقیر و غنی در جهان &nbsp; ۲) مشارکت مردم در تشکیل حکومت</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">پاسخ: <span class="kw-tested">گزینه ۱</span> <span class="kw-equiv">[افزایش فاصله میان انسان‌های فقیر و غنی در جهان]</span></div>
+        </div>
+
+        <div class="q-block" data-qid="48">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">دو مورد از آثار منفی تمدن جدید را در حوزه «عدل و قسط» نام ببرید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">۱) <span class="kw-tested">ظهور ظلم فراگیر و پدیدۀ استعمار</span> &nbsp; ۲) <span class="kw-tested">افزایش فاصله میان فقیر و غنی</span></div>
+        </div>
+
+        <div class="q-block" data-qid="49">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">در حوزۀ عدل و قسط، نظام‌های سیاسی جدید جهان، بر چه پایه‌ای شکل می‌گیرد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">قدرت سرمایه‌داران و نفع‌طلبی</span></div>
+        </div>
+
+        <div class="q-block" data-qid="50">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">کدام گزینه از آثار تمدن جدید در حوزۀ عدل و قسط نمی‌باشد؟<br>۱) تأسیس وزارتخانه‌ای به نام وزارت تنهایی &nbsp; ۲) از صحنه خارج شدن حکومت‌های موروثی &nbsp; ۳) آشنایی مردم با حقوق خود در مقابل دولت‌ها</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">پاسخ: <span class="kw-tested">گزینه ۱</span> <span class="kw-equiv">[تأسیس وزارتخانه‌ای به نام وزارت تنهایی]</span></div>
+        </div>
+
+        <h3>۳-ج. حوزۀ خانواده — آثار منفی</h3>
+        
+        <h4>فروپاشی نهاد خانواده</h4>
+
+        <div class="q-block" data-qid="51">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">سه مورد از آسیب‌هایی که تمدن جدید در حوزه خانواده و روابط زن و مرد به «نهاد خانواده» وارد کرده است را بنویسید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">۱) <span class="kw-tested">فروپاشی نهاد خانواده</span> &nbsp; ۲) <span class="kw-tested">بی‌بندوباری جنسی</span> &nbsp; ۳) <span class="kw-tested">استفاده ابزاری از زنان</span></div>
+        </div>
+
+        <div class="q-block" data-qid="52">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">دو مورد از آسیب‌های اجتماعی تمدن جدید در حوزۀ خانواده را بنویسید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">فروپاشی بنیان خانواده</span> – <span class="kw-tested">تجارت فحشا</span> – <span class="kw-tested">استفاده ابزاری از زنان</span> – <span class="kw-tested">بی‌بندوباری جنسی</span> (ذکر دو مورد کافی است)</div>
+        </div>
+
+        <h4>بی‌بندوباری جنسی</h4>
+
+        <div class="q-block" data-qid="53">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">بی‌بندوباری جنسی در غرب چگونه رواج یافته و چه پیامدی داشته است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">بی‌بندوباری جنسی</span> آن چنان در غرب رواج یافته است که بسیاری از مردم به این نتیجه رسیده‌اند که توان اصلاح و مبارزه آن را ندارند، از این رو به ناچار در پی آن برآمده‌اند که <span class="kw-tested">معیارها و ضوابط اخلاقی را تغییر بدهند</span>؛ و امروزه دیگر هیچ گونه <span class="kw-tested">ضابطه و معیار مذهبی یا اخلاقی که منشأ الهی داشته باشد</span>، معنا ندارد.</div>
+        </div>
+
+        <h4>استفاده ابزاری از زنان</h4>
+
+        <div class="q-block" data-qid="54">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">کدام‌یک از موارد زیر مربوط به «استفاده ابزاری از زنان» است؟<br>الف) تشکیل وزارت تنهایی &nbsp; ب) سودآوری تجارت فحشا</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">پاسخ: <span class="kw-tested">گزینه ب</span> <span class="kw-equiv">[سودآوری تجارت فحشا]</span></div>
+        </div>
+
+        <div class="q-block" data-qid="55">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">عبارت زیر را با کلمات مناسب تکمیل کنید: «اگر لایهٔ ظاهری و سطحی موقعیت زن در دنیای امروز کنار رود، خواهیم دید که سودآوری ...... در حال ربودن گوی سبقت از تجارت مواد مخدر و اسلحه است.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">تجارت فحشا</span></div>
+        </div>
+
+        <div class="q-block" data-qid="56">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">جمله‌ی زیر را با کلمه‌ی مناسب تکمیل کنید: «تمدن جدید با نگاه ...... به انسان در حوزۀ روابط زن و مرد، بیشترین آسیب را به نهاد خانواده وارد کرد.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">مادی</span></div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۴ – مسئولیت ما در این حوزه                                -->
+        <!-- ============================================================ -->
+
+        <hr class="section-divider">
+        <h2>🔹 ۴. مسئولیت ما در این حوزه</h2>
+        
+        <h3>۴-۱. تلاش برای پیشگام شدن در علم و فناوری</h3>
+
+        <div class="q-block" data-qid="57">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">مهم‌ترین عامل برای حضور کارآمد یک کشور در میان افکار عمومی جهان چیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳، شهریور ۱۴۰۳، خرداد ۱۴۰۳، خرداد ۱۴۰۲، خرداد ۱۴۰۱، دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">استحکام و اقتدار نظام حکومتی</span> یک کشور مهم‌ترین عامل برای حضور کارآمد در میان افکار عمومی جهان است.</div>
+        </div>
+
+        <div class="q-block" data-qid="58">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">مهم‌ترین عامل برای حضور کارآمد یک کشور در میان افکار عمومی جهان چیست؟ چرا؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">استحکام و اقتدار نظام حکومتی</span> یک کشور، مهم‌ترین عامل برای حضور کارآمد در میان افکار عمومی جهان است. چون به طور طبیعی یک کشور ضعیف، <span class="kw-tested">منزوی</span> می‌شود و همراهی در دنیا نمی‌یابد.</div>
+        </div>
+
+        <div class="q-block" data-qid="59">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">از مسئولیت‌های ما در حوزۀ عدل و قسط «استحکام بخشیدن به نظام اسلامی» را شرح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۱، خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">استحکام و اقتدار نظام حکومتی</span> یک کشور مهم‌ترین عامل برای حضور کارآمد در میان افکار عمومی جهان است. یک کشور ضعیف، به طور طبیعی <span class="kw-tested">منزوی</span> می‌شود و همراه و همدلی در دنیا نمی‌یابد. <span class="kw-tested">استحکام پایه‌های اقتصادی و تلاش برای کاهش فقر</span>، <span class="kw-tested">توسعهٔ عدالت در همه ابعاد</span>، <span class="kw-tested">تقویت اتحاد ملی</span>، <span class="kw-tested">انسجام اسلامی و مشارکت عمومی</span> و <span class="kw-tested">عمل به وظیفه مقدس امر به معروف و نهی از منکر</span> مهم‌ترین عوامل استحکام نظام اسلامی است.</div>
+        </div>
+
+        <div class="q-block" data-qid="60">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">عبارت زیر را با کلمه مناسب تکمیل کنید: «استحکام و ...... یک کشور مهم‌ترین عامل برای حضور کارآمد در میان افکار عمومی جهان است.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">اقتدار نظام حکومتی</span></div>
+        </div>
+
+        <div class="q-block" data-qid="61">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">مهم‌ترین عامل برای حضور کارآمد یک کشور در میان افکار عمومی جهان، ...... است.<br>الف) اقتدار و استحکام نظام حکومتی &nbsp; ب) تلاش برای پیشگام شدن در علم و فناوری</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳، خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">پاسخ: <span class="kw-tested">گزینه الف</span> <span class="kw-equiv">[اقتدار و استحکام نظام حکومتی]</span></div>
+        </div>
+
+        <h3>۴-۲. حضور مؤثر و فعال در جامعه جهانی</h3>
+
+        <div class="q-block" data-qid="62">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">جوامع غربی به دلیل آنکه خوشبختی را تنها در چه چیزی جستجو کردند، به شدت به دنبال راه و مکتبی هستند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">جوامع غربی به دلیل آنکه خوشبختی را تنها در <span class="kw-untested">ابزارهای مادی</span> جستجو کردند و در این مسیر شکست خورده‌اند، به شدت به جستجوی راه و مکتبی هستند که نجات‌بخش آنان باشد.</div>
+        </div>
+
+        <div class="q-block" data-qid="63">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">پیام اسلام چه ویژگی‌هایی دارد و چه کسانی جذب آن می‌شوند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">پیام اسلام، پیامی مطابق با <span class="kw-untested">فطرت انسان</span> است. هر انسان روشن‌فکری که جویای حقیقت باشد، وقتی دعوت قرآن را به <span class="kw-untested">عقلانیت، عدالت، دوری از ستمگری و ستم‌پذیری، پاکدامنی، معنویت و تقوا</span> می‌شنود، به طور طبیعی جذب آن می‌شود.</div>
+        </div>
+
+        <div class="q-block" data-qid="64">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">با وجود تبلیغات گسترده علیه پیامبر اکرم (ص)، چه چیزی باعث می‌شود که مردم به سیمای واقعی آن حضرت پی ببرند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">هر چند که هزاران کتاب، مقاله، فیلم و انواع تبلیغات علیه پیامبر اکرم (ص) انجام شده است، اما هر حقیقت‌جویی وقتی سیمای واقعی آن حضرت را می‌بیند، او را به <span class="kw-untested">بزرگی روح</span> می‌ستاید.</div>
+        </div>
+
+        <h3>۴-۳. ترسیم چهره عقلانی و منطقی دین اسلام</h3>
+
+        <div class="q-block" data-qid="65">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">جهت حضور مؤثر و فعال در جامعهٔ جهانی، «ترسیم چهرهٔ منطقی و عقلایی دین اسلام» را شرح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">میان یک پیام و روش تبلیغ آن باید <span class="kw-tested">تناسب منطقی و معقول</span> برقرار باشد. حق را نمی‌توان با روش‌های نادرست به دیگران رساند. دین اسلام یک دین <span class="kw-tested">منطقی و استدلالی</span> است و هر آموزه و حکم آن براساس <span class="kw-tested">حکمت الهی</span> تنظیم شده است. چنین دینی را نمی‌توان با <span class="kw-tested">تعصب‌های جاهلانه</span> یا با روش‌های فریبکارانه تبلیغ کرد و نظر مردم را به سمت آن جلب نمود. ما باید از همان روش‌هایی که خداوند، در قرآن کریم به پیامبر گرامی‌اش آموزش داده، استفاده کنیم و بهره ببریم.</div>
+        </div>
+
+        <div class="q-block" data-qid="66">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">آیۀ «ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ وَجَادِلْهُم بِالَّتِي هِيَ أَحْسَنُ» بیانگر کدام مسئولیت ما در حوزۀ علم برای احیای تمدن اسلامی است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">ترسیم چهره عقلانی و منطقی دین اسلام</span></div>
+        </div>
+
+        <div class="q-block" data-qid="67">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">با تدبر در آیه شریفه «ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ وَجَادِلْهُم بِالَّتِي هِيَ أَحْسَنُ» سه روش صحیح دعوت به دین اسلام را استخراج کرده و بنویسید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۰، شهریور ۱۴۰۰، خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">۱) <span class="kw-tested">حکمت</span> <span class="kw-equiv">[دانش استوار]</span> &nbsp; ۲) <span class="kw-tested">موعظه</span> <span class="kw-equiv">[اندرز نیکو]</span> &nbsp; ۳) <span class="kw-tested">جدال احسن</span> <span class="kw-equiv">[مجادله با شیوه نیکوتر]</span></div>
+        </div>
+
+        <div class="q-block" data-qid="68">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">با توجه به آیه شریفۀ «أدْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ» روش‌های صحیح دعوت را بیان کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">دانش استوار</span> – <span class="kw-tested">اندرز نیکو</span></div>
+        </div>
+
+        <div class="q-block" data-qid="69">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">درستی یا نادرستی گزاره‌ی زیر را با (ص / غ) مشخص کنید: «دانش استوار، اندرز نیکو و مجادله با شیوهٔ نیکوتر، از روش‌های صحیح دعوت به دین اسلام است.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">صحیح</span></div>
+        </div>
+
+        <div class="q-block" data-qid="70">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">جملهٔ زیر را با کلمهٔ مناسب کامل کنید: «دین اسلام یک دین منطقی و استدلالی است و هر آموزه و حکم آن براساس ...... تنظیم شده است.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (تیر ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">حکمت الهی</span></div>
+        </div>
+
+        <h3>۴-۴. تحکیم بنیان خانواده</h3>
+
+        <div class="q-block" data-qid="71">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«تحکیم یا سستی بنیان خانواده» چه نتایجی را به دنبال دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">تحکیم این بنیان سبب رشد فضائل اخلاقی در جامعه، کاهش فساد و حضور انسان‌های با فضیلت و کارآمد</span> می‌گردد. اگر بنیان خانواده سست شود، <span class="kw-tested">فساد گسترش می‌یابد و نسل‌هایی که از قوت و قدرت روحی کافی برخوردار نیستند مسئولیت‌های اجتماعی را برعهده می‌گیرند</span>.</div>
+        </div>
+
+        <div class="q-block" data-qid="72">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">خانواده چه نقشی در جامعه دارد و تحکیم آن چه آثاری به دنبال دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">خانواده کانون رشد فضیلت‌ها و محل تربیت نسل‌های توانمند و با همت</span> است و تحکیم خانواده سبب <span class="kw-tested">رشد فضایل اخلاقی در جامعه، کاهش فساد و حضور انسان‌های با فضیلت و کارآمد</span> می‌گردد و اگر بنیان خانواده سست شود <span class="kw-tested">فساد گسترش می‌یابد و نسل‌هایی که از قوت و قدرت روحی کافی برخوردار نیستند مسئولیت‌های اجتماعی را برعهده می‌گیرند</span>.</div>
+        </div>
+
+        <div class="q-block" data-qid="73">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">وقتی حضرت ابراهیم و حضرت اسماعیل (ع) پایه‌های خانه کعبه را بالا بردند، چه درخواستی از خداوند داشتند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">وقتی حضرت ابراهیم و حضرت اسماعیل (ع) پایه‌های خانۀ کعبه را بالا بردند و بنای یک جامعه توحیدی را گذاشتند، نه تنها برای خود دعا کردند بلکه از خداوند خواستند <span class="kw-untested">ذرّیه و نوادگانی به آنان عطا کند که ادامه‌دهندۀ راه توحید و اسلام باشند</span>.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۶ – سوالات ترکیبی و تطبیقی                               -->
+        <!-- ============================================================ -->
+
+        <hr class="section-divider">
+        <h2>🔹 ۵. سوالات تطبیقی و ترکیبی</h2>
+
+        <div class="q-block" data-qid="74">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">هریک از عبارت‌های سمت راست با کدام‌یک از عبارت‌های سمت چپ ارتباط دارد؟ (در ستون چپ، یک مورد اضافی است).<br>
+            ۱) ایجاد وزارتخانه‌ای به نام تنهایی در انگلستان &nbsp; (الف) ترسیم چهره منطقی دین اسلام<br>
+            ۲) نظریات و کشفیات جدید در علوم مختلف &nbsp; (ب) فروپاشی خانواده<br>
+            ۳) غفلت از پرورش و تکامل بعد معنوی انسان &nbsp; (ج) توجه به قانون<br>
+            ۴) پرهیز از تعصب‌های جاهلانه در تبلیغ &nbsp; (د) رشد سریع علم<br>
+            &nbsp; &nbsp; &nbsp; &nbsp; (ه) مصرف‌زدگی
+            </div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">
+                (۲) <span class="kw-tested">د</span> <span class="kw-equiv">[رشد سریع علم]</span> &nbsp; (۱) <span class="kw-tested">ب</span> <span class="kw-equiv">[فروپاشی خانواده]</span> &nbsp; (۴) <span class="kw-tested">الف</span> <span class="kw-equiv">[ترسیم چهره منطقی دین اسلام]</span> &nbsp; (۳) <span class="kw-tested">ه</span> <span class="kw-equiv">[مصرف‌زدگی]</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="75">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">هریک از موارد سمت راست با کدام‌یک از موارد سمت چپ ارتباط دارد؟ (در سمت چپ یک مورد اضافی است.)<br>
+            ۱) ظهور پدیده‌ی استعمار &nbsp; الف) مشارکت مردم در تشکیل حکومت<br>
+            ۲) از بین رفتن حکومت‌های استبدادی &nbsp; ب) بی‌بندوباری جنسی<br>
+            ۳) توجه به قانون &nbsp; ج) حاکمیت نامطلوب کلیسا<br>
+            ۴) تغییر معیارهای اخلاقی
+            </div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                (الف) <span class="kw-tested">۲</span> <span class="kw-equiv">[مشارکت مردم در تشکیل حکومت]</span> &nbsp; (ب) <span class="kw-tested">۴</span> <span class="kw-equiv">[بی‌بندوباری جنسی]</span> &nbsp; (ج) <span class="kw-tested">۳</span> <span class="kw-equiv">[توجه به قانون]</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="76">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">هریک از عبارت‌های ستون سمت راست با کدام‌یک از عبارت‌های ستون سمت چپ ارتباط دارد؟ (یک مورد اضافی است).<br>
+            الف) تقویت اتحاد ملی &nbsp; ۱) علم‌زدگی<br>
+            &nbsp; &nbsp; &nbsp; &nbsp; ۲) رشد سریع علم<br>
+            &nbsp; &nbsp; &nbsp; &nbsp; ۳) عامل استحکام نظام اسلامی<br>
+            &nbsp; &nbsp; &nbsp; &nbsp; ۴) مصرف‌زدگی
+            </div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">
+                الف ← <span class="kw-tested">۳</span> <span class="kw-equiv">[عامل استحکام نظام اسلامی]</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="77">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">هریک از عبارت‌های سمت راست با کدام‌یک از عبارت‌های سمت چپ ارتباط دارد؟ (یک مورد اضافی است).<br>
+            الف) تولید مجلات و روزنامه‌ها به منظور گسترش فرهنگ و معارف اسلامی &nbsp; ۱) حرام<br>
+            ب) استفاده از اثری که تولیدکننده، تکثیر آن‌را جایز ندانست &nbsp; ۲) مستحب<br>
+            ج) شرکت در مجالس شادی برای تبلیغ دین به شرط رعایت احکام دین &nbsp; ۳) واجب<br>
+            د) فراهم کردن زیرساخت‌های لازم برای پایگاه‌های ارتباطی بومی توسط دولت اسلامی که از مصادیق نفی سبیل است &nbsp; ۴) واجب کفایی<br>
+            &nbsp; &nbsp; &nbsp; &nbsp; ۵) جایز
+            </div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">
+                الف) <span class="kw-tested">واجب کفایی</span> &nbsp; ب) <span class="kw-tested">حرام</span> &nbsp; ج) <span class="kw-tested">مستحب</span> &nbsp; د) <span class="kw-tested">واجب</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="78">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">کدام‌یک از گزینه‌های ستون سمت چپ به گزینه‌های ستون سمت راست مربوط است؟ (یک مورد اضافی است).<br>
+            الف) توجه به قانون &nbsp; ۱) برهم خوردن تعادل ترکیبی گازهای جوی<br>
+            ب) نابودی طبیعت &nbsp; ۲) قوانین حمایت از خانواده‌های تک‌سرپرست<br>
+            ج) استفاده‌ی ابزاری از زن &nbsp; ۳) به رسمیت شناختن حقوق متقابل زن و مرد<br>
+            د) بی‌بندوباری جنسی
+            </div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">
+                (ب) <span class="kw-tested">۱</span> <span class="kw-equiv">[برهم خوردن تعادل ترکیبی گازهای جوی]</span> &nbsp; (د) <span class="kw-tested">۲</span> <span class="kw-equiv">[قوانین حمایت از خانواده‌های تک‌سرپرست]</span> &nbsp; (الف) <span class="kw-tested">۳</span> <span class="kw-equiv">[به رسمیت شناختن حقوق متقابل زن و مرد]</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="79">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">هریک از عبارت‌های قسمت الف با کدام یک از پیامدهای منفی تمدن جدید در قسمت ب ارتباط دارد: (یک مورد اضافی است).<br>
+            ۱) نابودی طبیعت &nbsp; الف) دلمشغولی دائمی به کالاهای متنوع<br>
+            ۲) مصرف‌زدگی &nbsp; ب) غارت علنی ثروت و منابع طبیعی ملت‌ها<br>
+            ۳) بی‌بندوباری جنسی &nbsp; ج) تجارت گستردهٔ زنان به عنوان کالای جنسی<br>
+            ۴) ظهور پدیدهٔ استعمار &nbsp; &nbsp; &nbsp; &nbsp; <br>
+            ۵) استفاده ابزاری از زنان
+            </div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (تیر ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">
+                (الف) <span class="kw-tested">۲</span> <span class="kw-equiv">[مصرف‌زدگی]</span> &nbsp; (ب) <span class="kw-tested">۴</span> <span class="kw-equiv">[ظهور پدیدهٔ استعمار]</span> &nbsp; (ج) <span class="kw-tested">۵</span> <span class="kw-equiv">[استفاده ابزاری از زنان]</span>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۷ – سوالات تکمیلی از مفاهیم بکر                           -->
+        <!-- ============================================================ -->
+
+        <hr class="section-divider">
+        <h2>🔹 ۶. مفاهیم بکر (طراحی شده از جملات کتاب)</h2>
+
+        <div class="q-block" data-qid="80">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«تولید علم در قرون اخیر جهشی فوق‌العاده داشته است» این جمله مربوط به کدام اثر مثبت تمدن جدید در حوزه علم است؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">مربوط به اثر مثبت <span class="kw-untested">رشد سریع علم</span> است.</div>
+        </div>
+
+        <div class="q-block" data-qid="81">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«آگاهی به قانون ابتدا با ترجمه‌ی آثار اسلامی اتفاق افتاد» این جمله به کدام یک از آثار مثبت تمدن جدید در حوزه عدل و قسط اشاره دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">به اثر مثبت <span class="kw-untested">توجه به قانون</span> اشاره دارد.</div>
+        </div>
+
+        <div class="q-block" data-qid="82">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«صاحبان سرمایه و صنعت، منابع طبیعی اکثر نقاط جهان را به بهایی بسیار اندک خریدند و یا با قدرت نظامی خود تاراج کردند» این جمله مربوط به کدام یک از آثار منفی تمدن جدید در حوزه عدل و قسط است؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">مربوط به اثر منفی <span class="kw-untested">افزایش فاصله میان فقیر و غنی</span> است.</div>
+        </div>
+
+        <div class="q-block" data-qid="83">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«انبارهای اسلحه، انباشته از پیچیده‌ترین سلاح‌های کشتار جمعی، از جمله سلاح‌های شیمیایی و میکروبی است که به کمک دانش جدید ساخته شده است» این جمله به کدام یک از آثار منفی تمدن جدید در حوزه عدل و قسط اشاره دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">به اثر منفی <span class="kw-untested">جهان نظامی شده و محصور در تسلیحات</span> اشاره دارد.</div>
+        </div>
+
+        <div class="q-block" data-qid="84">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«استحکام پایه‌های اقتصادی و تلاش برای کاهش فقر، توسعهٔ عدالت در همه ابعاد، تقویت اتحاد ملی، انسجام اسلامی و مشارکت عمومی و عمل به وظیفه مقدس امر به معروف و نهی از منکر» این عوامل به چه هدفی کمک می‌کنند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">این عوامل به <span class="kw-untested">استحکام نظام اسلامی</span> کمک می‌کنند.</div>
+        </div>
+
+        <div class="q-block" data-qid="85">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«هر چند که هزاران کتاب، مقاله، فیلم و انواع تبلیغات علیه پیامبر اکرم (ص) انجام شده است، اما هر حقیقت‌جویی وقتی سیمای واقعی آن حضرت را می‌بیند، او را به بزرگی روح می‌ستاید.» این جمله بیانگر چیست؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">بیانگر <span class="kw-untested">تأثیرگذاری پیام اسلام بر فطرت انسان‌ها</span> و <span class="kw-untested">لزوم حضور مؤثر در جامعه جهانی</span> است.</div>
+        </div>
+
+        <div class="q-block" data-qid="86">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«علم درون‌جوش و درون‌زاست. باید استعدادهای یک ملت به‌کار افتد تا یک ملت به معنای حقیقی کلمه، عالم بشود.» این سخن از کیست و به چه موضوعی اشاره دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">این سخن از <span class="kw-untested">مقام معظم رهبری</span> است و به موضوع <span class="kw-untested">تلاش برای پیشگام شدن در علم و فناوری</span> اشاره دارد.</div>
+        </div>
+
+        <div class="q-block" data-qid="87">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«پیشرفت‌های اخیر دانشمندان جوان کشور ما در رشته‌های مختلف علمی، مانند پزشکی و سلول‌های بنیادی، فناوری نانو و هسته‌ای، صنایع نفت، پتروشیمی و سدسازی قدم‌های اولیه‌ای است که باید با همت بلندتر و عزم قوی‌تر ادامه یابد.» این جمله مربوط به کدام یک از مسئولیت‌های ما در حوزه علم است؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">مربوط به مسئولیت <span class="kw-untested">تلاش برای پیشگام شدن در علم و فناوری</span> است.</div>
+        </div>
+
+        <div class="q-block" data-qid="88">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«پیشرفت علمی پایه‌های استقلال یک ملت را تقویت می‌کند و مانع تسلط بیگانگان می‌شود.» این جمله به چه موضوعی اشاره دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">به موضوع <span class="kw-untested">تلاش برای پیشگام شدن در علم و فناوری</span> و نقش آن در <span class="kw-untested">استقلال و اقتدار ملی</span> اشاره دارد.</div>
+        </div>
+
+        <div class="q-block" data-qid="89">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«ما باید از همان روش‌هایی که خداوند، در قرآن کریم به پیامبر گرامی‌اش آموزش داده، استفاده کنیم و بهره ببریم.» این جمله به کدام یک از مسئولیت‌های ما اشاره دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">به مسئولیت <span class="kw-untested">ترسیم چهره عقلانی و منطقی دین اسلام</span> اشاره دارد.</div>
+        </div>
+
+        <div class="q-block" data-qid="90">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«خانواده کانون رشد فضیلت‌ها و محل تربیت نسل‌های توانمند و با همت است.» این جمله به چه موضوعی اشاره دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">به موضوع <span class="kw-untested">تحکیم بنیان خانواده</span> و نقش آن در جامعه اشاره دارد.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۸ – سوالات درستی/نادرستی تکمیلی                          -->
+        <!-- ============================================================ -->
+
+        <hr class="section-divider">
+        <h2>🔹 ۷. سوالات درستی/نادرستی تکمیلی</h2>
+
+        <div class="q-block" data-qid="91">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">درستی یا نادرستی گزاره‌ی زیر را مشخص کنید: «دوره استعمار که تا اواخر قرن بیستم ادامه داشت یکی از سیاه‌ترین دوران‌های زندگی انسان‌ها بود.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">صحیح</span></div>
+        </div>
+
+        <div class="q-block" data-qid="92">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">درستی یا نادرستی گزاره‌ی زیر را با (ص / غ) مشخص کنید: «کنار گذاشتن بت‌پرستی و روی آوردن به مسیحیت از ویژگی‌های دوره دوم تمدن اروپا می‌باشد.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">صحیح</span></div>
+        </div>
+
+        <div class="q-block" data-qid="93">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">درستی یا نادرستی گزاره‌ی زیر را با (ص / غ) مشخص کنید: «حق تعیین سرنوشت و دخالت مردم در امور خود، از نکات مثبت گسترش علم و دانش بشری می‌باشد.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">غلط</span></div>
+        </div>
+
+        <div class="q-block" data-qid="94">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">درستی یا نادرستی عبارت زیر را با (ص / غ) مشخص کنید: «یکی از وظایف ما مسلمانان در حوزهٔ علم، ترسیم چهره عقلانی و منطقی دین اسلام است.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">صحیح</span></div>
+        </div>
+
+        <div class="q-block" data-qid="95">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">درستی یا نادرستی گزاره‌ی زیر را با (ص/غ) مشخص کنید: «طبق عقاید رهبران کلیسا، تعقل با ایمان سازگاری ندارد و سبب تنزل ایمان می‌شود.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">ص</span> <span class="kw-equiv">[صحیح]</span></div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- پایان بانک سوالات                                              -->
+        <!-- ============================================================ -->
+
+        <hr class="section-divider">
+        <div style="text-align:center;font-size:0.85rem;color:#78716c;margin-top:2rem;">
+            📚 بانک جامع سوالات درس دهم (تمدن جدید) – بر اساس کتاب درسی و امتحانات نهایی ۱۳۹۸ تا ۱۴۰۴<br>
+            ✅ تمامی جملات و مفاهیم کتاب پوشش داده شده است.<br>
+            🔑 کلیدواژه‌های امتحانی با <span style="font-weight:700;text-decoration:underline;text-decoration-color:#a8a29e;">خط زیرین ممتد</span> و کلیدواژه‌های بکر با <span style="font-weight:600;text-decoration:underline dashed #b0a8a0;">خط‌چین</span> مشخص شده‌اند.
+        </div>
+</div>
+
+    <script>
+        function reveal(el) {
+            el.classList.toggle('revealed');
+        }
+
+        function toggleAllAnswers() {
+            const answers = document.querySelectorAll('.answer');
+            const allRevealed = Array.from(answers).every(a => a.classList.contains('revealed'));
+            answers.forEach(a => {
+                if (allRevealed) {
+                    a.classList.remove('revealed');
+                } else {
+                    a.classList.add('revealed');
+                }
+            });
+        }
+
+        // ----- Star functionality -----
+        function toggleStar(btn) {
+            const block = btn.closest('.q-block');
+            if (!block) return;
+            block.classList.toggle('starred');
+            // Save state to localStorage
+            const qid = block.dataset.qid;
+            if (qid) {
+                const starred = block.classList.contains('starred');
+                const storage = JSON.parse(localStorage.getItem('starredQuestions_lesson10') || '{}');
+                storage[qid] = starred;
+                localStorage.setItem('starredQuestions_lesson10', JSON.stringify(storage));
+            }
+            updateCounts();
+            // If we're in starred tab, re-filter
+            const activeTab = document.querySelector('.tab-btn.active');
+            if (activeTab && activeTab.dataset.tab === 'starred') {
+                filterQuestions('starred');
+            }
+        }
+
+        function loadStars() {
+            const storage = JSON.parse(localStorage.getItem('starredQuestions_lesson10') || '{}');
+            document.querySelectorAll('.q-block').forEach(block => {
+                const qid = block.dataset.qid;
+                if (qid && storage[qid]) {
+                    block.classList.add('starred');
+                } else {
+                    block.classList.remove('starred');
+                }
+            });
+            updateCounts();
+        }
+
+        function updateCounts() {
+            const all = document.querySelectorAll('.q-block');
+            const starred = document.querySelectorAll('.q-block.starred');
+            document.getElementById('allCount').textContent = all.length;
+            document.getElementById('starredCount').textContent = starred.length;
+        }
+
+        // ----- Tabs & Filtering -----
+        function switchTab(tab) {
+            // Update active tab button
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.tab === tab) {
+                    btn.classList.add('active');
+                }
+            });
+            filterQuestions(tab);
+        }
+
+        function filterQuestions(tab) {
+            const blocks = document.querySelectorAll('.q-block');
+            if (tab === 'all') {
+                blocks.forEach(b => b.classList.remove('hidden-by-filter'));
+            } else if (tab === 'starred') {
+                blocks.forEach(b => {
+                    if (b.classList.contains('starred')) {
+                        b.classList.remove('hidden-by-filter');
+                    } else {
+                        b.classList.add('hidden-by-filter');
+                    }
+                });
+            }
+        }
+
+        // ----- Initialize -----
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStars();
+            // Default tab: all
+            filterQuestions('all');
+        });
+    </script>
+</body>
+</html>

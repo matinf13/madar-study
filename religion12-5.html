@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بانک سوالات درس ۵ (قدر و قضای الهی و اختیار) – امتحانات نهایی ۱۳۹۸ تا ۱۴۰۴</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Vazirmatn', 'IRANSans', 'Segoe UI', Tahoma, sans-serif;
+            background: #fafaf9;
+            color: #1c1917;
+            padding: 2rem 1.5rem;
+            line-height: 1.8;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            color: #1c1917;
+        }
+        h1 {
+            font-size: 1.8rem;
+            text-align: center;
+            border-bottom: 3px solid #1c1917;
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        h2 {
+            font-size: 1.5rem;
+            border-right: 5px solid #1c1917;
+            padding-right: 0.75rem;
+            margin-top: 2.5rem;
+            background: #f0edea;
+            padding: 0.5rem 1rem;
+            border-radius: 0 6px 6px 0;
+        }
+        h3 {
+            font-size: 1.25rem;
+            border-right: 4px solid #78716c;
+            padding-right: 0.75rem;
+            margin-top: 2rem;
+            color: #2d2a26;
+        }
+        h4 {
+            font-size: 1.1rem;
+            border-right: 3px solid #a8a29e;
+            padding-right: 0.75rem;
+            margin-top: 1.5rem;
+            color: #44403c;
+        }
+        .book-text {
+            background: #f5f3f0;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-right: 4px solid #d6d3d1;
+        }
+        .book-text p {
+            margin-bottom: 0.5rem;
+        }
+        .book-text ul, .book-text ol {
+            padding-right: 1.8rem;
+            margin: 0.5rem 0;
+        }
+        .book-text .poem {
+            background: #f2f0ec;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            margin: 0.8rem 0;
+            font-size: 0.95rem;
+            line-height: 2.1;
+            text-align: center;
+            color: #3b3a36;
+        }
+        .book-text .verse {
+            font-family: 'Amiri', 'Vazirmatn', serif;
+            font-size: 1.1rem;
+            color: #1a4a3a;
+            background: #e6f0ea;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 0.25rem 0;
+            line-height: 2.2;
+            text-align: center;
+            width: 100%;
+        }
+        .section-divider {
+            border: none;
+            border-top: 2px solid #e7e5e4;
+            margin: 2rem 0;
+        }
+        /* Question blocks */
+        .q-block {
+            position: relative;
+            margin: 1.5rem 0;
+            padding: 0.75rem 1.25rem;
+            background: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #e7e5e4;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            transition: background 0.2s;
+        }
+        .q-block.starred {
+            background: #fef9e7;
+            border-color: #f1c40f;
+        }
+        .q-block .q-label {
+            font-size: 0.8rem;
+            color: #78716c;
+            display: inline-block;
+            background: #f0edea;
+            padding: 0.1rem 0.6rem;
+            border-radius: 12px;
+            margin-left: 0.5rem;
+            font-weight: 600;
+        }
+        .q-block .q-text {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+        .q-block .q-meta {
+            font-size: 0.75rem;
+            color: #a8a29e;
+            margin-bottom: 0.3rem;
+        }
+        .q-block .q-meta .tested-badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 0.05rem 0.6rem;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-left: 0.4rem;
+        }
+        .q-block .q-meta .untested-badge {
+            background: #fff3cd;
+            color: #856404;
+            padding: 0.05rem 0.6rem;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-left: 0.4rem;
+        }
+        .q-block .answer {
+            margin-top: 0.5rem;
+            padding: 0.6rem 1rem;
+            background: #f8f6f4;
+            border-radius: 6px;
+            border-right: 3px solid #a8a29e;
+            filter: blur(4px);
+            transition: filter 0.3s ease, background 0.2s;
+            cursor: pointer;
+            user-select: none;
+            font-size: 0.95rem;
+        }
+        .q-block .answer.revealed {
+            filter: blur(0);
+            background: #edf7ed;
+            border-right-color: #2d6a2d;
+        }
+        .q-block .answer .kw-equiv {
+            color: #78716c;
+            font-size: 0.9rem;
+        }
+        /* Star button */
+        .star-btn {
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+            color: #d1ccc9;
+            transition: color 0.2s, transform 0.1s;
+            padding: 0.2rem;
+            border-radius: 50%;
+            width: 2.2rem;
+            height: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .star-btn:hover {
+            transform: scale(1.2);
+            color: #f1c40f;
+        }
+        .q-block.starred .star-btn {
+            color: #f1c40f;
+        }
+        .q-block.starred .star-btn:hover {
+            color: #d4a800;
+        }
+        /* Keyword styles */
+        .kw-tested {
+            font-weight: 700;
+            text-decoration: underline;
+            text-decoration-color: #a8a29e;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+        }
+        .kw-untested {
+            font-weight: 600;
+            text-decoration: underline dashed #b0a8a0;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+        }
+        /* Responsive */
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem 0.75rem;
+            }
+            .q-block {
+                padding: 0.5rem 0.75rem;
+                padding-top: 2rem;
+            }
+            .book-text {
+                padding: 0.75rem 1rem;
+            }
+            h1 {
+                font-size: 1.4rem;
+            }
+            h2 {
+                font-size: 1.2rem;
+            }
+            h3 {
+                font-size: 1.05rem;
+            }
+            .star-btn {
+                font-size: 1.4rem;
+                top: 0.2rem;
+                left: 0.2rem;
+                width: 1.8rem;
+                height: 1.8rem;
+            }
+        }
+        /* Toggle all answers button */
+        .toggle-all {
+            display: inline-block;
+            background: #1c1917;
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin: 1rem 0 0.5rem;
+            font-family: inherit;
+            transition: background 0.2s;
+        }
+        .toggle-all:hover {
+            background: #3d3a37;
+        }
+        .stats-bar {
+            font-size: 0.85rem;
+            color: #57534e;
+            background: #f0edea;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        /* Header logo & channel */
+        .header-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.2rem;
+            background: #f0edea;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        .header-brand .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+            color: #1c1917;
+        }
+        .header-brand .channel-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #1c1917;
+            color: #fff;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        .header-brand .channel-link:hover {
+            background: #3d3a37;
+        }
+        .header-brand .channel-link svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1.5rem 0 1rem;
+            border-bottom: 2px solid #e7e5e4;
+            padding-bottom: 0.2rem;
+        }
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #78716c;
+            cursor: pointer;
+            border-radius: 30px 30px 0 0;
+            transition: background 0.2s, color 0.2s;
+            font-family: inherit;
+            position: relative;
+        }
+        .tab-btn:hover {
+            background: #f0edea;
+            color: #1c1917;
+        }
+        .tab-btn.active {
+            background: #1c1917;
+            color: #fff;
+        }
+        .tab-btn .badge {
+            background: #d4edda;
+            color: #155724;
+            font-size: 0.7rem;
+            padding: 0.05rem 0.5rem;
+            border-radius: 12px;
+            margin-right: 0.4rem;
+            font-weight: 700;
+        }
+        .tab-btn .badge.star-badge {
+            background: #fef9e7;
+            color: #b7950b;
+        }
+        /* Footer */
+        .footer-brand {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem 0;
+            border-top: 2px solid #e7e5e4;
+            font-size: 0.9rem;
+            color: #57534e;
+        }
+        .footer-brand .logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .footer-brand a {
+            color: #1c1917;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .footer-brand a:hover {
+            text-decoration: underline;
+        }
+        .q-block.hidden-by-filter {
+            display: none !important;
+        }
+    </style>
+<link rel="stylesheet" href="skin.css"><script defer src="skin.js"></script></head>
+<body>
+    <div class="container" id="app">
+<h1>📘 بانک جامع سوالات درس پنجم: قدر و قضای الهی و اختیار انسان</h1>
+        <div style="text-align:center;margin-bottom:1.5rem;">
+            <span class="stats-bar">📚 بر اساس کتاب درسی + امتحانات نهایی ۱۳۹۸–۱۴۰۴ (خرداد، شهریور، دی)</span>
+            <button class="toggle-all" onclick="toggleAllAnswers()">🔓 نمایش / پنهان کردن همهٔ پاسخ‌ها</button>
+        </div>
+
+        <!-- ===== TABS ===== -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="all" onclick="switchTab('all')">
+                📋 همه سوالات <span class="badge" id="allCount">0</span>
+            </button>
+            <button class="tab-btn" data-tab="starred" onclick="switchTab('starred')">
+                ⭐ ستاره‌دار <span class="badge star-badge" id="starredCount">0</span>
+            </button>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- مقدمه -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 مقدمه</h2>
+        <div class="book-text">
+            <p>در درس‌های پیشین دانستیم که تنها خالق، مالک، ولی، ربّ و مدیر جهان خداست و هیچ یک از مخلوقات در ادارهٔ جهان با او شریک نیستند. همهٔ موجودات، تحت اراده و تدبیر خداوند قرار دارند و به اذن او عمل می‌کنند.</p>
+            <p>در این درس، به بررسی و پاسخ این سؤال‌ها خواهیم پرداخت که:</p>
+            <ul>
+                <li>با توجه به اینکه همهٔ رخدادهای جهان، تحت قوانین و تدبیر خداوند است، نقش اختیار انسان در این نظام جهانی چیست؟ آیا این قوانین مانع اختیار انسان است یا بستری مناسب برای شکوفایی آن؟</li>
+                <li>در این نظام که با ارادهٔ الهی اداره می‌شود، جایگاه ارادهٔ انسان کجاست؟ آیا ارادهٔ الهی مانع ارادهٔ انسان است؟</li>
+            </ul>
+        </div>
+
+        <div class="q-block" data-qid="1">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">بر اساس درس‌های پیشین، چه کسی خالق، مالک، ولی، ربّ و مدیر جهان است؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-untested">خدا</span> (خدای متعال) خالق، مالک، ولی، ربّ و مدیر جهان است و هیچ یک از مخلوقات در ادارهٔ جهان با او شریک نیستند.</div>
+        </div>
+
+        <div class="q-block" data-qid="2">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">همهٔ موجودات تحت چه چیزی قرار دارند و به اذن چه کسی عمل می‌کنند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">همهٔ موجودات، تحت <span class="kw-untested">اراده و تدبیر خداوند</span> قرار دارند و به <span class="kw-untested">اذن او</span> عمل می‌کنند.</div>
+        </div>
+
+        <div class="q-block" data-qid="3">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">دو سؤال اساسی که در این درس به آنها پرداخته می‌شود، کدام‌اند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">۱- با توجه به اینکه همهٔ رخدادهای جهان، تحت قوانین و تدبیر خداوند است، نقش اختیار انسان در این نظام جهانی چیست؟ آیا این قوانین مانع اختیار انسان است یا بستری مناسب برای شکوفایی آن؟<br>۲- در این نظام که با ارادهٔ الهی اداره می‌شود، جایگاه ارادهٔ انسان کجاست؟ آیا ارادهٔ الهی مانع ارادهٔ انسان است؟</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- اختیار، حقیقتی وجدانی و مشهود -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 اختیار، حقیقتی وجدانی و مشهود</h2>
+        <div class="book-text">
+            <p>میان حرکات قلب یک فرد برای گردش خون و حرکات پای وی به هنگام قدم زدن، تفاوت اساسی وجود دارد، همچنان که تفاوت است میان حرکات دستی که بر اثر بیماری لرزش دارد با حرکت دستی که خود شخص برای غذا خوردن بالا و پایین می‌آورد. ضربان قلب و حرکت دستی که لرزش دارد اختیاری نیست؛ ولی حرکات پا برای رفتن به سوی یک مقصد و حرکات دست در هنگام غذا خوردن اختیاری و تابع اراده انسان است.</p>
+            <p><span class="kw-tested">اختیار</span> که به معنای <span class="kw-tested">توانایی بر انجام یک کار و یا ترک آن</span> است، یک <span class="kw-tested">حقیقت وجدانی</span> است و هر انسانی آن را در خود می‌یابد و می‌بیند که شبانه‌روز در حال تصمیم‌گرفتن برای انجام یک کار یا ترک آن است. حتی کسی که اختیار را در سخن یا بحث انکار می‌کند، در <span class="kw-tested">عمل</span> از آن بهره می‌برد و آن را اثبات می‌کند. مولوی این حقیقت را در قالب یک مثال این‌گونه یادآوری می‌کند:</p>
+            <div class="poem">
+                آن یکی می‌رفت بالای درخت &nbsp; صاحب باغ آمد و گفت ای دَنی<br>
+                گفت : از باغ خدا بندهٔ خدا &nbsp; پس بیستش سخت آن دم بر درخت<br>
+                گفت : آخر از خدا شرمی بدار &nbsp; گفت : کز چوپ خدا این بنده‌اش<br>
+                چوپ حق و پشت و پهلو، آنِ او &nbsp; گفت توبه کردم از جبر ای عیار
+            </div>
+            <p>البته باید توجه داشته باشیم که بسیاری از امور اختیاری نیست و ما در وقوع آنها نقشی نداریم. به‌عنوان مثال، هیچ‌یک از ما در عملکرد دستگاه‌های مختلف بدن خود، مانند دستگاه گوارش و یا گردش خون و همچنین در قوانین حاکم بر طبیعت مانند قانون جاذبه زمین، توالی فصل‌ها و... نقشی نداریم و این امور خارج از اختیار ما و به‌صورت طبیعی انجام می‌شود. در عین حال، باید توجه داشت که همین <span class="kw-tested">اختیار محدودی</span> که داریم، مبنای تصمیم‌گیری‌های ما و تعیین‌کنندهٔ سرنوشت ماست.</p>
+        </div>
+
+        <div class="q-block" data-qid="4">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">واژه «اختیار» را تعریف کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳، دی ۱۴۰۲، خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">اختیار</span> به معنای <span class="kw-tested">توانایی بر انجام یک کار یا ترک آن</span> است. <span class="kw-equiv">[اختیار یک حقیقت وجدانی است و هر کس آن را در خود می‌یابد.]</span></div>
+        </div>
+
+        <div class="q-block" data-qid="5">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">اختیار یک حقیقت ...... است که هر انسانی آن را در خود می‌یابد. (جای خالی را پر کنید.)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">وجدانی</span> <span class="kw-equiv">[مشهود]</span></div>
+        </div>
+
+        <div class="q-block" data-qid="6">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">کسی‌که اختیار را در سخن یا بحث انکار می‌کند، در ...... از آن بهره می‌برد. (جای خالی را پر کنید.)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">عمل</span></div>
+        </div>
+
+        <div class="q-block" data-qid="7">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چگونه فرار از اختیار، خود دلیلی بر اختیار است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">چون حتی اگر بخواهد آن را انکار کند باز هم این کار <span class="kw-tested">اختیاری</span> است و با خواست و ارادهٔ خود انجام داده است. (حتی فردی که اختیار را در سخن انکار می‌کند در عمل از آن بهره می‌برد و آن را اثبات می‌کند.)</div>
+        </div>
+
+        <div class="q-block" data-qid="8">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">تفاوت میان حرکات قلب و حرکات پای انسان در هنگام قدم زدن چیست؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-untested">ضربان قلب</span> اختیاری نیست؛ ولی حرکات پا برای رفتن به سوی یک مقصد <span class="kw-untested">اختیاری</span> و تابع اراده انسان است.</div>
+        </div>
+
+        <div class="q-block" data-qid="9">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">تفاوت میان حرکت دستی که بر اثر بیماری لرزش دارد با حرکت دستی که شخص برای غذا خوردن بالا و پایین می‌آورد، چیست؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">حرکت دستی که لرزش دارد <span class="kw-untested">اختیاری</span> نیست؛ ولی حرکت دست در هنگام غذا خوردن <span class="kw-untested">اختیاری</span> و تابع اراده انسان است.</div>
+        </div>
+
+        <div class="q-block" data-qid="10">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">با وجود اینکه اختیار یک حقیقت وجدانی است، چرا مولوی در قالب مثال به آن اشاره می‌کند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">مولوی این حقیقت را در قالب یک مثال یادآوری می‌کند تا نشان دهد حتی کسی که اختیار را در سخن یا بحث انکار می‌کند، در عمل از آن بهره می‌برد و آن را اثبات می‌کند.</div>
+        </div>
+
+        <div class="q-block" data-qid="11">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چه اموری خارج از اختیار انسان است؟ دو مثال بزنید.</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">بسیاری از امور اختیاری نیست و ما در وقوع آنها نقشی نداریم؛ مانند عملکرد دستگاه‌های مختلف بدن (دستگاه گوارش، گردش خون) و قوانین حاکم بر طبیعت (قانون جاذبه زمین، توالی فصل‌ها).</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- شواهد وجود اختیار -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 شواهد وجود اختیار</h2>
+        <div class="book-text">
+            <p>با وجود روشن بودن اختیار و بی‌نیازی آن از استدلال، همهٔ ما شواهدی بر وجود آن را در خود می‌یابیم که عبارت‌اند از:</p>
+        </div>
+
+        <h3>۱. تفکر و تصمیم</h3>
+        <div class="book-text">
+            <p>هرکدام از ما همواره تصمیم‌هایی می‌گیریم و برای این تصمیم‌ها ابتدا <span class="kw-tested">اندیشه</span> می‌کنیم و جوانب آن را می‌سنجیم و سپس دست به عمل می‌زنیم. گاهی نیز دچار <span class="kw-tested">تردید</span> می‌شویم که از میان چندین راه و چندین کار، کدام‌یک را انتخاب کنیم. دست آخر، پس از بررسی‌های لازم، یکی را برگزیده و عمل می‌کنیم.</p>
+            <div class="poem">این که فردا این کنم یا آن کنم / خود دلیل اختیار است ای صنم</div>
+        </div>
+
+        <div class="q-block" data-qid="12">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">بیت «این که فردا این کنم یا آن کنم / خود دلیل اختیار است ای صنم» به کدام‌یک از شواهد وجود اختیار انسان دلالت دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۴، دی ۱۴۰۰، شهریور ۱۴۰۰، دی ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">تفکر و تصمیم</span></div>
+        </div>
+
+        <div class="q-block" data-qid="13">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">از شواهد وجود اختیار «تفکر و تصمیم» را توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۰، شهریور ۱۴۰۰، دی ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">هر کدام از ما همواره تصمیم‌هایی می‌گیریم و برای این تصمیم‌ها ابتدا <span class="kw-tested">اندیشه</span> می‌کنیم و جوانب آن را می‌سنجیم و سپس دست به عمل می‌زنیم. گاهی نیز دچار <span class="kw-tested">تردید</span> می‌شویم که از میان چندین راه و چندین کار، کدام‌یک را انتخاب کنیم. دست آخر، پس از بررسی‌های لازم، یکی را برگزیده و عمل می‌کنیم.</div>
+        </div>
+
+        <div class="q-block" data-qid="14">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">در فرایند «تفکر و تصمیم» چه مراحلی طی می‌شود؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">ابتدا <span class="kw-untested">اندیشه</span> می‌کنیم و جوانب کار را می‌سنجیم، گاهی دچار <span class="kw-untested">تردید</span> می‌شویم، سپس پس از بررسی‌های لازم، یکی را برگزیده و عمل می‌کنیم.</div>
+        </div>
+
+        <h3>۲. احساس رضایت یا پشیمانی</h3>
+        <div class="book-text">
+            <p>هرگاه در کاری موفق شویم، احساس <span class="kw-tested">رضایت</span> و خرسندی وجودمان را فرا می‌گیرد. این احساس رضایت نشانهٔ آن است که آن کار را از خود و نتیجهٔ اراده و تصمیم عاقلانهٔ خود می‌دانیم. گاه نیز در کاری مرتکب اشتباه می‌شویم و به خود یا دیگری زیان می‌رسانیم. در این هنگام احساس <span class="kw-tested">پشیمانی</span> می‌کنیم و با خود می‌گوییم ای کاش آن کار را انجام نمی‌دادم. این احساس پشیمانی نشانگر آن است که من توان ترک آن کار را داشته‌ام.</p>
+            <div class="poem">گر نبودی اختیار این شرم چیست / ز اختیار خویش گشتی ممتحنی<br>وان پشیمانی که خوردی زان بدی</div>
+        </div>
+
+        <div class="q-block" data-qid="15">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">مصرع «گر نبودی اختیار این شرم چیست؟» به کدام‌یک از نشانه‌های وجود اختیار اشاره دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">احساس رضایت و پشیمانی</span> <span class="kw-equiv">[مسئولیت‌پذیری]</span></div>
+        </div>
+
+        <div class="q-block" data-qid="16">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">جای خالی عبارت زیر را با کلمهٔ مناسب تکمیل کنید: «احساس رضایت یا پشیمانی یکی از شواهد وجود ...... در انسان است.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">اختیار</span></div>
+        </div>
+
+        <div class="q-block" data-qid="17">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">احساس رضایت پس از موفقیت در یک کار، نشانهٔ چیست؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">احساس رضایت نشانهٔ آن است که آن کار را از <span class="kw-untested">خود</span> و نتیجهٔ <span class="kw-untested">اراده و تصمیم عاقلانهٔ خود</span> می‌دانیم.</div>
+        </div>
+
+        <div class="q-block" data-qid="18">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">احساس پشیمانی پس از انجام کار اشتباه، نشانگر چیست؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">احساس پشیمانی نشانگر آن است که من <span class="kw-untested">توان ترک آن کار</span> را داشته‌ام.</div>
+        </div>
+
+        <h3>۳. مسئولیت‌پذیری</h3>
+        <div class="book-text">
+            <p>هرکدام از ما خودمان را <span class="kw-tested">مسئول</span> کارهای خود می‌دانیم. به همین جهت آثار و عواقب عمل خود را می‌پذیریم و اگر به کسی زیان رسانده‌ایم، آن را جبران می‌کنیم. <span class="kw-tested">عهدها و پیمان‌ها</span> نیز بر همین اساس استوارند. بنابراین، اگر کسی پیمان‌شکنی کند و مسئولیتش را انجام ندهد خود را مستحق مجازات می‌داند.</p>
+            <div class="poem">هیچ گویی سنگ را فردا بیا / ور نیایی من دهم بد را سزا<br>هیچ عاقل مر کلوخی را زند؟ / هرچی با سنگی عتابی کس کند؟</div>
+        </div>
+
+        <div class="q-block" data-qid="19">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">عهد و پیمان‌ها بر اساس کدام یک از شواهد وجود اختیار استوار شده‌اند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۳، خرداد ۱۴۰۲، دی ۱۴۰۱، خرداد ۱۳۹۹، دی ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">مسئولیت‌پذیری</span></div>
+        </div>
+
+        <div class="q-block" data-qid="20">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">بیت «هیچ عاقل مر کلوخی را زند؟ / هیچ با سنگی عتابی کس کند؟» بیانگر کدام‌یک از شواهد اختیار است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲، دی ۱۴۰۱، خرداد ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">مسئولیت‌پذیری</span></div>
+        </div>
+
+        <div class="q-block" data-qid="21">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">بیت «هیچ گویی سنگ را فردا بیا / ور نیایی من دهم بد را سزا» بیانگر کدام شاهد اختیار است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱، خرداد ۱۴۰۲، دی ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">مسئولیت‌پذیری</span></div>
+        </div>
+
+        <div class="q-block" data-qid="22">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">توضیح دهید چگونه مسئولیت‌پذیری شاهدی بر وجود اختیار در انسان است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">هرکس خود را <span class="kw-tested">مسئول</span> کارهایش می‌داند و عواقب عمل خود را می‌پذیرد. پیمان‌ها بر همین اساس استوارند و اگر کسی پیمان‌شکنی کند و مسئولیتش را انجام ندهد خود را مستحق مجازات می‌داند.</div>
+        </div>
+
+        <div class="q-block" data-qid="23">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">دو مورد از شواهد وجود اختیار را نام ببرید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۳۹۹، خرداد ۱۴۰۰، دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">۱- <span class="kw-tested">تفکر و تصمیم</span> &nbsp; ۲- <span class="kw-tested">احساس رضایت یا پشیمانی</span> &nbsp; ۳- <span class="kw-tested">مسئولیت‌پذیری</span> <span class="kw-equiv">(دو مورد)</span></div>
+        </div>
+
+        <div class="q-block" data-qid="24">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">احساس رضایت و پشیمانی و ...... و ...... از شواهد وجود اختیار در انسان است. (جای خالی را پر کنید.)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰، شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">تفکر و تصمیم</span> &nbsp; <span class="kw-tested">مسئولیت‌پذیری</span></div>
+        </div>
+
+        <div class="q-block" data-qid="25">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چرا احساس رضایت یا پشیمانی یکی از شواهد وجود اختیار محسوب می‌شود؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">زیرا این احساسات نشان می‌دهد که ما کار را از <span class="kw-untested">خود</span> و نتیجهٔ ارادهٔ خود می‌دانیم (رضایت) یا اینکه توان ترک آن کار را داشته‌ایم (پشیمانی).</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- تدبر در قرآن -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 تدبر در قرآن</h2>
+        <div class="book-text">
+            <p>خدای متعال، متناسب با همین قوهٔ اختیار، بشر را راهنمایی کرده و او را مختار گذاشته است که از راهنمایی خداوند استفاده کند و سپاسگزار باشد، یا ناسپاسی کند و از هدایت و لطف الهی بهره نبرد و مسیر شقاوت را بپیماید:</p>
+            <div class="verse">إِنَّا هَدَيْنَاهُ السَّبِيلَ إِمَّا شَاكِرًا وَإِمَّا كَفُورًا</div>
+            <p>ما راه را به او نشان دادیم، یا سپاسگزار خواهد بود یا ناسپاس.</p>
+            <p><strong>تدبّر در قرآن:</strong> در آیات زیر تأمل کنید و توضیح دهید هر یک از این آیات کدام یک از شواهد و نشانه‌های وجود اختیار در انسان را بیان می‌کند:</p>
+            <ul>
+                <li>قَد جَاءَكُم بَصَائِرُ مِن رَبِّكُمْ ۖ فَمَنْ أَبْصَرَ فَلِنَفْسِهِ ۖ وَمَنْ عَمِيَ فَعَلَيْهَا</li>
+                <li>ذَٰلِكَ بِمَا قَدَّمَتْ أَيْدِيكُمْ وَأَنَّ اللَّهَ لَيْسَ بِظَلَّامٍ لِلْعَبِيدِ</li>
+            </ul>
+        </div>
+
+        <div class="q-block" data-qid="26">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">ترجمه آیه شریفه «قَد جَاءَكُم بَصَائِرُ مِن رَبِّكُمْ؛ فَمَنْ أَبْصَرَ فَلِنَفْسِهِ وَ مَنْ عَمِيَ فَعَلَيْهَا» را کامل کنید: «...... پس هرکس بینا شد به نفع خودش است؛ ......»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">دلایل روشن از سوی پروردگارتان آمد</span> / <span class="kw-tested">و هر کس نابینا شد، به ضرر اوست</span></div>
+        </div>
+
+        <div class="q-block" data-qid="27">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">آیه «إِنَّا هَدَيْنَاهُ السَّبِيلَ إِمَّا شَاكِرًا وَإِمَّا كَفُورًا» به چه موضوعی اشاره دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">به این موضوع اشاره دارد که خداوند راه را به انسان نشان داده و او را <span class="kw-untested">مختار</span> گذاشته است که یا <span class="kw-untested">سپاسگزار</span> باشد یا <span class="kw-untested">ناسپاس</span>.</div>
+        </div>
+
+        <div class="q-block" data-qid="28">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">آیه «قَد جَاءَكُم بَصَائِرُ مِن رَبِّكُمْ...» به کدام شاهد وجود اختیار اشاره دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">این آیه به <span class="kw-untested">مسئولیت‌پذیری</span> اشاره دارد؛ زیرا هرکس بینا شود به نفع خودش و هرکس نابینا شود به ضرر خودش است و این نشان می‌دهد که انسان در انتخاب خود <span class="kw-untested">مختار</span> و <span class="kw-untested">مسئول</span> است.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- قانونمندی جهان، زمینه‌ساز شکوفایی اختیار -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 قانونمندی جهان، زمینه‌ساز شکوفایی اختیار</h2>
+        <div class="book-text">
+            <p>خداوند، قدرت اختیار و اراده را به ما عطا کرده و از ما خواسته است با استفاده از آن، برای زندگی خود برنامه‌ریزی کنیم و در مسیر رشد و کمال تا آنجا پیش برویم که جز خداوند کسی به عظمت آن آگاه نیست. ممکن است در اینجا این سؤال به ذهن برسد که ما در جهانی زندگی می‌کنیم که خداوند امور آن را تدبیر می‌کند و قوانین مشخصی را بر آن حاکم کرده و جهان هستی مطابق با آن قوانین عمل می‌کند و به پیش می‌رود، به عبارت دیگر، ما در جهانی زندگی می‌کنیم که <span class="kw-tested">قدر و قضای الهی</span> بر آن حاکم است (قانونمند است)؛ پس در این صورت، آیا قدر و قضای الهی مانع اختیار ما نیست؟</p>
+        </div>
+
+        <div class="q-block" data-qid="29">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«قدر و قضای الهی بر جهان حاکم است» به چه معناست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۴، شهریور ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">به این معناست که <span class="kw-tested">نقشهٔ جهان</span> با همهٔ موجودات و ریزه‌کاری‌ها و ویژگی‌ها و قانون‌هایش از آن خداوند و از علم خدا است. <span class="kw-tested">اجرا و پیاده شدن</span> آن نیز به اراده خداست. (هر چیزی مهندسی و قاعده خاص خود را دارد و تمام جهان بر اساس قواعدی بنا شده است.)</div>
+        </div>
+
+        <div class="q-block" data-qid="30">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">اگر قضا و قدر الهی بر جهان حاکم نباشد، چه اتفاقی می‌افتد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">همه چیز بر اساس <span class="kw-tested">تصادف و اتفاق</span> رخ می‌دهد و قانون‌مندی از بین می‌رود. فقط با زندگی در یک جهان قانونمند است که امکان بهره‌مندی از اختیار و انتخاب وجود دارد زیرا اگر وقایع جهان قانونمند نبود، همه چیز اتفاقی رخ می‌داد و انسان نمی‌دانست باید دست به چه انتخابی بزند.</div>
+        </div>
+
+        <div class="q-block" data-qid="31">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">اگر کسی تقدیرها را در نظم فعلی جهان نبیند، امکان استفاده از اختیار را نخواهد داشت. (درستی یا نادرستی؟)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">صحیح</span></div>
+        </div>
+
+        <div class="q-block" data-qid="32">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چرا قانونمندی جهان، زمینه‌ساز شکوفایی اختیار است؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">زیرا فقط با زندگی در یک جهان <span class="kw-untested">قانونمند</span> است که امکان بهره‌مندی از اختیار و انتخاب وجود دارد. اگر وقایع جهان قانونمند نبود، همه چیز اتفاقی رخ می‌داد و انسان نمی‌دانست باید دست به چه انتخابی بزند.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- قدر و قضای الهی -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 قدر و قضای الهی</h2>
+        <div class="book-text">
+            <p>«قَدَر» و «قَدْر» به معنای <span class="kw-tested">اندازه</span> است و «تقدیر» به معنای <span class="kw-tested">اندازه گرفتن</span>. «قضا» نیز به معنای <span class="kw-tested">به انجام رساندن، پایان دادن، حکم کردن و حتمیت بخشیدن</span> است.</p>
+            <p>مخلوقات جهان، از آن جهت که خدای متعال با علم خود، اندازه، حدود، ویژگی، موقعیت مکانی و زمانی آنها را تعیین می‌کند، به <span class="kw-tested">تقدیر الهی</span> وابسته هستند و از آن جهت که با فرمان و حکم و ارادهٔ الهی ایجاد می‌شوند، به <span class="kw-tested">قضای الهی</span> وابسته هستند. پس اینکه می‌گوییم قدر و قضای الهی بر جهان حاکم است، به این معناست که نقشهٔ جهان با همهٔ موجودات و ریزه‌کاری‌ها و ویژگی‌ها و قانون‌هایش از آنِ خدا و از علم خداست (قدر) و اجرا و پیاده کردن آن نیز به ارادهٔ خداست (قضا). به همین دلیل، نه در نقشهٔ جهان نقصی هست و نه در اجرا و پیاده کردن آن.</p>
+        </div>
+
+        <div class="q-block" data-qid="33">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">قدر و قضای الهی به چه معناست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">قدر</span> به معنای <span class="kw-tested">اندازه</span> است. <span class="kw-tested">قضا</span> به معنای <span class="kw-tested">به انجام رساندن، پایان دادن، حکم کردن و حتمیت بخشیدن</span> است.</div>
+        </div>
+
+        <div class="q-block" data-qid="34">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">مفهوم «قضای الهی» چیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۴، دی ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">قضای الهی</span> به معنای این‌که خدای متعال با فرمان و حکم و اراده خود، مخلوقات جهان را ایجاد می‌کند.</div>
+        </div>
+
+        <div class="q-block" data-qid="35">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">مخلوقات جهان از چه جهت به قضای الهی وابسته‌اند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳، خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">موجودات از آن جهت که با <span class="kw-tested">فرمان و حکم و ارادهٔ الهی</span> ایجاد می‌شوند، به <span class="kw-tested">قضای الهی</span> وابسته‌اند.</div>
+        </div>
+
+        <div class="q-block" data-qid="36">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">مخلوقات جهان از چه جهت به تقدیر الهی و از چه جهت به قضای الهی وابسته هستند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">مخلوقات جهان، از آن جهت که خدای متعال با علم خود، <span class="kw-tested">اندازه، حدود، ویژگی، موقعیت زمانی و مکانی</span> آنها را تعیین می‌کند، به <span class="kw-tested">تقدیر الهی</span> وابسته هستند و از آن جهت که با <span class="kw-tested">فرمان و حکم و ارادهٔ الهی</span> ایجاد می‌شوند، به <span class="kw-tested">قضای الهی</span> وابسته هستند.</div>
+        </div>
+
+        <div class="q-block" data-qid="37">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">مخلوقات جهان از آن جهت که با فرمان و حکم و ارادهٔ الهی ایجاد می‌شوند به ...... وابسته‌اند.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">قضای الهی</span></div>
+        </div>
+
+        <div class="q-block" data-qid="38">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">موجودات جهان، از آن جهت که با حکم و فرمان و ارادهٔ الهی ایجاد می‌شوند به تقدیر الهی وابسته‌اند. (درستی یا نادرستی؟)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">غلط</span> — موجودات از آن جهت که با فرمان و حکم و ارادهٔ الهی ایجاد می‌شوند به <span class="kw-tested">قضای الهی</span> وابسته‌اند، نه تقدیر الهی.</div>
+        </div>
+
+        <div class="q-block" data-qid="39">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">اندازه، حدود، ویژگی، موقعیت مکانی و زمانی موجودات، وابسته به قضای الهی است. (درستی یا نادرستی؟)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">غلط</span> — اندازه، حدود، ویژگی، موقعیت مکانی و زمانی موجودات، وابسته به <span class="kw-tested">تقدیر الهی</span> است.</div>
+        </div>
+
+        <div class="q-block" data-qid="40">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">به چه علت در نقشهٔ جهان، ویژگی‌ها و قانون‌هایش، نقص و کاستی راه ندارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">چون از <span class="kw-tested">آنِ خدا</span> و از <span class="kw-tested">علم خداست</span>.</div>
+        </div>
+
+        <div class="q-block" data-qid="41">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«تقدیر» به چه معناست؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-untested">تقدیر</span> به معنای <span class="kw-untested">اندازه گرفتن</span> است.</div>
+        </div>
+
+        <div class="q-block" data-qid="42">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«قضا» در لغت به چه معانی است؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-untested">قضا</span> به معنای <span class="kw-untested">به انجام رساندن، پایان دادن، حکم کردن و حتمیت بخشیدن</span> است.</div>
+        </div>
+
+        <div class="q-block" data-qid="43">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">تفاوت «قدر» و «قضا» را توضیح دهید.</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-untested">قدر</span> به معنای <span class="kw-untested">اندازه</span> و مربوط به نقشهٔ جهان (علم خدا) است؛ <span class="kw-untested">قضا</span> به معنای <span class="kw-untested">به انجام رساندن و حتمیت بخشیدن</span> و مربوط به اجرا و پیاده کردن نقشه (ارادهٔ خدا) است.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- اصلاح یک پندار -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 اصلاح یک پندار</h2>
+        <div class="book-text">
+            <p>برخی که می‌پندارند <span class="kw-tested">قدر و قضای الهی</span> با اختیار انسان ناسازگار است، تصور می‌کنند تقدیر، چیزی غیر از قانونمندی جهان و نظم در آن است که وقتی به حادثه‌ای تعلق گرفت، هر قانونی را لغو و هر نظمی را برهم می‌زند؛ درحالی که دیدیم معنای قدر و قضای الهی این است که هر چیزی مهندسی و قاعدهٔ خاص خود را دارد و تمام جهان بر اساس قواعدی بنا شده است و این قواعد، توسط انسان قابل یافتن و بهره‌گیری است. پس <span class="kw-tested">بدون قدر و قضای الهی هیچ نظمی برقرار نمی‌شود و هیچ زمینه‌ای برای کار اختیاری پدید نمی‌آید.</span></p>
+            <p>روزی امیرمؤمنان علی (ع) با جمعی از یاران خود در سایهٔ دیواری نشسته بود. آن حضرت متوجه کجی و سستی دیوار شد و برای اینکه مبادا دیوار روی او و یاران خراب شود، از آنجا برخاست و زیر سایهٔ دیوار دیگری نشست. یکی از یاران به آن حضرت گفت: «یا امیرالمؤمنین آیا از قضای الهی می‌گریزی؟» امام فرمود: «از <span class="kw-tested">قضای الهی</span> به <span class="kw-tested">قدر الهی</span> پناه می‌برم.» یعنی از نوعی قضا و قدر الهی، به نوع دیگری از قضا و قدر الهی پناه می‌برم.</p>
+            <p>برداشت نابجای آن شخص چنین بود که ما هیچ اختیاری در تعیین سرنوشت خود نداریم و اگر قرار باشد دیوار بر سرمان خراب شود حتماً این اتفاق خواهد افتاد و ما نمی‌توانیم تغییری در آن ایجاد کنیم؛ بنابراین، حرکت و تغییر مکان و تصمیم‌گیری بر اساس دستور عقل بی‌فایده است. اما امیرالمؤمنین (ع) با رفتار و سپس گفتار خود، نگرش صحیح خود از قدر و قضای الهی را نشان داد و به آن شخص و دیگران آموخت که اعتقاد به قدر و قضا، نه تنها مانع تحرک و عمل انسان نیست، بلکه <span class="kw-tested">عامل و زمینه‌ساز</span> آن است. در واقع، <span class="kw-tested">فرو ریختن دیوار سست و کج</span> یک قضای الهی است، اما این قضا متناسب با ویژگی و تقدیر خاص آن دیوار، یعنی سستی و کجی آن است. اما اگر دیوار، ویژگی دیگری داشته باشد، مثلاً محکم باشد، قضای دیگری را به‌دنبال خواهد آورد و انسانی که این دو تقدیر و این دو قضا را بشناسد تصمیم می‌گیرد و دست به انتخاب مناسب‌تر می‌زند. بنابر این، جهان آفرینش مجموعه‌ای از قدرها و قضاهای الهی است و این انسان است که باید با تشخیص درست، بهترین‌ها را انتخاب کند.</p>
+        </div>
+
+        <div class="q-block" data-qid="44">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">پندار نادرست برخی انسان‌ها از قدر و قضای الهی چیست؟ توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۴، خرداد ۱۴۰۲، دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">برخی می‌پندارند که <span class="kw-tested">قدر و قضای الهی</span> با اختیار انسان ناسازگار است. تصور می‌کنند <span class="kw-tested">تقدیر</span>، چیزی غیر از قانونمندی جهان و نظم در آن است که وقتی به حادثه‌ای تعلق گرفت هر قانونی را لغو و هر نظمی را برهم می‌زند.</div>
+        </div>
+
+        <div class="q-block" data-qid="45">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">امام علی (ع) در موضوع برخاستن از زیر سایهٔ دیوار کج، چه نگرشی را دربارهٔ اعتقاد به قدر و قضای الهی به یاران آموخت؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲، خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">آموخت که اعتقاد به <span class="kw-tested">قدر و قضا</span> نه تنها مانع تحرک و عمل انسان نیست، بلکه <span class="kw-tested">عامل و زمینه‌ساز</span> آن است. جهان آفرینش مجموعه‌ای از قدرها و قضاهای الهی است که انسان باید با تشخیص درست بهترین‌ها را انتخاب کند.</div>
+        </div>
+
+        <div class="q-block" data-qid="46">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">فرو ریختن دیوار سست و کج، یک تقدیر الهی محسوب می‌شود. (درستی یا نادرستی؟)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۴)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">غلط</span> — فرو ریختن دیوار سست و کج یک <span class="kw-tested">قضای الهی</span> است، نه تقدیر الهی.</div>
+        </div>
+
+        <div class="q-block" data-qid="47">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">بدون ...... و ...... الهی هیچ زمینه‌ای برای کار اختیاری پدید نمی‌آید. (جای خالی را پر کنید.)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">قضا</span> / <span class="kw-tested">قدر</span></div>
+        </div>
+
+        <div class="q-block" data-qid="48">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">قدر و قضای الهی، مانع افعال اختیاری انسان نیست. (درستی یا نادرستی؟)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">صحیح</span></div>
+        </div>
+
+        <div class="q-block" data-qid="49">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">در بینش توحیدی، جهان آفرینش مجموعهٔ قدرها و قضاهای الهی است که آدمی باید با تشخیص درست بهترین‌ها را انتخاب کند. (درستی یا نادرستی؟)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">صحیح</span></div>
+        </div>
+
+        <div class="q-block" data-qid="50">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">برداشت نابجای شخصی که به امام علی (ع) گفت «آیا از قضای الهی می‌گریزی؟» چه بود؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">برداشت نابجای او این بود که ما <span class="kw-untested">هیچ اختیاری</span> در تعیین سرنوشت خود نداریم و اگر قرار باشد دیوار بر سرمان خراب شود حتماً این اتفاق خواهد افتاد و ما نمی‌توانیم تغییری در آن ایجاد کنیم؛ بنابراین حرکت و تغییر مکان و تصمیم‌گیری بر اساس دستور عقل بی‌فایده است.</div>
+        </div>
+
+        <div class="q-block" data-qid="51">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">امام علی (ع) در پاسخ به «آیا از قضای الهی می‌گریزی؟» چه فرمودند و منظور ایشان چه بود؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">امام فرمود: «از <span class="kw-untested">قضای الهی</span> به <span class="kw-untested">قدر الهی</span> پناه می‌برم.» یعنی از نوعی قضا و قدر الهی، به نوع دیگری از قضا و قدر الهی پناه می‌برم.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- اختیار انسان، یک تقدیر الهی -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 اختیار انسان، یک تقدیر الهی</h2>
+        <div class="book-text">
+            <p>وقتی از تقدیر جهان به وسیلهٔ خداوند سخن می‌گوییم، منظورمان فقط تعیین طول، عرض، حجم، مکان و زمان یک موجود نیست. اینها ساده‌ترین و آشکارترین تقدیرها هستند. تقدیر الهی شامل همهٔ ویژگی‌ها، کیفیت‌ها، کمیت‌ها و کلیهٔ روابط میان موجودات می‌شود. اینکه آب در چه درجه‌ای به جوش آید، تعداد الکترون‌های هر عنصر چه تعداد باشد، ماه در کدام مدار دور زمین گردش کند، بدن انسان از چه اعضایی تشکیل شود، هر عضوی کدام کار را انجام دهد، همه و همه از <span class="kw-tested">تقدیرات الهی</span> است. یکی از تقدیرات الهی برای انسان این است که او دارای <span class="kw-tested">اختیار</span> باشد؛ یعنی همان‌طور که مثلاً به آب، ویژگی مایع بودن را داده است، به انسان نیز ویژگی <span class="kw-tested">مختار بودن</span> را عطا کرده است.</p>
+            <p>به تعبیر دیگر، خداوند این گونه تقدیر کرده که انسان کارهایش را «با اختیار انجام دهد» و کسی نمی‌تواند از اختیار که ویژگی ذاتی اوست، فرار کند؛ حتی اگر بخواهد آن را انکار کند و از آن فرار کند، باز هم این کار اختیاری بوده، چون همین کار را با خواست و ارادهٔ خود انجام داده است.</p>
+        </div>
+
+        <div class="q-block" data-qid="52">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">جمله «اختیار انسان، یک تقدیر الهی است» را توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">یکی از <span class="kw-tested">تقدیرات الهی</span> برای انسان این است که او دارای <span class="kw-tested">اختیار</span> باشد. یعنی همان‌طور که مثلاً به آب، ویژگی مایع بودن را داده است، به انسان نیز ویژگی <span class="kw-tested">مختار بودن</span> را عطا کرده است.</div>
+        </div>
+
+        <div class="q-block" data-qid="53">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">قدر و قضای الهی را در مورد «آب» توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">آب از آن جهت که دارای خصوصیاتی مانند <span class="kw-tested">مایع و سیال بودن</span>، تعداد معین الکترون‌ها، درجهٔ مشخص جوش آمدن و مانند آن است، داخل در <span class="kw-tested">تقدیر الهی</span> و از آن جهت که این ویژگی‌ها در آب تحقق می‌یابد مشمول <span class="kw-tested">قضای الهی</span> است.</div>
+        </div>
+
+        <div class="q-block" data-qid="54">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">تقدیر الهی فقط شامل تعیین طول، عرض، حجم، مکان و زمان موجودات می‌شود؟ توضیح دهید.</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">خیر. تقدیر الهی شامل همهٔ <span class="kw-untested">ویژگی‌ها، کیفیت‌ها، کمیت‌ها و کلیهٔ روابط</span> میان موجودات می‌شود. اینها ساده‌ترین و آشکارترین تقدیرها هستند و تقدیر الهی بسیار گسترده‌تر است.</div>
+        </div>
+
+        <div class="q-block" data-qid="55">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چرا کسی نمی‌تواند از اختیار که ویژگی ذاتی اوست، فرار کند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">زیرا خداوند این گونه تقدیر کرده که انسان کارهایش را <span class="kw-untested">با اختیار انجام دهد</span> و حتی اگر بخواهد اختیار را انکار کند و از آن فرار کند، باز هم این کار <span class="kw-untested">اختیاری</span> بوده، چون همین کار را با خواست و ارادهٔ خود انجام داده است.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- رابطه اختیار انسان با ارادهٔ خداوند -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 رابطه اختیار انسان با ارادهٔ خداوند</h2>
+        <div class="book-text">
+            <p>در اینجا ما با یک مسئله دیگر روبرو می‌شویم. آن مسئله این است که: چگونه می‌توان هم به قضا و ارادهٔ الهی اعتقاد داشت و گفت همهٔ کارها با ارادهٔ خداوند انجام می‌شود و هم انسان را موجودی مختار دانست که کارهایش را با ارادهٔ خودش انجام می‌دهد؟</p>
+            <p>برای پاسخ به این پرسش لازم است ابتدا با علت‌هایی که در پیدایش یک پدیده دخالت دارند، بیشتر آشنا شویم. این علل، بر دو دسته‌اند:</p>
+        </div>
+
+        <h3>۱. علل عرضی</h3>
+        <div class="book-text">
+            <p>در پیدایش هر پدیده ممکن است چند عامل به صورت مجموعه و با همکاری یکدیگر مشارکت کنند؛ مثلاً برای رویش یک گل، مجموعه‌ای از باغبان، خاک، آب، نور و حرارت دست به دست هم می‌دهند و با مشارکت یکدیگر گل را پدید می‌آورند؛ یا مثلاً وقتی دو نفر دسته‌های یک گلدان بزرگ را می‌گیرند و جابه‌جا می‌کنند، هر کدام از این دو نفر نیروی خاصّی را وارد می‌کند که باعث جابه‌جایی گلدان می‌شود. در هر دو مثال، هریک از این عوامل و عناصر اثر خاصی را، مستقل از دیگری، اعمال می‌کند تا گل بروید یا گلدان جابه‌جا شود. این گونه علل را «علل عرضی» می‌گویند. در <span class="kw-tested">علل عرضی</span> هر عامل به‌طور مستقیم نقش خاصی را برعهده دارد که با نقش دیگری متفاوت است.</p>
+        </div>
+
+        <div class="q-block" data-qid="56">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">مجموعهٔ عوامل مستقل در رویش یک گل از نوع علل ....... است. (جای خالی را پر کنید.)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">عرضی</span></div>
+        </div>
+
+        <div class="q-block" data-qid="57">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«علل عرضی» را تعریف کنید و یک مثال بزنید.</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-untested">علل عرضی</span> عللی هستند که در پیدایش یک پدیده، چند عامل به صورت مجموعه و با همکاری یکدیگر مشارکت می‌کنند و هر عامل به‌طور مستقیم نقش خاصی را برعهده دارد. مثال: برای رویش یک گل، مجموعه‌ای از باغبان، خاک، آب، نور و حرارت با مشارکت یکدیگر گل را پدید می‌آورند.</div>
+        </div>
+
+        <div class="q-block" data-qid="58">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">در علل عرضی، هر عامل چه نقشی دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">در <span class="kw-untested">علل عرضی</span> هر عامل به‌طور <span class="kw-untested">مستقیم</span> نقش خاصی را برعهده دارد که با نقش دیگری متفاوت است.</div>
+        </div>
+
+        <h3>۲. علل طولی</h3>
+        <div class="book-text">
+            <p>گاهی تأثیر چند عامل در پیدایش یک پدیده این گونه است که یک عامل در عامل دوم اثر می‌گذارد و عامل دوم در عامل سوم تأثیر می‌کند تا اثر عامل اول را به معلول منتقل کند. برای مثال، به هنگام نوشتن، چند عامل در طول هم در انجام این کار دخالت دارند:</p>
+            <ul>
+                <li>نفس یا روح که ارادهٔ نوشتن می‌کند؛</li>
+                <li>ساختار عصبی بدن که با ارادهٔ نفس، موجب حرکت دستمان می‌شود؛</li>
+                <li>دست که قلم را به حرکت در می‌آورد؛</li>
+                <li>قلم که با حرکت خود در صفحه، جملات را می‌نگارد.</li>
+            </ul>
+            <p>می‌توان کل کار نوشتن را به هر یک از این عوامل نسبت داد؛ بدین معنا که اگر هریک از این عوامل نبود، عمل نوشتن ممکن نمی‌شد، اما هر علتی، علت بودن خود را از عامل بالاتر می‌گیرد. قلم کار می‌نویسد، اما حرکت آن ناشی از حرکت دست است. حرکت دست به نوبهٔ خود محصول دستگاه عصبی است. این کار هم ناشی از اراده‌ای است که برآمده از نفس شماست. این گونه علت‌ها را «علل طولی» می‌گویند. در مثال پرورش گل، علت‌ها در عرض هم قرار داشتند (در یک ردیف و هر کدام مستقل از دیگری بودند)، اما در مثال نوشتن، علت‌ها در طول هم هستند (در یک ردیف نیستند بلکه نسبت به هم در مرتبه‌های مختلف قرار دارند و علت مرتبه پایین، وابسته به علت مرتبهٔ بالایی است.)</p>
+            <p><span class="kw-tested">وجود اختیار و اراده در انسان ناشی از ارادهٔ الهی و خواست خداست.</span> به عبارت دیگر، خداوند اراده کرده است که انسان موجودی مختار و دارای اراده باشد. در فعل اختیاری، تا زمانی که ما ارادهٔ کاری را نکرده‌ایم، آن کار انجام نمی‌گیرد؛ در عین حال، وجود ما، ارادهٔ ما و عملی که از ما سر می‌زند همگی وابسته به ارادهٔ خداوند است؛ یعنی <span class="kw-tested">ارادهٔ انسان در طول ارادهٔ خداست</span> و با آن منافات ندارد.</p>
+        </div>
+
+        <div class="q-block" data-qid="59">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">کدام مورد در زمره علل طولی قرار می‌گیرد؟ (گزینه‌ها: ۱- پدر نسبت به فرزند ۲- روح برای حرکت دست ۳- بذر برای درخت ۴- بنا برای ساختمان)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">گزینه ۲: <span class="kw-tested">روح برای حرکت دست</span> — زیرا در مثال نوشتن، نفس یا روح که ارادهٔ نوشتن می‌کند، سپس ساختار عصبی، سپس دست، سپس قلم، همگی در طول هم هستند.</div>
+        </div>
+
+        <div class="q-block" data-qid="60">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">در مجموعه علل طولی هر علت به صورت غیرمستقیم در پیدایش معلول مؤثر است. (درستی یا نادرستی؟)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">درست</span></div>
+        </div>
+
+        <div class="q-block" data-qid="61">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">رابطه اراده خداوند با اختیار انسان چگونه است؟ (یا: «اختیار انسان» با «اراده الهی» چه نسبتی دارد؟)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳، شهریور ۱۴۰۳، خرداد ۱۴۰۲، خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">اختیار انسان در طول اراده خداوند</span> است. وجود اختیار و اراده در انسان ناشی از ارادهٔ الهی و خواست خداست. خداوند اراده کرده است که انسان موجودی مختار و دارای اراده باشد. در فعل اختیاری، تا زمانی که ما اراده کاری را نکرده‌ایم، آن کار انجام نمی‌گیرد. در عین حال، وجود ما، ارادهٔ ما و عملی که از ما سر می‌زند همگی وابسته به ارادهٔ خداوند است.</div>
+        </div>
+
+        <div class="q-block" data-qid="62">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«اراده و اختیار در انسان، ناشی از ارادهٔ الهی است» عبارت را تحلیل کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲، خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">خداوند اراده کرده است که انسان موجودی <span class="kw-tested">مختار</span> و دارای <span class="kw-tested">اراده</span> باشد. در فعل اختیاری، تا زمانی که ما اراده کاری را نکرده‌ایم، آن کار انجام نمی‌گیرد. در عین حال، وجود ما، ارادهٔ ما و عملی که از ما سر می‌زند همگی وابسته به ارادهٔ خداوند است. یعنی <span class="kw-tested">ارادهٔ انسان در طول ارادهٔ خداست</span> و با آن منافاتی ندارد.</div>
+        </div>
+
+        <div class="q-block" data-qid="63">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چگونه می‌توان هم به قضا و ارادهٔ الهی اعتقاد داشت و هم انسان را موجودی مختار دانست؟ (توضیح دهید.)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">وجود اختیار و اراده در انسان ناشی از <span class="kw-tested">ارادهٔ الهی</span> و خواست خداست. به عبارت دیگر خداوند اراده کرده است که انسان موجودی <span class="kw-tested">مختار</span> و دارای اراده باشد. در فعل اختیاری تا زمانی که ما اراده کاری را نکرده‌ایم آن کار انجام نمی‌گیرد. در عین حال وجود ما، ارادهٔ ما و عملی که از ما سر می‌زند همگی وابسته به ارادهٔ خداوند است یعنی ارادهٔ انسان در طول ارادهٔ خداست.</div>
+        </div>
+
+        <div class="q-block" data-qid="64">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">در مثال نوشتن، عوامل دخیل در انجام کار کدام‌اند و چگونه در طول هم قرار دارند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">۱- <span class="kw-untested">نفس یا روح</span> که ارادهٔ نوشتن می‌کند؛ ۲- <span class="kw-untested">ساختار عصبی</span> بدن که با ارادهٔ نفس، موجب حرکت دست می‌شود؛ ۳- <span class="kw-untested">دست</span> که قلم را به حرکت در می‌آورد؛ ۴- <span class="kw-untested">قلم</span> که با حرکت خود در صفحه، جملات را می‌نگارد. هر علتی علت بودن خود را از عامل بالاتر می‌گیرد.</div>
+        </div>
+
+        <div class="q-block" data-qid="65">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">تفاوت «علل عرضی» و «علل طولی» را با ذکر مثال توضیح دهید.</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">در <span class="kw-untested">علل عرضی</span> چند عامل به صورت مجموعه و با همکاری یکدیگر مشارکت می‌کنند و هر عامل مستقل از دیگری اثر می‌گذارد (مثال: باغبان، خاک، آب، نور و حرارت برای رویش گل). در <span class="kw-untested">علل طولی</span> یک عامل در عامل دوم اثر می‌گذارد و عامل دوم در عامل سوم تا اثر به معلول منتقل شود (مثال: نفس ← ساختار عصبی ← دست ← قلم در نوشتن).</div>
+        </div>
+
+        <div class="q-block" data-qid="66">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چرا ارادهٔ انسان با ارادهٔ خداوند منافات ندارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">زیرا <span class="kw-untested">ارادهٔ انسان در طول ارادهٔ خداست</span>. وجود ما، ارادهٔ ما و عملی که از ما سر می‌زند همگی وابسته به ارادهٔ خداوند است و این وابستگی به معنای نفی اختیار نیست، بلکه اختیار انسان خود از تقدیرات الهی است.</div>
+        </div>
+
+        <div class="q-block" data-qid="67">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">علت‌هایی که در پیدایش یک پدیده دخالت دارند، را بنویسید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">علت طولی</span> / <span class="kw-tested">علت عرضی</span></div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- متن و سؤال ترکیبی (داستان سعید) -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 متن و سؤال ترکیبی (داستان سعید)</h2>
+        <div class="book-text">
+            <p><strong>متن:</strong> «سعید در مسیر مدرسه باید از خیابانی که بسیار شلوغ بود، عبور می‌کرد. به دلیل عجله داشتن برای رسیدن به جلسه امتحان نهایی، بدون توجه به پل عابر پیاده، از وسط خیابان رد شد. ناگهان خودرویی با او برخورد کرد و دچار شکستگی از ناحیه پا شد. سعید در توجیه این اتفاق با خودش می‌گفت قدر و قضای الهی بر این بود و راه گریزی از آن نبود.»</p>
+        </div>
+
+        <div class="q-block" data-qid="68">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">۱) اگر سعید از پل عابر عبور می‌کرد، چه قضایی برای او رقم می‌خورد؟ ۲) برداشت نابجای سعید از قدر و قضای الهی چه بود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">۱) به <span class="kw-tested">سلامت</span> از عرض خیابان عبور می‌کرد.<br>۲) برداشت نابجای سعید چنین بود که ما <span class="kw-tested">هیچ اختیاری</span> در تعیین سرنوشت خود نداریم، و اگر قرار باشد حادثه‌ای برای ما رخ دهد، این اتفاق خواهد افتاد. و ما نمی‌توانیم تغییری در آن ایجاد کنیم. بنابراین حرکت و تغییر مکان و تصمیم‌گیری براساس دستور عقل بی‌فایده است.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- پایان بانک سوالات -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <div style="text-align:center;font-size:0.85rem;color:#78716c;margin-top:2rem;">
+            📚 بانک جامع سوالات درس پنجم (قدر و قضای الهی و اختیار) – بر اساس کتاب درسی و امتحانات نهایی ۱۳۹۸ تا ۱۴۰۴<br>
+            ✅ تمامی جملات و مفاهیم کتاب پوشش داده شده است.<br>
+            🔑 کلیدواژه‌های امتحانی با <span style="font-weight:700;text-decoration:underline;text-decoration-color:#a8a29e;">خط زیرین ممتد</span> و کلیدواژه‌های بکر با <span style="font-weight:600;text-decoration:underline dashed #b0a8a0;">خط‌چین</span> مشخص شده‌اند.
+        </div>
+</div>
+
+    <script>
+        function reveal(el) {
+            el.classList.toggle('revealed');
+        }
+
+        function toggleAllAnswers() {
+            const answers = document.querySelectorAll('.answer');
+            const allRevealed = Array.from(answers).every(a => a.classList.contains('revealed'));
+            answers.forEach(a => {
+                if (allRevealed) {
+                    a.classList.remove('revealed');
+                } else {
+                    a.classList.add('revealed');
+                }
+            });
+        }
+
+        // ----- Star functionality -----
+        function toggleStar(btn) {
+            const block = btn.closest('.q-block');
+            if (!block) return;
+            block.classList.toggle('starred');
+            // Save state to localStorage
+            const qid = block.dataset.qid;
+            if (qid) {
+                const starred = block.classList.contains('starred');
+                const storage = JSON.parse(localStorage.getItem('starredQuestions_lesson5') || '{}');
+                storage[qid] = starred;
+                localStorage.setItem('starredQuestions_lesson5', JSON.stringify(storage));
+            }
+            updateCounts();
+            // If we're in starred tab, re-filter
+            const activeTab = document.querySelector('.tab-btn.active');
+            if (activeTab && activeTab.dataset.tab === 'starred') {
+                filterQuestions('starred');
+            }
+        }
+
+        function loadStars() {
+            const storage = JSON.parse(localStorage.getItem('starredQuestions_lesson5') || '{}');
+            document.querySelectorAll('.q-block').forEach(block => {
+                const qid = block.dataset.qid;
+                if (qid && storage[qid]) {
+                    block.classList.add('starred');
+                } else {
+                    block.classList.remove('starred');
+                }
+            });
+            updateCounts();
+        }
+
+        function updateCounts() {
+            const all = document.querySelectorAll('.q-block');
+            const starred = document.querySelectorAll('.q-block.starred');
+            document.getElementById('allCount').textContent = all.length;
+            document.getElementById('starredCount').textContent = starred.length;
+        }
+
+        // ----- Tabs & Filtering -----
+        function switchTab(tab) {
+            // Update active tab button
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.tab === tab) {
+                    btn.classList.add('active');
+                }
+            });
+            filterQuestions(tab);
+        }
+
+        function filterQuestions(tab) {
+            const blocks = document.querySelectorAll('.q-block');
+            if (tab === 'all') {
+                blocks.forEach(b => b.classList.remove('hidden-by-filter'));
+            } else if (tab === 'starred') {
+                blocks.forEach(b => {
+                    if (b.classList.contains('starred')) {
+                        b.classList.remove('hidden-by-filter');
+                    } else {
+                        b.classList.add('hidden-by-filter');
+                    }
+                });
+            }
+        }
+
+        // ----- Initialize -----
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStars();
+            // Default tab: all
+            filterQuestions('all');
+        });
+    </script>
+</body>
+</html>

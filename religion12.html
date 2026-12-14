@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بانک جامع سوالات دین و زندگی دوازدهم — همه دروس</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; }
+body {
+  font-family: 'Vazirmatn','IRANSans','Segoe UI',Tahoma,sans-serif;
+  background:#fafaf9;
+  color:#1c1917;
+  display:flex;
+  min-height:100vh;
+}
+#sidebar {
+  width:280px;
+  flex-shrink:0;
+  background:#1c1917;
+  color:#f5f3f0;
+  padding:1.25rem 1rem;
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow-y:auto;
+}
+#sidebar h1 {
+  font-size:1.05rem;
+  margin-bottom:1rem;
+  padding-bottom:0.75rem;
+  border-bottom:2px solid #44403c;
+  line-height:1.6;
+  text-align:center;
+}
+.nav-btn {
+  display:flex;
+  align-items:center;
+  gap:0.6rem;
+  width:100%;
+  text-align:right;
+  background:transparent;
+  border:none;
+  color:#e7e5e4;
+  padding:0.7rem 0.6rem;
+  border-radius:8px;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:0.9rem;
+  margin-bottom:0.3rem;
+  transition:background 0.15s;
+  line-height:1.5;
+}
+.nav-btn:hover { background:#3f3a35; }
+.nav-btn.active { background:#78716c; color:#fff; font-weight:700; }
+.nav-num {
+  flex-shrink:0;
+  width:1.8rem;
+  height:1.8rem;
+  border-radius:50%;
+  background:#57534e;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:0.8rem;
+}
+.nav-btn.active .nav-num { background:#a8a29e; color:#1c1917; }
+#main {
+  flex:1;
+  min-width:0;
+  height:100vh;
+  overflow:hidden;
+  position:relative;
+}
+#frameWrap {
+  position:absolute;
+  inset:0;
+}
+iframe {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:none;
+  display:block;
+  background:#fafaf9;
+}
+#loading {
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.1rem;
+  color:#78716c;
+  background:#fafaf9;
+}
+#menuToggle {
+  display:none;
+}
+@media (max-width: 860px) {
+  body { flex-direction:column; }
+  #sidebar {
+    width:100%;
+    height:auto;
+    position:relative;
+    padding:0.75rem;
+  }
+  #sidebar h1 { font-size:0.95rem; }
+  #navList {
+    display:none;
+    max-height:60vh;
+    overflow-y:auto;
+  }
+  #navList.open { display:block; }
+  #menuToggle {
+    display:block;
+    width:100%;
+    background:#44403c;
+    color:#fff;
+    border:none;
+    padding:0.6rem;
+    border-radius:6px;
+    margin-bottom:0.5rem;
+    font-family:inherit;
+    cursor:pointer;
+  }
+  #main { height:80vh; }
+}
+
+/* ================= NIKAN GLASS BOOST ================= */
+button, .btn, [class*="btn-"], [class^="btn"] {
+  backdrop-filter: blur(24px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  border-width: 1px !important;
+  border-color: rgba(255,255,255,0.24) !important;
+  box-shadow: 0 8px 22px -10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.16) !important;
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, border-color .25s ease, filter .2s ease !important;
+}
+button:hover, .btn:hover, [class*="btn-"]:hover, [class^="btn"]:hover {
+  transform: translateY(-3px) scale(1.015) !important;
+  border-color: rgba(255,255,255,0.45) !important;
+  filter: brightness(1.14) saturate(1.2);
+  box-shadow: 0 16px 32px -10px rgba(0,0,0,0.55), 0 0 26px -4px var(--primary, rgba(120,190,255,.55)), inset 0 1px 0 rgba(255,255,255,0.28) !important;
+}
+button:active, .btn:active, [class*="btn-"]:active, [class^="btn"]:active {
+  transform: translateY(-1px) scale(0.975) !important;
+  filter: brightness(1.02);
+}
+[class*="card"], [class*="panel"], [class*="modal"], [class*="stats"],
+[class*="channel"], [class*="badge"], [class*="timer"], [class*="tab-"],
+[class*="filter"], .subject-card {
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+}
+input, select, textarea {
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+}
+/* ============== end NIKAN GLASS BOOST ============== */
+</style>
+<style>@font-face{font-family:Vazirmatn;src:url(fa.woff2);font-weight:100 900}body,button,input,select{font-family:Vazirmatn,Arial,sans-serif!important}button:focus-visible{outline:3px solid #899aff}</style><script>onkeydown=e=>{if(e.key==='Escape'&&!e.defaultPrevented&&parent!==window)parent.location.hash=''}</script><style>button:active{transform:scale(.97)}@media(prefers-reduced-motion:no-preference){button{transition:background-color .18s,transform .14s}body{animation:enterLesson .22s ease-out}@keyframes enterLesson{from{opacity:.45}}}</style><link rel="stylesheet" href="skin.css"><script defer src="skin.js"></script></head>
+<body>
+
+<div id="sidebar">
+  <h1>📚 بانک جامع سوالات<br>دین و زندگی دوازدهم</h1>
+  <button id="menuToggle" onclick="document.getElementById('navList').classList.toggle('open')">☰ فهرست دروس</button>
+  <div id="navList">
+    <button class="nav-btn" data-lesson="1" onclick="loadLesson(1)"><span class="nav-num">1</span><span class="nav-label">درس ۱ — تفکر و اندیشهٔ الهی</span></button>
+<button class="nav-btn" data-lesson="2" onclick="loadLesson(2)"><span class="nav-num">2</span><span class="nav-label">درس ۲ — توحید و مراتب آن</span></button>
+<button class="nav-btn" data-lesson="3" onclick="loadLesson(3)"><span class="nav-num">3</span><span class="nav-label">درس ۳ — توحید عملی</span></button>
+<button class="nav-btn" data-lesson="4" onclick="loadLesson(4)"><span class="nav-num">4</span><span class="nav-label">درس ۴ — اخلاص در بندگی</span></button>
+<button class="nav-btn" data-lesson="5" onclick="loadLesson(5)"><span class="nav-num">5</span><span class="nav-label">درس ۵ — قدر و قضای الهی و اختیار انسان</span></button>
+<button class="nav-btn" data-lesson="6" onclick="loadLesson(6)"><span class="nav-num">6</span><span class="nav-label">درس ۶ — سنت‌های الهی</span></button>
+<button class="nav-btn" data-lesson="7" onclick="loadLesson(7)"><span class="nav-num">7</span><span class="nav-label">درس ۷ — توبه</span></button>
+<button class="nav-btn" data-lesson="8" onclick="loadLesson(8)"><span class="nav-num">8</span><span class="nav-label">درس ۸ — حکمت احکام و زندگی در شرایط ویژه</span></button>
+<button class="nav-btn" data-lesson="9" onclick="loadLesson(9)"><span class="nav-num">9</span><span class="nav-label">درس ۹ — معیارهای تمدن اسلامی</span></button>
+<button class="nav-btn" data-lesson="10" onclick="loadLesson(10)"><span class="nav-num">10</span><span class="nav-label">درس ۱۰ — تمدن جدید</span></button>
+  </div>
+</div>
+
+<div id="main">
+  <div id="frameWrap">
+    <div id="loading">در حال بارگذاری…</div>
+  </div>
+</div>
+
+<script>
+const LESSON_DATA = {};
+LESSON_DATA[1] = "religion12-1.html";
+LESSON_DATA[2] = "religion12-2.html";
+LESSON_DATA[3] = "religion12-3.html";
+LESSON_DATA[4] = "religion12-4.html";
+LESSON_DATA[5] = "religion12-5.html";
+LESSON_DATA[6] = "religion12-6.html";
+LESSON_DATA[7] = "religion12-7.html";
+LESSON_DATA[8] = "religion12-8.html";
+LESSON_DATA[9] = "religion12-9.html";
+LESSON_DATA[10] = "religion12-10.html";
+
+function b64ToUtf8(b64) {
+  const binary = atob(b64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return new TextDecoder('utf-8').decode(bytes);
+}
+
+let currentLesson = null;
+
+function loadLesson(n) {
+  if (currentLesson === n) return;
+  currentLesson = n;
+
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.classList.toggle('active', parseInt(b.dataset.lesson) === n);
+  });
+
+  const wrap = document.getElementById('frameWrap');
+  wrap.innerHTML = '<div id="loading">در حال بارگذاری…</div>';
+
+  const html = LESSON_DATA[n];
+  const iframe = document.createElement('iframe');
+  iframe.onload = function() {
+    const loadingEl = document.getElementById('loading');
+    if (loadingEl) loadingEl.remove();
+  };
+  wrap.innerHTML = '';
+  wrap.appendChild(iframe);
+  iframe.src = html;
+
+  if (window.innerWidth <= 860) {
+    document.getElementById('navList').classList.remove('open');
+  }
+  try { localStorage.setItem('lastLesson', n); } catch(e) {}
+}
+
+let start = 1;
+try {
+  const saved = localStorage.getItem('lastLesson');
+  if (saved) start = parseInt(saved);
+} catch(e) {}
+loadLesson(start);
+</script>
+
+</body>
+</html>

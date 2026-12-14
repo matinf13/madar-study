@@ -1,0 +1,170 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="reader.css"><title>مدار | کتابخانهٔ یازدهم و دوازدهم</title>
+<style>
+@font-face{font-family:v;src:url(fa.woff2);font-weight:100 900}
+*{box-sizing:border-box}body{margin:auto;background:#f5f6fc;color:#181b39;font:16px v,Arial}main{width:min(1140px,92%);margin:auto}header,nav,section,aside,a,button{display:flex;align-items:center;gap:10px}header,section{justify-content:space-between}header{height:84px}strong{font-size:25px;display:flex;align-items:center;gap:9px}time,small,footer{color:#626780;font-size:14px}
+article{background:radial-gradient(ellipse at 21% 115%,#aa64ed,transparent 52%),linear-gradient(115deg,#312880,#161640 80%);position:relative;isolation:isolate;overflow:hidden;padding:38px 5%;color:white;border-radius:28px}
+article svg{position:absolute;left:0;top:0;height:100%;width:53%;z-index:-1}
+h1{font-size:clamp(26px,4vw,46px);margin:4px 0;letter-spacing:-1px}p{margin:0 0 22px;color:#deddfb}a,button,input{font:inherit;color:inherit;text-decoration:none;border:0;cursor:pointer}article a{background:white;color:#332781;width:fit-content;font-weight:800;padding:11px 20px;border-radius:13px}
+section{margin:30px 0 20px;flex-wrap:wrap}nav{background:#e9eaf4;padding:5px;border-radius:15px;gap:1px}button{background:transparent;padding:8px 17px;border-radius:11px;font-size:14px;font-weight:600}button[aria-pressed=true]{background:#5145ce;color:white}input{width:240px;background:white;border:1px solid #dedfeb;border-radius:14px;padding:11px 16px;cursor:text}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(254px,100%),1fr));gap:16px}
+#grid a{background:white;padding:20px;border:1px solid #e6e7f2;border-radius:21px;box-shadow:0 5px 14px #20206006;transition:.2s;gap:14px}
+#grid a:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 10px 24px #20206012}
+#grid svg{width:62px;height:62px;padding:6px;background:color-mix(in srgb,var(--c) 10%,white);color:var(--c);border-radius:17px}
+b{font-size:19px}small{display:block;margin-top:4px}i{margin-right:auto;font:26px Arial;color:#8589a6}footer{text-align:center;padding:36px}
+aside{height:52px;background:white;padding:0 3%;justify-content:space-between}aside a{color:#5145ce;font-weight:bold}iframe{display:block;width:100%;height:calc(100dvh - 52px);border:0}[hidden]{display:none}
+@media(max-width:720px){header{height:68px}time{font-size:12px}article svg{left:-16%;width:69%;top:-16%}article{padding:28px 6%}p{max-width:54%;font-size:14px}section{margin:18px 0}nav,input{width:100%}button{flex:auto;justify-content:center;padding:8px}#grid{grid-template-columns:1fr 1fr;gap:10px}#grid a{display:block;padding:14px;position:relative}#grid svg{display:block;margin-bottom:10px;width:50px;height:50px}i{position:absolute;left:15px;top:20px}b{font-size:16px}}
+</style><script>try{document.documentElement.dataset.mode=localStorage.orbitMode||'dark'}catch{}</script><style>
+:root{color-scheme:dark;--bg:#090c21;--ink:#f7f7ff;--sub:#c4c9ec;--glass:#adbaff10;--edge:#d4dcff2b;--violet:#754bff45;--blue:#00cfff24;--shine:#ffffff10;--bar:#15182d}
+:root[data-mode=light]{color-scheme:light;--bg:#f3f5ff;--ink:#191742;--sub:#525575;--glass:#ffffff88;--edge:#ffffffee;--violet:#ac83ff52;--blue:#57daff42;--shine:#ffffffa6;--bar:#f7f8ff}
+body{color:var(--ink);background:radial-gradient(ellipse at 9% 48%,var(--violet),transparent 47%),radial-gradient(ellipse at 93% 75%,var(--blue),transparent 48%),radial-gradient(ellipse at 60% 0%,var(--violet),transparent 50%),var(--bg);background-attachment:fixed;min-height:100vh}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(var(--sub) .8px,transparent 1px),radial-gradient(var(--sub) .65px,transparent 1px);background-size:137px 103px,83px 157px;background-position:20px 35px,8px 4px;opacity:.32}
+time,small,footer,i{color:var(--sub)}
+time{margin-right:auto;margin-left:8px}
+#theme,nav,input,#grid a,footer a,article{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(22px) saturate(140%);box-shadow:inset 0 1px 0 var(--shine),0 10px 30px #0509340d}
+#theme{width:44px;height:44px;justify-content:center;padding:0;border-radius:50%;font:25px Arial;flex:none}
+article{background:radial-gradient(ellipse at 21% 110%,#ac67ff9c,transparent 53%),linear-gradient(115deg,#39309077,#211c5599);padding-block:32px}
+[data-mode=light] article{background:radial-gradient(ellipse at 21% 110%,#b983ff,transparent 53%),linear-gradient(110deg,#574ebc,#292458)}
+article svg{filter:drop-shadow(0 0 22px #ff93bb55)}
+article a{background:linear-gradient(115deg,#fff,#dfdaff);box-shadow:0 4px 24px #beaaff38}
+button[aria-pressed=true]{background:linear-gradient(120deg,#7960f4,#5141c8);box-shadow:0 3px 15px #543ad04a}
+input::placeholder{color:var(--sub)}
+#grid{grid-template-columns:repeat(5,1fr)}
+#grid a{display:block;position:relative;background:radial-gradient(circle at 85% 8%,color-mix(in srgb,var(--c) 19%,transparent),transparent 66%),linear-gradient(133deg,var(--shine),transparent),var(--glass);overflow:hidden}
+#grid svg{display:block;margin-bottom:16px;background:color-mix(in srgb,var(--c) 14%,var(--glass));border:1px solid color-mix(in srgb,var(--c) 36%,transparent);box-shadow:inset 0 1px 3px #ffffff38,0 6px 20px color-mix(in srgb,var(--c) 13%,transparent);color:color-mix(in srgb,var(--c) 55%,white)}
+[data-mode=light] #grid svg{color:var(--c)}
+i{position:absolute;top:20px;left:17px;width:30px;height:30px;text-align:center;line-height:27px;border-radius:50%;background:var(--glass);border:1px solid var(--edge)}
+#grid a:hover{box-shadow:0 9px 32px color-mix(in srgb,var(--c) 22%,transparent)}
+footer{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:30px 0}footer a{border-radius:30px;padding:6px 14px;color:var(--ink);font:600 14px Arial}footer a:hover,#theme:hover{border-color:#9785ff}
+aside{background:var(--bar)}aside a{color:var(--ink)}
+@media(max-width:980px){#grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){#grid{grid-template-columns:repeat(2,1fr);gap:12px}article{padding:24px 5%}article svg{width:76%;left:-20%;top:-14%}article a{font-size:14px}time{font-size:11px;margin-left:0}strong{font-size:20px}#theme{width:37px;height:37px}footer{font-size:12px}footer a{padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+article,[data-mode=light] article{background:linear-gradient(90deg,transparent 38%,#110e3c55 68%),url(orbit.webp) left center/cover;box-shadow:inset 0 0 0 1px #ffffff20,0 16px 44px #120c5326;padding-block:42px}
+h1{text-shadow:0 2px 24px #b492ff70}
+article em{position:absolute;left:48%;top:0;width:100px;height:2px;background:linear-gradient(90deg,white,transparent);opacity:0;pointer-events:none}
+article em:nth-child(2){left:20%;top:-12%;animation-delay:3s}
+article em:nth-child(3){left:65%;animation-delay:6s}
+#grid a{transition:transform .22s,border-color .22s,box-shadow .22s}
+#grid a:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,#fff2,transparent 65%);transform:translateX(-120%);pointer-events:none}
+#grid i{transition:transform .2s}
+#grid a:active,button:active,#go:active{transform:scale(.96)}
+#reader{background:var(--bar)}
+#reader.busy:before{content:'';position:absolute;top:49px;width:40%;height:3px;background:linear-gradient(90deg,transparent,#a293ff,#6cdeff);animation:load 1s infinite alternate}
+@keyframes load{to{transform:translateX(-150%)}}
+@keyframes comet{0%{transform:rotate(-28deg);opacity:0}5%{opacity:1}16%,100%{transform:translate(-380px,202px) rotate(-28deg);opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@media(hover:hover) and (pointer:fine) and (min-width:901px) and (prefers-reduced-motion:no-preference){
+article em{animation:comet 9s linear infinite}
+#grid a:hover:after{transform:translateX(120%);transition:transform .7s}
+#grid a:hover i{transform:translateX(-4px)}
+#grid a:hover{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px)}
+#grid a{animation:rise .32s backwards;animation-delay:calc(var(--n)*32ms)}
+#go:hover{box-shadow:0 0 28px #c6adff99}
+}
+@media(max-width:900px),(pointer:coarse){#grid a,nav,input,article,#theme,footer a{backdrop-filter:none}#grid a{transition:transform .13s}#grid a:hover{box-shadow:none}#grid a:after{display:none}}
+@media(max-width:720px){article,[data-mode=light] article{padding:26px 5%;background:linear-gradient(90deg,transparent 26%,#110f39d9 56%),url(orbit.webp) -96px center/auto 100%}article h1{font-size:clamp(21px,6vw,32px)}#go{padding:9px 12px;font-size:13px}}
+@media(max-width:420px){article,[data-mode=light] article{background-position:center,-115px center;background-size:cover,auto 100%;background-color:#171238;background-repeat:no-repeat}}
+@media(prefers-reduced-motion:reduce){#reader.busy:before{animation:none;width:100%}}
+</style><style>strong{font-size:30px;font-weight:900;letter-spacing:-1px}strong img{filter:drop-shadow(0 4px 10px #8565ff4d)}@media(max-width:720px){strong{font-size:23px;gap:6px}strong img{width:42px;height:42px}}</style><main><header><strong><img width="52" height="52" src="mark.svg" alt="">مدار</strong><time></time><button id="theme"></button></header>
+<article><em></em><em></em><em></em>
+<h1>کهکشان مطالعه</h1><p>درس‌نامه، فلش‌کارت و آزمون برای یازدهم و دوازدهم</p><a id="go" href="#library">انتخاب درس　←</a></article>
+<section id="library"><nav><button>هر دو پایه</button><button>یازدهم</button><button>دوازدهم</button></nav><input type="search" placeholder="جست‌وجوی درس…" aria-label="جست‌وجوی درس"></section><style>#branches{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 16px}#branches button,#books a{border:1px solid var(--edge);background:var(--glass);border-radius:14px;color:inherit;padding:8px 14px;font-size:14px}#branches button[aria-pressed=true]{background:#5643bc;color:white}#books{margin:0 0 22px}summary{cursor:pointer;font-size:14px}#links{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}#grid a{animation-delay:0s!important}</style><style>#grid h2{grid-column:1/-1;display:flex;align-items:center;gap:12px;font-size:19px;margin:12px 0 0}#grid h2:after{content:"";height:1px;background:var(--edge);flex:1}#grid h2 small{font-size:12px;margin:0}#branches button{font-size:13px;padding:8px 11px}#branches{gap:5px}#branches strong{font-size:14px;margin-left:8px}#grid a b{font-size:17px}#books summary{color:var(--sub)}@media(max-width:580px){#branches strong{width:100%}#branches button{padding:8px 3px;font-size:12px}#grid a b{font-size:15px}#grid h2{font-size:16px}#grid{gap:11px}}</style><div id="branches"><strong>رشتهٔ یازدهم</strong><button>علوم تجربی</button><button>ریاضی و فیزیک</button><button>علوم انسانی</button></div><details id="books"><summary></summary><div id="links"></div></details><div id="grid"></div><footer>تهیه شده با ♥ توسط <a href="https://t.me/Nikn123" target="_blank" rel="noopener noreferrer">Nikan ↗</a><a href="https://t.me/matinf13" target="_blank" rel="noopener noreferrer">Matin ↗</a></footer></main>
+<div id="reader" hidden><style>
+aside{gap:6px;padding-inline:clamp(8px,3vw,40px);border-bottom:1px solid var(--edge)}
+aside select{background:var(--glass);border:1px solid var(--edge);border-radius:12px;padding:6px 9px;font:600 13px v;color:inherit;cursor:pointer}
+aside option{background:var(--bar);color:var(--ink)}
+aside span{font-weight:800}
+@media(max-width:480px){aside{font-size:13px}aside select{font-size:12px;padding:6px;max-width:98px}}
+</style><aside><a href="#library" aria-label="بازگشت به کتابخانه" title="بازگشت به کتابخانه"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"><path d="M3 10L12 3 21 10V21H15V14H9V21H3Z"/></svg></a><div class="identity"></div><select aria-label="تم درس" title="تم درس"><option value="cosmic">✦ کهکشان</option><option value="jade">☘ یشمی</option><option value="rose">❀ رز</option><option value="paper">☀ روشن</option><option value="original">طرح اصلی</option></select></aside></div>
+<script src="icons.js"></script><script>
+const $=s=>document.querySelector(s),buttons=[...document.querySelectorAll('nav button')],names=['زیست‌شناسی','شیمی','فیزیک','زبان انگلیسی','دین و زندگی','فارسی','زمین‌لرزه'],colors=['00977c','df6324','3477da','8050d2','b18020','cb4774','566287'],keys=['biology','chemistry','physics','english','religion','farsi','earthquake']
+function mode(m){
+document.documentElement.dataset.mode=m
+let t=$('#theme')
+t.textContent=m==='dark'?'☼':'☾'
+t.title=m==='dark'?'تم روشن':'تم تاریک'
+t.setAttribute('aria-label',t.title)
+try{localStorage.orbitMode=m}catch{}
+}
+mode(document.documentElement.dataset.mode||'dark')
+$('#theme').onclick=()=>mode(document.documentElement.dataset.mode==='dark'?'light':'dark')
+$('time').textContent=new Date().toLocaleDateString('fa-IR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})
+
+let grade=1,last='',courses=[11,12].flatMap(g=>keys.slice(0,g===11?3:7).map((k,i)=>({id:k+g,k,i,g,title:names[i]+' '+buttons[g-10].textContent})))
+const catalog=[["math", "ریاضی ۲", "e", 5], ["calc", "حسابان ۱", "m", 23], ["geometry", "هندسه ۲", "m", 34], ["stats", "آمار و احتمال", "m", 22], ["mphysics", "فیزیک ۲ ریاضی", "m", 28], ["earth", "زمین‌شناسی", "em", 15], ["lab", "آزمایشگاه علوم تجربی ۲", "em", 7], ["history", "تاریخ معاصر ایران", "em", 13], ["farsi", "فارسی ۲", "emh", 0], ["writing", "نگارش ۲", "emh", 1], ["english", "زبان انگلیسی ۲", "emh", 9], ["environment", "انسان و محیط زیست", "emh", 12], ["art", "هنر", "emh", 14], ["arabic", "عربی ۲", "em", 3], ["harabic", "عربی ۲ انسانی", "h", 40], ["religion", "دین و زندگی ۲", "em", 2], ["hreligion", "دین و زندگی ۲ انسانی", "h", 39], ["literature", "علوم و فنون ادبی ۲", "h", 38], ["hmath", "ریاضی و آمار ۲", "h", 41], ["geo", "جغرافیا ۲", "h", 42], ["hhistory", "تاریخ ۲ انسانی", "h", 43], ["society", "جامعه‌شناسی ۲", "h", 44], ["psychology", "روان‌شناسی", "h", 45], ["philosophy", "فلسفه ۱", "h", 46]]
+let branch='e';try{branch=localStorage.orbitField||'e'}catch{}
+const tracks=[...document.querySelectorAll('#branches button')]
+tracks.forEach((b,i)=>b.onclick=()=>{branch='emh'[i];try{localStorage.orbitField=branch}catch{}draw()})
+courses[0].groups='e';courses[1].groups='em';courses[2].groups='e'
+catalog.forEach(([k,name,groups,u],n)=>{
+ const i=names.length;names.push(name);colors.push(['138b98','9670e5','cb6b35','287ed0','c84985'][n%5])
+ ICONS[k+'plus']='<svg viewBox="0 0 64 64"><path d="M32 17Q19 9 6 14V49Q19 44 32 52Q45 44 58 49V14Q45 9 32 17V52" fill="none" stroke="currentColor" stroke-width="3"/><text x="18" y="36" text-anchor="middle" fill="currentColor" font-size="18">'+['π','∑','△','%','Φ','◈','⚗','ت','ف','ن','A','♧','✧','ع','ع','د','د','ا','∑','ج','ت','ج','ر','ف'][n]+'</text></svg>'
+ courses.push({id:k+'11',k:k+'plus',g:11,i,title:name+' یازدهم',groups})
+})
+const pdfs=["https://dl.novingam.com/ketab/11/tajrobi/farsi-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/negaresh-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/dini-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/arabi-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/shimi-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/ryazi-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/zist-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/az-olom-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/dini-aghaliyat-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/zaban-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/zaban-kar-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/fizik-tajrobi-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/mohitzist-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/tarikh-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/honar-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/zamin-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/dini-soni-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/farsi-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/negaresh-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/dini-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/arabi-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/shimi-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/amarehtemal-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/hesaban-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/az-olom-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/dini-aghaliyat-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/zaban-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/zaban-kar-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/fizik-ryazi-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/mohitzist-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/tarikh-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/honar-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/zamin-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/dini-soni-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/hendese-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/honar-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/farsi-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/negaresh-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/olomfonon-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/dini-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/arabi-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/ryaziamar-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/joghrafiya-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/tarikh-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/jameshenasi-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/ravanshenasi-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/falsafe-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/dini-aghaliyat-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/zaban-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/zaban-kar-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/dini-soni-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/mohitzist-yazdahom.pdf"]
+try{last=localStorage.madar}catch{}
+const clean=s=>s.replace(/[\s‌]/g,'').replaceAll('ي','ی').replaceAll('ك','ک')
+const labels={biology11:'زیست‌شناسی ۲',chemistry11:'شیمی ۲',physics11:'فیزیک ۲ تجربی',arabic11:'عربی، زبان قرآن ۲',harabic11:'عربی ۲ انسانی',history11:'تاریخ معاصر ایران',hhistory11:'تاریخ ۲',geo11:'جغرافیا ۲',lab11:'آزمایشگاه علوم ۲',earthquake12:'زمین‌لرزه',english12:'زبان انگلیسی ۳',chemistry12:'شیمی ۳',biology12:'زیست‌شناسی ۳',physics12:'فیزیک ۳',farsi12:'فارسی ۳',religion12:'دین و زندگی ۳'}
+courses.forEach(c=>{c.display=labels[c.id]||names[c.i];c.title=c.display+' · '+buttons[c.g-10].textContent})
+const sections=['درس‌های تخصصی یازدهم','درس‌های عمومی یازدهم','درس‌های تکمیلی یازدهم','درس‌های تخصصی دوازدهم','درس‌های عمومی دوازدهم','موضوعات تکمیلی دوازدهم']
+function sectionOf(c){
+ if(c.g===12)return c.i<3?3:c.i===6?5:4
+ if(['art11','lab11'].includes(c.id))return 2
+ if(['english11','farsi11','writing11','religion11','hreligion11','environment11','arabic11','history11'].includes(c.id))return 1
+ return 0
+}
+function draw(){
+tracks.forEach((b,i)=>b.setAttribute('aria-pressed','emh'[i]===branch))
+$('#branches').style.display=grade===2?'none':'flex';$('#books').hidden=grade===2
+const extra=branch==='h'?[10,8,16]:[10,8,16]
+const ids=[...(branch==='e'?[6,4,11]:branch==='m'?[4]:[]),...catalog.filter(x=>x[2].includes(branch)).map(x=>x[3]),...extra]
+$('summary').textContent='کتاب‌های یازدهم '+tracks['emh'.indexOf(branch)].textContent+' · PDF'
+$('#links').innerHTML=ids.map(j=>'<a target="_blank" rel="noopener" href="'+pdfs[j]+'">'+(catalog.find(x=>x[3]===j)?.[1]||({6:'زیست‌شناسی',4:'شیمی',11:'فیزیک',10:'کتاب کار انگلیسی',48:'کتاب کار انگلیسی',8:'تعلیمات اقلیت‌ها',47:'تعلیمات اقلیت‌ها',16:'دینی اهل سنت',50:'دینی اهل سنت'})[j])+' ↗</a>').join('')
+
+buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===grade))
+let visible=courses.filter(c=>(!c.groups||c.groups.includes(branch))&&(!grade||grade+10===c.g)&&clean(c.title+' '+names[c.i]).includes(clean($('input').value)))
+$('#grid').innerHTML=sections.map((title,index)=>{
+ let rows=visible.filter(c=>sectionOf(c)===index)
+ return !rows.length?'':'<h2>'+title+'<small>'+rows.length.toLocaleString('fa-IR')+' درس</small></h2>'+rows.map(({id,k,i,g,display},n)=>'<a href="#'+id+'" style="--n:'+n+';--c:#'+colors[i]+'">'+(lite.matches?ICONS[k].replace(/<animate[^>]*\/>|<animateMotion[\s\S]*?<\/animateMotion>/g,''):ICONS[k]).replace(/id="|href="#|url\(#/g,m=>m+id)+'<div><b>'+display+'</b><small>'+(i>=7?'درس‌نامه و تمرین':'مطالعه و مرور')+'</small></div><i>‹</i></a>').join('')
+}).join('')||'درسی پیدا نشد. پایه، رشته یا عبارت جست‌وجو را تغییر بده.'
+}
+const lite=matchMedia('(pointer:coarse),(max-width:900px),(prefers-reduced-motion:reduce)')
+if(!lite.matches)$('#grid').onpointermove=e=>{
+const a=e.target.closest('a');if(!a||lite.matches)return
+const r=a.getBoundingClientRect()
+a.style.setProperty('--rx',(0.5-(e.clientY-r.top)/r.height)*9+'deg')
+a.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*10+'deg')
+}
+buttons.forEach((b,i)=>b.onclick=()=>{grade=i;draw()})
+$('input').oninput=draw
+const picker=$('aside select')
+function paint(){
+ const c=courses.find(c=>c.id===location.hash.slice(1))
+ if(!c)return
+ $('iframe')?.contentWindow.postMessage({madarSkin:picker.value,color:'#'+colors[c.i]},'*')
+}
+addEventListener('message',e=>{if(e.source===$('iframe')?.contentWindow&&e.data==='orbit-ready')paint()})
+picker.onchange=()=>{try{localStorage['theme-'+location.hash]=picker.value}catch{}paint()}
+function route(){
+let c=courses.find(c=>c.id===location.hash.slice(1))
+$('iframe')?.remove()
+$('main').hidden=!!c
+$('#reader').hidden=!c
+if(c){
+picker.value=document.documentElement.dataset.mode==='light'?'paper':'cosmic'
+try{picker.value=localStorage['theme-'+location.hash]||picker.value}catch{}
+if(c.groups&&!c.groups.includes(branch)){branch=c.groups[0];draw()}
+last=c.id
+try{localStorage.madar=last}catch{}
+$('#reader').style.setProperty('--hue','#'+colors[c.i])
+$('.identity').innerHTML=ICONS[c.k].replace(/<animateMotion[\s\S]*?<\/animateMotion>|<animate[^>]*\/>/g,'').replace(/id="|href="#|url\(#/g,m=>m+'header')+'<div><span>'+c.display+'</span><small>پایهٔ '+buttons[c.g-10].textContent+'</small></div>'
+
+let frame=document.createElement('iframe');$('#reader').classList.add('busy');frame.onload=()=>$('#reader').classList.remove('busy');frame.title=c.title;frame.src=c.id+'.html';$('#reader').append(frame)
+}else if(last&&courses.some(c=>c.id===last)){
+$('#go').href='#'+last;$('#go').textContent='ادامهٔ '+courses.find(c=>c.id===last).title+'　←'
+}}
+onhashchange=route;draw();route()
+</script><script src="challenge.js"></script></html>
+

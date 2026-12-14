@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بانک سوالات درس دوم (توحید و مراتب آن) – امتحانات نهایی ۱۳۹۸ تا ۱۴۰۴</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Vazirmatn', 'IRANSans', 'Segoe UI', Tahoma, sans-serif;
+            background: #fafaf9;
+            color: #1c1917;
+            padding: 2rem 1.5rem;
+            line-height: 1.8;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1, h2, h3, h4, h5 {
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            color: #1c1917;
+        }
+        h1 {
+            font-size: 1.8rem;
+            text-align: center;
+            border-bottom: 3px solid #1c1917;
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        h2 {
+            font-size: 1.5rem;
+            border-right: 5px solid #1c1917;
+            padding-right: 0.75rem;
+            margin-top: 2.5rem;
+            background: #f0edea;
+            padding: 0.5rem 1rem;
+            border-radius: 0 6px 6px 0;
+        }
+        h3 {
+            font-size: 1.25rem;
+            border-right: 4px solid #78716c;
+            padding-right: 0.75rem;
+            margin-top: 2rem;
+            color: #2d2a26;
+        }
+        h4 {
+            font-size: 1.1rem;
+            border-right: 3px solid #a8a29e;
+            padding-right: 0.75rem;
+            margin-top: 1.5rem;
+            color: #44403c;
+        }
+        .book-text {
+            background: #f5f3f0;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-right: 4px solid #d6d3d1;
+        }
+        .book-text p {
+            margin-bottom: 0.5rem;
+        }
+        .book-text ul, .book-text ol {
+            padding-right: 1.8rem;
+            margin: 0.5rem 0;
+        }
+        .book-text .verse {
+            font-family: 'Amiri', 'Vazirmatn', serif;
+            font-size: 1.1rem;
+            color: #1a4a3a;
+            background: #e6f0ea;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 0.25rem 0;
+            line-height: 2.2;
+            text-align: center;
+            width: 100%;
+        }
+        .book-text .hadith {
+            color: #5a3d2b;
+            background: #f0e8e0;
+            padding: 0.2rem 0.8rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 0.25rem 0;
+            font-style: italic;
+        }
+        .section-divider {
+            border: none;
+            border-top: 2px solid #e7e5e4;
+            margin: 2rem 0;
+        }
+        /* Question blocks */
+        .q-block {
+            position: relative;
+            margin: 1.5rem 0;
+            padding: 0.75rem 1.25rem;
+            background: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #e7e5e4;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            transition: background 0.2s;
+        }
+        .q-block.starred {
+            background: #fef9e7;
+            border-color: #f1c40f;
+        }
+        .q-block .q-label {
+            font-size: 0.8rem;
+            color: #78716c;
+            display: inline-block;
+            background: #f0edea;
+            padding: 0.1rem 0.6rem;
+            border-radius: 12px;
+            margin-left: 0.5rem;
+            font-weight: 600;
+        }
+        .q-block .q-text {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+        .q-block .q-meta {
+            font-size: 0.75rem;
+            color: #a8a29e;
+            margin-bottom: 0.3rem;
+        }
+        .q-block .q-meta .tested-badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 0.05rem 0.6rem;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-left: 0.4rem;
+        }
+        .q-block .q-meta .untested-badge {
+            background: #fff3cd;
+            color: #856404;
+            padding: 0.05rem 0.6rem;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-left: 0.4rem;
+        }
+        .q-block .answer {
+            margin-top: 0.5rem;
+            padding: 0.6rem 1rem;
+            background: #f8f6f4;
+            border-radius: 6px;
+            border-right: 3px solid #a8a29e;
+            filter: blur(4px);
+            transition: filter 0.3s ease, background 0.2s;
+            cursor: pointer;
+            user-select: none;
+            font-size: 0.95rem;
+        }
+        .q-block .answer.revealed {
+            filter: blur(0);
+            background: #edf7ed;
+            border-right-color: #2d6a2d;
+        }
+        .q-block .answer .kw-equiv {
+            color: #78716c;
+            font-size: 0.9rem;
+            display: block;
+            margin-top: 0.3rem;
+        }
+        /* Star button */
+        .star-btn {
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+            color: #d1ccc9;
+            transition: color 0.2s, transform 0.1s;
+            padding: 0.2rem;
+            border-radius: 50%;
+            width: 2.2rem;
+            height: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .star-btn:hover {
+            transform: scale(1.2);
+            color: #f1c40f;
+        }
+        .q-block.starred .star-btn {
+            color: #f1c40f;
+        }
+        .q-block.starred .star-btn:hover {
+            color: #d4a800;
+        }
+        /* Keyword styles */
+        .kw-tested {
+            font-weight: 700;
+            text-decoration: underline;
+            text-decoration-color: #a8a29e;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+        }
+        .kw-untested {
+            font-weight: 600;
+            text-decoration: underline dashed #b0a8a0;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+        }
+        /* Responsive */
+        @media (max-width: 640px) {
+            body { padding: 1rem 0.75rem; }
+            .q-block { padding: 0.5rem 0.75rem; padding-top: 2rem; }
+            .book-text { padding: 0.75rem 1rem; }
+            h1 { font-size: 1.4rem; }
+            h2 { font-size: 1.2rem; }
+            h3 { font-size: 1.05rem; }
+            .star-btn { font-size: 1.4rem; top: 0.2rem; left: 0.2rem; width: 1.8rem; height: 1.8rem; }
+        }
+        /* Toggle all answers button */
+        .toggle-all {
+            display: inline-block;
+            background: #1c1917;
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin: 1rem 0 0.5rem;
+            font-family: inherit;
+            transition: background 0.2s;
+        }
+        .toggle-all:hover { background: #3d3a37; }
+        .stats-bar {
+            font-size: 0.85rem;
+            color: #57534e;
+            background: #f0edea;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        /* Header logo & channel */
+        .header-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.2rem;
+            background: #f0edea;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        .header-brand .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+            color: #1c1917;
+        }
+        .header-brand .channel-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #1c1917;
+            color: #fff;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        .header-brand .channel-link:hover { background: #3d3a37; }
+        .header-brand .channel-link svg { width: 18px; height: 18px; fill: currentColor; }
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1.5rem 0 1rem;
+            border-bottom: 2px solid #e7e5e4;
+            padding-bottom: 0.2rem;
+        }
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #78716c;
+            cursor: pointer;
+            border-radius: 30px 30px 0 0;
+            transition: background 0.2s, color 0.2s;
+            font-family: inherit;
+            position: relative;
+        }
+        .tab-btn:hover { background: #f0edea; color: #1c1917; }
+        .tab-btn.active { background: #1c1917; color: #fff; }
+        .tab-btn .badge {
+            background: #d4edda;
+            color: #155724;
+            font-size: 0.7rem;
+            padding: 0.05rem 0.5rem;
+            border-radius: 12px;
+            margin-right: 0.4rem;
+            font-weight: 700;
+        }
+        .tab-btn .badge.star-badge { background: #fef9e7; color: #b7950b; }
+        /* Footer */
+        .footer-brand {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem 0;
+            border-top: 2px solid #e7e5e4;
+            font-size: 0.9rem;
+            color: #57534e;
+        }
+        .footer-brand .logo { font-weight: 700; font-size: 1.1rem; }
+        .footer-brand a { color: #1c1917; text-decoration: none; font-weight: 600; }
+        .footer-brand a:hover { text-decoration: underline; }
+        .q-block.hidden-by-filter { display: none !important; }
+    </style>
+<link rel="stylesheet" href="skin.css"><script defer src="skin.js"></script></head>
+<body>
+    <div class="container" id="app">
+<h1>📘 بانک جامع سوالات درس دوم: توحید و مراتب آن</h1>
+        <div style="text-align:center;margin-bottom:1.5rem;">
+            <span class="stats-bar">📚 بر اساس کتاب درسی + امتحانات نهایی ۱۳۹۸–۱۴۰۴ (خرداد، شهریور، دی)</span>
+            <button class="toggle-all" onclick="toggleAllAnswers()">🔓 نمایش / پنهان کردن همهٔ پاسخ‌ها</button>
+        </div>
+
+        <!-- ===== TABS ===== -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="all" onclick="switchTab('all')">
+                📋 همه سوالات <span class="badge" id="allCount">0</span>
+            </button>
+            <button class="tab-btn" data-tab="starred" onclick="switchTab('starred')">
+                ⭐ ستاره‌دار <span class="badge star-badge" id="starredCount">0</span>
+            </button>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۱: مقدمه و اهمیت توحید -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۱. مقدمه: اهمیت توحید در اسلام</h2>
+
+        <div class="book-text">
+            <p>
+                <span class="kw-tested">توحید و یکتاپرستی</span> مهم‌ترین اعتقاد دینی است.
+                <span class="kw-tested">اسلام دین توحید</span> و <span class="kw-tested">قرآن کتاب توحید</span> است.
+                در اسلام بدون اعتقاد به توحید هیچ اعتقاد دیگری اعتبار ندارد.
+                <span class="kw-tested">توحید سرلوحهٔ دعوت همهٔ پیامبران</span> بوده است.
+                خداوند در قرآن کریم <span class="kw-untested">اخلاق، احکام و همهٔ اعمال فردی و اجتماعی مؤمنان را بر مدار توحید</span> قرار داده است.
+                <span class="kw-tested">توحید مانند روحی در پیکرهٔ معارف و احکام دین</span> حضور دارد و به آن حیات و معنا می‌بخشد.
+            </p>
+            <p class="hadith">
+                «خدای من! مرا این عزّت بس که بندهٔ تو باشم و این افتخار بس که تو پروردگار منی، خدای من! تو همان‌گونه‌ای که من دوست دارم، پس مرا همان‌گونه قرار ده که تو دوست داری.»<br>
+                <span style="font-size:14px; color:#57534e; display:block; text-align:left;">— امام علی (ع)</span>
+            </p>
+            <p style="margin-top:6px;">
+                از این‌رو شایسته است دربارهٔ ابعاد این اصل اساسی بیشتر بیندیشیم:
+                <span class="kw-tested">حقیقت توحید چیست و مراتب آن کدام‌اند؟</span>
+                <span class="kw-tested">مرز میان توحید و شرک چیست؟</span>
+                <span class="kw-tested">آیا درخواست از غیر خدا مساوی با شرک است؟</span>
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="1">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱</div>
+            <div class="q-text">مهم‌ترین اعتقاد دینی چیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰، شهریور ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">توحید و یکتاپرستی</span> مهم‌ترین اعتقاد دینی است.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="2">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲</div>
+            <div class="q-text">۲. اسلام چه دینی و قرآن چه کتابی است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">اسلام دین توحید</span> و <span class="kw-tested">قرآن کتاب توحید</span> است.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="3">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳</div>
+            <div class="q-text">۳. توحید سرلوحهٔ دعوت چه کسانی بوده است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">توحید سرلوحهٔ دعوت همهٔ پیامبران</span> بوده است.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="4">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴</div>
+            <div class="q-text">۴. خداوند در قرآن کریم چه چیزی را بر مدار توحید قرار داده است؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                خداوند در قرآن کریم <span class="kw-untested">اخلاق، احکام و همهٔ اعمال فردی و اجتماعی مؤمنان را بر مدار توحید</span> قرار داده است.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="5">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵</div>
+            <div class="q-text">۵. توحید در پیکرهٔ معارف و احکام دین به چه چیزی شباهت دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">توحید مانند روحی در پیکرهٔ معارف و احکام دین</span> حضور دارد و به آن حیات و معنا می‌بخشد.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="6">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶</div>
+            <div class="q-text">۶. سه پرسش اساسی که در مورد توحید مطرح می‌شود، کدام‌اند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰، دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">حقیقت توحید چیست و مراتب آن کدام‌اند؟</span>
+                <span class="kw-tested">مرز میان توحید و شرک چیست؟</span>
+                <span class="kw-tested">آیا درخواست از غیر خدا مساوی با شرک است؟</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="7">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۷</div>
+            <div class="q-text">۷. منظور از اینکه «توحید مانند روحی در پیکرهٔ معارف دین است» چیست؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                توحید مانند روحی در پیکرهٔ معارف و احکام دین حضور دارد و به آن حیات و معنا می‌بخشد؛ یعنی بدون توحید، سایر اعتقادات و احکام اعتبار و ارزش خود را از دست می‌دهند.
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۲: حقیقت توحید -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۲. حقیقت توحید</h2>
+
+        <div class="book-text">
+            <p>
+                <span class="kw-tested">توحید به معنای اعتقاد به خدای یگانه</span> است؛ یعنی <span class="kw-tested">خدا بی‌همتاست و شریکی ندارد</span> و این بیانگر <span class="kw-tested">اصل و حقیقت توحید</span> است.
+                رسول خدا (ص) از همان آغاز رسالت خود، از مشرکان می‌خواست با گفتن جمله <span class="kw-tested">«لا إله إلا الله»</span> دست از شرک و بت‌پرستی بردارند و به خدای یگانه ایمان آورند.
+                با گفتن این عبارت، <span class="kw-tested">تمام احکام و حقوق اسلامی فرد به رسمیت شناخته</span> می‌شود و دفاع از حقوق او بر دیگر مسلمانان واجب می‌گردد و در زمرۀ برادران و خواهران دینی قرار می‌گیرد.
+                بنابراین، جمله «لا إله إلا الله» فقط یک شعار نیست بلکه <span class="kw-tested">پایبندی به آن، همۀ زندگی فرد مسلمان</span> را در رابطه با خدا، خویشتن, خانواده، اجتماع و دیگر مخلوقات تغییر می‌دهد.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="8">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۸</div>
+            <div class="q-text">۸. توحید به چه معناست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱، خرداد ۱۴۰۰، شهریور ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">توحید به معنای اعتقاد به خدای یگانه</span> است؛ یعنی <span class="kw-tested">خدا بی‌همتاست و شریکی ندارد</span>.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="9">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۹</div>
+            <div class="q-text">۹. اصل و حقیقت توحید چیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱، خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                اعتقاد به این که خدا یگانه است. <span class="kw-tested">خدا بی‌همتاست و شریکی ندارد</span> و این بیانگر <span class="kw-tested">اصل و حقیقت توحید</span> است.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="10">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۰</div>
+            <div class="q-text">۱۰. رسول خدا (ص) از مشرکان می‌خواست با گفتن چه جمله‌ای دست از شرک بردارند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱، خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                با گفتن جمله <span class="kw-tested">«لا إله إلا الله»</span> دست از شرک و بت‌پرستی بردارند و به خدای یگانه ایمان آورند.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="11">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۱</div>
+            <div class="q-text">۱۱. با گفتن «لا إله إلا الله» چه اتفاقی می‌افتد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                با گفتن این عبارت، <span class="kw-tested">تمام احکام و حقوق اسلامی فرد به رسمیت شناخته</span> می‌شود و دفاع از حقوق او بر دیگر مسلمانان واجب می‌گردد و در زمرۀ برادران و خواهران دینی قرار می‌گیرد.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="12">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۲</div>
+            <div class="q-text">۱۲. جمله «لا إله إلا الله» فقط یک شعار است؟ توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۰، خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                جمله «لا إله إلا الله» فقط یک شعار نیست بلکه <span class="kw-tested">پایبندی به آن، همۀ زندگی فرد مسلمان</span> را در رابطه با خدا، خویشتن، خانواده، اجتماع و دیگر مخلوقات تغییر می‌دهد.
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۳: مراتب توحید -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۳. مراتب توحید</h2>
+        <div class="book-text">
+            <p>توحید و یگانگی خداوند مراتبی دارد که به برخی از این مراتب می‌پردازیم:</p>
+        </div>
+
+        <h3>۳-۱. توحید در خالقیت</h3>
+        <div class="book-text">
+            <p>
+                <span class="kw-tested">توحید در خالقیت</span> عبارت از این است که معتقد باشیم <span class="kw-tested">خداوند تنها مبدأ و خالق جهان</span> است، <span class="kw-tested">موجودات همه مخلوق او</span> هستند و <span class="kw-tested">در کار آفرینش شریک و همتایی ندارد</span>.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="13">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۳</div>
+            <div class="q-text">۱۳. توحید در خالقیت را تعریف کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۱، خرداد ۱۳۹۹، شهریور ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">توحید در خالقیت</span> عبارت از این است که معتقد باشیم <span class="kw-tested">خداوند تنها مبدأ و خالق جهان</span> است، <span class="kw-tested">موجودات همه مخلوق او</span> هستند و <span class="kw-tested">در کار آفرینش شریک و همتایی ندارد</span>.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="14">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۴</div>
+            <div class="q-text">۱۴. از آنجا که خداوند تنها خالق جهان است، چه نتیجه‌ای در مورد مالکیت به دست می‌آید؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰، دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                از آنجا که خداوند تنها خالق جهان است پس <span class="kw-tested">تنها مالک آن نیز هست</span>، زیرا هر کس که چیزی را پدید می‌آورد، مالک آن است.
+            </div>
+        </div>
+
+        <h3>۳-۲. توحید در مالکیت</h3>
+        <div class="book-text">
+            <p>
+                از آنجا که خداوند تنها خالق جهان است پس <span class="kw-tested">تنها مالک آن نیز هست</span>. زیرا هر کس که چیزی را پدید می‌آورد، مالک آن است.
+            </p>
+            <p class="verse">﴿ وَ لِلَّهِ مَا فِي السَّمَاوَاتِ وَ مَا فِي الْأَرْضِ ﴾ <span class="verse-ref">(آنچه در آسمان‌ها و آنچه در زمین است، از آن خداست.)</span></p>
+        </div>
+
+        <div class="q-block" data-qid="15">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۵</div>
+            <div class="q-text">۱۵. توحید در مالکیت به چه معناست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۱، دی ۱۴۰۰، شهریور ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">
+                از آنجا که خداوند تنها خالق جهان است پس <span class="kw-tested">تنها مالک آن نیز هست</span>. زیرا هر کس که چیزی را پدید می‌آورد، مالک آن است.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="16">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۶</div>
+            <div class="q-text">۱۶. آیه «وَ لِلَّهِ مَا فِي السَّمَاوَاتِ وَ مَا فِي الْأَرْضِ» بیانگر کدام مرتبه توحید است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳، خرداد ۱۴۰۱، دی ۱۴۰۰، شهریور ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">
+                آیه «وَ لِلَّهِ مَا فِي السَّمَاوَاتِ وَ مَا فِي الْأَرْضِ» بیانگر <span class="kw-tested">توحید در مالکیت</span> است.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="17">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۷</div>
+            <div class="q-text">۱۷. دلیل اینکه خداوند تنها مالک جهان است چیست؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                زیرا هر کس که چیزی را پدید می‌آورد، مالک آن است و خداوند تنها خالق جهان است، پس تنها مالک آن نیز هست.
+            </div>
+        </div>
+
+        <h3>۳-۳. توحید در ولایت</h3>
+        <div class="book-text">
+            <p>
+                هر کس مالک چیزی باشد <span class="kw-tested">حق تصرف و تغییر در آن چیز</span> را دارد، اما دیگران بدون اجازۀ وی نمی‌توانند در آن تصرف یا از آن استفاده کنند. به این حق تصرف، <span class="kw-tested">ولایت و سرپرستی</span> می‌گویند.
+            </p>
+            <p class="verse">﴿ مَا لَهُمْ مِنْ دُونِهِ مِنْ وَلِيٍّ ﴾ <span class="verse-ref">(آنها هیچ ولی [سرپرستی] جز او ندارند)</span></p>
+            <p class="verse">﴿ وَ لَا يُشْرِكُ فِي حُكْمِهِ أَحَدًا ﴾ <span class="verse-ref">(و او در فرمانرواییِ خویش کسی را شریک نمی‌سازد.)</span></p>
+            <p>
+                از آنجا که خداوند، تنها مالک جهان است <span class="kw-tested">تنها ولیّ و سرپرست جهان</span> نیز هست و <span class="kw-tested">مخلوقات، جز به اجازۀ او نمی‌توانند در جهان تصرف</span> کنند.
+                چنین اجازۀ‌ای به معنی <span class="kw-tested">واگذاری ولایت خداوند به دیگری</span> نیست، بلکه بدین معناست که خداوند آن شخص را در مسیر و مجرای ولایت خود قرار داده است.
+            </p>
+            <p>
+                اگر خداوند پیامبر اکرم (ص) را ولی انسان‌ها معرفی می‌کند، بدین معناست که <span class="kw-tested">ایشان را واسطۀ ولایت خود و رسانندۀ فرمان‌هایش</span> قرار داده است.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="18">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۸</div>
+            <div class="q-text">۱۸. توحید در ولایت را تعریف کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۱، خرداد ۱۳۹۹، شهریور ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">
+                از آنجا که خداوند، تنها مالک جهان است <span class="kw-tested">تنها ولیّ و سرپرست جهان</span> نیز هست و <span class="kw-tested">مخلوقات، جز به اجازۀ او نمی‌توانند در جهان تصرف</span> کنند.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="19">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۹</div>
+            <div class="q-text">۱۹. به حق تصرف و تغییر در یک چیز چه می‌گویند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۰، خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                به این حق تصرف، <span class="kw-tested">ولایت و سرپرستی</span> می‌گویند.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="20">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۰</div>
+            <div class="q-text">۲۰. آیه «مَا لَهُمْ مِنْ دُونِهِ مِنْ وَلِيٍّ» به کدام مرتبه توحید اشاره دارد?</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱، دی ۱۴۰۰، شهریور ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">
+                آیه «مَا لَهُمْ مِنْ دُونِهِ مِنْ وَلِيٍّ» به <span class="kw-tested">توحید در ولایت</span> اشاره دارد.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="21">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۱</div>
+            <div class="q-text">۲۱. آیا معرفی پیامبر اکرم (ص) به عنوان ولی انسان‌ها به معنای واگذاری ولایت خداوند به ایشان است؟ چرا؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲، دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">
+                چنین اجازۀ‌ای به معنی <span class="kw-tested">واگذاری ولایت خداوند به دیگری</span> نیست، بلکه بدین معناست که خداوند آن شخص را در مسیر و مجرای ولایت خود قرار داده است. اگر خداوند پیامبر اکرم (ص) را ولی انسان‌ها معرفی می‌کند، بدین معناست که <span class="kw-tested">ایشان را واسطۀ ولایت خود و رسانندۀ فرمان‌هایش</span> قرار داده است.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="22">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۲</div>
+            <div class="q-text">۲۲. این که خداوند، پیامبر اکرم (ص) را ولی انسان‌ها معرفی می‌کند؛ به چه معناست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">
+                بدین معناست که <span class="kw-tested">ایشان را واسطه ولایت خود و رساننده فرمان‌هایش</span> قرار داده است. <span class="kw-equiv">(یا به اذن و اراده الهی، پیامبر (ص)، حق ولایت و اجازه تصرف را دارد.)</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="23">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۳</div>
+            <div class="q-text">۲۳. هرکس مالک چیزی باشد، چه حقی دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                هر کس مالک چیزی باشد <span class="kw-untested">حق تصرف و تغییر در آن چیز</span> را دارد، اما دیگران بدون اجازۀ وی نمی‌توانند در آن تصرف یا از آن استفاده کنند.
+            </div>
+        </div>
+
+        <h3>۳-۴. توحید در ربوبیت</h3>
+        <div class="book-text">
+            <p>
+                <span class="kw-tested">ربّ</span> به معنای <span class="kw-tested">مالک و صاحب اختیاری</span> است که <span class="kw-tested">تدبیر و پرورش مخلوق به دست او</span>ست.
+                هر کس که خالق و مالک و ولی چیزی باشد می‌تواند آن را تدبیر کرده و پرورش دهد.
+                از آنجا که خداوند تنها خالق, مالک و ولی جهان است، <span class="kw-tested">تنها ربّ هستی</span> نیز می‌باشد.
+                اوست که جهان را اداره می‌کند و آن را به سوی مقصدی که برایش معین فرموده <span class="kw-tested">هدایت</span> می‌نماید و به پیش می‌برد.
+            </p>
+            <p>
+                البته باید به این نکته توجه داشت که <span class="kw-tested">توحید در ربوبیت بدان معنا نیست که موجودات، به خصوص انسان، نقشی در پرورش و تدبیر سایر مخلوقات ندارند</span>؛
+                باغبانی که زحمت می‌کشد و به پرورش درختان اقدام می‌کند، رشد این درختان نتیجۀ تدبیر اوست.
+                بلکه، توحید در ربوبیت بدین معناست که <span class="kw-tested">این باغبان و تدبیرش همه از آنِ خدا و تحت تدبیر او</span> هستند.
+            </p>
+            <p>
+                کشاورز وقتی خود را با دیگران، یعنی کسانی که در کشت زمین او دخالتی نداشته‌اند، مقایسه می‌کند می‌بیند که این کشت حاصل دسترنج خودش است،
+                اما وقتی رابطۀ خود را با خدا بررسی می‌کند، می‌بیند که <span class="kw-tested">هم خودش و هم نیرو و توانش از آن خداست</span> و کشت و زرع او براساس استعدادی که خداوند در آن قرار داده رشد کرده و محصول داده است.
+                در نتیجه، در می‌یابد که <span class="kw-tested">زارع حقیقی و پرورش‌دهندۀ اصلی زراعتِ او خداست</span> و باید شکرگزار او باشد.
+            </p>
+            <p class="verse">﴿ قُلْ أَغَيْرَ اللَّهِ أَبْغِي رَبًّا وَ هُوَ رَبُّ كُلِّ شَيْءٍ ﴾ <span class="verse-ref">(بگو: آیا جز خدا پروردگاری را بطلبم، درحالی که او پروردگار همه چیز است؟)</span></p>
+            <p style="font-size:14px; color:#57534e;">
+                <em>بیشتر بدانیم:</em> واژۀ «رب» در قرآن کریم از اهمیت فراوانی برخوردار است و بعد از واژۀ «اللَّه» بیشترین فراوانی را در میان اسماء الهی دارد. کلمه رب بیش از نهصد بار در قرآن کریم آمده است. عبارت «رَبِّ الْعَالَمِينَ» نیز بیش از جهل بار در قرآن تکرار شده است.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="24">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۴</div>
+            <div class="q-text">۲۴. توحید در ربوبیت را تعریف کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳، دی ۱۴۰۲، شهریور ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">ربّ</span> به معنای <span class="kw-tested">مالک و صاحب اختیاری</span> است که <span class="kw-tested">تدبیر و پرورش مخلوق به دست او</span>ست. هر کس که خالق و مالک و ولی چیزی باشد می‌تواند آن را تدبیر کرده و پرورش دهد. از آنجا که خداوند تنها خالق، مالک و ولی جهان است، <span class="kw-tested">تنها ربّ هستی</span> نیز می‌باشد.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="25">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۵</div>
+            <div class="q-text">۲۵. اصطلاح «ربّ» را تعریف کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">ربّ</span> به معنای <span class="kw-tested">مالک و صاحب اختیاری</span> است که <span class="kw-tested">تدبیر و پرورش مخلوق به دست او</span>ست.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="26">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۶</div>
+            <div class="q-text">۲۶. با پذیرش توحید در ربوبیت، نقش انسان در پرورش و تدبیر سایر مخلوقات قابل قبول است یا خیر؟ با مثال توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">
+                بله. <span class="kw-tested">توحید در ربوبیت بدان معنا نیست که موجودات، به خصوص انسان، نقشی در پرورش و تدبیر سایر مخلوقات ندارند</span>؛ باغبانی که زحمت می‌کشد و به پرورش درختان اقدام می‌کند، رشد این درختان نتیجۀ تدبیر اوست. توحید در ربوبیت بدین معناست که <span class="kw-tested">این باغبان و تدبیرش همه از آنِ خدا و تحت تدبیر او</span> هستند.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="27">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۷</div>
+            <div class="q-text">۲۷. کشاورز وقتی رابطه خود را با خدا بررسی می‌کند، به چه نتایجی می‌رسد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">
+                وقتی رابطۀ خود را با خدا بررسی می‌کند، می‌بیند که <span class="kw-tested">هم خودش و هم نیرو و توانش از آن خداست</span> و کشت و زرع او براساس استعدادی که خداوند در آن قرار داده رشد کرده و محصول داده است. در نتیجه، در می‌یابد که <span class="kw-tested">زارع حقیقی و پرورش‌دهندۀ اصلی زراعتِ او خداست</span> و باید شکرگزار او باشد.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="28">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۸</div>
+            <div class="q-text">۲۸. آیه «قُلْ أَغَيْرَ اللَّهِ أَبْغِي رَبًّا وَ هُوَ رَبُّ كُلِّ شَيْءٍ» به کدام مرتبه توحید اشاره دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                آیه شریفه «قُلْ أَغَيْرَ اللَّهِ أَبْغِي رَبًّا وَ هُوَ رَبُّ كُلِّ شَيْءٍ» به <span class="kw-untested">توحید در ربوبیت</span> اشاره دارد.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="29">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۹</div>
+            <div class="q-text">۲۹. در بحث «توحید در ربوبیت»، هنگامی که کشاورز رابطه خود را با خداوند بررسی می‌کند، به چه نتایجی می‌رسد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">
+                وقتی رابطه خود را با خدا بررسی می‌کند می‌بیند که هم خودش و هم نیرو و توانش از آن خداست و کشت و زرع او براساس استعدادی که خداوند در آن قرار داده رشد کرده و محصول داده است در نتیجه درمی‌یابد که زارع حقیقی و پرورش‌دهنده اصلی زراعت او خداست و باید شکرگزار او باشد.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="30">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۰</div>
+            <div class="q-text">۳۰. توحید در ربوبیت به چه معنا نیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">توحید در ربوبیت بدان معنا نیست که موجودات، به خصوص انسان، نقشی در پرورش و تدبیر سایر مخلوقات ندارند</span>.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="31">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۱</div>
+            <div class="q-text">۳۱. درستی یا نادرستی: اعتقاد به توحید در ربوبیت به معنای نادیده گرفتن نقش و اثر انسان و سایر موجودات است.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">غلط</span>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۴: شرک و مراتب آن -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۴. شرک و مراتب آن</h2>
+
+        <div class="book-text">
+            <p>
+                <span class="kw-tested">شرک به معنای شریک قرار دادن برای خدا</span> است.
+                هر کس که معتقد باشد خداوند شریک دارد <span class="kw-tested">مشرک</span> به حساب می‌آید.
+                شرک نیز مانند توحید درجاتی دارد که متناسب با درجات توحید، به برخی از آنها می‌پردازیم:
+            </p>
+        </div>
+
+        <h3>۴-۱. شرک در خالقیت</h3>
+        <div class="book-text">
+            <p>
+                <span class="kw-tested">شرک در خالقیت</span>: اگر کسی معتقد باشد که <span class="kw-tested">این جهان را چند خالق آفریده‌اند</span>، گرفتار شرک در خالقیت شده است.
+            </p>
+            <p style="font-weight:600; margin-top:10px;">چرا خداوند در آفرینش جهان شریکی ندارد؟</p>
+            <p>
+                این تصور که چند خدا وجود دارد و هر کدام خالقِ بخشی از جهان‌اند، یا با همکاری یکدیگر این جهان را آفریده‌اند، به معنای آن است که <span class="kw-tested">هر کدام از آنها محدود و ناقص</span> هستند و به تنهایی نمی‌توانند کل جهان را خلق کنند.
+                همچنین به معنای آن است که <span class="kw-tested">هر یک از خدایان کمالاتی دارند که دیگری آن کمالات را ندارد</span> وگرنه عین همدیگر می‌شوند و دیگر چند خدا نیستند.
+                <span class="kw-tested">چنین خدایان ناقصی، خود، نیازمند</span> هستند و هر یک از آنها به <span class="kw-tested">خالق کامل و بی‌نیازی</span> احتیاج دارد که نیازش را برطرف نماید.
+                Ref و <span class="kw-tested">تصور چند خدایی صحیح نیست</span> و خدای واحد آفرینندۀ جهان است.
+            </p>
+            <p style="font-size:14px; color:#57534e; background:#f3f1ef; padding:12px 16px; border-radius:6px;">
+                <em>مثال برای درک بهتر یکتایی خداوند:</em> دریای بدون ساحل و بیکرانی را فرض کنید که از هیچ جهت محدود نباشد؛ نه از جهت عمق و ارتفاع و نه از جهت طول و عرض، یعنی از هر جهت بیکران باشد. آیا با این فرض می‌توان دریای دومی را در کنار این دریا قرار داد؟ روشن است که این دریا، جای خالی برای دریای دیگر قرار نمی‌دهد. «واحد قهّار» بودن خداوند که در آیه ۱۶ سوره رعد بیان شده، به معنای آن است که جای خالی برای غیر باقی نگذاشته تا آن غیر، خود را نشان دهد.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="32">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۲</div>
+            <div class="q-text">۳۲. شرک در خالقیت را تعریف کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۱، دی ۱۳۹۸، خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">شرک در خالقیت</span>: اگر کسی معتقد باشد که <span class="kw-tested">این جهان را چند خالق آفریده‌اند</span>، گرفتار شرک در خالقیت شده است.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="33">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۳</div>
+            <div class="q-text">۳۳. چرا خداوند در آفرینش جهان شریکی ندارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲، خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">
+                این تصور که چند خدا وجود دارد و هر کدام خالقِ بخشی از جهان‌اند، یا با همکاری یکدیگر این جهان را آفریده‌اند، به معنای آن است که <span class="kw-tested">هر کدام از آنها محدود و ناقص</span> هستند و به تنهایی نمی‌توانند کل جهان را خلق کنند. همچنین به معنای آن است که <span class="kw-tested">هر یک از خدایان کمالاتی دارند که دیگری آن کمالات را ندارد</span> وگرنه عین همدیگر می‌شوند و دیگر چند خدا نیستند. <span class="kw-tested">چنین خدایان ناقصی، خود، نیازمند</span> هستند و هر یک از آنها به <span class="kw-tested">خالق کامل و بی‌نیازی</span> احتیاج دارد که نیازش را برطرف نماید. پس <span class="kw-tested">تصور چند خدایی صحیح نیست</span> و خدای واحد آفرینندۀ جهان است.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="34">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۴</div>
+            <div class="q-text">۳۴. با توجه به آیه شریفه «أَمْ جَعَلُوا لِلَّهِ شُرَكَاءَ خَلَقُوا كَخَلْقِهِ فَتَشَابَهَ الْخَلْقُ عَلَيْهِمْ» در چه صورت جا داشت که مردم در اعتقاد به توحید در شک بیفتند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">
+                در صورتی‌که آنها شریک‌هایی برای خدا قرار دهند که آن شریکان مثل خداوند آفرینشی داشته باشند.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="35">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۵</div>
+            <div class="q-text">۳۵. آیه شریفه «أَمْ جَعَلُوا لِلَّهِ شُرَكَاءَ خَلَقُوا كَخَلْقِهِ ...» در تضاد با کدام مرتبه توحید است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">توحید در خالقیت</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="36">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۶</div>
+            <div class="q-text">۳۶. آیه «اللَّهُ خَالِقُ كُلِّ شَيْءٍ» به کدام مرتبه توحید اشاره می‌کند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۳۹۸، شهریور ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">
+                آیه «اللَّهُ خَالِقُ كُلِّ شَيْءٍ» به <span class="kw-tested">توحید در خالقیت</span> اشاره می‌کند.
+            </div>
+        </div>
+
+        <h3>۴-۲. شرک در مالکیت</h3>
+        <div class="book-text">
+            <p>
+                <span class="kw-tested">شرک در مالکیت</span>: اعتقاد به اینکه <span class="kw-tested">علاوه بر خداوند و در کنار او، دیگران هم مالک بخشی از جهان</span> هستند.
+                اگر کسی معتقد به شرک در خالقیت باشد، معتقد به شرک در مالکیت نیز خواهد بود.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="37">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۷</div>
+            <div class="q-text">۳۷. شرک در مالکیت را تعریف کنید.</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-untested">شرک در مالکیت</span>: اعتقاد به اینکه <span class="kw-untested">علاوه بر خداوند و در کنار او، دیگران هم مالک بخشی از جهان</span> هستند.
+            </div>
+        </div>
+
+        <h3>۴-۳. شرک در ولایت</h3>
+        <div class="book-text">
+            <p>
+                <span class="kw-tested">شرک در ولایت</span>: اعتقاد به اینکه <span class="kw-tested">علاوه بر خداوند و در کنار او، دیگرانی نیز هستند که سرپرستی جهان را بر عهده دارند و خودشان حق تصرف در جهان را دارا می‌باشند</span>.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="38">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۸</div>
+            <div class="q-text">۳۸. شرک در ولایت را تعریف کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۳، خرداد ۱۴۰۱، دی ۱۴۰۱، شهریور ۱۴۰۰، خرداد ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">شرک در ولایت</span>: اعتقاد به اینکه <span class="kw-tested">علاوه بر خداوند و در کنار او، دیگرانی نیز هستند که سرپرستی جهان را بر عهده دارند و خودشان حق تصرف در جهان را دارا می‌باشند</span>.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="39">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۹</div>
+            <div class="q-text">۳۹. واژه شرک در ولایت را توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">شرک در ولایت</span>: اعتقاد به اینکه علاوه بر خداوند در کنار او دیگرانی نیز هستند که سرپرستی جهان را برعهده دارند و خودشان حق تصرف در جهان را دارا می‌باشند.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="40">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۰</div>
+            <div class="q-text">۴۰. آیه «قُلْ أَفَأَتَّخَذْتُمْ مِنْ دُونِهِ أُولِيَاءَ» به کدام‌یک از مراتب توحید یا شرک اشاره می‌کند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">شرک در ولایت</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="41">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۱</div>
+            <div class="q-text">۴۱. مطابق آیه «أَفَأَتَّخَذْتُمْ مِنْ دُونِهِ أُولِيَاءَ لَا يَمْلِكُونَ لِأَنْفُسِهِمْ نَفْعًا وَ لَا ضَرًّا» غیرخدا را سرپرست خود گرفتن، به چه علت نکوهیده است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">
+                اندازه و حدودی که دارد به خودی خود سلب می‌شود، زیرا اختیار سود و زیان خود را هم ندارند.
+            </div>
+        </div>
+
+        <h3>۴-۴. شرک در ربوبیت</h3>
+        <div class="book-text">
+            <p>
+                <span class="kw-tested">شرک در ربوبیت</span>: اعتقاد به اینکه <span class="kw-tested">علاوه بر خداوند و در کنار او، دیگرانی نیز هستند که تدبیر امور موجودات را برعهده دارند</span>.
+                اگر کسی در کنار ربوبیت الهی، برای خود یا سایر مخلوقات حساب جداگانه باز کند و گمان کند که <span class="kw-tested">کسی می‌تواند مستقل از خداوند، امور را تدبیر کند</span> گرفتار شرک شده است.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="42">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۲</div>
+            <div class="q-text">۴۲. شرک در ربوبیت را تعریف کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱، خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">شرک در ربوبیت</span>: اعتقاد به اینکه <span class="kw-tested">علاوه بر خداوند و در کنار او، دیگرانی نیز هستند که تدبیر امور موجودات را برعهده دارند</span>. اگر کسی در کنار ربوبیت الهی، برای خود یا سایر مخلوقات حساب جداگانه باز کند و گمان کند که <span class="kw-tested">کسی می‌تواند مستقل از خداوند، امور را تدبیر کند</span> گرفتار شرک شده است.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="43">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۳</div>
+            <div class="q-text">۴۳. اگر انسان معتقد باشد که می‌تواند مستقل از خداوند، امور را تدبیر کند، گرفتار چه نوع شرکی شده است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">
+                گرفتار <span class="kw-tested">شرک در ربوبیت</span> شده است.
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۵: عقیده به توانایی پیامبر و اولیای الهی -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۵. عقیده به توانایی پیامبر (ص) و اولیای الهی در برآوردن حاجات</h2>
+
+        <div class="book-text">
+            <p>
+                <span class="kw-tested">عقیده به توانایی پیامبر اکرم (ص) و اولیای دین (ع) در برآوردن حاجات انسان</span> (مانند شفا دادن) <span class="kw-tested">وقتی موجب شرک است که این توانایی را از خود آنها و مستقل از خدا بدانیم</span>.
+                اما اگر این توانایی را <span class="kw-tested">صرفاً از خدا و انجام آن را با درخواست اولیا از خداوند و به اذن خدا بدانیم</span> <span class="kw-tested">عین توحید</span> است و از این جهت مانند اثر شفابخشی داروست که خداوند به آن بخشیده است.
+            </p>
+            <p>
+                این توانایی <span class="kw-untested">تنها به زمان حیات دنیوی پیامبر اکرم (ص) اختصاص ندارد</span> و پس از رحلت ایشان نیز استمرار دارد.
+                به عبارت دیگر، <span class="kw-untested">روح مطهر رسول خدا (ص) پس از رحلت زنده است</span> و می‌تواند به انسان‌ها یاری برساند.
+                اکنون اگر ما از رسول خدا (ص) چیزی درخواست کنیم، درخواست از جسم ایشان نیست، بلکه از <span class="kw-untested">حقیقت روحانی و معنوی</span> ایشان است.
+            </p>
+            <p>
+                آیا اگر کسی از پدر و مادرش و یا هر مؤمنی بخواهد که برای سعادتمندی او دعا کند، چنین درخواستی شرک‌آلود است؟
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="44">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۴</div>
+            <div class="q-text">۴۴. عقیده به توانایی پیامبر (ص) و اولیای دین (ع) در برآوردن حاجات انسان، در چه صورتی شرک است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳، دی ۱۴۰۰، خرداد ۱۳۹۹، شهریور ۱۳۹۹، دی ۱۳۹۸، خرداد ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">عقیده به توانایی پیامبر اکرم (ص) و اولیای دین (ع) در برآوردن حاجات انسان</span> (مانند شفا دادن) <span class="kw-tested">وقتی موجب شرک است که این توانایی را از خود آنها و مستقل از خدا بدانیم</span>.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="45">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۵</div>
+            <div class="q-text">۴۵. عقیده به توانایی پیامبر (ص) و اولیای دین (ع) در برآوردن حاجات انسان، در چه صورتی عین توحید است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۰، خرداد ۱۳۹۹، شهریور ۱۳۹۹، تیر ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">عقیده به توانایی پیامبر اکرم (ص) و اولیای دین (ع) در برآوردن حاجات انسان</span> (مانند شفا دادن) <span class="kw-tested">وقتی موجب شرک است که این توانایی را از خود آنها و مستقل از خدا بدانیم</span>. اما اگر این توانایی را <span class="kw-tested">صرفاً از خدا و انجام آن را با درخواست اولیا از خداوند و به اذن خدا بدانیم</span> <span class="kw-tested">عین توحید</span> است و از این جهت مانند اثر شفابخشی داروست که خداوند به آن بخشیده است.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="46">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۶</div>
+            <div class="q-text">۴۶. مرز توحید و شرک در توانایی برآوردن حاجات انسان توسط دیگران، کجاست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">
+                اگر این توانایی‌ها را از خود آنها و مستقل از خدا بدانیم شرک است اما اگر این توانایی‌ها را صرفاً از خدا و به اذن او بدانیم، عین توحید است.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="47">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۷</div>
+            <div class="q-text">۴۷. درخواست دعا از پدر و مادر برای سعادتمندی فرزندان در چه صورتی موجب شرک است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">
+                وقتی‌که این توانایی را از خود آنها و مستقل از خدا بدانیم.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="48">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۸</div>
+            <div class="q-text">۴۸. عقیده به توانایی نبی اکرم (ص) و اولیاء الهی در برآوردن حاجات انسان به ...... عین توحید است. جای خالی را کامل کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">
+                عقیده به توانایی نبی اکرم (ص) و اولیاء الهی در برآوردن حاجات انسان به <span class="kw-tested">اذن الهی (خواست و اراده الهی)</span>، عین توحید است.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="49">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۹</div>
+            <div class="q-text">۴۹. آیا درخواست از اولیای الهی (ع) در برآوردن حاجات انسان با توحید منافات دارد؟ توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                خیر. عقیده به توانایی پیامبر اکرم (ص) و اولیای دین (ع) در برآوردن حاجات انسان (مانند شفا دادن) وقتی موجب شرک است که این توانایی را از خود آن‌ها و مستقل از خدا بدانیم. اما اگر این توانایی را صرفاً از خدا و انجام آن‌را با درخواست اولیا از خداوند و به اذن خدا بدانیم عین توحید است.
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۶: جریان تکفیری -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۶. جریان تکفیری و تفکر غلط آن درباره توحید و شرک</h2>
+
+        <div class="book-text">
+            <p>
+                پیروان این جریان فکری <span class="kw-tested">خشک و غیرعقلانی</span> با تفکر غلطی که درباره توحید و شرک دارند <span class="kw-tested">هر مسلمانی را که مانند آنها نمی‌اندیشد مشرک و کافر می‌خوانند</span> و گاه کشتن او را واجب می‌شمارند.
+            </p>
+            <p>
+                پیروان این جریان می‌گویند <span class="kw-tested">توسل به پیامبران و معصومین شرک است</span>.
+                <span class="kw-tested">طلب دعا و شفیع قرار دادن دیگران</span> برای اینکه خدا انسان را ببخشد، شرک است و همچنین معتقدند اینگونه افراد کافر هستند و مسلمان محسوب نمی‌شوند.
+            </p>
+            <p style="font-size:14px; color:#57534e; background:#f3f1ef; padding:12px 16px; border-radius:6px;">
+                متأسفانه این جریان، بزرگ‌ترین ضربه را بر اسلام وارد کرد و سبب تنفر برخی از مردم جهان از دین اسلام شد.
+            </p>
+            <p style="font-size:14px; color:#57534e; background:#f3f1ef; padding:12px 16px; border-radius:6px; margin-top:6px;">
+                <em>هم‌اندیشی:</em> به نظر شما، چرا دقیقاً در زمانی که مسلمانان در پرتو بیداری اسلامی، در حال معرفی اسلام حقیقی به مردم جهان بودند و حتی جمعیت کشورهای صنعتی به سرعت در حال تغییر به نفع مسلمانان بود، چنین جریانی شکل گرفت؟
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="50">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۰</div>
+            <div class="q-text">۵۰. دو مورد از اعتقادات «جریان تکفیری‌ها» در مبحث توحید و شرک را بیان کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">
+                پیروان این جریان فکری خشک و غیرعقلانی با تفکر غلطی که درباره توحید و شرک دارند هر مسلمانی را که مانند آنها نمی‌اندیشد مشرک و کافر می‌خوانند و گاه کشتن او را واجب می‌شمارند. پیروان این جریان می‌گویند <span class="kw-tested">توسل به پیامبران و معصومین شرک است</span>. <span class="kw-tested">طلب دعا و شفیع قرار دادن دیگران</span> برای اینکه خدا انسان را ببخشد، شرک است و همچنین معتقدند اینگونه افراد کافر هستند و مسلمان محسوب نمی‌شوند.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="51">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۱</div>
+            <div class="q-text">۵۱. تفکر غلط جریان مشهور به «جریان تکفیری» درباره توحید و شرک را توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲، خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">
+                هر مسلمانی را که مانند آن‌ها نمی‌اندیشد مشرک و کافر می‌خوانند و گاه کشتن او را واجب می‌شمارند. پیروان این جریان می‌گویند <span class="kw-tested">توسل به پیامبران و معصومین (ع) شرک است</span>، طلب دعا و شفیع قرار دادن دیگران برای اینکه خدا انسان را ببخشد شرک است و همچنین معتقدند اینگونه افراد کافر هستند و مسلمان محسوب نمی‌شوند.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="52">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۲</div>
+            <div class="q-text">۵۲. هیچ گروهی از مسلمانان، غیر از جریانی که امروزه به ...... مشهور شده، درخواست از رسول خدا (ص) را شرک‌آلود نمی‌دانند. جای خالی را کامل کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">جریان تکفیری</span>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۷: تدبّر در قرآن و نمونه‌هایی از توسل -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۷. تدبّر در قرآن و نمونه‌هایی از توسل</h2>
+
+        <div class="book-text">
+            <p style="font-weight:600;">تدبّر در قرآن (سوره توحید):</p>
+            <p class="verse">
+                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br>
+                قُلْ هُوَ اللَّهُ أَحَدٌ (۱) • اللَّهُ الصَّمَدُ (۲) • لَمْ يَلِدْ وَلَمْ يُولَدْ (۳) • وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ (۴)
+            </p>
+            <p style="font-weight:600; margin-top:12px;">نمونه‌هایی از توسل در قرآن کریم:</p>
+            <p>
+                ۱. قرآن کریم نقل می‌کند که فرزندان یعقوب از پدرشان درخواست کردند که برای آنها طلب آمرزش کند و یعقوب نیز به آنان وعدهٔ دعا داد. (سوره یوسف، آیات ۹۷ و ۹۸)
+            </p>
+            <p>
+                ۲. قرآن کریم بیان می‌کند که استغفار پیامبر در حق گنهکاران مؤثر است: «وَ لَوْ أَنَّهُمْ إِذْ ظَلَمُوا أَنْفُسَهُمْ جَاءُوكَ فَاسْتَغْفَرُوا اللَّهَ وَ اسْتَغْفَرَ لَهُمُ الرَّسُولُ لَوَجَدُوا اللَّهَ تَوَّابًا رَحِيمًا» (سوره نساء، آیه ۶۴)
+            </p>
+            <p>
+                همچنین در تاریخ آمده است که مسلمانان در زمان پیامبر برای درخواست دعا نزد آن حضرت می‌رفتند و یا از دور درخواست خود را مطرح می‌کردند. پس از رحلت ایشان نیز کنار قبر ایشان می‌آمدند و درخواست می‌کردند.
+            </p>
+            <p style="font-size:14px; color:#57534e; background:#f3f1ef; padding:12px 16px; border-radius:6px; margin-top:6px;">
+                <em>آیا تبرک جستن به قبور یا بارگاه اولیای الهی شرک به حساب می‌آید؟</em> پاسخ به این سؤال را در رمزینه روبه‌رو مشاهده کنید تا ببینید که جز همین گروه‌های تکفیری و ریشه‌های تاریخی آنان، هیچ‌یک از فرقه‌های مسلمان و علمای اسلامی این امور را شرک به حساب نمی‌آورند.
+            </p>
+        </div>
+
+        <div class="q-block" data-qid="53">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۳</div>
+            <div class="q-text">۵۳. قرآن کریم در مورد درخواست آمرزش فرزندان یعقوب از پدرشان چه نقل می‌کند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                قرآن کریم نقل می‌کند که فرزندان یعقوب از پدرشان درخواست کردند که برای آنها طلب آمرزش کند و یعقوب نیز به آنان وعدهٔ دعا داد. (سوره یوسف، آیات ۹۷ و ۹۸)
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="54">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۴</div>
+            <div class="q-text">۵۴. قرآن کریم در مورد استغفار پیامبر در حق گنهکاران چه می‌فرماید؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                قرآن کریم بیان می‌کند که استغفار پیامبر در حق گنهکاران مؤثر است: «وَ لَوْ أَنَّهُمْ إِذْ ظَلَمُوا أَنْفُسَهُمْ جَاءُوكَ فَاسْتَغْفَرُوا اللَّهَ وَ اسْتَغْفَرَ لَهُمُ الرَّسُولُ لَوَجَدُوا اللَّهَ تَوَّابًا رَحِيمًا» (سوره نساء، آیه ۶۴). اگر آنان وقتی به خود ستم کرده بودند، پیش تو می‌آمدند و از خدا آمرزش می‌خواستند و پیامبر برای آنان طلب آمرزش می‌کرد، قطعاً خدا را توبه‌پذیرِ مهربان می‌یافتند.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="55">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۵</div>
+            <div class="q-text">۵۵. مسلمانان در زمان پیامبر (ص) و پس از رحلت ایشان چگونه درخواست دعا می‌کردند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                مسلمانان در زمان پیامبر برای درخواست دعا نزد آن حضرت می‌رفتند و یا از دور درخواست خود را مطرح می‌کردند. پس از رحلت ایشان نیز کنار قبر ایشان می‌آمدند و درخواست می‌کردند.
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۸: سوالات ترکیبی و تطبیقی -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۸. سوالات ترکیبی و تطبیقی (مراتب توحید و شرک)</h2>
+
+        <div class="q-block" data-qid="56">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۶</div>
+            <div class="q-text">۵۶. ارتباط هر یک از مفاهیم زیر را کشف کنید. (یکی از موارد سمت چپ اضافی است.)<br>
+                الف) هدایت عمومی موجودات توسط خداوند — (۱) توحید در خالقیت<br>
+                ب) تنها مبدا جهان بودن خداوند — (۲) شرک در ربوبیت<br>
+                ج) انسان امروز، جهان را ملک خود تلقی می‌کند — (۳) توحید در مالکیت<br>
+                د) عبارت قرآنی «أَنَا رَبُّكُمُ الْأَعْلَى» از قول فرعون — (۴) توحید در ربوبیت<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (۵) شرک در مالکیت</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۴)</div>
+            <div class="answer" onclick="reveal(this)">
+                الف) ۴ (توحید در ربوبیت) — ب) ۱ (توحید در خالقیت) — ج) ۵ (شرک در مالکیت) — د) ۲ (شرک در ربوبیت)
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="57">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۷</div>
+            <div class="q-text">۵۷. هر یک از موارد سمت راست با کدام‌یک از موارد سمت چپ ارتباط دارد؟ (در سمت چپ یک مورد اضافی است.)<br>
+                الف) اعتقاد به اینکه موجودات، همه مخلوق خدا هستند. — (۱) توحید در ربوبیت<br>
+                ب) تدبیر امور همه مخلوقات، تنها به دست خداست. — (۲) توحید در عبادت<br>
+                ج) چون خدا تنها خالق جهان است، پس تنها مالک آن نیز هست. — (۳) توحید در ولایت<br>
+                د) مخلوقات جز به اجازه خدا نمی‌توانند در جهان تصرف کنند. — (۴) توحید در خالقیت<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (۵) توحید در مالکیت</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">
+                الف) ۴ (توحید در خالقیت) — ب) ۱ (توحید در ربوبیت) — ج) ۵ (توحید در مالکیت) — د) ۳ (توحید در ولایت)
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="58">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۸</div>
+            <div class="q-text">۵۸. ارتباط موارد سمت راست و چپ را تعیین کنید. (در سمت چپ یک مورد اضافی است.)<br>
+                الف) آفرینش جهان توسط چند مبدأ — (۱) توحید در ولایت<br>
+                ب) «پرورش‌دهنده حقیقی» بودن خداوند — (۲) شرک در ربوبیت<br>
+                ج) حق تصرف خداوند در امور عالم — (۳) توحید در ربوبیت<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (۴) شرک در خالقیت</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">
+                الف) ۴ (شرک در خالقیت) — ب) ۳ (توحید در ربوبیت) — ج) ۱ (توحید در ولایت)
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="59">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۹</div>
+            <div class="q-text">۵۹. هر یک از موارد سمت راست با کدام یک از موارد سمت چپ ارتباط دارد؟ (در سمت چپ یک مورد اضافی است)<br>
+                الف) تدبیر امور جهان، مستقل از خداوند — (۱) شرک در خالقیت<br>
+                ب) حق تصرف در جهان در کنار خداوند — (۲) توحید در ولایت<br>
+                ج) اعتقاد به چند خالق برای جهان — (۳) شرک در ربوبیت<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (۴) شرک در ولایت</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۰، شهریور ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">
+                الف) ۳ (شرک در ربوبیت) — ب) ۴ (شرک در ولایت) — ج) ۱ (شرک در خالقیت)
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="60">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۰</div>
+            <div class="q-text">۶۰. هریک از عبارت زیر چه حکمی دارد؟ (جایز - واجب کفایی - مستحب - مکروه - حرام) (یک مورد اضافی است).<br>
+                الف) وابستگی کشور به بیگانگان با خریدن کالاهای خارجی<br>
+                ب) استفاده از آلات موسیقی برای برنامه‌های فرهنگی مفید<br>
+                ج) شرکت کردن در مجالس شادی جهت تقویت صله‌ی رحم یا تبلیغ دین<br>
+                د) ضرورت فراهم کردن امکانات ورزشی برای دور شدن افراد جامعه از فساد</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">
+                الف) حرام — ب) جایز — ج) مستحب — د) واجب کفایی
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="61">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۱</div>
+            <div class="q-text">۶۱. هریک از عبارت قسمت الف با کدام‌یک از مراتب توحید در قسمت ب ارتباط دارد: (در قسمت ب یک مورد اضافی است).<br>
+                الف) خداوند در کار آفرینش شریک و همتایی ندارد. — (۱) توحید در ربوبیت<br>
+                ب) مخلوقات فقط به اذن خدا در جهان تصرف می‌کنند. — (۲) توحید در مالکیت<br>
+                ج) تدبیر و پرورش مخلوقات در دست پروردگار است. — (۳) توحید در خالقیت<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (۴) توحید در ولایت</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">
+                الف) ۳ (توحید در خالقیت) — ب) ۴ (توحید در ولایت) — ج) ۱ (توحید در ربوبیت)
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="62">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۲</div>
+            <div class="q-text">۶۲. با توجه به آیات زیر مراتب توحید را در هریک مشخص نمایید.<br>
+                ۱. «اللَّهُ خَالِقُ كُلِّ شَيْءٍ»<br>
+                ۲. «مَا لَهُمْ مِنْ دُونِهِ مِنْ وَلِيٍّ وَ لَا يُشْرِكُ فِي حُكْمِهِ أَحَدًا»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">
+                ۱. <span class="kw-tested">توحید در خالقیت</span><br>
+                ۲. <span class="kw-tested">توحید در ولایت</span>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۹: سوالات صحیح/غلط -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۹. سوالات صحیح/غلط (ص/غ)</h2>
+
+        <div class="q-block" data-qid="63">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۳</div>
+            <div class="q-text">۶۳. درستی یا نادرستی: خداوند حقیقتی نامحدود دارد و انسان می‌تواند به حقیقت او احاطه پیدا کرده و ذاتش را بشناسد.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">غلط</span> (خداوند حقیقتی نامحدود است و ذهن ما نمی‌تواند به حقیقت او احاطه پیدا کند.)
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="64">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۴</div>
+            <div class="q-text">۶۴. درستی یا نادرستی: باید از حریم دل، پاسبانی کنیم تا آفت شریک به آن راه نیابد و عمل ما خالص برای خدا انجام شود.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">صحیح</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="65">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۵</div>
+            <div class="q-text">۶۵. درستی یا نادرستی: پرستش و اطاعت خداوند به عنوان تنها مبدأ و خالق جهان، بیانگر توحید در خالقیت است.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">غلط</span> (این بیانگر توحید در عبادت است، نه توحید در خالقیت.)
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="66">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۶</div>
+            <div class="q-text">۶۶. درستی یا نادرستی: اینکه خداوند پیامبر اکرم (ص) را ولی انسان‌ها معرفی نموده، بدین معناست که ولایت خود را به ایشان واگذار کرده است.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">غلط</span> (چنین اجازه‌ای به معنی واگذاری ولایت خداوند به دیگری نیست، بلکه بدین معناست که خداوند آن شخص را در مسیر و مجرای ولایت خود قرار داده است.)
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="67">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۷</div>
+            <div class="q-text">۶۷. درستی یا نادرستی: از آن‌جا که خدا تنها مالک جهان است، تنها ولی و سرپرست جهان نیز هست.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">صحیح</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="68">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۸</div>
+            <div class="q-text">۶۸. درستی یا نادرستی: برای قبول توحید در ربوبیت، باید هر گونه اثرگذاری را از اشیاء و انسان‌ها سلب کنیم.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">غلط</span> (توحید در ربوبیت بدان معنا نیست که موجودات، به خصوص انسان، نقشی در پرورش و تدبیر سایر مخلوقات ندارند.)
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="69">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۹</div>
+            <div class="q-text">۶۹. درستی یا نادرستی: اطاعت از هوای نفس و قدرت‌های مادی، موجب سلب آرامش انسان می‌شود.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۴)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">صحیح</span>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۱۰: سوالات بکر -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۱۰. سوالات بکر (طراحی جدید برای مفاهیم آزمون‌نشده)</h2>
+
+        <div class="book-text" style="background:#f3f1ef; border-right-color:#a8a29e;">
+            <p style="font-weight:600; margin-bottom:4px;">🔹 مفاهیمی که در امتحانات ۱۳۹۸–۱۴۰۴ سوال نشده‌اند، اما در کتاب آمده‌اند:</p>
+            <ul style="padding-right:24px; margin-top:6px; font-size:14.5px; color:#44403c;">
+                <li>«اخلاق، احکام و همهٔ اعمال فردی و اجتماعی مؤمنان بر مدار توحید»</li>
+                <li>«پایبندی به لا إله إلا الله همۀ زندگی فرد مسلمان را تغییر می‌دهد»</li>
+                <li>«هر کس مالک چیزی باشد حق تصرف و تغییر در آن چیز را دارد»</li>
+                <li>«کلمه رب بیش از نهصد بار در قرآن آمده است»</li>
+                <li>«عبارت رَبِّ الْعَالَمِينَ بیش از چهل بار در قرآن تکرار شده است»</li>
+                <li>«روح مطهر رسول خدا (ص) پس از رحلت زنده است»</li>
+                <li>«حقیقت روحانی و معنوی پیامبر (ص)»</li>
+                <li>«نمونه‌های توسل در قرآن: فرزندان یعقوب و استغفار پیامبر»</li>
+                <li>«مسلمانان در زمان پیامبر و پس از رحلت برای دعا به ایشان مراجعه می‌کردند»</li>
+            </ul>
+        </div>
+
+        <div class="q-block" data-qid="70">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۷۰</div>
+            <div class="q-text">۷۰. پایبندی به جمله «لا إله إلا الله» چه تأثیری بر زندگی فرد مسلمان دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                جمله «لا إله إلا الله» فقط یک شعار نیست بلکه <span class="kw-untested">پایبندی به آن، همۀ زندگی فرد مسلمان</span> را در رابطه با خدا، خویشتن، خانواده، اجتماع و دیگر مخلوقات تغییر می‌دهد.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="71">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۷۱</div>
+            <div class="q-text">۷۱. واژه «رب» در قرآن کریم چه جایگاهی دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                واژۀ «رب» در قرآن کریم از اهمیت فراوانی برخوردار است و بعد از واژۀ «اللَّه» بیشترین فراوانی را در میان اسماء الهی دارد. کلمه رب بیش از نهصد بار در قرآن کریم آمده است. عبارت «رَبِّ الْعَالَمِينَ» نیز بیش از چهل بار در قرآن تکرار شده است.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="72">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۷۲</div>
+            <div class="q-text">۷۲. آیا توانایی پیامبر اکرم (ص) در برآوردن حاجات انسان‌ها تنها به زمان حیات دنیوی ایشان اختصاص دارد؟ توضیح دهید.</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                این توانایی <span class="kw-untested">تنها به زمان حیات دنیوی پیامبر اکرم (ص) اختصاص ندارد</span> و پس از رحلت ایشان نیز استمرار دارد. به عبارت دیگر، <span class="kw-untested">روح مطهر رسول خدا (ص) پس از رحلت زنده است</span> و می‌تواند به انسان‌ها یاری برساند. اکنون اگر ما از رسول خدا (ص) چیزی درخواست کنیم، درخواست از جسم ایشان نیست، بلکه از <span class="kw-untested">حقیقت روحانی و معنوی</span> ایشان است.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="73">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۷۳</div>
+            <div class="q-text">۷۳. قرآن کریم در مورد توسل و درخواست دعا از پیامبران چه نمونه‌هایی را نقل می‌کند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                ۱. قرآن کریم نقل می‌کند که فرزندان یعقوب از پدرشان درخواست کردند که برای آنها طلب آمرزش کند و یعقوب نیز به آنان وعدهٔ دعا داد. (سوره یوسف، آیات ۹۷ و ۹۸)<br>
+                ۲. قرآن کریم بیان می‌کند که استغفار پیامبر در حق گنهکاران مؤثر است: «وَ لَوْ أَنَّهُمْ إِذْ ظَلَمُوا أَنْفُسَهُمْ جَاءُوكَ فَاسْتَغْفَرُوا اللَّهَ وَ اسْتَغْفَرَ لَهُمُ الرَّسُولُ لَوَجَدُوا اللَّهَ تَوَّابًا رَحِيمًا» (سوره نساء، آیه ۶۴)
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="74">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۷۴</div>
+            <div class="q-text">۷۴. مسلمانان در زمان پیامبر (ص) و پس از رحلت ایشان چگونه درخواست دعا می‌کردند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                مسلمانان در زمان پیامبر برای درخواست دعا نزد آن حضرت می‌رفتند و یا از دور درخواست خود را مطرح می‌کردند. پس از رحلت ایشان نیز کنار قبر ایشان می‌آمدند و درخواست می‌کردند.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="75">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۷۵</div>
+            <div class="q-text">۷۵. خداوند در قرآن کریم چه مواردی را بر مدار توحید قرار داده است؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                خداوند در قرآن کریم <span class="kw-untested">اخلاق، احکام و همهٔ اعمال فردی و اجتماعی مؤمنان را بر مدار توحید</span> قرار داده است.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="76">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۷۶</div>
+            <div class="q-text">۷۶. هرکس مالک چیزی باشد، چه حقی دارد و دیگران چه وضعیتی دارند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">
+                هر کس مالک چیزی باشد <span class="kw-untested">حق تصرف و تغییر در آن چیز</span> را دارد، اما دیگران بدون اجازۀ وی نمی‌توانند در آن تصرف یا از آن استفاده کنند.
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۱۱: پاسخ‌های تشریحی کامل -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۱۱. پاسخ‌های تشریحی کامل (برگرفته از کتاب)</h2>
+
+        <div class="q-block" data-qid="77">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۷۷</div>
+            <div class="q-text">۷۷. چرا نمی‌توان به ذات خدا پی برد و چیستی او را مشخص کرد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                زیرا لازمهٔ شناخت هر چیزی احاطه و دسترسی به آن است. ما به دلیل محدود بودن ذهن خود نمی‌توانیم ذات امور نامحدود را تصور کنیم و چگونگی وجودشان را دریابیم. خداوند حقیقتی نامحدود است، در نتیجه ذهن ما نمی‌تواند به حقیقت او احاطه پیدا کند و ذاتش را شناسایی نماید.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="78">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۷۸</div>
+            <div class="q-text">۷۸. با توجه به متن پاسخ دهید: «امیرعلی دانش‌آموز پایه دوازدهم است. او ضمن مطالعه کامل و دقیق متن کتاب‌های درسی و تلاش شبانه‌روزی، برای موفقیت در امتحانات نهایی و کنکور، به اولیای الهی از جمله امام حسین (ع) متوسل شده است. کیوان دوست امیرعلی به او می‌گوید: به نظر من کار تو اشکال دارد و نوعی شرک است و با توحید منافات دارد. بهتر است فقط با تلاش خودت و با امید به خداوند منتظر نتیجه باشی.» در چه صورتی کار امیرعلی «شرک‌آلود» و در چه صورتی «توحیدی» است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۴)</div>
+            <div class="answer" onclick="reveal(this)">
+                در صورتی‌که این توانایی را از خود امام حسین (ع) و مستقل از خداوند بداند شرک است. اما اگر این توانایی را صرفاً از خداوند و انجام آن را با درخواست امام از خداوند و به اذن خداوند بداند عین توحید است.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="79">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۷۹</div>
+            <div class="q-text">۷۹. عبارت قرآنی «وَ لِلَّهِ مَا فِي السَّمَاوَاتِ وَ الْأَرْضِ ...» بیانگر کدام گزینه است؟<br>۱. توحید در مالکیت &nbsp; ۲. توحید در ولایت &nbsp; ۳. توحید در ربوبیت</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۴)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">گزینه ۱ (توحید در مالکیت)</span> پاسخ صحیح است.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="80">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۸۰</div>
+            <div class="q-text">۸۰. بازتاب و نتیجۀ اعتقاد به آیه «... مَا لَهُمْ مِنْ دُونِهِ مِنْ وَلِيٍّ وَ لَا يُشْرِكُ فِي حُكْمِهِ أَحَدًا» کدام‌یک از مراتب توحید است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">توحید در ربوبیت</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="81">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۸۱</div>
+            <div class="q-text">۸۱. منظور از «توحید در ......» این است که مخلوقات جز با اجازه خداوند نمی‌توانند در عالم دخل و تصرف کنند. جای خالی را کامل کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲، خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">
+                منظور از «توحید در <span class="kw-tested">ولایت</span>» این است که مخلوقات جز با اجازه خداوند نمی‌توانند در عالم دخل و تصرف کنند.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="82">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۸۲</div>
+            <div class="q-text">۸۲. با توجه به مراتب توحید، آیه شریفه «وَ لَهُ مَا فِي السَّمَاوَاتِ وَ مَا فِي الْأَرْضِ ...» پس از کدام مرتبه توحیدی قرار می‌گیرد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">توحید در خالقیت</span>
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="83">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۸۳</div>
+            <div class="q-text">۸۳. اعتقاد به برآوردن حاجات از پیامبر (ص) و امامان (ع) در چه صورتی شرک به حساب می‌آید؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">
+                عقیده به توانایی پیامبر اکرم (ص) و اولیای دین (ع) در برآوردن حاجات انسان، وقتی موجب شرک است که این توانایی را از خود آنها و مستقل از خدا بدانیم.
+            </div>
+        </div>
+
+        <div class="q-block" data-qid="84">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۸۴</div>
+            <div class="q-text">۸۴. امام علی (ع) به ترتیب، چه چیزی را مایه «عزت» و «افتخار» خود می‌داند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">
+                «... مرا این عزّت بس که بنده تو باشم و این افتخار بس که تو پروردگار منی ...»
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۱۲: جمع‌بندی نهایی -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۱۲. جمع‌بندی نهایی</h2>
+        
+        <div class="book-text" style="font-size: 0.95rem; line-height: 2.2;">
+            <p><strong>📌 جمع‌بندی کلیدی درس ۲:</strong></p>
+            <ul>
+                <li><span class="kw-tested">توحید</span> = اعتقاد به خدای یگانه، بی‌همتا و بی‌شریک.</li>
+                <li><span class="kw-tested">مراتب توحید</span>: خالقیت ← مالکیت ← ولایت ← ربوبیت.</li>
+                <li><span class="kw-tested">شرک</span> = شریک قرار دادن برای خدا در هر یک از مراتب.</li>
+                <li><span class="kw-tested">مرز توحید و شرک</span> در توانایی اولیای الهی: اگر از خود و مستقل از خدا بدانیم = شرک؛ اگر از خدا و به اذن او بدانیم = توحید.</li>
+                <li><span class="kw-tested">جریان تکفیری</span> با تفکر غلط، توسل و شفاعت را شرک می‌داند.</li>
+                <li><span class="kw-untested">قرآن و سنت</span> بر جواز توسل و درخواست دعا از اولیای الهی تأکید دارند.</li>
+            </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- پایان بانک سوالات -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <div style="text-align:center;font-size:0.85rem;color:#78716c;margin-top:2rem;">
+            📚 بانک جامع سوالات درس دوم (توحید و مراتب آن) – بر اساس کتاب درسی و امتحانات نهایی ۱۳۹۸ تا ۱۴۰۴<br>
+            ✅ تمامی جملات و مفاهیم کتاب پوشش داده شده است.<br>
+            🔑 کلیدواژه‌های امتحانی با <span style="font-weight:700;text-decoration:underline;text-decoration-color:#a8a29e;">خط زیرین ممتد</span> و کلیدواژه‌های بکر با <span style="font-weight:600;text-decoration:underline dashed #b0a8a0;">خط‌چین</span> مشخص شده‌اند.
+        </div>
+</div>
+
+    <script>
+        function reveal(el) {
+            el.classList.toggle('revealed');
+        }
+
+        function toggleAllAnswers() {
+            const answers = document.querySelectorAll('.answer');
+            const allRevealed = Array.from(answers).every(a => a.classList.contains('revealed'));
+            answers.forEach(a => {
+                if (allRevealed) {
+                    a.classList.remove('revealed');
+                } else {
+                    a.classList.add('revealed');
+                }
+            });
+        }
+
+        // ----- Star functionality -----
+        function toggleStar(btn) {
+            const block = btn.closest('.q-block');
+            if (!block) return;
+            block.classList.toggle('starred');
+            // Save state to localStorage
+            const qid = block.dataset.qid;
+            if (qid) {
+                const starred = block.classList.contains('starred');
+                const storage = JSON.parse(localStorage.getItem('starredQuestions_lesson2') || '{}');
+                storage[qid] = starred;
+                localStorage.setItem('starredQuestions_lesson2', JSON.stringify(storage));
+            }
+            updateCounts();
+            // If we're in starred tab, re-filter
+            const activeTab = document.querySelector('.tab-btn.active');
+            if (activeTab && activeTab.dataset.tab === 'starred') {
+                filterQuestions('starred');
+            }
+        }
+
+        function loadStars() {
+            const storage = JSON.parse(localStorage.getItem('starredQuestions_lesson2') || '{}');
+            document.querySelectorAll('.q-block').forEach(block => {
+                const qid = block.dataset.qid;
+                if (qid && storage[qid]) {
+                    block.classList.add('starred');
+                } else {
+                    block.classList.remove('starred');
+                }
+            });
+            updateCounts();
+        }
+
+        function updateCounts() {
+            const all = document.querySelectorAll('.q-block');
+            const starred = document.querySelectorAll('.q-block.starred');
+            document.getElementById('allCount').textContent = all.length;
+            document.getElementById('starredCount').textContent = starred.length;
+        }
+
+        // ----- Tabs & Filtering -----
+        function switchTab(tab) {
+            // Update active tab button
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.tab === tab) {
+                    btn.classList.add('active');
+                }
+            });
+            filterQuestions(tab);
+        }
+
+        function filterQuestions(tab) {
+            const blocks = document.querySelectorAll('.q-block');
+            if (tab === 'all') {
+                blocks.forEach(b => b.classList.remove('hidden-by-filter'));
+            } else if (tab === 'starred') {
+                blocks.forEach(b => {
+                    if (b.classList.contains('starred')) {
+                        b.classList.remove('hidden-by-filter');
+                    } else {
+                        b.classList.add('hidden-by-filter');
+                    }
+                });
+            }
+        }
+
+        // ----- Initialize -----
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStars();
+            // Default tab: all
+            filterQuestions('all');
+        });
+    </script>
+</body>
+</html>

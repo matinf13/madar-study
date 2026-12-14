@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بانک سوالات درس ششم (سنت‌های الهی) – امتحانات نهایی ۱۳۹۸ تا ۱۴۰۴</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Vazirmatn', 'IRANSans', 'Segoe UI', Tahoma, sans-serif;
+            background: #fafaf9;
+            color: #1c1917;
+            padding: 2rem 1.5rem;
+            line-height: 1.8;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            color: #1c1917;
+        }
+        h1 {
+            font-size: 1.8rem;
+            text-align: center;
+            border-bottom: 3px solid #1c1917;
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        h2 {
+            font-size: 1.5rem;
+            border-right: 5px solid #1c1917;
+            padding-right: 0.75rem;
+            margin-top: 2.5rem;
+            background: #f0edea;
+            padding: 0.5rem 1rem;
+            border-radius: 0 6px 6px 0;
+        }
+        h3 {
+            font-size: 1.25rem;
+            border-right: 4px solid #78716c;
+            padding-right: 0.75rem;
+            margin-top: 2rem;
+            color: #2d2a26;
+        }
+        h4 {
+            font-size: 1.1rem;
+            border-right: 3px solid #a8a29e;
+            padding-right: 0.75rem;
+            margin-top: 1.5rem;
+            color: #44403c;
+        }
+        .book-text {
+            background: #f5f3f0;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-right: 4px solid #d6d3d1;
+        }
+        .book-text p {
+            margin-bottom: 0.5rem;
+        }
+        .book-text ul, .book-text ol {
+            padding-right: 1.8rem;
+            margin: 0.5rem 0;
+        }
+        .book-text .verse {
+            font-family: 'Amiri', 'Vazirmatn', serif;
+            font-size: 1.1rem;
+            color: #1a4a3a;
+            background: #e6f0ea;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 0.25rem 0;
+            line-height: 2.2;
+        }
+        .book-text .verse-ref {
+            display: block;
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 0.2rem;
+        }
+        .book-text .hadith {
+            color: #5a3d2b;
+            background: #f0e8e0;
+            padding: 0.2rem 0.8rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 0.25rem 0;
+            font-style: italic;
+        }
+        .section-divider {
+            border: none;
+            border-top: 2px solid #e7e5e4;
+            margin: 2rem 0;
+        }
+        /* Question blocks */
+        .q-block {
+            position: relative;
+            margin: 1.5rem 0;
+            padding: 0.75rem 1.25rem;
+            background: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #e7e5e4;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            transition: background 0.2s;
+        }
+        .q-block.starred {
+            background: #fef9e7;
+            border-color: #f1c40f;
+        }
+        .q-block .q-label {
+            font-size: 0.8rem;
+            color: #78716c;
+            display: inline-block;
+            background: #f0edea;
+            padding: 0.1rem 0.6rem;
+            border-radius: 12px;
+            margin-left: 0.5rem;
+            font-weight: 600;
+        }
+        .q-block .q-text {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+        .q-block .q-meta {
+            font-size: 0.75rem;
+            color: #a8a29e;
+            margin-bottom: 0.3rem;
+        }
+        .q-block .q-meta .tested-badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 0.05rem 0.6rem;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-left: 0.4rem;
+        }
+        .q-block .q-meta .untested-badge {
+            background: #fff3cd;
+            color: #856404;
+            padding: 0.05rem 0.6rem;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-left: 0.4rem;
+        }
+        .q-block .answer {
+            margin-top: 0.5rem;
+            padding: 0.6rem 1rem;
+            background: #f8f6f4;
+            border-radius: 6px;
+            border-right: 3px solid #a8a29e;
+            filter: blur(4px);
+            transition: filter 0.3s ease, background 0.2s;
+            cursor: pointer;
+            user-select: none;
+            font-size: 0.95rem;
+        }
+        .q-block .answer.revealed {
+            filter: blur(0);
+            background: #edf7ed;
+            border-right-color: #2d6a2d;
+        }
+        .q-block .answer .kw-equiv {
+            color: #78716c;
+            font-size: 0.9rem;
+        }
+        /* Star button */
+        .star-btn {
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+            color: #d1ccc9;
+            transition: color 0.2s, transform 0.1s;
+            padding: 0.2rem;
+            border-radius: 50%;
+            width: 2.2rem;
+            height: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .star-btn:hover {
+            transform: scale(1.2);
+            color: #f1c40f;
+        }
+        .q-block.starred .star-btn {
+            color: #f1c40f;
+        }
+        .q-block.starred .star-btn:hover {
+            color: #d4a800;
+        }
+        /* Keyword styles */
+        .kw-tested {
+            font-weight: 700;
+            text-decoration: underline;
+            text-decoration-color: #a8a29e;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+        }
+        .kw-untested {
+            font-weight: 600;
+            text-decoration: underline dashed #b0a8a0;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+        }
+        /* Responsive */
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem 0.75rem;
+            }
+            .q-block {
+                padding: 0.5rem 0.75rem;
+                padding-top: 2rem;
+            }
+            .book-text {
+                padding: 0.75rem 1rem;
+            }
+            h1 {
+                font-size: 1.4rem;
+            }
+            h2 {
+                font-size: 1.2rem;
+            }
+            h3 {
+                font-size: 1.05rem;
+            }
+            .star-btn {
+                font-size: 1.4rem;
+                top: 0.2rem;
+                left: 0.2rem;
+                width: 1.8rem;
+                height: 1.8rem;
+            }
+        }
+        /* Toggle all answers button */
+        .toggle-all {
+            display: inline-block;
+            background: #1c1917;
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin: 1rem 0 0.5rem;
+            font-family: inherit;
+            transition: background 0.2s;
+        }
+        .toggle-all:hover {
+            background: #3d3a37;
+        }
+        .stats-bar {
+            font-size: 0.85rem;
+            color: #57534e;
+            background: #f0edea;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        /* Header logo & channel */
+        .header-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.2rem;
+            background: #f0edea;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        .header-brand .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+            color: #1c1917;
+        }
+        .header-brand .channel-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #1c1917;
+            color: #fff;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        .header-brand .channel-link:hover {
+            background: #3d3a37;
+        }
+        .header-brand .channel-link svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1.5rem 0 1rem;
+            border-bottom: 2px solid #e7e5e4;
+            padding-bottom: 0.2rem;
+        }
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #78716c;
+            cursor: pointer;
+            border-radius: 30px 30px 0 0;
+            transition: background 0.2s, color 0.2s;
+            font-family: inherit;
+            position: relative;
+        }
+        .tab-btn:hover {
+            background: #f0edea;
+            color: #1c1917;
+        }
+        .tab-btn.active {
+            background: #1c1917;
+            color: #fff;
+        }
+        .tab-btn .badge {
+            background: #d4edda;
+            color: #155724;
+            font-size: 0.7rem;
+            padding: 0.05rem 0.5rem;
+            border-radius: 12px;
+            margin-right: 0.4rem;
+            font-weight: 700;
+        }
+        .tab-btn .badge.star-badge {
+            background: #fef9e7;
+            color: #b7950b;
+        }
+        /* Footer */
+        .footer-brand {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem 0;
+            border-top: 2px solid #e7e5e4;
+            font-size: 0.9rem;
+            color: #57534e;
+        }
+        .footer-brand .logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .footer-brand a {
+            color: #1c1917;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .footer-brand a:hover {
+            text-decoration: underline;
+        }
+        .q-block.hidden-by-filter {
+            display: none !important;
+        }
+    </style>
+<link rel="stylesheet" href="skin.css"><script defer src="skin.js"></script></head>
+<body>
+    <div class="container" id="app">
+<h1>📘 بانک جامع سوالات درس ششم: سنت‌های الهی</h1>
+        <div style="text-align:center;margin-bottom:1.5rem;">
+            <span class="stats-bar">📚 بر اساس کتاب درسی + امتحانات نهایی ۱۳۹۸–۱۴۰۴ (خرداد، شهریور، دی) و پوشش مطالب متمم</span>
+            <button class="toggle-all" onclick="toggleAllAnswers()">🔓 نمایش / پنهان کردن همهٔ پاسخ‌ها</button>
+        </div>
+
+        <!-- ===== TABS ===== -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="all" onclick="switchTab('all')">
+                📋 همه سوالات <span class="badge" id="allCount">0</span>
+            </button>
+            <button class="tab-btn" data-tab="starred" onclick="switchTab('starred')">
+                ⭐ ستاره‌دار <span class="badge star-badge" id="starredCount">0</span>
+            </button>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۱ – مقدمه و تعریف سنت‌های الهی -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۱. مقدمه و تعریف «سنت‌های الهی»</h2>
+        
+        <div class="book-text">
+            <p>در درس قبل با حقیقت اختیار و رابطه آن با قضا و قدر الهی آشنا شدیم و دانستیم که <span class="kw-tested">قانونمندی حاکم بر جهان خلقت</span>، تجلی <span class="kw-tested">تقدیر الهی</span> و زمینه‌ساز حرکت و پویایی انسان و به‌کارگیری اراده و اختیار اوست. در این درس به دو سؤال پاسخ می‌دهیم:</p>
+            <ol>
+                <li><span class="kw-tested">قوانین و سنت‌های الهی حاکم بر زندگی انسان</span> کدام‌اند؟</li>
+                <li>آشنایی با این قوانین و سنت‌ها چه تأثیری در برنامه‌ریزی ما در زندگی و پیمودن راه موفقیت دارد؟</li>
+            </ol>
+        </div>
+
+        <div class="q-block" data-qid="1">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">منظور از «سنن‌های الهی» در قرآن کریم چیست؟ توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰، دی ۱۴۰۲، شهریور ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">بر اساس <span class="kw-tested">تقدیر الهی</span>، جهان خلقت <span class="kw-tested">قانونمند</span> است و پدیده‌های آن در دایره قوانین خاصی مسیر تکاملی خود را می‌پیمایند. این قانونمندی اختصاص به پدیده‌های طبیعی ندارد و <span class="kw-tested">زندگی فردی و اجتماعی انسان‌ها</span> را هم در بر می‌گیرد. <span class="kw-equiv">(قوانین الهی حاکم بر زندگی فردی و اجتماعی انسان‌ها)</span></div>
+        </div>
+
+        <div class="q-block" data-qid="2">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">اصطلاح «سنت‌های الهی» را تعریف کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲، دی ۱۴۰۱، شهریور ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">بر اساس <span class="kw-tested">تقدیر الهی</span>، جهان خلقت <span class="kw-tested">قانونمند</span> است و این قانونمندی <span class="kw-tested">زندگی فردی و اجتماعی انسان‌ها</span> را همدربر می‌گیرد. قرآن کریم از آن با عنوان «<span class="kw-tested">سنت‌های الهی</span>» یاد کرده است.</div>
+        </div>
+
+        <div class="q-block" data-qid="3">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">شناخت قوانین حاکم بر زندگی انسان‌ها چه تأثیری در نگرش ما نسبت به حوادث زندگی دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">شناخت قوانین حاکم بر زندگی انسان‌ها، موجب <span class="kw-untested">نگرش صحیح</span> ما نسبت به تلخی‌ها و شیرینی‌ها، شکست‌ها و موفقیت‌ها، بیماری و سلامت و به‌طور کلی همهٔ حوادث زندگی می‌شود و دیدگاه ما را نسبت به وقایع و حوادث جهان از دیگران ممتاز می‌سازد و این شناخت در روابط ما با خدا، با خود، با خلقت و با دیگران تأثیر بسزایی دارد.</div>
+        </div>
+
+        <div class="q-block" data-qid="4">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">شناخت قوانین جهان خلقت از طریق علوم طبیعی (فیزیک، شیمی، زیست‌شناسی) چه نتیج‌ای دارد و با شناخت سنت‌های الهی چه تفاوتی دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">شناخت قوانین جهان خلقت از طریق علمی مانند فیزیک، شیمی و زیست‌شناسی سبب آشنایی ما با <span class="kw-untested">نشانه‌های الهی</span> و نیز بهره گرفتن از طبیعت می‌شود. امّا شناخت قوانین حاکم بر زندگی انسان‌ها، موجب <span class="kw-untested">نگرش صحیح</span> ما نسبت به تلخی‌ها و شیرینی‌ها، شکست‌ها و موفقیت‌ها، بیماری و سلامت و به‌طور کلی همهٔ حوادث زندگی می‌شود و دیدگاه ما را نسبت به وقایع و حوادث جهان از دیگران ممتاز می‌سازد و در روابط ما با خدا، با خود، با خلقت و با دیگران تأثیر بسزایی دارد.</div>
+        </div>
+
+        <div class="q-block" data-qid="5">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">عام‌ترین و فراگیرترین قانون (سنت) خداوند که شامل همه انسان‌ها در همه دوران‌ها می‌شود کدام است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۰، خرداد ۱۴۰۱، دی ۱۴۰۲، شهریور ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">سنت ابتلاء</span> <span class="kw-equiv">(امتحان یا آزمایش الهی)</span></div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۲ – سنت ابتلاء (امتحان الهی) -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۲. سنت ابتلاء (امتحان الهی)</h2>
+        
+        <div class="book-text">
+            <p><span class="kw-tested">ابتلاء</span> در لغت به معنای <span class="kw-tested">امتحان</span> است و در اصطلاح دینی به معنای <span class="kw-tested">قرار دادن فرد در شرایط و موقعیتی</span> است که <span class="kw-tested">صفات درونی خود را بروز دهد</span> و <span class="kw-tested">درستی یا نادرستی آنچه را که ادعا کرده مشخص سازد</span>.</p>
+            <p>البته میان <span class="kw-tested">امتحان الهی و امتحان بشری</span> تفاوت وجود دارد: در امتحان بشری ما غالباً از حقیقت درون افراد بی‌خبر هستیم و می‌کوشیم تا از طریق امتحان کردن آنها به آگاهی لازم برسیم؛ ولی <span class="kw-tested">امتحان خداوندِ علیم</span> برای آگاه شدن از درون افراد نیست، بلکه برای <span class="kw-tested">رشد دادن و به ظهور رساندن استعدادها</span> و نشان دادن تمایلات درونی افراد است.</p>
+            <p>سنت ابتلاء یکی از <span class="kw-tested">عام‌ترین و فراگیرترین سنت‌های الهی</span> حاکم بر زندگی انسان است که ثابت و همیشگی است و شامل <span class="kw-tested">همهٔ انسان‌ها در همهٔ دوران‌ها</span> می‌شود. به عبارت دیگر، زندگی هر انسانی، چه مؤمن و چه کافر، چه فقیر و چه غنی، صحنهٔ انواع امتحان‌ها و آزمایش‌هاست. <span class="kw-tested">هویت و شخصیت انسان‌ها با این ابتلائات ساخته می‌شود و شناخته می‌گردد.</span></p>
+            <p class="verse">﴿ أَحَسِبَ النَّاسُ أَنْ يُتْرَكُوا أَنْ يَقُولُوا آمَنَّا وَهُمْ لَا يُفْتَنُونَ ﴾<span class="verse-ref">سوره عنکبوت، آیه ۲</span></p>
+            <p class="verse">﴿ كُلُّ نَفْسٍ ذَائِقَةُ الْمَوْتِ وَنَبْلُوكُمْ بِالشَّرِّ وَالْخَيْرِ فِتْنَةً وَإِلَيْنَا تُرْجَعُونَ ﴾<span class="verse-ref">سوره انبیاء، آیه ۳۵</span></p>
+        </div>
+
+        <div class="q-block" data-qid="6">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">سنت «ابتلاء» را توضیح دهید. (یا: سنت ابتلاء را تعریف کنید.)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۱، خرداد ۱۴۰۳، شهریور ۱۴۰۳، دی ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">ابتلاء</span> به معنای <span class="kw-tested">امتحان</span> است و در اصطلاح دینی به معنای <span class="kw-tested">قرار دادن فرد در شرایط و موقعیتی</span> است که <span class="kw-tested">صفات درونی خود را بروز دهد</span> و <span class="kw-tested">درستی یا نادرستی آنچه را که ادعا کرده مشخص سازد</span>. این <span class="kw-tested">عام‌ترین و فراگیرترین سنت الهی</span> است که شامل همه انسان‌ها در همه دوران‌ها می‌شود و موفقیت در هر مرحله از امتحان سبب ورود به مرتبه برتر می‌شود. تمامی حوادث زندگی می‌تواند زمینه امتحان الهی باشد.</div>
+        </div>
+
+        <div class="q-block" data-qid="7">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">تفاوت میان امتحان الهی و امتحان بشری را شرح دهید. (یا: بنویسید)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۳۹۹، خرداد ۱۴۰۰، دی ۱۴۰۰، شهریور ۱۴۰۱، خرداد ۱۴۰۲، دی ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">در <span class="kw-tested">امتحان بشری</span> ما غالباً از حقیقت درون افراد بی‌خبر هستیم و می‌کوشیم تا از طریق امتحان کردن آنها به آگاهی لازم برسیم؛ ولی <span class="kw-tested">امتحان خداوندِ علیم</span> برای آگاه شدن از درون افراد نیست، بلکه برای <span class="kw-tested">رشد دادن و به ظهور رساندن استعدادها</span> و نشان دادن تمایلات درونی افراد است.</div>
+        </div>
+
+        <div class="q-block" data-qid="8">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">عبارت قرآنی «أَحَسِبَ النَّاسُ أَن يُتْرَكُوا أَن يَقُولُوا آمَنَّا وَ هُمْ لَا يُفْتَنُونَ» بیانگر کدام سنت الهی است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۳۹۹، شهریور ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">سنت امتحان الهی (ابتلاء)</span></div>
+        </div>
+
+        <div class="q-block" data-qid="9">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">آیه شریفه «کُلُّ نَفْسٍ ذَائِقَةُ الْمَوْتِ وَ نَبْلُوكُم بِالشَّرِّ وَ الْخَيْرِ فِتْنَةً ...» به کدام سنت الهی اشاره دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳، دی ۱۴۰۰، شهریور ۱۴۰۰، خرداد ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">سنت ابتلاء (امتحان یا آزمایش الهی)</span></div>
+        </div>
+
+        <div class="q-block" data-qid="10">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">خداوند با چه چیزهایی ما را آزمایش می‌کند؟ به طور کامل توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲، دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">او با <span class="kw-tested">هر امر خیر یا شری</span> ما را می‌آزماید؛ بیماری یا سلامت، فقر یا ثروت، از دست دادن پدر و مادر یا داشتن پدر و مادر، بارش باران یا وقوع خشکسالی و به‌طور کلی <span class="kw-tested">هر حادثه شیرین یا تلخ</span>، مواد امتحانی ما به حساب می‌آیند و نحوهٔ مواجههٔ ما با آنها پیروزی یا شکست ما را رقم می‌زند و مهیای امتحانی دیگر می‌سازد.</div>
+        </div>
+
+        <div class="q-block" data-qid="11">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">امام صادق (ع) در حدیث «إِنَّمَا الْمُؤْمِنُ بِمَنزِلهِ كَفَّةِ الْمِيزَانِ كُلَّمَا زِيدَ فِي إِيمَانِهِ زِيدَ فِي بَلَائِهِ» افزایش مراتب ایمان را با چه چیزی مرتبط می‌داند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱، خرداد ۱۴۰۰، شهریور ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">افزایش امتحان الهی</span> — امام صادق (ع) حدیث را درباره رابطه مراتب ایمان و مراتب امتحان فرموده است.</div>
+        </div>
+
+        <div class="q-block" data-qid="12">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">با توجه به حدیث «إِنَّمَا الْمُؤْمِنُ بِمَنزِلهِ كَفَّةِ الْمِيزَانِ كُلَّمَا زِيدَ فِي إِيمَانِهِ زِيدَ فِي بَلَائِهِ» چرا خداوند مؤمنان را وارد امتحان‌های خاص می‌کند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">تا برای <span class="kw-tested">کسب کمالات برتر</span> آماده شوند.</div>
+        </div>
+
+        <div class="q-block" data-qid="13">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">درستی یا نادرستی عبارت زیر را مشخص کنید: «امتحانات الهی تنها مختص به لحظات سرنوشت‌ساز و استثنایی زندگی است.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">نادرست</span> <span class="kw-equiv">(غلط)</span></div>
+        </div>
+
+        <div class="q-block" data-qid="14">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">عام‌ترین و فراگیرترین سنت الهی که شامل همه انسان‌ها در همه دوران‌ها می‌شود کدام است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۰، خرداد ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">سنت ابتلاء</span> <span class="kw-equiv">(امتحان)</span></div>
+        </div>
+
+        <div class="q-block" data-qid="15">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">منظور از اینکه «هویت و شخصیت انسان‌ها با این ابتلائات ساخته می‌شود و شناخته می‌گردد» چیست؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-untested">هویت و شخصیت انسان‌ها</span> با <span class="kw-untested">ابتلائات</span> (امتحان‌ها و آزمایش‌های الهی) <span class="kw-untested">ساخته می‌شود و شناخته می‌گردد</span>؛ یعنی نوع مواجههٔ انسان با امتحان‌ها، شخصیت واقعی او را آشکار می‌سازد و او را می‌سازد.</div>
+        </div>
+
+        <div class="q-block" data-qid="16">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چرا سنت ابتلاء را «ثابت و همیشگی» می‌نامند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">زیرا <span class="kw-untested">سنت ابتلاء</span> یکی از <span class="kw-untested">عام‌ترین و فراگیرترین سنت‌های الهی</span> است که <span class="kw-untested">ثابت و همیشگی</span> بوده و شامل <span class="kw-untested">همهٔ انسان‌ها در همهٔ دوران‌ها</span> می‌شود و زندگی هر انسانی، چه مؤمن و چه کافر، صحنهٔ انواع امتحان‌هاست.</div>
+        </div>
+
+        <div class="q-block" data-qid="17">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">با نگاهی دقیق، هر ساعت از عمر ما با چه تعداد امتحان الهی همراه است؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">با نگاهی دقیق درمی‌یابیم که <span class="kw-untested">هر ساعت از عمر ما با ده‌ها امتحان الهی</span> همراه است و شکست یا پیروزی ما لحظه به لحظه در پرونده اعمالمان ثبت می‌گردد.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۳ – سنت امداد عام الهی -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۳. سنت امداد عام الهی</h2>
+        
+        <div class="book-text">
+            <p>وقتی انبیاء مردم را به دین الهی فرا می‌خوانند، مردم در برابر آن‌ها دو دسته می‌شوند: دسته‌ای به ندای حق پاسخ مثبت می‌دهند و دسته‌ای لجاجت می‌ورزند و در مقابل حق می‌ایستند. خداوند، سنت خود را بر این قرار داده که <span class="kw-tested">هر کس هر راهی را برگزید، بتواند از همین امکاناتی که خدا در اختیارش قرار داده استفاده کند</span> تا در همان مسیری که انتخاب کرده است به پیش رود.</p>
+            <p><span class="kw-tested">امداد عام الهی</span> یعنی خداوند به همهٔ انسان‌ها — چه نیکوکار و چه بدکار — <span class="kw-tested">امکانات و لوازم</span> لازم برای ادامهٔ راه را عطا می‌کند. این سنت، تجلی رحمت واسعهٔ الهی است.</p>
+            <p class="verse">﴿ كُلًّا نُّمِدُّ هَٰؤُلَاءِ وَهَٰؤُلَاءِ مِنْ عَطَاءِ رَبِّكَ ۚ وَمَا كَانَ عَطَاءُ رَبِّكَ مَحْظُورًا ﴾<span class="verse-ref">سوره اسراء، آیه ۲۰</span></p>
+        </div>
+
+        <div class="q-block" data-qid="18">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">سنت امداد عام الهی را تعریف کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۳۹۹، خرداد ۱۴۰۲، دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">وقتی انبیاء مردم را به دین الهی فرا می‌خوانند، مردم در برابر آن‌ها دو دسته می‌شوند، دسته‌ای به ندای حق پاسخ مثبت می‌دهند و دسته‌ای لجاجت می‌ورزند و در مقابل حق می‌ایستند. خداوند، سنت خود را بر این قرار داده که <span class="kw-tested">هر کس هر راهی را برگزید، بتواند از همین امکاناتی که خدا در اختیارش قرار داده استفاده کند</span> تا در همان مسیری که انتخاب کرده است به پیش رود.</div>
+        </div>
+
+        <div class="q-block" data-qid="19">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">عبارت «وَ ما کانَ عَطَاءُ رَبِّكَ مَحْظُوراً» (و عطای پروردگارت از کسی منع نشده است) بیانگر کدام سنت الهی است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۳۹۹، خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">سنت امداد عام الهی</span></div>
+        </div>
+
+        <div class="q-block" data-qid="20">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">منظور از «امداد عام الهی» چیست؟ توضیح دهید.</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-untested">امداد عام الهی</span> یعنی خداوند به همهٔ انسان‌ها — چه نیکوکار و چه بدکار — <span class="kw-untested">امکانات و لوازم</span> لازم برای ادامهٔ راه را عطا می‌کند. این سنت، تجلی <span class="kw-untested">رحمت واسعهٔ الهی</span> است. بر اساس این سنت، هر کس هر راهی را برگزیند، می‌تواند از امکاناتی که خدا در اختیارش قرار داده استفاده کند.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۴ – سنت امداد خاص (توفیق الهی) -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۴. سنت امداد خاص (توفیق الهی)</h2>
+        
+        <div class="book-text">
+            <p>در اصطلاح دینی، <span class="kw-tested">توفیق</span> به معنای <span class="kw-tested">آسان نمودن</span> است؛ یعنی خداوند شرایط و اسباب را برای کسی که <span class="kw-tested">با نیت پاک، قدم در راه حق می‌گذارد</span> و در این راه سعی و تلاش می‌کند چنان فراهم می‌سازد که وی بتواند <span class="kw-tested">آسان‌تر به مقصد برسد</span>. این امداد خاص خداوند سنت «<span class="kw-tested">توفیق الهی</span>» نام دارد.</p>
+            <p>یکی از جلوه‌های این توفیق، <span class="kw-tested">نصرت و هدایت الهی</span> به دنبال تلاش و مجاهدت است. خداوند انسان تلاشگر و مجاهد را حمایت می‌کند، دست او را می‌گیرد و با پشتیبانی خود به پیش می‌برد.</p>
+            <p>از جلوه‌های دیگر توفیق الهی، <span class="kw-tested">ایجاد زمینهٔ مناسب برای رشد و تعالی شخص مؤمن</span> است مانند یافتن دوست خوب، شرکت در یک جلسهٔ قرآنی و خواندن یک کتاب تأثیرگذار و هدایت‌گر.</p>
+            <p>در کسب توفیق الهی، <span class="kw-tested">عوامل درونی</span> مانند <span class="kw-tested">داشتن روحیهٔ حق‌پذیری</span>، هم نقش تعیین‌کننده‌ای دارد.</p>
+            <p class="verse">﴿ وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا ۚ وَإِنَّ اللَّهَ لَمَعَ الْمُحْسِنِينَ ﴾<span class="verse-ref">سوره عنکبوت، آیه ۶۹</span></p>
+        </div>
+
+        <div class="q-block" data-qid="21">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">سنت توفیق الهی را تعریف کنید. (یا: امداد خاص (توفیق الهی) را تعریف کنید.)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۳۹۹، دی ۱۴۰۱، دی ۱۴۰۰، شهریور ۱۴۰۱، خرداد ۱۴۰۱، خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">در اصطلاح دینی، <span class="kw-tested">توفیق</span> به معنای <span class="kw-tested">آسان نمودن</span> است؛ یعنی خداوند شرایط و اسباب را برای کسی که <span class="kw-tested">با نیت پاک، قدم در راه حق می‌گذارد</span> و در این راه سعی و تلاش می‌کند چنان فراهم می‌سازد که وی بتواند <span class="kw-tested">آسان‌تر به مقصد برسد</span>. این امداد خاص خداوند سنت «<span class="kw-tested">توفیق الهی</span>» نام دارد.</div>
+        </div>
+
+        <div class="q-block" data-qid="22">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">یکی از جلوه‌های توفیق الهی را بنویسید. (یا: توضیح دهید)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۳۹۹، شهریور ۱۴۰۱، دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">نصرت و هدایت الهی</span> به دنبال تلاش و مجاهدت است. خداوند انسان تلاشگر و مجاهد را حمایت می‌کند، دست او را می‌گیرد و با پشتیبانی خود به پیش می‌برد. <br><span class="kw-equiv">(جلوه دیگر: ایجاد زمینهٔ مناسب برای رشد و تعالی شخص مؤمن مانند یافتن دوست خوب، شرکت در یک جلسهٔ قرآنی و خواندن یک کتاب تأثیرگذار و هدایت‌گر)</span></div>
+        </div>
+
+        <div class="q-block" data-qid="23">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">آیه شریفه «وَ الَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا وَ إِنَّ اللَّهَ لَمَعَ الْمُحْسِنِينَ» به کدام یک از سنن‌های الهی اشاره دارد؟ این سنت شامل حال چه کسانی می‌شود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۰، دی ۱۴۰۱، خرداد ۱۴۰۱، شهریور ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">سنت امداد خاص (توفیق الهی)</span> — کسانی‌که در راه خدا جهاد و تلاش می‌کنند. <span class="kw-equiv">(کسانی‌که با نیت پاک قدم در راه حق می‌گذارند و در این راه سعی و تلاش می‌کنند).</span></div>
+        </div>
+
+        <div class="q-block" data-qid="24">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">داشتن «روحیه حق‌پذیری» در تقویت کدام «سنت الهی» نقش دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">توفیق الهی (امداد خاص)</span></div>
+        </div>
+
+        <div class="q-block" data-qid="25">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">در کسب توفیق الهی، عوامل درونی چه نقشی دارند؟ توضیح دهید.</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">در کسب توفیق الهی، <span class="kw-untested">عوامل درونی</span> مانند <span class="kw-untested">داشتن روحیهٔ حق‌پذیری</span>، <span class="kw-untested">نقش تعیین‌کننده‌ای</span> دارد. به عنوان مثال، دو نفر با هم آیاتی از قرآن را از رسول اکرم (ص) می‌شنوند، امّا این آیات ایمان یکی را تقویت می‌کند ولی بر لجاجت و کفر دیگری می‌افزاید.</div>
+        </div>
+
+        <div class="q-block" data-qid="26">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">عوامل درونی در کسب توفیق الهی را نام ببرید و برای آن مثال بزنید.</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-untested">عوامل درونی</span> مانند <span class="kw-untested">داشتن روحیهٔ حق‌پذیری</span>. مثال: دو نفر با هم آیاتی از قرآن را از رسول اکرم (ص) می‌شنوند، امّا این آیات ایمان یکی را تقویت می‌کند ولی بر لجاجت و کفر دیگری می‌افزاید؛ یا دو نفر با هم از کنار مسجدی می‌گذرند و صدای اذان را می‌شنوند، یکی به مسجد می‌رود تا نماز اول وقت خود را بخواند و دیگری بدون توجه از کنار مسجد می‌گذرد.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۵ – سنت سبقت رحمت بر غضب -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۵. سنت سبقت رحمت بر غضب</h2>
+        
+        <div class="book-text">
+            <p>از آنجا که خداوند به بندگان خود محبت دارد، با همهٔ آنان، چه نیکوکار و چه گناهکار، به <span class="kw-tested">لطف و مهربانی</span> رفتار می‌کند. او به بندگان خود اعلام می‌کند که «پروردگار شما، رحمت را بر خود واجب کرده است.»</p>
+            <p>یعنی حتی آنجا که خداوند بر کسی سخت می‌گیرد، باز هم از <span class="kw-tested">دریچه لطف و رحمت</span> است؛ مانند مادری که بر فرزندش سخت می‌گیرد و یا در مواردی او را تنبیه می‌کند تا او را از اشتباه باز دارد و به هیچ وجه قصد انتقام‌گیری از فرزند خود را ندارد. از همین جهت است که <span class="kw-tested">راه بازگشت گناهکار به خدا همیشه باز</span> است.</p>
+            <p><span class="kw-tested">آمرزش گناهان با توبه</span>، آمرزش برخی گناهان با انجام کار نیک، <span class="kw-tested">حفظ آبروی بندگان گناهکار</span>، <span class="kw-tested">پذیرش عبادت اندک</span> و <span class="kw-tested">رضایت سریع از کسی که طلب آمرزش کرده</span> نمونه‌هایی از سبقت رحمت خدا بر غضب او است.</p>
+            <p>همچنین خداوند عمل نیک را <span class="kw-tested">چند برابر</span> پاداش و کار بد را فقط به <span class="kw-tested">اندازهٔ خودش</span> جزا می‌دهد.</p>
+            <p class="verse">﴿ مَن جَاءَ بِالْحَسَنَةِ فَلَهُ عَشْرُ أَمْثَالِهَا ۖ وَمَن جَاءَ بِالسَّيِّئَةِ فَلَا يُجْزَىٰ إِلَّا مِثْلَهَا وَهُمْ لَا يُظْلَمُونَ ﴾<span class="verse-ref">سوره انعام، آیه ۱۶۰</span></p>
+        </div>
+
+        <div class="q-block" data-qid="27">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">با توجه به آیه شریفه «مَن جاءَ بِالْحَسَنَةِ فَلَهُ عَشْرُ أَمْثَالِهَا ...» به سؤالات پاسخ دهید.<br>الف) آیه را ترجمه کنید.<br>ب) بنویسید این آیه مربوط به کدام یک از سنن‌های الهی می‌باشد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱، خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">الف) کسی‌که کار نیکی بیاورد؛ <span class="kw-tested">ده برابر آن</span> (پاداش) می‌گیرد.<br>ب) <span class="kw-tested">سنت سبقت رحمت بر غضب</span></div>
+        </div>
+
+        <div class="q-block" data-qid="28">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">آیه شریفه «وَ مَنْ جَاءَ بِالسَّيِّئَةِ فَلَا يُجْزَىٰ إِلَّا مِثْلَهَا» بیانگر کدام سنت الهی است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">سنت سبقت رحمت الهی بر غضب</span></div>
+        </div>
+
+        <div class="q-block" data-qid="29">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">توضیح دهید با توجه به سنت «سبقت رحمت بر غضب الهی» چرا راه بازگشت گناهکار به خدا همیشه باز است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۳، خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">از آنجا که خداوند به بندگان خود محبت دارد، با همه آنها، چه نیکوکار و چه گناهکار، به <span class="kw-tested">لطف و مهربانی</span> رفتار می‌کند. یعنی حتی آنجا که خداوند بر کسی سخت می‌گیرد، باز هم از <span class="kw-tested">دریچه لطف و رحمت</span> است. مانند مادری که بر فرزندش سخت می‌گیرد و یا در مواردی او را تنبیه می‌کند تا او را از اشتباه باز دارد و به هیچ وجه قصد انتقام‌گیری از فرزند خود را ندارد. از همین جهت است که <span class="kw-tested">راه بازگشت گناهکار به خدا همیشه باز</span> است.</div>
+        </div>
+
+        <div class="q-block" data-qid="30">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">نمونه‌هایی از سنت «سبقت رحمت بر غضب الهی» را نام ببرید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲، شهریور ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">آمرزش گناهان با توبه</span>، آمرزش برخی گناهان با انجام کار نیک، <span class="kw-tested">حفظ آبروی بندگان گناهکار</span>، <span class="kw-tested">پذیرش عبادت اندک</span> و <span class="kw-tested">رضایت سریع از کسی که طلب آمرزش کرده</span> نمونه‌هایی از سبقت رحمت خدا بر غضب او است. همچنین خداوند عمل نیک را <span class="kw-tested">چند برابر</span> پاداش و کار بد را فقط به <span class="kw-tested">اندازهٔ خودش</span> جزا می‌دهد.</div>
+        </div>
+
+        <div class="q-block" data-qid="31">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">منظور از اینکه خداوند با همهٔ بندگان، چه نیکوکار و چه گناهکار، به «لطف و مهربانی» رفتار می‌کند چیست؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">منظور این است که حتی آنجا که خداوند بر کسی سخت می‌گیرد، باز هم از <span class="kw-untested">دریچه لطف و رحمت</span> است؛ مانند مادری که بر فرزندش سخت می‌گیرد و یا در مواردی او را تنبیه می‌کند تا او را از اشتباه باز دارد و به هیچ وجه قصد انتقام‌گیری از فرزند خود را ندارد.</div>
+        </div>
+
+        <div class="q-block" data-qid="32">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">خداوند در مورد پاداش عمل نیک و کیفر عمل بد چه فرموده است؟ (بر اساس سنت سبقت رحمت بر غضب)</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">خداوند عمل نیک را <span class="kw-untested">چند برابر</span> پاداش و کار بد را فقط به <span class="kw-untested">اندازهٔ خودش</span> جزا می‌دهد.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۶ – سنت املاء و استدراج -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۶. سنت املاء و استدراج</h2>
+        
+        <div class="book-text">
+            <p><span class="kw-tested">املا</span> به معنای <span class="kw-tested">مهلت دادن</span> است و <span class="kw-tested">استدراج</span> به معنای <span class="kw-tested">حرکت تدریجی به سمت عذاب الهی</span> است.</p>
+            <p>خداوند برای انسانی که به دام گناه می‌افتد، شرایطی را فراهم می‌کند که بتواند توبه کند و از گناه دوری نماید؛ حتی اگر بارها گناه کرد و توبه نمود، باز هم خداوند از گناه او می‌گذرد. اما اگر کسانی چنان در گناه و باطل پیش روند که <span class="kw-tested">از کار خود خرسند باشند و با حق دشمنی و لجاجت ورزند</span>، خداوند به آنها <span class="kw-tested">فرصتی می‌دهد و بر امکانات و نعمت‌های آنان می‌افزاید</span> و آنها این فرصت‌ها و نعمت‌ها را <span class="kw-tested">وسیلهٔ غوطه‌ور شدن در گناهان</span> قرار می‌دهند.</p>
+            <p>در حقیقت، مهلت‌ها و نعمت‌ها، با اختیار و ارادهٔ خودشان به صورت <span class="kw-tested">بلای الهی</span> جلوه‌گر می‌شود و باعث می‌شود که <span class="kw-tested">بار گناهان آنان هر روز سنگین و سنگین‌تر شود</span> و به تدریج به <span class="kw-tested">هلاکت ابدی</span> نزدیک‌تر شوند.</p>
+            <p>این سنت که از جمله سنت‌های حاکم بر زندگی <span class="kw-tested">معاندان و غرق‌شدگان در گناه</span> است، سنت «<span class="kw-tested">املاء و استدراج</span>» نام دارد.</p>
+            <p class="verse">﴿ وَالَّذِينَ كَذَّبُوا بِآيَاتِنَا سَنَسْتَدْرِجُهُم مِّنْ حَيْثُ لَا يَعْلَمُونَ ﴾<span class="verse-ref">سوره اعراف، آیه ۱۸۲</span></p>
+        </div>
+
+        <div class="q-block" data-qid="33">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">سنت املاء و استدراج را تعریف کنید. (یا: توضیح دهید)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۳۹۹، خرداد ۱۴۰۰، خرداد ۱۴۰۱، شهریور ۱۴۰۱، دی ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">املاء و استدراج</span> به این معناست که خداوند برای انسانی که به دام گناه می‌افتد، شرایطی را فراهم می‌کند که بتواند توبه کند و از گناه دوری نماید؛ اما اگر کسانی چنان در گناه و باطل پیش روند که <span class="kw-tested">از کار خود خرسند باشند و با حق دشمنی و لجاجت ورزند</span>، خداوند به آنها <span class="kw-tested">فرصتی می‌دهد و بر امکانات و نعمت‌های آنان می‌افزاید</span> و آنها این فرصت‌ها و نعمت‌ها را <span class="kw-tested">وسیلهٔ غوطه‌ور شدن در گناهان</span> قرار می‌دهند. در حقیقت، مهلت‌ها و نعمت‌ها، با اختیار و ارادهٔ خودشان به صورت <span class="kw-tested">بلای الهی</span> جلوه‌گر می‌شود و باعث می‌شود که <span class="kw-tested">بار گناهان آنان هر روز سنگین و سنگین‌تر شود</span> و به تدریج به <span class="kw-tested">هلاکت ابدی</span> نزدیک‌تر شوند.</div>
+        </div>
+
+        <div class="q-block" data-qid="34">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">آیه مبارکه «وَالَّذِينَ كَذَّبُوا بِآيَاتِنَا سَنَسْتَدْرِجُهُم مِّنْ حَيْثُ لَا يَعْلَمُونَ» بیانگر حاکمیت کدام سنت الهی بر زندگی انسان‌ها است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱، خرداد ۱۴۰۱، دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">سنت املاء و استدراج</span></div>
+        </div>
+
+        <div class="q-block" data-qid="35">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">سنت حاکم بر زندگی «معاندان و غرق‌شدگان در گناه» کدام است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۱، دی ۱۴۰۰، خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">سنت املاء و استدراج</span></div>
+        </div>
+
+        <div class="q-block" data-qid="36">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">بنابر سنت «املاء و استدراج» انجام گناه، دشمنی و لجاجت با حق چه پیامدهایی برای انسان دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">خداوند به آن‌ها <span class="kw-tested">فرصتی می‌دهد و بر امکانات و نعمت‌های آنان می‌افزاید</span> و آن‌ها این فرصت و نعمت‌ها را <span class="kw-tested">وسیلهٔ غوطه‌ور شدن در گناهان</span> قرار می‌دهند. در حقیقت، مهلت‌ها و نعمت‌ها، با اختیار و ارادهٔ خودشان به صورت <span class="kw-tested">بلای الهی</span> جلوه‌گر شده و باعث می‌شود که <span class="kw-tested">بار گناهان آنان هر روز سنگین و سنگین‌تر شود</span> و به تدریج به <span class="kw-tested">هلاکت ابدی</span> نزدیک‌تر می‌شوند.</div>
+        </div>
+
+        <div class="q-block" data-qid="37">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">وفور نعمت در چه صورتی نشان‌دهندهٔ سنت املاء و استدراج است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">بنابراین صرف وفور نعمت دلیل بر گرفتار شدن به سنت املاء و استدراج نیست بلکه اگر کسی <span class="kw-tested">غرق در نعمت</span> باشد و در همان حال <span class="kw-tested">بی‌اعتقاد به خداوند و دستورات او</span> باشد، او گرفتار سنت املاء و استدراج شده است.</div>
+        </div>
+
+        <div class="q-block" data-qid="38">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">حدیث شریف امام علی (ع) که می‌فرماید: «چه بسا احسان پیایی خدا، کسی را گرفتار کند و پرده پوشی خدا او را مغرور سازد.» بیان‌گر کدام سنت الهی است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">سنت املاء و استدراج</span></div>
+        </div>
+
+        <div class="q-block" data-qid="39">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«املاء» و «استدراج» را از نظر لغوی معنا کنید.</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-untested">املاء</span> به معنای <span class="kw-untested">مهلت دادن</span> است و <span class="kw-untested">استدراج</span> به معنای <span class="kw-untested">حرکت تدریجی به سمت عذاب الهی</span> است.</div>
+        </div>
+
+        <div class="q-block" data-qid="40">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چرا خداوند به گناهکاران مهلت می‌دهد و بر امکانات آنان می‌افزاید?</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">خداوند برای انسانی که به دام گناه می‌افتد، شرایطی را فراهم می‌کند که بتواند توبه کند و از گناه دوری نماید؛ اما اگر کسانی چنان در گناه و باطل پیش روند که از کار خود خرسند باشند و با حق دشمنی و لجاجت ورزند، خداوند به آنها <span class="kw-untested">فرصتی می‌دهد و بر امکانات و نعمت‌های آنان می‌افزاید</span> و آنها این فرصت‌ها و نعمت‌ها را وسیلهٔ غوطه‌ور شدن در گناهان قرار می‌دهند.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۷ – سنت تأثیر اعمال انسان در زندگی -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۷. سنت تأثیر اعمال انسان در زندگی</h2>
+        
+        <div class="book-text">
+            <p>یکی دیگر از سنت‌های الهی، <span class="kw-tested">تأثیر اعمال انسان در زندگی</span> اوست. اعمال نیک و بد انسان، بازتاب مستقیم در زندگی فردی و اجتماعی او دارد.</p>
+            <p>امام صادق (ع) می‌فرماید: «<span class="kw-tested">کسانی که به سبب نیکوکاری زندگی دراز دارند</span> از کسانی که به عمر اصلی زندگی می‌کنند، بیشترند.» و نیز می‌فرماید: «<span class="kw-tested">کسانی که به واسطهٔ گناه می‌میرند</span>، از کسانی‌که به واسطهٔ سرآمدن عمرشان می‌میرند، بیشترند.»</p>
+            <p>همچنین <span class="kw-tested">افزایش عمر در اثر صله رحم</span>، <span class="kw-tested">گشایش برکات آسمان و زمین</span> در پرتو <span class="kw-tested">ایمان و تقوا</span> از مصادیق این سنت است.</p>
+            <p class="verse">﴿ وَلَوْ أَنَّ أَهْلَ الْقُرَىٰ آمَنُوا وَاتَّقَوْا لَفَتَحْنَا عَلَيْهِم بَرَكَاتٍ مِّنَ السَّمَاءِ وَالْأَرْضِ ﴾<span class="verse-ref">سوره اعراف، آیه ۹۶</span></p>
+        </div>
+
+        <div class="q-block" data-qid="41">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">مطابق تعالیم دینی، «افزایش عمر در اثر صله رحم» به کدام سنت الهی اشاره دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱، شهریور ۱۴۰۰، خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">تأثیر اعمال انسان در زندگی</span></div>
+        </div>
+
+        <div class="q-block" data-qid="42">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">حدیث شریف امام صادق (ع) که می‌فرماید: «کسانی که به سبب نیکوکاری زندگی دراز دارند از کسانی که به عمر اصلی زندگی می‌کنند، بیشترند.» بیانگر کدام سنت الهی می‌باشد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۰، خرداد ۱۳۹۹، خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">سنت تأثیر اعمال انسان در زندگی او</span></div>
+        </div>
+
+        <div class="q-block" data-qid="43">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">حدیث شریف امام صادق (ع) که می‌فرماید: «کسانی که به واسطهٔ گناه می‌میرند، از کسانی‌که به واسطهٔ سرآمدن عمرشان می‌میرند، بیشترند.» بیانگر کدام سنت الهی است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰، دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">سنت تأثیر اعمال انسان در زندگی او</span></div>
+        </div>
+
+        <div class="q-block" data-qid="44">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">مطابق سنت الهی آیهٔ «وَلَوْ أَنَّ أَهْلَ الْقُرَىٰ آمَنُوا وَاتَّقَوْا لَفَتَحْنَا عَلَيْهِم بَرَكَاتٍ مِّنَ السَّمَاءِ وَالْأَرْضِ ...» گشایش برکات آسمان و زمین به چه مواردی مشروط شده است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱، خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">به <span class="kw-tested">ایمان و تقوا</span></div>
+        </div>
+
+        <div class="q-block" data-qid="45">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">منظور از سنت «تأثیر اعمال انسان در زندگی» چیست؟ توضیح دهید.</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-untested">تأثیر اعمال انسان در زندگی</span> به این معناست که اعمال نیک و بد انسان، بازتاب مستقیم در زندگی فردی و اجتماعی او دارد. بر اساس این سنت، <span class="kw-untested">نیکوکاری</span> باعث افزایش عمر و <span class="kw-untested">گناه</span> باعث کاهش عمر و نزدیکی به هلاکت می‌شود. همچنین <span class="kw-untested">ایمان و تقوا</span> موجب گشایش برکات آسمان و زمین می‌گردد.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۸ – سوالات تطبیقی و ترکیبی -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۸. سوالات تطبیقی و ترکیبی (مطابقت، صحیح/غلط، جای خالی)</h2>
+
+        <div class="q-block" data-qid="46">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">هریک از عبارت‌های سمت راست با کدام‌یک از عبارت‌های سمت چپ بیشتر ارتباط دارد؟ (در ستون چپ، یک مورد اضافی است.)<br>
+                <span style="font-weight:600;">الف) آمرزش گناهان با توبه</span><br>
+                <span style="font-weight:600;">ب) تقویت ایمان هنگام شنیدن آیات خدا</span><br>
+                <span style="font-weight:600;">ج) افزایش طول عمر با دادن صدقه</span><br>
+                <span style="font-weight:600;">د) فراهم کردن امکانات و لوازم از سوی خدا برای همه افراد</span><br><br>
+                <span style="font-weight:600;">۱) سنت تأثیر اعمال در زندگی انسان</span><br>
+                <span style="font-weight:600;">۲) سنت توفیق الهی</span><br>
+                <span style="font-weight:600;">۳) سنت املاء</span><br>
+                <span style="font-weight:600;">۴) سنت سبقت رحمت الهی بر غضب او</span><br>
+                <span style="font-weight:600;">۵) سنت امداد عام الهی</span>
+            </div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">الف) ۴ — ب) ۲ — ج) ۱ — د) ۵</div>
+        </div>
+
+        <div class="q-block" data-qid="47">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">هریک از عبارت‌های سمت راست با کدام‌یک از عبارت‌های سمت چپ ارتباط دارد؟ (در قسمت ب دو مورد اضافی است.)<br><br>
+                <span style="font-weight:600;">الف)</span><br>
+                <span style="font-weight:600;">ب)</span><br>
+                <span style="font-weight:600;">ج)</span><br><br>
+                <span style="font-weight:600;">۱) امداد عام الهی</span><br>
+                <span style="font-weight:600;">۲) تفکر و تصمیم</span><br>
+                <span style="font-weight:600;">۳) امداد خاص الهی</span><br>
+                <span style="font-weight:600;">۴) سبقت رحمت بر غضب الهی</span><br>
+                <span style="font-weight:600;">۵) مسئولیت‌پذیری</span>
+            </div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">۱) الف — ۵) ب — ۱) ج <span class="kw-equiv">(طبق پاسخنامه: الف=۵، ب=۱، ج=۴)</span></div>
+        </div>
+
+        <div class="q-block" data-qid="48">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">هریک از عبارت‌های ستون سمت راست با کدام‌یک از عبارت‌های ستون سمت چپ ارتباط دارد؟ (یک مورد اضافی است.)<br><br>
+                <span style="font-weight:600;">۱) احسان پیایی خدا و پرده‌پوشی‌های او و مغرور شدن انسان‌ها</span><br>
+                <span style="font-weight:600;">۲) سنت امداد عام الهی</span><br>
+                <span style="font-weight:600;">۳) سنت ابتلا</span><br>
+                <span style="font-weight:600;">۴) سنت املاء و استدراج</span><br>
+                <span style="font-weight:600;">۵) سنت سبقت رحمت بر غضب الهی</span>
+            </div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">آ) ۴ — ۱) ۲ — ۲) ۳ — ۳) ۵ <span class="kw-equiv">(طبق پاسخنامه: آ=۴، ۱=۲، ۲=۳، ۳=۵)</span></div>
+        </div>
+
+        <div class="q-block" data-qid="49">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">هریک از موارد سمت راست با کدام‌یک از موارد سمت چپ ارتباط دارد؟ (در سمت چپ یک مورد اضافی است.)<br><br>
+                <span style="font-weight:600;">الف) از سنت‌های حاکم بر زندگی معاندان و غرق‌شدگان</span><br>
+                <span style="font-weight:600;">ب) رضایت سریع خدا از کسی که طلب آمرزش کرده</span><br>
+                <span style="font-weight:600;">ج) حمایت خدا از انسان تلاش‌گر و مجاهد</span><br><br>
+                <span style="font-weight:600;">۱- سنت امداد خاص (توفیق الهی)</span><br>
+                <span style="font-weight:600;">۲- سنت املاء و استدراج</span><br>
+                <span style="font-weight:600;">۳- سنت رحمت بر غضب</span><br>
+                <span style="font-weight:600;">۴- سنت امداد عام الهی</span>
+            </div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">الف) ۲ — ب) ۳ — ج) ۱</div>
+        </div>
+
+        <div class="q-block" data-qid="50">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">هریک از موارد سمت راست با کدام‌یک از موارد سمت چپ ارتباط دارد؟ (در سمت چپ یک مورد اضافی است.)<br><br>
+                <span style="font-weight:600;">الف) حمایت خداوند از انسان تلاش‌گر و مجاهد</span><br>
+                <span style="font-weight:600;">ب) ساخته و شناخته شدن هویت و شخصیت انسان‌ها</span><br>
+                <span style="font-weight:600;">ج) سنت حاکم بر زندگی معاندان و غرق‌شدگان در گناه</span><br><br>
+                <span style="font-weight:600;">۱- ابتلاء</span><br>
+                <span style="font-weight:600;">۲- امداد خاص (توفیق الهی)</span><br>
+                <span style="font-weight:600;">۳- استدراج</span><br>
+                <span style="font-weight:600;">۴- املاء (امهال)</span>
+            </div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">الف) ۲ — ب) ۱ — ج) ۴</div>
+        </div>
+
+        <div class="q-block" data-qid="51">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">درستی یا نادرستی عبارت زیر را مشخص کنید: «تنها، سنت «توفیق الهی» عام‌ترین و فراگیرترین سنت الهی حاکم بر زندگی انسان‌ها است.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">غلط</span> <span class="kw-equiv">(عام‌ترین سنت، سنت ابتلاء است)</span></div>
+        </div>
+
+        <div class="q-block" data-qid="52">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">درستی یا نادرستی گزارهٔ زیر را مشخص کنید: «آمرزش گناهان با توبه و پذیرش عبادات اندک، نمونه‌هایی از سنت امداد عام الهی است.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">غلط</span> <span class="kw-equiv">(این نمونه‌ها از سنت سبقت رحمت بر غضب است)</span></div>
+        </div>
+
+        <div class="q-block" data-qid="53">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">درستی یا نادرستی گزارهٔ زیر را با (ص / غ) مشخص کنید: «آشنایی ما با نشانه‌های الهی و بهره گرفتن از طبیعت» از نتایج شناخت ما به سنت‌های حاکم بر زندگی انسان‌هاست.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">غ</span> <span class="kw-equiv">(غلط)</span> — این از نتایج شناخت قوانین جهان خلقت از طریق علوم طبیعی است، نه شناخت سنت‌های حاکم بر زندگی انسان.</div>
+        </div>
+
+        <div class="q-block" data-qid="54">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">با کلمه مناسب تکمیل کنید: در سنت ...... ، افزایش فرصت‌ها و نعمت‌ها سبب غوطه‌ور شدن در گناه می‌شود.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">استدراج</span> <span class="kw-equiv">(یا امهال و املاء)</span></div>
+        </div>
+
+        <div class="q-block" data-qid="55">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">جای خالی را با کلمه مناسب تکمیل کنید: امداد خاص خداوند نسبت به کسانی که با نیت پاک، قدم در راه حق می‌گذارد، سنت ...... الهی نام دارد.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">توفیق</span></div>
+        </div>
+
+        <div class="q-block" data-qid="56">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">جای خالی عبارت زیر را با کلمهٔ مناسب تکمیل کنید: سنگین شدن بار گناهان و حرکت تدریجی به سوی هلاکت ابدی، سنت ...... نام دارد.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">املاء و استدراج</span></div>
+        </div>
+
+        <div class="q-block" data-qid="57">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">تفاوت سنت «امداد عام» و «امداد خاص (توفیق الهی)» را توضیح دهید.</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-untested">امداد عام الهی</span> شامل همهٔ انسان‌ها — چه نیکوکار و چه بدکار — می‌شود و به همه امکانات و لوازم لازم برای ادامهٔ راه را عطا می‌کند. اما <span class="kw-untested">امداد خاص (توفیق الهی)</span> مخصوص کسانی است که با نیت پاک، قدم در راه حق می‌گذارند و در این راه سعی و تلاش می‌کنند و خداوند شرایط را برای آنان آسان می‌سازد تا به مقصد برسند.</div>
+        </div>
+
+        <div class="q-block" data-qid="58">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">رابطهٔ سنت «ابتلاء» و سنت «توفیق الهی» را توضیح دهید.</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-untested">سنت ابتلاء</span> شامل همهٔ انسان‌ها می‌شود و انسان را در معرض امتحان قرار می‌دهد تا صفات درونی او آشکار شود. <span class="kw-untested">سنت توفیق الهی</span> پاسخی است به تلاش و مجاهدت انسان در این امتحان‌ها؛ یعنی کسانی که در امتحان الهی موفق می‌شوند و با نیت پاک در راه حق قدم برمی‌دارند، مشمول امداد خاص خداوند می‌گردند و خداوند راه را برای آنان آسان می‌سازد.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۹ – سوالات کاربردی (متن‌محور) -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۹. سوالات کاربردی و تحلیل متون</h2>
+
+        <div class="q-block" data-qid="59">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">مطابق خطبهٔ حضرت زینب سلام الله علیها، در برابر یزید که فرمود: «آیا گمان برده‌ای حال که جای جای زمین و آفاق آسمان را بر ما گرفتی و بستی ... مایه خواری ما و کرامت توست؟!...»<br>الف) عملکرد و سرانجام یزید در آن زمان و رژیم صهیونیستی در این زمان، مصداق کدام سنت الهی است؟<br>ب) آیا فرصت دادن خداوند به آن‌ها به نفعشان است؟ توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">الف) <span class="kw-tested">سنت املاء و استدراج</span><br>ب) <span class="kw-tested">خیر</span> — در حقیقت مهلت‌ها با اختیار و اراده خودشان به صورت <span class="kw-tested">بلای الهی</span> جلوه‌گر می‌شود و با این جنایات، <span class="kw-tested">بار گناهشان روز به روز سنگین‌تر می‌شود</span> و به تدریج به <span class="kw-tested">هلاکت ابدی</span> نزدیک‌تر می‌شوند.</div>
+        </div>
+
+        <div class="q-block" data-qid="60">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">کدام ویژگی انسان با همراه شدن فرصت‌ها و نعمت‌های الهی، او را مشمول سنت «املاء و استدراج» می‌کند؟ تشریح کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">اگر کسانی چنان در گناه و باطل پیش روند که <span class="kw-tested">از کار خود خرسند باشند و با حق دشمنی و لجاجت ورزند</span>، خداوند به آنها <span class="kw-tested">فرصتی می‌دهد و بر امکانات و نعمت‌های آنان می‌افزاید</span> و آنها این فرصت‌ها و نعمت‌ها را <span class="kw-tested">وسیله غوطه‌ور شدن در گناهان</span> قرار می‌دهند. در حقیقت، مهلت‌ها و نعمت‌ها، با اختیار و اراده خودشان به صورت <span class="kw-tested">بلای الهی</span> جلوه‌گر شده و باعث می‌شود که <span class="kw-tested">بار گناهان آنان هر روز سنگین و سنگین‌تر شود</span> و به تدریج به <span class="kw-tested">هلاکت ابدی</span> نزدیک‌تر شوند.</div>
+        </div>
+
+        <div class="q-block" data-qid="61">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">با توجه به آیات ۱۸۲ و ۱۸۳ سوره اعراف تحلیل کنید که در چه صورتی وفور نعمت نشانهٔ سنت املاء و استدراج است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">صرف وفور نعمت دلیل بر گرفتار شدن به سنت املاء و استدراج نیست بلکه اگر کسی <span class="kw-tested">غرق در نعمت</span> باشد و در همان حال <span class="kw-tested">بی‌اعتقاد به خداوند و دستورات او</span> باشد، او گرفتار سنت املاء و استدراج شده است. در صورتی که انسان در دام گناه افتاده و این فرصت و نعمت‌ها را <span class="kw-tested">وسیله غوطه‌ور شدن در گناهان</span> قرار دهد، در حقیقت مهلت‌ها و نعمت‌ها با اختیار و اراده خودشان به صورت <span class="kw-tested">بلای الهی</span> جلوه‌گر شده و باعث می‌شود که <span class="kw-tested">بار گناهان هر روز سنگین و سنگین‌تر شود</span> و به تدریج به <span class="kw-tested">هلاکت ابدی</span> نزدیک‌تر می‌شود.</div>
+        </div>
+
+        <div class="q-block" data-qid="62">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">امام صادق (ع) در حدیث «إِنَّمَا الْمُؤْمِنُ بِمَنزِلهِ كَفَّةِ الْمِيزَانِ ...» مؤمن را به کفهٔ ترازو تشبیه کرده است. این تشبیه چه پیامی دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">تشبیه مؤمن به <span class="kw-untested">کفهٔ ترازو</span> بیانگر این است که همان‌طور که کفهٔ ترازو با افزایش وزن پایین می‌رود، <span class="kw-untested">مؤمن نیز با افزایش ایمان، امتحان‌های بیشتری</span> را تجربه می‌کند و هرچه ایمانش بیشتر شود، بلاها و امتحان‌های الهی بر او فزونی می‌یابد تا برای کسب کمالات برتر آماده شود.</div>
+        </div>
+
+        <div class="q-block" data-qid="63">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">در رفتار و عملکرد کسی که مصیبت و گرفتاری را امتحان الهی می‌داند، با کسی که آن را یک پیشامد طبیعی می‌شمارد، چه تفاوت‌هایی وجود دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">کسی که مصیبت را <span class="kw-untested">امتحان الهی</span> می‌داند، در برابر آن <span class="kw-untested">صبر و استقامت</span> بیشتری دارد، از خداوند <span class="kw-untested">پاداش و اجر</span> می‌طلبد، در پی <span class="kw-untested">اصلاح خود</span> برمی‌آید و از حادثه برای <span class="kw-untested">رشد و تعالی</span> خود استفاده می‌کند. اما کسی که آن را یک <span class="kw-untested">پیشامد طبیعی</span> می‌شمارد، ممکن است دچار <span class="kw-untested">یأس و ناامیدی</span> شود، یا آن را <span class="kw-untested">بی‌معنا و تصادفی</span> تلقی کند و از آن عبرت و درسی نگیرد.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش ۱۰ – سوالات تکمیلی از امتحانات سال‌های قبل -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <h2>🔹 ۱۰. سوالات تکمیلی (امتحانات ۱۳۹۸ تا ۱۴۰۴)</h2>
+
+        <div class="q-block" data-qid="64">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">آیه شریفه «قُلْ هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَ الَّذِينَ لَا يَعْلَمُونَ» به کدام معیار تمدن اسلامی اشاره دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">علم آموزی و خردورزی</span></div>
+        </div>
+
+        <div class="q-block" data-qid="65">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">روایت «مَن يَعِيشُ بِالْحَسَنِ أَكْثَرُ مِمَّن يَعِيشُ بِالْعُمُرِ» به کدام یک از سنت‌های حاکم بر زندگی بشر اشاره دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">سنت تأثیر اعمال انسان در زندگی او</span></div>
+        </div>
+
+        <div class="q-block" data-qid="66">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«فردی بارها در جامعه به صورت آشکار، گناه می‌کند و حتی از انجام آن ابراز خرسندی می‌نماید. با این وجود، خداوند پیوسته بر نعمت‌ها و امکانات وی می‌افزاید.»<br>این مسأله، با توجه به کدام‌یک از «سنت‌های الهی» قابل تحلیل است؟ توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">سنت املاء و استدراج</span> — اگر چنین فردی چنان در گناه پیش رود که از گناه خود خرسند باشد و با حق دشمنی و لجاجت کند، خداوند بر امکانات و نعمت‌های او می‌افزاید اما او با اختیار خود از این نعمت‌ها در جهت افزایش گناه استفاده می‌کند، اینجاست که این نعمت‌ها به صورت <span class="kw-tested">بلای الهی</span> ظاهر می‌شود و هر روز گناهانش سنگین‌تر می‌شود و به تدریج به <span class="kw-tested">هلاکت ابدی</span> نزدیک‌تر می‌شود که این سنت، حاکم بر زندگی معاندان و غرق‌شدگان در گناه است.</div>
+        </div>
+
+        <div class="q-block" data-qid="67">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">سنت ابتلا و امداد عام الهی را با ذکر یک مورد از وجوه اختلاف و یک مورد از وجوه اشتراک آن‌ها، با یکدیگر مقایسه کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">وجه اشتراک</span>: هر دو سنت هم شامل انسان‌های نیکوکار می‌شود هم افراد گناهکار.<br><span class="kw-tested">وجه اختلاف</span>: در سنت امداد عام فقط خیر و نعمت است اما در ابتلا هم خیر است هم شر.</div>
+        </div>
+
+        <div class="q-block" data-qid="68">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">مفهوم سنت «امداد خاص (توفیق الهی)» و یکی از جلوه‌های آن را توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">در اصطلاح دینی، <span class="kw-tested">توفیق</span> به معنای <span class="kw-tested">آسان نمودن</span> است یعنی شرایط و اسباب را برای کسی که با نیت پاک قدم در راه حق می‌گذارد و در این راه سعی و تلاش می‌کند چنان فراهم می‌سازد که وی بتواند آسان‌تر به مقصد برسد. این امداد خاص خداوند «<span class="kw-tested">توفیق الهی</span>» نام دارد.<br>یکی از جلوه‌های این توفیق، <span class="kw-tested">نصرت و هدایت الهی</span> به دنبال تلاش و مجاهدت است و یکی دیگر از جلوه‌های این توفیق، <span class="kw-tested">ایجاد زمینه مناسب برای رشد و تعالی شخص مؤمن</span> است مانند یافتن دوست خوب.</div>
+        </div>
+
+        <div class="q-block" data-qid="69">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">بر اساس سنت «سبقت رحمت بر غضب»، چگونه خداوند با بنده‌ای که گناه کرده رفتار می‌کند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">خداوند به بنده‌ای که گناه کرده <span class="kw-untested">مهلت می‌دهد</span> تا توبه کند. وقتی انسان کار نیکی انجام می‌دهد، خداوند به فرشتهٔ خود فرمان می‌دهد که فوراً آن را ثبت نماید، امّا وقتی گناهی مرتکب می‌شود، به فرشتهٔ خود دستور می‌دهد که صبر کند تا بنده توبه کند و جبران نماید؛ و در صورتی که بنده توبه نکرد آن گناه را ثبت نماید. همچنین خداوند عمل نیک را چند برابر پاداش و کار بد را فقط به اندازهٔ خودش جزا می‌دهد.</div>
+        </div>
+
+        <div class="q-block" data-qid="70">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">در حدیث امام علی (ع) که می‌فرماید: «پرده‌پوشی خدا او را مغرور سازد»، منظور از «پرده‌پوشی خدا» چیست؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">منظور از <span class="kw-untested">پرده‌پوشی خدا</span> این است که خداوند گناهان انسان را می‌پوشاند و آنها را آشکار نمی‌سازد و این امر ممکن است باعث شود که انسان <span class="kw-untested">مغرور</span> شود و گمان کند که کارش درست است و خداوند از او راضی است، در حالی که این مهلت و پرده‌پوشی، او را به سنت <span class="kw-untested">املاء و استدراج</span> نزدیک‌تر می‌کند.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- پایان بانک سوالات -->
+        <!-- ============================================================ -->
+        <hr class="section-divider">
+        <div style="text-align:center;font-size:0.85rem;color:#78716c;margin-top:2rem;">
+            📚 بانک جامع سوالات درس ششم (سنت‌های الهی) – بر اساس کتاب درسی و امتحانات نهایی ۱۳۹۸ تا ۱۴۰۴<br>
+            ✅ تمامی جملات و مفاهیم کتاب پوشش داده شده است.<br>
+            🔑 کلیدواژه‌های امتحانی با <span style="font-weight:700;text-decoration:underline;text-decoration-color:#a8a29e;">خط زیرین ممتد</span> و کلیدواژه‌های بکر با <span style="font-weight:600;text-decoration:underline dashed #b0a8a0;">خط‌چین</span> مشخص شده‌اند.
+        </div>
+</div>
+
+    <script>
+        function reveal(el) {
+            el.classList.toggle('revealed');
+        }
+
+        function toggleAllAnswers() {
+            const answers = document.querySelectorAll('.answer');
+            const allRevealed = Array.from(answers).every(a => a.classList.contains('revealed'));
+            answers.forEach(a => {
+                if (allRevealed) {
+                    a.classList.remove('revealed');
+                } else {
+                    a.classList.add('revealed');
+                }
+            });
+        }
+
+        // ----- Star functionality -----
+        function toggleStar(btn) {
+            const block = btn.closest('.q-block');
+            if (!block) return;
+            block.classList.toggle('starred');
+            // Save state to localStorage
+            const qid = block.dataset.qid;
+            if (qid) {
+                const starred = block.classList.contains('starred');
+                const storage = JSON.parse(localStorage.getItem('starredQuestions_lesson6') || '{}');
+                storage[qid] = starred;
+                localStorage.setItem('starredQuestions_lesson6', JSON.stringify(storage));
+            }
+            updateCounts();
+            // If we're in starred tab, re-filter
+            const activeTab = document.querySelector('.tab-btn.active');
+            if (activeTab && activeTab.dataset.tab === 'starred') {
+                filterQuestions('starred');
+            }
+        }
+
+        function loadStars() {
+            const storage = JSON.parse(localStorage.getItem('starredQuestions_lesson6') || '{}');
+            document.querySelectorAll('.q-block').forEach(block => {
+                const qid = block.dataset.qid;
+                if (qid && storage[qid]) {
+                    block.classList.add('starred');
+                } else {
+                    block.classList.remove('starred');
+                }
+            });
+            updateCounts();
+        }
+
+        function updateCounts() {
+            const all = document.querySelectorAll('.q-block');
+            const starred = document.querySelectorAll('.q-block.starred');
+            document.getElementById('allCount').textContent = all.length;
+            document.getElementById('starredCount').textContent = starred.length;
+        }
+
+        // ----- Tabs & Filtering -----
+        function switchTab(tab) {
+            // Update active tab button
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.tab === tab) {
+                    btn.classList.add('active');
+                }
+            });
+            filterQuestions(tab);
+        }
+
+        function filterQuestions(tab) {
+            const blocks = document.querySelectorAll('.q-block');
+            if (tab === 'all') {
+                blocks.forEach(b => b.classList.remove('hidden-by-filter'));
+            } else if (tab === 'starred') {
+                blocks.forEach(b => {
+                    if (b.classList.contains('starred')) {
+                        b.classList.remove('hidden-by-filter');
+                    } else {
+                        b.classList.add('hidden-by-filter');
+                    }
+                });
+            }
+        }
+
+        // ----- Initialize -----
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStars();
+            // Default tab: all
+            filterQuestions('all');
+        });
+    </script>
+</body>
+</html>

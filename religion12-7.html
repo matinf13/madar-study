@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بانک سوالات درس هفتم (توبه) – امتحانات نهایی ۱۳۹۸ تا ۱۴۰۴</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Vazirmatn', 'IRANSans', 'Segoe UI', Tahoma, sans-serif;
+            background: #fafaf9;
+            color: #1c1917;
+            padding: 2rem 1.5rem;
+            line-height: 1.8;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            color: #1c1917;
+        }
+        h1 {
+            font-size: 1.8rem;
+            text-align: center;
+            border-bottom: 3px solid #1c1917;
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        h2 {
+            font-size: 1.5rem;
+            border-right: 5px solid #1c1917;
+            padding-right: 0.75rem;
+            margin-top: 2.5rem;
+            background: #f0edea;
+            padding: 0.5rem 1rem;
+            border-radius: 0 6px 6px 0;
+        }
+        h3 {
+            font-size: 1.25rem;
+            border-right: 4px solid #78716c;
+            padding-right: 0.75rem;
+            margin-top: 2rem;
+            color: #2d2a26;
+        }
+        h4 {
+            font-size: 1.1rem;
+            border-right: 3px solid #a8a29e;
+            padding-right: 0.75rem;
+            margin-top: 1.5rem;
+            color: #44403c;
+        }
+        .book-text {
+            background: #f5f3f0;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-right: 4px solid #d6d3d1;
+        }
+        .book-text p {
+            margin-bottom: 0.5rem;
+        }
+        .book-text .verse {
+            font-family: 'Amiri', 'Vazirmatn', serif;
+            font-size: 1.1rem;
+            color: #1a4a3a;
+            background: #e6f0ea;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 0.25rem 0;
+        }
+        .book-text .hadith {
+            color: #5a3d2b;
+            background: #f0e8e0;
+            padding: 0.2rem 0.8rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 0.25rem 0;
+            font-style: italic;
+        }
+        .section-divider {
+            border: none;
+            border-top: 2px solid #e7e5e4;
+            margin: 2rem 0;
+        }
+        /* Question blocks */
+        .q-block {
+            position: relative;
+            margin: 1.5rem 0;
+            padding: 0.75rem 1.25rem;
+            background: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #e7e5e4;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            transition: background 0.2s;
+        }
+        .q-block.starred {
+            background: #fef9e7;
+            border-color: #f1c40f;
+        }
+        .q-block .q-label {
+            font-size: 0.8rem;
+            color: #78716c;
+            display: inline-block;
+            background: #f0edea;
+            padding: 0.1rem 0.6rem;
+            border-radius: 12px;
+            margin-left: 0.5rem;
+            font-weight: 600;
+        }
+        .q-block .q-text {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+        .q-block .q-meta {
+            font-size: 0.75rem;
+            color: #a8a29e;
+            margin-bottom: 0.3rem;
+        }
+        .q-block .q-meta .tested-badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 0.05rem 0.6rem;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-left: 0.4rem;
+        }
+        .q-block .q-meta .untested-badge {
+            background: #fff3cd;
+            color: #856404;
+            padding: 0.05rem 0.6rem;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-left: 0.4rem;
+        }
+        .q-block .answer {
+            margin-top: 0.5rem;
+            padding: 0.6rem 1rem;
+            background: #f8f6f4;
+            border-radius: 6px;
+            border-right: 3px solid #a8a29e;
+            filter: blur(4px);
+            transition: filter 0.3s ease, background 0.2s;
+            cursor: pointer;
+            user-select: none;
+            font-size: 0.95rem;
+        }
+        .q-block .answer.revealed {
+            filter: blur(0);
+            background: #edf7ed;
+            border-right-color: #2d6a2d;
+        }
+        .q-block .answer .equiv {
+            color: #78716c;
+            font-size: 0.9rem;
+        }
+        /* Star button */
+        .star-btn {
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+            color: #d1ccc9;
+            transition: color 0.2s, transform 0.1s;
+            padding: 0.2rem;
+            border-radius: 50%;
+            width: 2.2rem;
+            height: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .star-btn:hover {
+            transform: scale(1.2);
+            color: #f1c40f;
+        }
+        .q-block.starred .star-btn {
+            color: #f1c40f;
+        }
+        .q-block.starred .star-btn:hover {
+            color: #d4a800;
+        }
+        /* Keyword styles */
+        .kw-tested {
+            font-weight: 700;
+            text-decoration: underline;
+            text-decoration-color: #a8a29e;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+        }
+        .kw-untested {
+            font-weight: 600;
+            text-decoration: underline dashed #b0a8a0;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+        }
+        .kw-equiv {
+            color: #78716c;
+            font-size: 0.9em;
+        }
+        /* Responsive */
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem 0.75rem;
+            }
+            .q-block {
+                padding: 0.5rem 0.75rem;
+                padding-top: 2rem;
+            }
+            .book-text {
+                padding: 0.75rem 1rem;
+            }
+            h1 {
+                font-size: 1.4rem;
+            }
+            h2 {
+                font-size: 1.2rem;
+            }
+            h3 {
+                font-size: 1.05rem;
+            }
+            .star-btn {
+                font-size: 1.4rem;
+                top: 0.2rem;
+                left: 0.2rem;
+                width: 1.8rem;
+                height: 1.8rem;
+            }
+        }
+        /* Toggle all answers button */
+        .toggle-all {
+            display: inline-block;
+            background: #1c1917;
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin: 1rem 0 0.5rem;
+            font-family: inherit;
+            transition: background 0.2s;
+        }
+        .toggle-all:hover {
+            background: #3d3a37;
+        }
+        .stats-bar {
+            font-size: 0.85rem;
+            color: #57534e;
+            background: #f0edea;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        .sub-section {
+            margin-right: 1rem;
+            border-right: 2px solid #e7e5e4;
+            padding-right: 1rem;
+        }
+/* ===== استایل جدید و بهینه هدر لوگو ===== */
+        .header-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #e7e5e4;
+            margin-bottom: 2.5rem;
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            user-select: none;
+        }
+        .logo-svg {
+            width: 60px;
+            height: 60px;
+            transition: transform 0.3s ease;
+        }
+        .logo-container:hover .logo-svg {
+            transform: rotate(10deg);
+        }
+        .logo-text-group {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-right: 2px solid #e7e5e4;
+            padding-right: 1.2rem;
+        }
+        .logo-main-text {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-weight: 850;
+            font-size: 1.8rem;
+            line-height: 1;
+            letter-spacing: 2px;
+            color: #1c1917;
+        }
+        .logo-sub-text {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-weight: 600;
+            font-size: 0.75rem;
+            line-height: 1;
+            letter-spacing: 6.5px;
+            color: #78716c;
+            margin-top: 0.3rem;
+            text-transform: uppercase;
+        }
+
+        /* ===== استایل دکمه شناور تلگرام ===== */
+        .tg-float-badge {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #ffffff;
+            border: 1px solid #e7e5e4;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            text-decoration: none;
+            color: #44403c;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            direction: rtl;
+        }
+        .tg-float-badge:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border-color: #d6d3d1;
+            color: #1c1917;
+        }
+        .tg-float-badge svg {
+            width: 18px;
+            height: 18px;
+            fill: #0088cc;
+        }
+
+        @media (max-width: 640px) {
+            .logo-svg {
+                width: 50px;
+                height: 50px;
+            }
+            .logo-main-text {
+                font-size: 1.5rem;
+            }
+            .logo-sub-text {
+                font-size: 0.65rem;
+                letter-spacing: 5px;
+            }
+            .tg-float-badge {
+                bottom: 1rem;
+                left: 1rem;
+                padding: 0.4rem 0.8rem;
+                font-size: 0.8rem;
+            }
+        }        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1.5rem 0 1rem;
+            border-bottom: 2px solid #e7e5e4;
+            padding-bottom: 0.2rem;
+        }
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #78716c;
+            cursor: pointer;
+            border-radius: 30px 30px 0 0;
+            transition: background 0.2s, color 0.2s;
+            font-family: inherit;
+            position: relative;
+        }
+        .tab-btn:hover {
+            background: #f0edea;
+            color: #1c1917;
+        }
+        .tab-btn.active {
+            background: #1c1917;
+            color: #fff;
+        }
+        .tab-btn .badge {
+            background: #d4edda;
+            color: #155724;
+            font-size: 0.7rem;
+            padding: 0.05rem 0.5rem;
+            border-radius: 12px;
+            margin-right: 0.4rem;
+            font-weight: 700;
+        }
+        .tab-btn .badge.star-badge {
+            background: #fef9e7;
+            color: #b7950b;
+        }
+        /* Footer */
+        .footer-brand {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem 0;
+            border-top: 2px solid #e7e5e4;
+            font-size: 0.9rem;
+            color: #57534e;
+        }
+        .footer-brand .logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .footer-brand a {
+            color: #1c1917;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .footer-brand a:hover {
+            text-decoration: underline;
+        }
+        .q-block.hidden-by-filter {
+            display: none !important;
+        }
+    </style>
+<link rel="stylesheet" href="skin.css"><script defer src="skin.js"></script></head>
+<body>
+    <div class="container" id="app">
+<!-- ============================================================ -->
+        <!-- ==================== متن درس – بخش اول ====================== -->
+        <!-- ============================================================ -->
+
+        <hr class="section-divider">
+
+        <h2>🔹 سرآغاز هر حرکت</h2>
+        <div class="book-text">
+            <p>سرآغاز هر حرکت، از جمله حرکت به سمت رشد و کمال، <span class="kw-tested">اندیشه و تفکر</span> است؛ موضوعی که در بخش اوّل با محوریت تفکر پیرامون خدا، آثار و صفاتش، سنت‌های او در جهان هستی به ویژه زندگی انسان، به آن پرداختیم.</p>
+            <p>امّا گام بعد، حرکت برای کسب کمالات و مدارج معنوی و انسانی است که با انجام دادن مجموعه‌ای از کارها (واجبات) و ترک برخی از امور (محرمات) در قلمروهای مختلف ممکن است.</p>
+            <p>هرچند این مسیر با دشواری‌هایی ممکن است همراه باشد اما یادمان نرود که خداوند، قدرتمندترین قدرتمندان، پشتیبان ما در این مسیر است:</p>
+            <p class="verse">﴿ فَأَمَّا الَّذِينَ آمَنُوا بِاللَّهِ وَاعْتَصَمُوا بِهِ فَسَيُدْخِلُهُمْ فِي رَحْمَةٍ مِنْهُ وَفَضْلٍ وَيَهْدِيهِمْ إِلَيْهِ صِرَاطًا مُسْتَقِيمًا ﴾</p>
+            <p>و امّا کسانی که به خدا گرویدند و به او تمسّک جستند، به زودی [خدا] آنان را در جوار رحمت و فضلی از جانب خویش درآورد، و ایشان را به سوی خود، به راهی راست، هدایت کند.</p>
+        </div>
+
+        <!-- سوالات مربوط به سرآغاز -->
+        <div class="q-block" data-qid="1">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">سرآغاز هر حرکت به سمت رشد و کمال چیست؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">اندیشه و تفکر</span></div>
+        </div>
+
+        <div class="q-block" data-qid="2">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">خداوند در آیهٔ «فَأَمَّا الَّذِينَ آمَنُوا بِاللَّهِ وَاعْتَصَمُوا بِهِ ...» به کسانی که به او گرویدند و تمسّک جستند، چه وعده‌ای داده است؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">آنان را در جوار <span class="kw-tested">رحمت</span> و <span class="kw-tested">فضل</span> خود درآورد و به سوی خود، به راهی راست هدایت کند.</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ==================== عید یا آزاد؟ ====================== -->
+        <h2>🔹 عید یا آزاد؟</h2>
+        <div class="book-text">
+            <p>صدای ساز و آواز بلند بود. هرکس که از نزدیک آن خانهٔ با شکوه می‌گذشت، می‌توانست حدس بزند که در درون خانه چه خبر است! بساط عیش و میگساری پهن بود و جام شراب پیایی نوشیده می‌شد.</p>
+            <p>زنی که در آن خانه خدمت می‌کرد، بیرون آمد تا رباله‌ها را در کناری بریزد. در همین لحظه مردی که آثار عبادت از چهره‌اش نمایان بود، از آنجا می‌گذشت. از آن زن پرسید: صاحب این خانه بنده است یا آزاد؟</p>
+            <p>زن گفت: آزاد. صاحب چنین خانه‌ای که بنده نیست!</p>
+            <p>آن مرد گفت: معلوم است که آزاد است. اگر بنده می‌بود، بندگی می‌کرد و <span class="kw-tested">حرمت صاحب خود را نگه می‌داشت</span> و این بساط را پهن نمی‌کرد.</p>
+            <p>رد و بدل شدن این سخنان موجب شد که خدمتکار مدت بیشتری در بیرون خانه مکث کند. هنگامی که برگشت، اربابش پرسید: «چرا معطّل کردی؟»</p>
+            <p>خدمتکار ماجرا را تعریف کرد و گفت که، مردی با چنین وضع و شمایلی می‌گذشت و چنان پرسشی کرد و من چنین پاسخی دادم.</p>
+            <p>شنیدن ماجرا، صاحبخانه را چند لحظه در اندیشه فرو برد. جمله «اگر بنده می‌بود، بندگی می‌کرد و حرمت صاحب خود را نگه می‌داشت» چون تیری بر قلبش نشست و او را تکان داد. یکباره از جا برخاست و به خود مهلت پوشیدن کفش را نداد. با پای برهنه به دنبال گویندهٔ سخن رفت. دوید تا خود را به گویندهٔ سخن، که <span class="kw-tested">امام موسی کاظم</span> (ع) بود، رساند. در حضور امام <span class="kw-tested">توبه کرد</span> و تا زنده بود به پیمان خویش وفادار ماند. <span class="kw-tested">بُشر بن حارث</span> که تا آن روز در زمرهٔ اشراف‌زادگان و عیّاشان قرار داشت، در زمرهٔ مردان پرهیزکار و خداپرست درآمد.</p>
+        </div>
+
+        <!-- سوالات عید یا آزاد -->
+        <div class="q-block" data-qid="3">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">مردی که آثار عبادت از چهره‌اش نمایان بود، از خدمتکار چه پرسید و او چه پاسخی داد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">پرسید: صاحب این خانه بنده است یا آزاد؟ زن گفت: آزاد. صاحب چنین خانه‌ای که بنده نیست!</div>
+        </div>
+
+        <div class="q-block" data-qid="4">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">آن مرد در پاسخ به خدمتکار چه فرمود که نشان‌دهندهٔ حقیقت بندگی است؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">معلوم است که آزاد است. اگر بنده می‌بود، بندگی می‌کرد و <span class="kw-tested">حرمت صاحب خود را نگه می‌داشت</span> و این بساط را پهن نمی‌کرد.</div>
+        </div>
+
+        <div class="q-block" data-qid="5">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">جملهٔ «اگر بنده می‌بود، بندگی می‌کرد و حرمت صاحب خود را نگه می‌داشت» چه تأثیری بر صاحبخانه گذاشت و او چه کرد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">چون تیری بر قلبش نشست و او را تکان داد. یکباره از جا برخاست و با پای برهنه به دنبال گویندهٔ سخن دوید و در حضور <span class="kw-tested">امام موسی کاظم</span> (ع) <span class="kw-tested">توبه کرد</span>.</div>
+        </div>
+
+        <div class="q-block" data-qid="6">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چه کسی بر اثر سخن امام موسی کاظم (ع) توبه کرد و تا زنده بود به پیمان خویش وفادار ماند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">بُشر بن حارث</span></div>
+        </div>
+
+        <div class="q-block" data-qid="7">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">بُشر بن حارث پیش از توبه در زمرهٔ چه کسانی قرار داشت و پس از توبه به چه کسانی پیوست؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">پیش از توبه در زمرهٔ <span class="kw-tested">اشراف‌زادگان و عیّاشان</span> قرار داشت و پس از توبه در زمرهٔ <span class="kw-tested">مردان پرهیزکار و خداپرست</span> درآمد.</div>
+        </div>
+
+        <div class="q-block" data-qid="8">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">سخن امام موسی کاظم (ع) که باعث انقلاب درونی در بُشر بن حارث شد، چه بود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">«اگر بنده می‌بود، بندگی می‌کرد و <span class="kw-tested">حرمت صاحب خود را نگه می‌داشت</span>.» توبه کرد و به پیمان خویش وفادار ماند و در سلک مردان پرهیزکار و خداپرست درآمد.</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ==================== انقلاب علیه خود ====================== -->
+        <h2>🔹 انقلاب علیه خود</h2>
+        <div class="book-text">
+            <p>در میان مخلوقات، انسان موجودی است که علاوه بر ایستادگی در برابر موانع بیرونی، می‌تواند در برابر موانع درونی نیز ایستادگی کرده و حتی <span class="kw-tested">علیه خود انقلاب کند</span>؛ بدین معنا که می‌تواند با پیروی از <span class="kw-tested">عقل</span>، علیه <span class="kw-tested">تمایلات ناپسند خود</span> قیام کند و انقلاب نماید.</p>
+        </div>
+
+        <!-- سوالات انقلاب علیه خود -->
+        <div class="q-block" data-qid="9">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«انقلاب علیه خود» به چه معناست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲، خرداد ۱۴۰۲، شهریور ۱۴۰۱، دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">انسان می‌تواند با پیروی از <span class="kw-tested">عقل</span>، علیه <span class="kw-tested">تمایلات ناپسند خود</span> قیام کند و انقلاب نماید. <span class="kw-equiv">[قیام خود عالی علیه خود دانی / انقلاب نفس لوّامه علیه نفس امّاره]</span></div>
+        </div>
+
+        <div class="q-block" data-qid="10">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">در تعریف «انقلاب علیه خود»، انسان با پیروی از چه چیزی علیه تمایلات ناپسند خود قیام می‌کند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">عقل</span> <span class="kw-equiv">[وجدان / نفس لوّامه]</span></div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ==================== حقیقت توبه ====================== -->
+        <h2>🔹 حقیقت توبه</h2>
+        <div class="book-text">
+            <p><span class="kw-tested">توبه</span> در لغت به معنای <span class="kw-tested">بازگشت</span> است و در اصطلاح دینی، به معنای <span class="kw-tested">بازگشت از گناه به سوی خداوند</span> و قرار گرفتن در دامن عفو و غفران اوست. این حالت وقتی رخ می‌دهد که انسان از گناه پشیمان شده و قصد انجام آن را نداشته باشد. با بازگشت بندهٔ گناهکار، خداوند نیز به سوی او باز می‌گردد و درهای رحمتش را به رویش می‌گشاید و آرامش را به قلب او باز می‌گرداند.</p>
+            <p>انسان بعد از انجام گناه، در دل احساس پشیمانی کند و زبانش بگوید: «چقدر بد شد! چرا به فرمان خدا بی‌توجهی کردم؟ دیگر این کار را انجام نمی‌دهم» توبه انجام شده و گناه بخشیده می‌شود. امام باقر (ع) می‌فرماید: «<span class="kw-tested">برای توبه کردن پشیمانی کافی است</span>.»</p>
+            <p>چنین انسانی واقعاً در دل «اَستغفِرُاللّٰه» را گفته است، گرچه آن را بر زبان جاری نکرده باشد. اما اگر بر عکس باشد، یعنی با زبان «اَستغفِرُاللّٰه» بگوید اما در قلبش پشیمان نباشد و قصد انجام دوبارهٔ آن گناه را داشته باشد، چنین کسی <span class="kw-tested">توبه نکرده</span> است.</p>
+        </div>
+
+        <!-- سوالات حقیقت توبه -->
+        <div class="q-block" data-qid="11">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">توبه در لغت و در اصطلاح دینی به چه معناست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳، شهریور ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">توبه در لغت به معنای <span class="kw-tested">بازگشت</span> است و در اصطلاح دینی به معنای <span class="kw-tested">بازگشت از گناه به سوی خداوند</span> و قرار گرفتن در دامن عفو و غفران اوست.</div>
+        </div>
+
+        <div class="q-block" data-qid="12">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">امام باقر (ع) دربارهٔ توبه چه فرمودند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱، شهریور ۱۴۰۱، دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">«<span class="kw-tested">برای توبه کردن پشیمانی کافی است</span>.»</div>
+        </div>
+
+        <div class="q-block" data-qid="13">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">در چه صورتی می‌توان گفت که شخص گناهکار از گناه خود توبه کرده است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱، شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">انسان بعد از انجام گناه، در دل احساس پشیمانی کند و قصد انجام آن را نداشته باشد. <span class="kw-equiv">[اگر پس از انجام گناه، احساس پشیمانی کند و بگوید هرگز چنین کاری نمی‌کنم]</span></div>
+        </div>
+
+        <div class="q-block" data-qid="14">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">اگر کسی با زبان «اَستغفِرُاللّٰه» بگوید اما در قلبش پشیمان نباشد و قصد انجام دوبارهٔ گناه را داشته باشد، چه حکمی دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲، شهریور ۱۴۰۱، خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">چنین کسی <span class="kw-tested">توبه نکرده</span> است.</div>
+        </div>
+
+        <div class="q-block" data-qid="15">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">به زبان آوردن «استغفرالله» بدون پشیمانی قلبی، توبه محسوب می‌شود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">نادرست</span></div>
+        </div>
+
+        <div class="q-block" data-qid="16">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">با بازگشت بندهٔ گناهکار به سوی خداوند، خداوند چه می‌کند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">خداوند نیز به سوی او باز می‌گردد و درهای رحمتش را به رویش می‌گشاید و آرامش را به قلب او باز می‌گرداند.</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ==================== توبه و پاکی ====================== -->
+        <h2>🔹 توبه و پاکی</h2>
+        <div class="book-text">
+            <p><span class="kw-tested">گناه، آلودگی</span> است و <span class="kw-tested">توبه، پاک شدن از آلودگی</span>هاست. توبه گناهان را از قلب خارج می‌کند و آن را <span class="kw-tested">شست‌وشو</span> می‌دهد. به همین جهت این عمل را <span class="kw-tested">«پیرایش»</span> یا <span class="kw-tested">«تخلیه»</span> نیز می‌گویند.</p>
+            <p class="hadith">رسول خدا (ص) می‌فرماید: «<span class="kw-tested">التَّائِبُ مِنَ الذَّنْبِ كَمَنْ لا ذَنْبَ لَهُ</span>» (کسى که از گناه توبه کرده مانند کسى است که هیچ گناهی نکرده است.)</p>
+            <p>امیرمؤمنان علی (ع) می‌فرماید: <span class="hadith">«<span class="kw-tested">التَّوْبَةُ تَطْهَرُ الْقُلُوبَ وَ تَغْسِلُ الذُّنُوبَ</span>»</span> (توبه دل‌ها را پاک می‌کند و گناهان را می‌شوید.)</p>
+
+            <h4>نکات مهم دربارهٔ توبه:</h4>
+            <p><strong>۱.</strong> با توبه <span class="kw-tested">همهٔ گناهان</span> حتی <span class="kw-tested">شرک</span> هم آمرزیده می‌شود.</p>
+            <p class="verse">﴿ قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَى أَنْفُسِهِمْ لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ ﴾</p>
+            <p><strong>۲.</strong> توبه نه تنها گناه را پاک می‌کند، بلکه اگر <span class="kw-tested">ایمان و عمل صالح</span> نیز به دنبال آن بیاید، گناهان را به <span class="kw-tested">حسنات</span> تبدیل می‌کند. خداوند می‌فرماید: «کسى که باز گردد و ایمان آورد و عمل صالح انجام دهد، خداوند گناهان آنان را به حسنات تبدیل مى‌کند زیرا خداوند آمرزنده و مهربان است.»</p>
+            <p><strong>۳.</strong> <span class="kw-tested">توبه در جوانی</span> آسان‌تر است و خداوند توبهٔ جوانان را بسیار دوست دارد. پیامبر اکرم (ص) می‌فرماید: «<span class="kw-tested">کسی نزد من محبوب‌تر از جوان توبه‌کار نیست</span>.»</p>
+            <p><strong>۴.</strong> <span class="kw-tested">در توبه همیشه باز است</span>، اما <span class="kw-tested">توفیق توبه</span> همواره میسر نیست. باید لحظه‌های توفیق را شکار کرد و خود را در دامن مهر خداوند انداخت.</p>
+            <p><strong>۵.</strong> تکرار توبه، اگر <span class="kw-tested">واقعی</span> باشد، نه تنها به معنی دور شدن از خداوند نیست، بلکه موجب <span class="kw-tested">محبوب شدن انسان نزد خداوند</span> و جلب رحمت او می‌شود. خداوند می‌فرماید:</p>
+            <p class="verse">﴿ إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَ يُحِبُّ الْمُتَطَهِّرِينَ ﴾</p>
+            <p>بنابراین، اگر کسی گناهی مرتکب شد و توبه کرد، امّا توبه‌اش را شکست و دوباره مرتکب گناه شد، هیچ مانعی ندارد که باز هم توبه کند و از خداوند عذرخواهی نماید؛ چراکه خداوند کسی را که فوراً از گناه خود ناراحت می‌شود و بسیار توبه می‌کند، دوست دارد؛ زیرا می‌بیند چنین فردی، با اینکه در دام گناه افتاده، امّا قلبش نزد اوست و به سرعت از عمل خود پشیمان می‌شود.</p>
+        </div>
+
+        <!-- سوالات توبه و پاکی -->
+        <div class="q-block" data-qid="17">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">گناه و توبه در مقایسه با یکدیگر چه هستند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰، شهریور ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">گناه، آلودگی</span> است و <span class="kw-tested">توبه، پاک شدن از آلودگی</span>هاست.</div>
+        </div>
+
+        <div class="q-block" data-qid="18">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">به عملی که توبه، گناهان را از قلب خارج کرده و آن را شست‌وشو می‌دهد، چه می‌گویند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰، دی ۱۴۰۰، شهریور ۱۴۰۱، تیر ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">«پیرایش»</span> یا <span class="kw-tested">«تخلیه»</span></div>
+        </div>
+
+        <div class="q-block" data-qid="19">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">حدیث رسول خدا (ص) «التَّائِبُ مِنَ الذَّنْبِ كَمَنْ لا ذَنْبَ لَهُ» به چه معناست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱، شهریور ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">کسى که از گناه توبه کرده مانند کسى است که هیچ گناهی نکرده است.</span></div>
+        </div>
+
+        <div class="q-block" data-qid="20">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">امیرمؤمنان علی (ع) دربارهٔ توبه چه فرمودند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱، خرداد ۱۴۰۱، شهریور ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">«<span class="kw-tested">التَّوْبَةُ تَطْهَرُ الْقُلُوبَ وَ تَغْسِلُ الذُّنُوبَ</span>» (توبه دل‌ها را پاک می‌کند و گناهان را می‌شوید.)</div>
+        </div>
+
+        <div class="q-block" data-qid="21">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">آیا با توبه، همهٔ گناهان حتی شرک نیز آمرزیده می‌شود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۱، شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">بله، با توبه <span class="kw-tested">همهٔ گناهان</span> حتی <span class="kw-tested">شرک</span> هم آمرزیده می‌شود.</div>
+        </div>
+
+        <div class="q-block" data-qid="22">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">آیهٔ «قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَى أَنْفُسِهِمْ لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ ...» در تقابل با کدام یک از حیله‌های شیطان است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">در تقابل با <span class="kw-tested">ناامید کردن از رحمت الهی</span></div>
+        </div>
+
+        <div class="q-block" data-qid="23">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">اگر توبه با ایمان و عمل صالح همراه باشد، چه تأثیری بر گناهان دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳، خرداد ۱۴۰۲، خرداد ۱۴۰۱، دی ۱۴۰۰، خرداد ۱۳۹۹، خرداد ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">گناهان را به <span class="kw-tested">حسنات</span> تبدیل می‌کند.</div>
+        </div>
+
+        <div class="q-block" data-qid="24">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">مطابق آیات قرآن کریم، اگر ایمان و عمل صالح به دنبال توبه بیاید، چه می‌شود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">گناهان را تبدیل به حسنات</span> می‌کند.</div>
+        </div>
+
+        <div class="q-block" data-qid="25">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چرا خداوند توبهٔ جوانان را بسیار دوست دارد و پیامبر (ص) در این باره چه فرمود؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">توبه در جوانی</span> آسان‌تر است و خداوند توبهٔ جوانان را بسیار دوست دارد. پیامبر اکرم (ص) می‌فرماید: «<span class="kw-tested">کسی نزد من محبوب‌تر از جوان توبه‌کار نیست</span>.»</div>
+        </div>
+
+        <div class="q-block" data-qid="26">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">آیا توفیق توبه همواره میسر است؟ توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۰، شهریور ۱۴۰۱، دی ۱۳۹۹، شهریور ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">در توبه همیشه باز است</span>، اما <span class="kw-tested">توفیق توبه</span> همواره میسر نیست. باید لحظه‌های توفیق را شکار کرد و خود را در دامن مهر خداوند انداخت.</div>
+        </div>
+
+        <div class="q-block" data-qid="27">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">تکرار توبه، اگر واقعی باشد، چه تأثیری بر جایگاه انسان نزد خداوند دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲، دی ۱۴۰۱، خرداد ۱۴۰۱، دی ۱۳۹۹، شهریور ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">تکرار توبه، اگر <span class="kw-tested">واقعی</span> باشد، نه تنها به معنی دور شدن از خداوند نیست، بلکه موجب <span class="kw-tested">محبوب شدن انسان نزد خداوند</span> و جلب رحمت او می‌شود.</div>
+        </div>
+
+        <div class="q-block" data-qid="28">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">آیهٔ «إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَ يُحِبُّ الْمُتَطَهِّرِينَ» بیانگر چیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱، شهریور ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">خداوند <span class="kw-tested">توبه‌کنندگان</span> و <span class="kw-tested">پاکیزگان</span> را دوست دارد.</div>
+        </div>
+
+        <div class="q-block" data-qid="29">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چرا خداوند کسی را که فوراً از گناه خود ناراحت می‌شود و بسیار توبه می‌کند، دوست دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲، خرداد ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">زیرا می‌بیند چنین فردی، با اینکه در دام گناه افتاده، امّا <span class="kw-tested">قلبش نزد اوست</span> و به سرعت از عمل خود پشیمان می‌شود.</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ==================== حیله‌های شیطان ====================== -->
+        <h2>🔹 حیله‌های شیطان</h2>
+        <div class="book-text">
+            <p>شیطان، برای دور کردن انسان از توبه، تلاش فراوان می‌کند و با حیله و فریب مانع توبه می‌شود. برخی از حیله‌های وی عبارتند از:</p>
+
+            <h4>۱. ناامید کردن از رحمت الهی</h4>
+            <p>ابتدا انسان را با این وعده که «<span class="kw-tested">گناه کن و بعد توبه کن!</span>» به سوی گناه می‌کشاند و وقتی که او آلوده شد، از رحمت الهی مأیوسش می‌سازد و می‌گوید «<span class="kw-tested">آب که از سر گذشت چه یک وجب، چه صد وجب</span>.» در این حالت، انسان با خود می‌گوید که کار از کار گذشته و پروندهٔ عملم نزد خداوند آن‌قدر سیاه است که دیگر توبه‌ام پذیرفته نیست. درحالی‌که آدمی، هرقدر هم که بد باشد، اگر واقعاً توبه کند و نادم و پشیمان شود، حتماً خداوند توبه‌اش را می‌پذیرد.</p>
+
+            <h4>۲. به تأخیر انداختن توبه (تسویف)</h4>
+            <p><span class="kw-tested">«تسویف»</span> از ریشه «تسوف» و به معنای <span class="kw-tested">امروز و فردا کردن</span> و کار امروز را به فردا انداختن است. به عبارت دیگر، فرد گنهکار دائماً به خود می‌گوید «<span class="kw-tested">به‌زودی توبه می‌کنم</span>» و این گفته را آن‌قدر تکرار می‌کند تا اینکه دیگر میل به توبه در او خاموش می‌شود.</p>
+            <p>این حیلهٔ شیطان، بیشتر برای <span class="kw-tested">گمراه کردن جوانان</span> به‌کار می‌رود. به او می‌گوید تو هنوز جوانی و فرصت توبه داری، بالاخره در آینده می‌توانی توبه کنی. امّا این یک دام است و سبب <span class="kw-tested">عادت جوان به گناه</span> می‌شود، به‌طوری که ممکن است ترک گناه برایش سخت گردد.</p>
+            <p>درست است که هر وقت برگردیم خدا قبولمان می‌کند، اما اگر انسانی غرق گناه شود، دیگر معلوم نیست که میل به توبه پیدا کند. شاید گناه به قدری بر روحش غلبه کند که هیچ وقت قلبش از گناه پشیمان نشود و وقتی که پشیمانی قلبی نباشد توبه‌ای صورت نگرفته است.</p>
+
+            <h4>۳. گام به گام کشاندن به سوی گناه</h4>
+            <p>روش دیگر شیطان برای کشاندن انسان به شقاوت این است که او را <span class="kw-tested">گام به گام و آهسته به سمت گناه</span> می‌کشاند تا در این فرایند تدریجی، <span class="kw-tested">متوجه زشتی گناه و قبح آن نشود</span> و اقدام به توبه نکند. قرآن کریم در مورد این روش شیطان، تعبیر «<span class="kw-tested">خطوات الشیطان</span>» را به کار می‌برد.</p>
+            <p>برای مثال، شیطان از همان ابتدا، انسان را به رابطهٔ نامشروع با جنس مخالف دعوت نمی‌کند، بلکه در گام اول سخن از یک دوستی ساده به میان می‌آورد، دوستی‌ای که فقط در حد صحبت و درد دل کردن است، اما در گام‌های بعدی و به‌صورت تدریجی چنان این دوستی را پیش می‌برد که فرد خود را غرق در فساد و آلودگی می‌بیند.</p>
+        </div>
+
+        <!-- سوالات حیله‌های شیطان -->
+        <div class="q-block" data-qid="30">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">حیله‌های شیطان برای دور کردن انسان از توبه را نام ببرید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">۱. <span class="kw-tested">ناامید کردن از رحمت الهی</span> - ۲. <span class="kw-tested">به تأخیر انداختن توبه (تسویف)</span> - ۳. <span class="kw-tested">گام به گام کشاندن به سوی گناه</span></div>
+        </div>
+
+        <div class="q-block" data-qid="31">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">شیطان چگونه انسان را از رحمت الهی ناامید می‌سازد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۰، خرداد ۱۴۰۱، شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">ابتدا انسان را با این وعده که «<span class="kw-tested">گناه کن و بعد توبه کن!</span>» به سوی گناه می‌کشاند و وقتی که او آلوده شد، از رحمت الهی مأیوسش می‌سازد و می‌گوید «<span class="kw-tested">آب که از سر گذشت چه یک وجب، چه صد وجب</span>.» در این حالت، انسان با خود می‌گوید که کار از کار گذشته و پروندهٔ عملم نزد خداوند آن‌قدر سیاه است که دیگر توبه‌ام پذیرفته نیست. درحالی‌که آدمی، هرقدر هم که بد باشد، اگر واقعاً توبه کند و نادم و پشیمان شود، حتماً خداوند توبه‌اش را می‌پذیرد.</div>
+        </div>
+
+        <div class="q-block" data-qid="32">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">عبارت «آب که از سر گذشت چه یک وجب، چه صد وجب» بیانگر کدام حیلهٔ شیطان است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱، دی ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">حیلهٔ <span class="kw-tested">ناامید کردن از رحمت الهی</span></div>
+        </div>
+
+        <div class="q-block" data-qid="33">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«تسویف» به چه معناست و این حیله بیشتر برای گمراه کردن چه کسانی به کار می‌رود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲، دی ۱۴۰۱، خرداد ۱۴۰۱، دی ۱۳۹۹، دی ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">«تسویف»</span> از ریشه «تسوف» و به معنای <span class="kw-tested">امروز و فردا کردن</span> و کار امروز را به فردا انداختن است. فرد گنهکار دائماً به خود می‌گوید «<span class="kw-tested">به‌زودی توبه می‌کنم</span>» و این گفته را آن‌قدر تکرار می‌کند تا اینکه دیگر میل به توبه در او خاموش می‌شود. این حیله بیشتر برای <span class="kw-tested">گمراه کردن جوانان</span> به کار می‌رود.</div>
+        </div>
+
+        <div class="q-block" data-qid="34">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چرا شیطان از حیلهٔ «تسویف» برای گمراه کردن جوانان استفاده می‌کند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۳۹۹، دی ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">به او می‌گوید تو هنوز جوانی و فرصت توبه داری، بالاخره در آینده می‌توانی توبه کنی. امّا این یک دام است و سبب <span class="kw-tested">عادت جوان به گناه</span> می‌شود، به‌طوری که ممکن است ترک گناه برایش سخت گردد.</div>
+        </div>
+
+        <div class="q-block" data-qid="35">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">حیلهٔ «گام به گام کشاندن به سوی گناه» را توضیح دهید و یک مثال برای آن بیان کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳، دی ۱۴۰۱، خرداد ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">شیطان انسان را <span class="kw-tested">گام به گام و آهسته به سمت گناه</span> می‌کشاند تا در این فرایند تدریجی، <span class="kw-tested">متوجه زشتی گناه و قبح آن نشود</span> و اقدام به توبه نکند. برای مثال، شیطان از همان ابتدا، انسان را به رابطهٔ نامشروع با جنس مخالف دعوت نمی‌کند، بلکه در گام اول سخن از یک دوستی ساده به میان می‌آورد، اما در گام‌های بعدی و به‌صورت تدریجی چنان این دوستی را پیش می‌برد که فرد خود را غرق در فساد و آلودگی می‌بیند.</div>
+        </div>
+
+        <div class="q-block" data-qid="36">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">قرآن کریم در مورد روش گام به گام شیطان از چه تعبیری استفاده می‌کند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)">تعبیر «<span class="kw-tested">خطوات الشیطان</span>» (گام‌های شیطان)</div>
+        </div>
+
+        <div class="q-block" data-qid="37">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">اگر انسانی غرق گناه شود، چه خطری او را تهدید می‌کند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">دیگر معلوم نیست که میل به توبه پیدا کند. شاید گناه به قدری بر روحش غلبه کند که هیچ وقت قلبش از گناه پشیمان نشود و وقتی که پشیمانی قلبی نباشد توبه‌ای صورت نگرفته است.</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ==================== مراحل تکمیلی توبه ====================== -->
+        <h2>🔹 مراحل تکمیلی توبه</h2>
+        <div class="book-text">
+            <p>توبه یا همان پشیمانی از گناه آثار و نتایجی دارد که در زندگی شخص توبه‌کننده خود را نشان می‌دهد؛ از جمله:</p>
+
+            <h4>۱. تلاش در جهت دور شدن از گناه</h4>
+            <p>توبه‌کننده تلاش می‌کند دیگر به سراغ گناهی که از آن پشیمان شده است نرود؛ زیرا انجام آن مساوی با شکستن توبه است که در آن صورت باز هم باید توبه کند. به عبارت دیگر، اگر توبه‌کننده حقیقتاً توبه کرده باشد، گرچه ممکن است به انجام آن گناه وسوسه شود، امّا سعی خواهد کرد در عمل از آن دوری نماید؛ یعنی از <span class="kw-tested">افراد، مکان‌ها و موقعیت‌هایی</span> که می‌توانند زمینه‌ساز شکل‌گیری گناه باشند، دوری می‌کند.</p>
+
+            <h4>۲. جبران حقوق الهی و حقوق مردم</h4>
+            <p>توبه‌کننده تلاش می‌کند حقوقی را که با گناه خود ضایع کرده است جبران نماید. دسته‌ای از این حقوق، مربوط به <span class="kw-tested">خداوند</span> است. مهم‌ترین حق خداوند نیز، <span class="kw-tested">حق اطاعت و بندگی</span> اوست. توبه‌کننده باید بکوشد کوتاهی‌های خود را در پیشگاه خداوند جبران کند؛ برای مثال، نمازها یا روزه‌های از دست داده را به تدریج قضا نماید و عبادت‌های ترک شده را به جا آورد.</p>
+            <p>دسته‌ای دیگر از حقوق، مربوط به <span class="kw-tested">مردم</span> است. توبه‌کننده باید بکوشد اگر ستمی بر مردم کرده است آن را جبران نماید و <span class="kw-tested">حقوق مادی یا معنوی</span> آن‌ها را در حد توان ادا کند و رضایت صاحبان حق را به دست آورد و اگر به آنان دسترسی ندارد، <span class="kw-tested">به نیابت از آنان صدقه</span> دهد و برایشان دعای خیر و طلب آمرزش نماید.</p>
+        </div>
+
+        <!-- سوالات مراحل تکمیلی توبه -->
+        <div class="q-block" data-qid="38">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">مراحل تکمیلی توبه را نام ببرید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۴، دی ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">۱. <span class="kw-tested">تلاش در جهت دور شدن از گناه</span> - ۲. <span class="kw-tested">جبران حقوق الهی و حقوق مردم</span></div>
+        </div>
+
+        <div class="q-block" data-qid="39">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">مرحلهٔ «تلاش در جهت دور شدن از گناه» را توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰، شهریور ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">توبه‌کننده تلاش می‌کند دیگر به سراغ گناهی که از آن پشیمان شده است نرود؛ زیرا انجام آن مساوی با شکستن توبه است که در آن صورت باز هم باید توبه کند. اگر توبه‌کننده حقیقتاً توبه کرده باشد، گرچه ممکن است به انجام آن گناه وسوسه شود، امّا سعی خواهد کرد در عمل از آن دوری نماید؛ یعنی از <span class="kw-tested">افراد، مکان‌ها و موقعیت‌هایی</span> که می‌توانند زمینه‌ساز شکل‌گیری گناه باشند، دوری می‌کند.</div>
+        </div>
+
+        <div class="q-block" data-qid="40">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«جبران حقوق الهی» را در مرحلهٔ تکمیلی توبه توضیح دهید و مثال بزنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۴، شهریور ۱۴۰۳، دی ۱۴۰۰، خرداد ۱۳۹۹، خرداد ۱۳۹۸، تیر ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">توبه‌کننده تلاش می‌کند حقوقی را که با گناه خود ضایع کرده است جبران نماید. دسته‌ای از این حقوق، مربوط به <span class="kw-tested">خداوند</span> است. مهم‌ترین حق خداوند نیز، <span class="kw-tested">حق اطاعت و بندگی</span> اوست. توبه‌کننده باید بکوشد کوتاهی‌های خود را در پیشگاه خداوند جبران کند؛ برای مثال، نمازها یا روزه‌های از دست داده را به تدریج قضا نماید و عبادت‌های ترک شده را به جا آورد. البته خداوند نسبت به بندگان خود مهربان است و اگر ببیند که شخص توبه‌کار تلاش خود را کرده و نتوانسته همه گناهان را جبران کند، بقیه موارد خود جبران نموده و او را عفو می‌کند.</div>
+        </div>
+
+        <div class="q-block" data-qid="41">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چگونگی جبران حقوق مردم را در صورت دسترسی و عدم دسترسی به صاحبان حق بیان کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳، خرداد ۱۴۰۲، شهریور ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">توبه‌کننده باید بکوشد اگر ستمی بر مردم کرده است آن را جبران نماید و <span class="kw-tested">حقوق مادی یا معنوی</span> آن‌ها را در حد توان ادا کند و رضایت صاحبان حق را به دست آورد و اگر به آنان دسترسی ندارد، <span class="kw-tested">به نیابت از آنان صدقه</span> دهد و برایشان دعای خیر و طلب آمرزش نماید.</div>
+        </div>
+
+        <div class="q-block" data-qid="42">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">مهم‌ترین حق خداوند بر بندگان چیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۰، شهریور ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">حق اطاعت و بندگی</span></div>
+        </div>
+
+        <div class="q-block" data-qid="43">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">اگر رفتار ناپسند برخی افراد سبب بدبینی دیگران به دین شود، در واقع چه حقوقی ضایع شده است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۱، دی ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">حقوق معنوی</span> افراد ضایع شده است.</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ==================== توبهٔ اجتماعی ====================== -->
+        <h2>🔹 توبهٔ اجتماعی</h2>
+        <div class="book-text">
+            <p>آنچه تاکنون گفته شد مربوط به توبه فردی بود؛ اما جامعه هم اگر در برخی از ابعاد از مسیر توحید و اطاعت از خداوند خارج شد، نیازمند بازگشت به مسیر توحید و اصلاح، یعنی نیازمند <span class="kw-tested">«توبه اجتماعی»</span> است.</p>
+            <p>انحراف‌های اجتماعی باید در <span class="kw-tested">همان مراحل ابتدایی خود اصلاح شوند</span> تا گسترش نیابند و ماندگار نشوند. <span class="kw-tested">رباخواری، رشوه‌گرفتن، بی‌توجهی به عفاف و پاکدامنی، ظلم‌کردن و ظلم‌پذیری و اطاعت از غیر خدا</span> از جمله این بیماری‌ها و انحراف‌هاست.</p>
+            <p><span class="kw-tested">مهم‌ترین راه اصلاح و معالجهٔ جامعه</span> از این بیماری‌ها انجام دادن وظیفهٔ <span class="kw-tested">امر به معروف و نهی از منکر</span> است. اگر مردم در انجام این وظیفه کوتاهی کنند، گناهان اجتماعی، <span class="kw-tested">قوی‌تر و محکم‌تر</span> می‌شوند و در تمام سطوح جامعه نفوذ می‌کنند. در واقع اگر مردم در برابر این گناهان حساسیت نشان دهند و در برابر آن بایستند و بکوشند که جامعه را اصلاح کنند، به‌آسانی می‌توانند مانع گسترش گناهان شوند. اما اگر مردم کوتاهی کنند و اقدامات دلسوزان جامعه به جایی نرسد و به‌تدریج انحراف از حق بیشتر و بیشتر شود، اصلاح آن مشکل می‌شود و نیاز به تلاش‌های بسیار و فعالیت‌های اساسی و زیربنایی پیدا می‌شود تا آنجا که ممکن است نیاز باشد انسان‌های بزرگی جان و مال خود را تقدیم کنند تا جامعه را از تباهی برهانند و مانع خاموشی کامل نور هدایت شوند.</p>
+        </div>
+
+        <!-- سوالات توبهٔ اجتماعی -->
+        <div class="q-block" data-qid="44">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«توبه اجتماعی» را تعریف کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲، خرداد ۱۴۰۲، خرداد ۱۴۰۱، شهریور ۱۴۰۰، خرداد ۱۳۹۹، خرداد ۱۳۹۸، تیر ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">اگر جامعه در برخی از ابعاد از مسیر توحید و اطاعت از خداوند خارج شد، نیازمند بازگشت به مسیر توحید و اصلاح، یعنی نیازمند <span class="kw-tested">«توبه اجتماعی»</span> است.</div>
+        </div>
+
+        <div class="q-block" data-qid="45">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چرا انحراف‌های اجتماعی باید در مراحل ابتدایی اصلاح شوند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۳۹۸، تیر ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">تا گسترش نیابند و ماندگار نشوند.</div>
+        </div>
+
+        <div class="q-block" data-qid="46">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چند نمونه از انحراف‌های اجتماعی که نیاز به توبهٔ اجتماعی دارند را نام ببرید.</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">رباخواری، رشوه‌گرفتن، بی‌توجهی به عفاف و پاکدامنی، ظلم‌کردن و ظلم‌پذیری و اطاعت از غیر خدا</span></div>
+        </div>
+
+        <div class="q-block" data-qid="47">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">مهم‌ترین راه اصلاح و معالجهٔ جامعه از انحراف‌های اجتماعی چیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۱، خرداد ۱۴۰۰، دی ۱۳۹۹، خرداد ۱۳۹۹، شهریور ۱۳۹۸، خرداد ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">انجام دادن وظیفهٔ <span class="kw-tested">امر به معروف و نهی از منکر</span></div>
+        </div>
+
+        <div class="q-block" data-qid="48">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">کوتاهی مردم در انجام وظیفهٔ امر به معروف و نهی از منکر در جامعه، چه پیامدهایی دارد؟ (دو مورد)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۴، شهریور ۱۴۰۳، خرداد ۱۴۰۲، شهریور ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">۱. گناهان اجتماعی <span class="kw-tested">قوی‌تر و محکم‌تر</span> می‌شوند.<br>۲. در تمام سطوح جامعه نفوذ می‌کنند.<br>۳. به تدریج انحراف از حق بیشتر می‌شود.<br>۴. اصلاح آن مشکل می‌شود.<br>۵. نیاز به تلاش‌های بسیار و فعالیت‌های اساسی و زیربنایی پیدا می‌شود.<br>۶. ممکن است نیاز باشد انسان‌های بزرگی جان و مال خود را تقدیم کنند تا جامعه را از تباهی برهانند و مانع خاموشی کامل نور هدایت شوند. <span class="kw-equiv">(ذکر دو مورد کافی است)</span></div>
+        </div>
+
+        <div class="q-block" data-qid="49">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">کدام یک از موارد زیر در مورد توبهٔ اجتماعی نادرست است؟<br>۱. قوی‌تر و محکم‌تر شدن گناهان اجتماعی نتیجهٔ کوتاهی مردم در انجام وظیفهٔ امر به معروف و نهی از منکر است.<br>۲. خروج جامعه در برخی ابعاد از مسیر توحید و اطاعت از خداوند، آن جامعه را نیازمند توبهٔ اجتماعی می‌کند.<br>۳. بی‌توجهی به عفاف و پاکدامنی، صرفاً از مصادیق انحرافات فردی محسوب می‌شود.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">گزینهٔ <span class="kw-tested">۳</span> نادرست است. بی‌توجهی به عفاف و پاکدامنی از مصادیق انحرافات اجتماعی نیز محسوب می‌شود، نه صرفاً فردی.</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ==================== تا چه زمانی برای توبه کردن مهلت داریم؟ ====================== -->
+        <h2>🔹 تا چه زمانی برای توبه کردن مهلت داریم؟</h2>
+        <div class="book-text">
+            <p>سراسر عمر ظرف زمان توبه است، امّا <span class="kw-tested">بهترین زمان برای توبه</span>، دوره‌ای است که امکان توبه بیشتر و انجام آن آسان‌تر و جبران گذشته راحت‌تر است. بر این اساس، باید به این نکته توجه کنیم:</p>
+            <p><span class="kw-tested">دورهٔ جوانی</span> دورهٔ <span class="kw-tested">انعطاف‌پذیری، تحوّل و دگرگونی</span> و دورهٔ پیری دورهٔ <span class="kw-tested">کم‌شدن انعطاف و تثبیت خوی‌ها و خصلت‌ها</span>ست. اگر در دورهٔ جوانی خصلت‌هایی در انسان پدید آمد و ماندگار شد خارج‌کردن آنها در پیری بسیار سخت و طاقت‌فرسا خواهد بود. صفات ناپسندی که در ما پدید می‌آیند، شبیه ریشه‌های نهالی هستند که در ابتدا نفوذ کمی در خاک دارد اما هر قدر زمان می‌گذرد، نفوذ آن بیشتر می‌شود و قوی‌تر می‌گردد تا جایی که کندن آن درخت بسیار سخت می‌شود. از این‌رو، <span class="kw-tested">توبه در جوانی بسیار آسان‌تر از زمان پیری</span> است.</p>
+        </div>
+
+        <!-- سوالات زمان توبه -->
+        <div class="q-block" data-qid="50">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چرا دورهٔ جوانی بهترین زمان برای توبه است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۴، دی ۱۴۰۳، خرداد ۱۴۰۲، شهریور ۱۴۰۱، دی ۱۴۰۰، خرداد ۱۴۰۰، دی ۱۳۹۹، خرداد ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">دورهٔ جوانی</span> دورهٔ <span class="kw-tested">انعطاف‌پذیری، تحوّل و دگرگونی</span> و دورهٔ پیری دورهٔ <span class="kw-tested">کم‌شدن انعطاف و تثبیت خوی‌ها و خصلت‌ها</span>ست. اگر در دورهٔ جوانی خصلت‌هایی در انسان پدید آمد و ماندگار شد خارج‌کردن آنها در پیری بسیار سخت و طاقت‌فرسا خواهد بود. صفات ناپسندی که در ما پدید می‌آیند، شبیه ریشه‌های نهالی هستند که در ابتدا نفوذ کمی در خاک دارد اما هر قدر زمان می‌گذرد، نفوذ آن بیشتر می‌شود و قوی‌تر می‌گردد تا جایی که کندن آن درخت بسیار سخت می‌شود. از این‌رو، <span class="kw-tested">توبه در جوانی بسیار آسان‌تر از زمان پیری</span> است.</div>
+        </div>
+
+        <div class="q-block" data-qid="51">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">دورهٔ کم شدن انعطاف و تثبیت خوی‌ها و خصلت‌ها مربوط به کدام دورهٔ عمر است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (تیر ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">دورهٔ پیری</span></div>
+        </div>
+
+        <div class="q-block" data-qid="52">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">دورهٔ انعطاف‌پذیری، تحوّل و دگرگونی مربوط به کدام دورهٔ عمر است؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span> (طراحی شده از متن کتاب)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">دورهٔ جوانی</span></div>
+        </div>
+
+        <div class="q-block" data-qid="53">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">آیا جملهٔ «دورهٔ جوانی، دورهٔ تثبیت خوی و خصلت‌هاست» درست است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">غلط</span> (دورهٔ پیری دورهٔ تثبیت خوی و خصلت‌هاست.)</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- ==================== سوالات تکمیلی از فایل ۷ ================= -->
+        <!-- ============================================================ -->
+
+        <hr class="section-divider">
+        <h2>🔹 سوالات تکمیلی از امتحانات نهایی</h2>
+
+        <!-- سوالات پراکنده از فایل ۷ که در بخش‌های قبلی نیامده -->
+
+        <div class="q-block" data-qid="54">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">با توجه به حدیث «التَّوْبَةُ تُطْهَرُ الْقُلُوبَ وَ تَغْسِلُ الذُّنُوبَ» توبه چه نتایجی در پی خواهد داشت؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">توبه، <span class="kw-tested">دل‌ها را پاک</span> می‌کند و <span class="kw-tested">گناهان را می‌شوید</span>.</div>
+        </div>
+
+        <div class="q-block" data-qid="55">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">دروغ گفتن و تهمت زدن مربوط به چه حقوقی از افراد است که نیاز به توبه دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">مربوط به <span class="kw-tested">حقوق معنوی</span> افراد است.</div>
+        </div>
+
+        <div class="q-block" data-qid="56">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«توبه اجتماعی» به چه معناست؟ با ذکر مثال توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۳۹۹، شهریور ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">اگر جامعه در برخی از ابعاد از مسیر توحید و اطاعت از خداوند خارج شد، نیازمند بازگشت به مسیر توحید و اصلاح، یعنی نیازمند <span class="kw-tested">«توبه اجتماعی»</span> است. انحراف‌های اجتماعی مانند <span class="kw-tested">رباخواری، رشوه‌گرفتن، بی‌توجهی به عفاف و پاکدامنی، ظلم‌کردن و ظلم‌پذیری و اطاعت از غیر خدا</span> از جمله این بیماری‌ها و انحراف‌هاست.</div>
+        </div>
+
+        <div class="q-block" data-qid="57">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">حقیقت توبه را بنویسید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (تیر ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">پشیمانی از گناه و تصمیم بر ترک گناه</span></div>
+        </div>
+
+        <div class="q-block" data-qid="58">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">در چه صورتی شخصی گناهکار، حتی با گفتن جمله «استغفرالله» توبه نکرده است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">اگر به زبان «استغفرالله» بگوید اما در <span class="kw-tested">قلبش پشیمان</span> نباشد.</div>
+        </div>
+
+        <div class="q-block" data-qid="59">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">«تسویف» را توضیح دهید و بگویید این حیلهٔ شیطان بیشتر برای گمراه کردن چه کسانی به کار می‌رود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">«تسویف»</span> از ریشه «تسوف» و به معنای <span class="kw-tested">امروز و فردا کردن</span> و کار امروز را به فردا انداختن است. فرد گنهکار دائماً به خود می‌گوید «به زودی توبه می‌کنم» و این گفته را آن‌قدر تکرار می‌کند تا اینکه دیگر میل به توبه در او خاموش می‌شود. این حیلهٔ شیطان، بیشتر برای <span class="kw-tested">گمراه کردن جوانان</span> به کار می‌رود.</div>
+        </div>
+
+        <div class="q-block" data-qid="60">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">بر اساس آموزه‌های دین اسلام، در چه صورتی توبه انجام گرفته و گناه بخشیده می‌شود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">با <span class="kw-tested">پشیمانی از انجام گناه</span></div>
+        </div>
+
+        <div class="q-block" data-qid="61">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چرا شیطان، انسان را به صورت تدریجی به سوی گناه می‌کشاند؟ با ذکر یک مثال توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">تا گناهکار <span class="kw-tested">متوجه زشتی گناه و قبح آن نشود</span> و اقدام به توبه نکند. برای مثال شیطان از همان ابتدا انسان را به رابطهٔ نامشروع با جنس مخالف دعوت نمی‌کند بلکه در گام اول سخن از یک دوستی ساده به میان می‌آورد اما به صورت تدریجی و در گام‌های بعدی چنان این دوستی را پیش می‌برد که فرد خود را غرق در فساد و آلودگی می‌بیند.</div>
+        </div>
+
+        <div class="q-block" data-qid="62">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">توفیق توبه همراه میتر نیست اگر چه در توبه همیشه باز است. (درستی یا نادرستی)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">درست</span></div>
+        </div>
+
+        <div class="q-block" data-qid="63">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">با توجه به متن زیر به سؤالات پاسخ دهید:<br>«سعید دانش‌آموز دبیرستانی است که به واسطه ارتباط با برخی دوستان دچار گناهانی شده، آن‌ها را تکرار می‌کند. در ماه مبارک رمضان مسعود دوست دیگر سعید از وی می‌خواهد که با او در مجالس دعا و عبادات شرکت کند. اما سعید می‌گوید من گناهان بزرگی مرتکب شده‌ام و در آن مجالس، و نزد خدا جایگاهی ندارم.»<br>الف) مسعود چگونه می‌تواند سعید را متقاعد کند که با او در مجالس و محافل دعا شرکت کند؟<br>ب) با توجه به پشیمانی‌های مکرر سعید و تکرار گناه، او چگونه می‌تواند به سمت خدا بازگردد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">الف) به او کمک کند تا <span class="kw-tested">توبه کند</span>.<br>ب) سعید باید به این نکته توجه کند که همه گناهان با توبه آمرزیده می‌شود و <span class="kw-tested">تکرار توبه اگر واقعی باشد موجب محبوبیت او نزد خدا و جلب رحمت او</span> می‌شود.</div>
+        </div>
+
+        <div class="q-block" data-qid="64">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">شرکت به خداوند با توبه آمرزیده می‌شود. (درستی یا نادرستی)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">درست</span></div>
+        </div>
+
+        <div class="q-block" data-qid="65">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">گفتن عبارت «استغفر الله» در چه صورتی موجب پذیرش «توبه» است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">در صورتی که <span class="kw-tested">قلبی</span> باشد و <span class="kw-tested">قصد انجام دوباره آن گناه را نداشته</span> باشد.</div>
+        </div>
+
+        <div class="q-block" data-qid="66">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">سعید و مهرداد دوستان صمیمی بودند. مهرداد بر این باور بود که تا جوان هست می‌تواند هر طور که خواست زندگی کند. او چندین بار از سعید خواست تا در مهمانی‌های دوستانه آنها شرکت کند، اما سعید به دلیل مختلط بودن این مهمانی‌ها در آن شرکت نمی‌کرد. آنها گاهی اوقات به کافی‌شاپ می‌رفتند و مهرداد که سیگاری بود، به سعید هم پیشنهاد سیگار کشیدن می‌داد. سعید ابتدا امتناع می‌کرد، ولی با خودش می‌گفت با یکبار سیگار کشیدن که انسان معتاد نمی‌شود. بعدها سعید در مهمانی‌های مهرداد و دوستانش شرکت می‌کرد.<br>الف) سعید در دام کدام یک از حیله‌های شیطان قرار گرفت؟<br>ب) مهرداد اسیر کدام حیلهٔ شیطان بود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">الف) <span class="kw-tested">گام به گام کشاندن به سوی گناه</span><br>ب) <span class="kw-tested">به تأخیر انداختن توبه (تسویف)</span></div>
+        </div>
+
+        <div class="q-block" data-qid="67">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چنان‌که می‌دانیم شیطان با حیله‌هایی به دنبال دور کردن انسان از توبه است:<br>الف) آن «حیله‌ها» را نام ببرید.<br>ب) از کدام «حیله» بیشتر برای گمراه کردن جوانان استفاده می‌کند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۳)</div>
+            <div class="answer" onclick="reveal(this)">الف) <span class="kw-tested">ناامید کردن از رحمت الهی - به تأخیر انداختن توبه (تسویف) - گام به گام کشاندن به سوی گناه</span><br>ب) <span class="kw-tested">به تأخیر انداختن توبه (تسویف)</span></div>
+        </div>
+
+        <div class="q-block" data-qid="68">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چرا تکرار توبه - اگر واقعی باشد - موجب محبوبیت انسان نزد خداوند و جلب رحمت او می‌شود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">از آنجایی که خداوند نسبت به بندگان خود مهربان و آمرزنده است، کسی را که فوراً از گناه خود ناراحت می‌شود و بسیار توبه می‌کند، دوست دارد، زیرا می‌بیند چنین فردی با این‌که در دام گناه افتاده، اما <span class="kw-tested">قلبش نزد اوست</span> و به سرعت از عمل خود پشیمان می‌شود.</div>
+        </div>
+
+        <div class="q-block" data-qid="69">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">عبارت «تو هنوز جوانی و فرصت توبه داری» به کدام یک از حیله‌های شیطان اشاره دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">حیلهٔ <span class="kw-tested">تسویف</span> (به تأخیر انداختن توبه)</div>
+        </div>
+
+        <div class="q-block" data-qid="70">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">تکرار توبه سبب دور شدن از رحمت و محبوبیت خداوند می‌شود. (درستی یا نادرستی)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۲، شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">نادرست</span></div>
+        </div>
+
+        <div class="q-block" data-qid="71">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">با وجود اینکه «هر وقت توبه کنیم، خدا قبولمان می‌کند» چرا نباید توبه را به تأخیر انداخت؟ توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">زیرا اگر انسانی غرق گناه شود، دیگر معلوم نیست که میل به توبه پیدا کند. شاید گناه به قدری بر روحش غلبه کند که هیچ وقت قلبش از گناه پشیمان نشود و وقتی که <span class="kw-tested">پشیمانی قلبی نباشد توبه‌ای صورت نگرفته</span> است.</div>
+        </div>
+
+        <div class="q-block" data-qid="72">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">برای اینکه انسان متوجه زشتی گناه خود نشود، شیطان از کدام حیله استفاده می‌کند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)">حیلهٔ <span class="kw-tested">«گام به گام کشاندن به سوی گناه»</span></div>
+        </div>
+
+        <div class="q-block" data-qid="73">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">کدام یک از حیله‌های شیطان سبب عادت جوان به گناه می‌شود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">به تأخیر انداختن توبه (تسویف)</span></div>
+        </div>
+
+        <div class="q-block" data-qid="74">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">راه انداختن شبکه‌های مجازی گمراه‌کننده سبب ضایع شدن حقوق مادی افراد است. (درستی یا نادرستی)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">غلط</span> (سبب ضایع شدن حقوق معنوی افراد می‌شود.)</div>
+        </div>
+
+        <div class="q-block" data-qid="75">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">در بحث توبه، جبران حقوق مادی و معنوی صاحبان حق در صورت عدم دسترسی به آن‌ها چگونه ممکن است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">به نیابت از آنان صدقه</span> دهد و برایشان دعای خیر و طلب آمرزش نماید.</div>
+        </div>
+
+        <div class="q-block" data-qid="76">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">آیهٔ شریفهٔ «قُلْ یا عِبادَ الَّذِينَ أَسْرَفُوا عَلَى أَنْفُسِهِمْ لا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ ...» در تقابل با کدام یک از حیله‌های شیطان است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">ناامید کردن از رحمت الهی</span></div>
+        </div>
+
+        <div class="q-block" data-qid="77">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">کوتاهی مردم در انجام کدام وظیفه سبب قوی‌تر و محکم‌تر شدن گناهان اجتماعی می‌شود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۲)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">امر به معروف و نهی از منکر</span></div>
+        </div>
+
+        <div class="q-block" data-qid="78">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">تکرار توبه، حتی اگر واقعی باشد، سبب دور شدن انسان از خدا و عدم پذیرش توبهٔ او می‌شود. (درستی یا نادرستی)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">غلط</span></div>
+        </div>
+
+        <div class="q-block" data-qid="79">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">بنابر فرمایش امام باقر (ع) «برای توبه کردن ...... کافی است.» جای خالی را پر کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">پشیمانی</span></div>
+        </div>
+
+        <div class="q-block" data-qid="80">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">کدام گزینه بیانگر آن است که «تکرار توبه» موجب جلب رحمت خداوند می‌شود؟<br>۱. مَن جاءَ بِالحَسَنَةِ فَلَهُ عَشْرُ أَمْثالِها<br>۲. التَّائِبُ مِنَ الذَّنْبِ كَمَنْ لا ذَنْبَ لَهُ<br>۳. إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَ يُحِبُّ الْمُتَطَهِّرِينَ</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">گزینهٔ <span class="kw-tested">۳</span></div>
+        </div>
+
+        <div class="q-block" data-qid="81">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">پیرایش یا تخلیه را توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۱، دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">توبه گناهان را از قلب خارج می‌کند و آن را شست‌وشو می‌دهد</span> به این عمل، پیرایش و تخلیه گویند.</div>
+        </div>
+
+        <div class="q-block" data-qid="82">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">در مورد توبه، کدام گزینه نادرست است؟<br>الف) در توبه همیشه باز است و باید لحظه‌ای توفیق را شکار کرد.<br>ب) توفیق توبه همیشه میسر است و می‌توان خود را در دامن مهر خداوند انداخت.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">گزینهٔ <span class="kw-tested">«ب»</span> نادرست است.</div>
+        </div>
+
+        <div class="q-block" data-qid="83">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">در چه صورتی می‌توان گفت که شخص گناهکار از گناه خود، توبه کرده است؟<br>الف) اگر پس از انجام گناه، احساس پشیمانی کند و بگوید هرگز چنین کاری نمی‌کنم.<br>ب) وقتی که ذکر «استغفر الله» را بر زبان جاری کند حتی بدون پشیمانی قلبی.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">گزینهٔ <span class="kw-tested">«الف»</span></div>
+        </div>
+
+        <div class="q-block" data-qid="84">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">درباره زمان توبه، کدام مورد صحیح است؟<br>الف) زمانی که، امکان توبه بیشتر، انجام آن آسانتر و جبرانش راحت‌تر باشد.<br>ب) وقتی که، خصلت‌ها در انسان تثبیت شده باشد و انعطاف آدمی کم شده باشد.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">گزینهٔ <span class="kw-tested">«الف»</span></div>
+        </div>
+
+        <div class="q-block" data-qid="85">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">کدام مورد درباره تکرار توبه صحیح می‌باشد؟<br>الف) تکرار توبه در پی شکستن آن، به معنای دور شدن توبه‌کار از خداوند است.<br>ب) توبهٔ واقعی موجب محبوب شدن توبه‌کار نزد خداوند و جلب رحمت او می‌شود.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">گزینهٔ <span class="kw-tested">«ب»</span></div>
+        </div>
+
+        <div class="q-block" data-qid="86">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">با توجه به سخن امام علی (ع) که می‌فرماید: «التَّوْبَةُ تَطْهَرُ الْقُلُوبَ وَ تَغْسِلُ الذُّنُوبَ»، توبه چه ثمراتی دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">پاک شدن دل‌ها از آلودگی‌ها</span> و <span class="kw-tested">شستشوی گناهان</span></div>
+        </div>
+
+        <div class="q-block" data-qid="87">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">شیطان انسان را گام به گام به سوی گناه می‌کشاند؛ تا ...... .<br>الف) میل به توبه در او خاموش شود.<br>ب) متوجه زشتی گناه نشود و اقدام به توبه نکند.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">گزینهٔ <span class="kw-tested">«ب»</span></div>
+        </div>
+
+        <div class="q-block" data-qid="88">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">راه اصلاح و معالجهٔ جامعه از بیماری‌ها و انحرافات اجتماعی چیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)">انجام وظیفهٔ <span class="kw-tested">امر به معروف و نهی از منکر</span></div>
+        </div>
+
+        <div class="q-block" data-qid="89">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">مطابق آیهٔ «... إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ» با توجه به همهٔ گناهان حتی ...... هم آمرزیده می‌شود.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">شرک</span></div>
+        </div>
+
+        <div class="q-block" data-qid="90">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">توبه در جوانی، بسیار آسان‌تر از زمان پیری است. (درستی یا نادرستی)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۱)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">صحیح</span></div>
+        </div>
+
+        <div class="q-block" data-qid="91">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">از حیله‌های شیطان «ناامید کردن از رحمت الهی» را شرح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">ابتدا انسان را با این وعده که «گناه کن و بعد توبه کن» به سوی گناه می‌کشاند و وقتی که او آلوده شد، از رحمت الهی مأیوسش می‌سازد و می‌گوید «آب که از سر گذشت چه یک وجب، چه صد وجب» در این حالت، انسان با خود می‌گوید که کار از کار گذشته و پروندهٔ عملم نزد خداوند آن قدر سیاه شده است که دیگر توبه‌ام پذیرفته نیست. در حالی که آدمی، هر قدر هم که بد باشد، اگر واقعاً توبه کند و نادم و پشیمان شود، حتماً خداوند توبه‌اش را می‌پذیرد.</div>
+        </div>
+
+        <div class="q-block" data-qid="92">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">توبه اگر با ایمان و عمل صالح همراه باشد، گناهان را به حسنات تبدیل می‌نماید. (درستی یا نادرستی)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">صحیح</span></div>
+        </div>
+
+        <div class="q-block" data-qid="93">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">حدیث شریف امام باقر (ع) که می‌فرماید: «برای توبه کردن پشیمانی کافی است.» بیانگر چه موضوعی است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">حقیقت توبه</span> (تحقق یافتن توبه با پشیمانی)</div>
+        </div>
+
+        <div class="q-block" data-qid="94">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">دو مورد از حقوق معنوی انسان‌ها را که موجب حق‌الناس می‌شود، بنویسید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">۱. اگر با <span class="kw-tested">دروغ، غیبت، و تهمت</span> آبروی انسانی ریخته شود.<br>۲. اگر <span class="kw-tested">قلب پدر و مادری بر اثر بی‌حرمتی فرزندی شکسته</span> شده باشد.<br>۳. اگر با توزیع کتاب یا راه انداختن یک شبکه اجتماعی گمراه‌کننده در فضای مجازی فساد و تباهی در جامعه گسترش یافته باشد.<br>۴. اگر <span class="kw-tested">رفتار ناپسند برخی افراد سبب بدبینی دیگران به دین</span> شده باشد. <span class="kw-equiv">(ذکر دو مورد کافی است)</span></div>
+        </div>
+
+        <div class="q-block" data-qid="95">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">توبه گناهان را از قلب خارج می‌کند و آن را شست‌وشو می‌دهد. به همین جهت این عمل را ...... نیز می‌گویند.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">تخلیه</span> یا <span class="kw-tested">پیرایش</span></div>
+        </div>
+
+        <div class="q-block" data-qid="96">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">در توبه همیشه باز است، اما ...... توبه همواره میسر نیست.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">توفیق</span></div>
+        </div>
+
+        <div class="q-block" data-qid="97">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">توبه به کمک ایمان و عمل صالح، گناهان را به ...... تبدیل می‌سازد.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">حسنات</span></div>
+        </div>
+
+        <div class="q-block" data-qid="98">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">یکی از حیله‌های شیطان که به تأخیر انداختن توبه (تسویف) است را شرح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰، شهریور ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">«تسویف»</span> از ریشهٔ «سوف» و به معنای امروز و فردا کردن و کار امروز را به فردا انداختن است. به عبارت دیگر، فرد گنهکار دائماً به خود می‌گوید «به زودی توبه می‌کنم» و این گفته را آن قدر تکرار می‌کند، تا اینکه دیگر میل به توبه در او خاموش می‌شود. این حیلهٔ شیطان، بیشتر برای گمراه کردن جوانان به کار می‌رود. به او می‌گوید تو هنوز جوانی و فرصت توبه داری، بالاخره در آینده می‌توانی توبه کنی. امّا این یک دام است و سبب عادت جوان به گناه می‌شود، به طوری که ممکن است ترک گناه برایش سخت گردد.</div>
+        </div>
+
+        <div class="q-block" data-qid="99">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">با تدبر در آیهٔ شریفهٔ «لا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعاً ...» با توبه کدام گناهان بخشیده می‌شود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">با توبه <span class="kw-tested">همهٔ گناهان (حتی شرک)</span> آمرزیده می‌شود.</div>
+        </div>
+
+        <div class="q-block" data-qid="100">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">از مراحل تکمیلی توبه «تلاش در جهت دور شدن از گناه» را توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">توبه‌کننده تلاش می‌کند دیگر به سراغ گناهی که از آن پشیمان شده است نرود، زیرا انجام آن مساوی با شکستن توبه است که در آن صورت باز هم باید توبه کند. به عبارت دیگر، اگر توبه‌کننده حقیقتاً توبه کرده باشد، گرچه ممکن است به آن گناه علاقه‌ای هم داشته باشد سعی خواهد کرد در عمل از آن دوری نماید، یعنی از افراد، مکان‌ها و موقعیت‌هایی که می‌توانند زمینه‌ساز شکل‌گیری گناه باشند، دوری می‌کند.</div>
+        </div>
+
+        <div class="q-block" data-qid="101">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">چرا به توبه «پیرایش یا تخلیه» گفته می‌شود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">زیرا <span class="kw-tested">توبه گناهان را از قلب خارج می‌کند و آن را شست‌وشو می‌دهد</span>.</div>
+        </div>
+
+        <div class="q-block" data-qid="102">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">عبارت قرآنی: «... إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ» را ترجمه کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۴۰۰)</div>
+            <div class="answer" onclick="reveal(this)">«همانا خداوند <span class="kw-tested">تمام گناهان</span> را می‌بخشد. به درستی که او <span class="kw-tested">بسیار بخشنده و مهربان</span> است.»</div>
+        </div>
+
+        <div class="q-block" data-qid="103">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">بیان عبارت «آب که از سر گذشت چه یک وجب، چه صد وجب» از زبان شیطان، نشان‌دهندهٔ کدام حیله او برای دور کردن انسان از توبه است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">حیلهٔ <span class="kw-tested">ناامید کردن از رحمت الهی</span></div>
+        </div>
+
+        <div class="q-block" data-qid="104">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">مطابق حدیث امام علی (ع): «التَّوْبَةُ تَطْهَرُ الْقُلُوبَ وَ تَغْسِلُ الذُّنُوبَ» چرا به عمل توبه پیرایش و تخلیه می‌گویند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">توبه، گناهان را از قلب خارج کرده و آن را شست‌وشو می‌دهد</span>.</div>
+        </div>
+
+        <div class="q-block" data-qid="105">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">توبه اجتماعی را با ذکر مثال شرح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">اگر جامعه در برخی از ابعاد از مسیر توحید و اطاعت از خداوند خارج شد، نیازمند بازگشت به مسیر توحید و اصلاح، یعنی نیازمند <span class="kw-tested">«توبه اجتماعی»</span> است. انحراف‌های اجتماعی باید در همان مراحل ابتدایی اصلاح شوند تا گسترش نیابند و ماندگار نشوند. <span class="kw-tested">رباخواری، رشوه گرفتن، بی‌توجهی به عفاف و پاکدامنی، ظلم کردن و ظلم‌پذیری و اطاعت از غیر خدا</span> از جمله این بیماری‌ها و انحراف‌ها است. مهم‌ترین راه اصلاح و معالجهٔ جامعه از این بیماری‌ها انجام دادن وظیفهٔ امر به معروف و نهی از منکر است.</div>
+        </div>
+
+        <div class="q-block" data-qid="106">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">تکرار توبه، اگر ...... باشد، موجب محبوب شدن انسان نزد خداوند و جلب رحمت او می‌شود.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">واقعی</span></div>
+        </div>
+
+        <div class="q-block" data-qid="107">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">منظور از تسویف چیست و چرا شیطان از این حیله برای گمراهی جوانان استفاده می‌کند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۳۹۹، خرداد ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">تسویف</span> به معنای امروز و فردا کردن است، فرد گنهکار دائماً به خود می‌گوید به زودی توبه می‌کنم. شیطان به جوان می‌گوید: تو هنوز جوانی و فرصت توبه داری و این یک دام است که سبب عادت جوان به گناه می‌شود و ترک گناه برایش سخت می‌گردد.</div>
+        </div>
+
+        <div class="q-block" data-qid="108">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">مهم‌ترین راه اصلاح جامعه‌ای که گرفتار رباخواری شده است، چیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">امر به معروف و نهی از منکر</span> (توبهٔ اجتماعی)</div>
+        </div>
+
+        <div class="q-block" data-qid="109">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">اگر جامعه‌ای در برخی موارد از مسیر توحید و اطاعت از خداوند خارج گردد، نیازمند چه توبه‌ای است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">توبهٔ اجتماعی</span></div>
+        </div>
+
+        <div class="q-block" data-qid="110">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">در عبارت قرآنی «إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ» چرا خداوند مهربان، بسیار توبه‌کنندگان را دوست دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (خرداد ۱۳۹۹)</div>
+            <div class="answer" onclick="reveal(this)">خدا می‌بیند او با این‌که در دام گناه افتاده اما <span class="kw-tested">قلبش با اوست</span> و از عملش پشیمان شده است.</div>
+        </div>
+
+        <div class="q-block" data-qid="111">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">از حیله‌های شیطان «تسویف» را بنویسید، و این حیله بیشتر برای گمراه کردن چه کسانی به کار می‌رود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">«تسویف»</span> از ریشهٔ «تسوف» و به معنای امروز و فردا کردن و کار امروز را به فردا انداختن است. به عبارت دیگر، فرد گنهکار دائماً به خود می‌گوید «به زودی توبه می‌کنم» و این گفته را آن‌قدر تکرار می‌کند، تا اینکه میل به توبه در او خاموش می‌شود. این حیلهٔ شیطان، بیشتر برای <span class="kw-tested">گمراه کردن جوانان</span> به کار می‌رود.</div>
+        </div>
+
+        <div class="q-block" data-qid="112">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">از مراحل تکمیلی توبه «جبران حقوق الهی» را توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (دی ۱۳۹۸، شهریور ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">توبه‌کننده تلاش می‌کند حقوقی را که با گناه خود ضایع کرده است جبران نماید. دسته‌ای از این حقوق مربوط به خداوند است. مهم‌ترین حق خداوند، <span class="kw-tested">حق اطاعت و بندگی</span> اوست. توبه‌کننده باید بکوشد کوتاهی‌های خود در پیشگاه خداوند را جبران کند؛ برای مثال، نمازها یا روزه‌های از دست داده را به تدریج قضا نماید و عبادت‌های ترک شده را به جا آورد. البته خداوند نسبت به بندگان خود مهربان است و اگر ببیند که شخص توبه‌کار تلاش خود را کرده و نتوانسته همه گناهان را جبران کند، بقیه موارد خود جبران نموده و او را عفو می‌کند.</div>
+        </div>
+
+        <div class="q-block" data-qid="113">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">توبه در مورد بندگان خدا به چه معناست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۳۹۸، تیر ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">توبه به معنای <span class="kw-tested">بازگشت از گناه به سوی خداوند</span> و قرار گرفتن در دامن عفو و غفران اوست.</div>
+        </div>
+
+        <div class="q-block" data-qid="114">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">با توجه به آیهٔ شریفهٔ «إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَ يُحِبُّ الْمُتَطَهِّرِينَ» نتیجهٔ تکرار توبه، اگر واقعی باشد، چیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (شهریور ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">تکرار توبه اگر واقعی باشد، نه تنها به معنی دور شدن از خداوند نیست، بلکه موجب <span class="kw-tested">محبوب شدن انسان نزد خداوند و جلب رحمت</span> او می‌شود.</div>
+        </div>
+
+        <div class="q-block" data-qid="115">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">از مراحل تکمیلی توبه، جبران حقوق مردم می‌باشد، توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (تیر ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">توبه‌کننده باید بکوشد اگر ستمی بر مردم کرده است آن را جبران نماید و <span class="kw-tested">حقوق مادی یا معنوی</span> آن‌ها را در حد توان ادا کند و رضایت صاحبان حق را به دست آورد و اگر به آنان دسترسی ندارد، <span class="kw-tested">به نیابت آنان صدقه</span> دهد و برایشان دعای خیر و طلب آمرزش نماید.</div>
+        </div>
+
+        <div class="q-block" data-qid="116">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">از حیله‌های شیطان وعده «گناه کن و بعد توبه کن» را شرح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (تیر ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">ابتدا انسان را با این وعده که گناه کن بعد توبه کن به سوی گناه می‌کشاند وقتی که او آلوده شد. از رحمت الهی مأیوسش می‌سازد و می‌گوید آب که از سر گذشت چه یک وجب چه صد وجب در این حالت، انسان با خود می‌گوید که کار از کار گذشته و پروندهٔ عملم نزد خداوند آن‌قدر سیاه است که دیگر توبه‌ام پذیرفته نیست. در حالی که آدمی، هر قدر هم که بد باشد، اگر واقعاً توبه کند و پشیمان شود، حتماً خدا توبه‌اش را می‌پذیرد.</div>
+        </div>
+
+        <div class="q-block" data-qid="117">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">دورهٔ کم شدن انعطاف و تثبیت خوی‌ها و خصلت‌ها مربوط به کدام دوره است؟<br>۱) دورهٔ پیری<br>۲) دورهٔ جوانی</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (تیر ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)">گزینهٔ <span class="kw-tested">۱ (دورهٔ پیری)</span></div>
+        </div>
+
+        <div class="q-block" data-qid="118">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">جملهٔ زیر را با کلمهٔ مناسب کامل کنید: توبه گناهان را پاک می‌کند و آن را شست‌وشو می‌دهد. به همین جهت این عمل را ...... می‌گویند.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (تیر ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">پیرایش</span> (تخلیه)</div>
+        </div>
+
+        <div class="q-block" data-qid="119">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال</div>
+            <div class="q-text">انحرافات اجتماعی باید در مراحل ابتدایی اصلاح گردند تا گسترش نیابند و ماندگار نشوند. (درستی یا نادرستی)</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> (تیر ۱۳۹۸)</div>
+            <div class="answer" onclick="reveal(this)"><span class="kw-tested">ص</span> (صحیح)</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- ==================== پایان بانک سوالات ====================== -->
+        <!-- ============================================================ -->
+
+        <hr class="section-divider">
+        <div style="text-align:center;font-size:0.85rem;color:#78716c;margin-top:2rem;">
+            📚 بانک جامع سوالات درس هفتم (توبه) – بر اساس کتاب درسی و امتحانات نهایی ۱۳۹۸ تا ۱۴۰۴<br>
+            ✅ تمامی جملات و مفاهیم کتاب پوشش داده شده است.<br>
+            🔑 کلیدواژه‌های امتحانی با <span style="font-weight:700;text-decoration:underline;text-decoration-color:#a8a29e;">خط زیرین ممتد</span> و کلیدواژه‌های بکر با <span style="font-weight:600;text-decoration:underline dashed #b0a8a0;">خط‌چین</span> مشخص شده‌اند.
+        </div>
+</div>
+
+    <script>
+        function reveal(el) {
+            el.classList.toggle('revealed');
+        }
+
+        function toggleAllAnswers() {
+            const answers = document.querySelectorAll('.answer');
+            const allRevealed = Array.from(answers).every(a => a.classList.contains('revealed'));
+            answers.forEach(a => {
+                if (allRevealed) {
+                    a.classList.remove('revealed');
+                } else {
+                    a.classList.add('revealed');
+                }
+            });
+        }
+
+        // ----- Star functionality -----
+        function toggleStar(btn) {
+            const block = btn.closest('.q-block');
+            if (!block) return;
+            block.classList.toggle('starred');
+            // Save state to localStorage
+            const qid = block.dataset.qid;
+            if (qid) {
+                const starred = block.classList.contains('starred');
+                const storage = JSON.parse(localStorage.getItem('starredQuestions') || '{}');
+                storage[qid] = starred;
+                localStorage.setItem('starredQuestions', JSON.stringify(storage));
+            }
+            updateCounts();
+            // If we're in starred tab, re-filter
+            const activeTab = document.querySelector('.tab-btn.active');
+            if (activeTab && activeTab.dataset.tab === 'starred') {
+                filterQuestions('starred');
+            }
+        }
+
+        function loadStars() {
+            const storage = JSON.parse(localStorage.getItem('starredQuestions') || '{}');
+            document.querySelectorAll('.q-block').forEach(block => {
+                const qid = block.dataset.qid;
+                if (qid && storage[qid]) {
+                    block.classList.add('starred');
+                } else {
+                    block.classList.remove('starred');
+                }
+            });
+            updateCounts();
+        }
+
+        function updateCounts() {
+            const all = document.querySelectorAll('.q-block');
+            const starred = document.querySelectorAll('.q-block.starred');
+            document.getElementById('allCount').textContent = all.length;
+            document.getElementById('starredCount').textContent = starred.length;
+        }
+
+        // ----- Tabs & Filtering -----
+        function switchTab(tab) {
+            // Update active tab button
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.tab === tab) {
+                    btn.classList.add('active');
+                }
+            });
+            filterQuestions(tab);
+        }
+
+        function filterQuestions(tab) {
+            const blocks = document.querySelectorAll('.q-block');
+            if (tab === 'all') {
+                blocks.forEach(b => b.classList.remove('hidden-by-filter'));
+            } else if (tab === 'starred') {
+                blocks.forEach(b => {
+                    if (b.classList.contains('starred')) {
+                        b.classList.remove('hidden-by-filter');
+                    } else {
+                        b.classList.add('hidden-by-filter');
+                    }
+                });
+            }
+        }
+
+        // ----- Initialize -----
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStars();
+            // Default tab: all
+            filterQuestions('all');
+        });
+    </script>
+
+</body>
+</html>

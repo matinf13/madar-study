@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بانک سوالات درس ۱ دین و زندگی دوازدهم</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Vazirmatn', 'IRANSans', 'Segoe UI', Tahoma, sans-serif;
+            background: #fafaf9;
+            color: #1c1917;
+            padding: 2rem 1.5rem;
+            line-height: 1.8;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            color: #1c1917;
+        }
+        h1 {
+            font-size: 1.8rem;
+            text-align: center;
+            border-bottom: 3px solid #1c1917;
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        h2 {
+            font-size: 1.5rem;
+            border-right: 5px solid #1c1917;
+            padding-right: 0.75rem;
+            margin-top: 2.5rem;
+            background: #f0edea;
+            padding: 0.5rem 1rem;
+            border-radius: 0 6px 6px 0;
+        }
+        h3 {
+            font-size: 1.25rem;
+            border-right: 4px solid #78716c;
+            padding-right: 0.75rem;
+            margin-top: 2rem;
+            color: #2d2a26;
+        }
+        h4 {
+            font-size: 1.1rem;
+            border-right: 3px solid #a8a29e;
+            padding-right: 0.75rem;
+            margin-top: 1.5rem;
+            color: #44403c;
+        }
+        .book-text {
+            background: #f5f3f0;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-right: 4px solid #d6d3d1;
+        }
+        .book-text p {
+            margin-bottom: 0.5rem;
+        }
+        .book-text .verse {
+            font-family: 'Amiri', 'Vazirmatn', serif;
+            font-size: 1.1rem;
+            color: #1a4a3a;
+            background: #e6f0ea;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 0.25rem 0;
+        }
+        .book-text .hadith {
+            color: #5a3d2b;
+            background: #f0e8e0;
+            padding: 0.2rem 0.8rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 0.25rem 0;
+            font-style: italic;
+        }
+        .section-divider {
+            border: none;
+            border-top: 2px solid #e7e5e4;
+            margin: 2rem 0;
+        }
+        .q-block {
+            position: relative;
+            margin: 1.5rem 0;
+            padding: 0.75rem 1.25rem;
+            background: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #e7e5e4;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            transition: background 0.2s;
+        }
+        .q-block.starred {
+            background: #fef9e7;
+            border-color: #f1c40f;
+        }
+        .q-block .q-label {
+            font-size: 0.8rem;
+            color: #78716c;
+            display: inline-block;
+            background: #f0edea;
+            padding: 0.1rem 0.6rem;
+            border-radius: 12px;
+            margin-left: 0.5rem;
+            font-weight: 600;
+        }
+        .q-block .q-text {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+        .q-block .q-meta {
+            font-size: 0.75rem;
+            color: #a8a29e;
+            margin-bottom: 0.3rem;
+        }
+        .q-block .q-meta .tested-badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 0.05rem 0.6rem;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-left: 0.4rem;
+        }
+        .q-block .q-meta .untested-badge {
+            background: #fff3cd;
+            color: #856404;
+            padding: 0.05rem 0.6rem;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-left: 0.4rem;
+        }
+        .q-block .answer {
+            margin-top: 0.5rem;
+            padding: 0.6rem 1rem;
+            background: #f8f6f4;
+            border-radius: 6px;
+            border-right: 3px solid #a8a29e;
+            filter: blur(4px);
+            transition: filter 0.3s ease, background 0.2s;
+            cursor: pointer;
+            user-select: none;
+            font-size: 0.95rem;
+        }
+        .q-block .answer.revealed {
+            filter: blur(0);
+            background: #edf7ed;
+            border-right-color: #2d6a2d;
+        }
+        .q-block .answer .equiv {
+            color: #78716c;
+            font-size: 0.9rem;
+        }
+        .star-btn {
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+            color: #d1ccc9;
+            transition: color 0.2s, transform 0.1s;
+            padding: 0.2rem;
+            border-radius: 50%;
+            width: 2.2rem;
+            height: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .star-btn:hover {
+            transform: scale(1.2);
+            color: #f1c40f;
+        }
+        .q-block.starred .star-btn {
+            color: #f1c40f;
+        }
+        .q-block.starred .star-btn:hover {
+            color: #d4a800;
+        }
+        .kw-tested {
+            font-weight: 700;
+            text-decoration: underline;
+            text-decoration-color: #a8a29e;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+        }
+        .kw-untested {
+            font-weight: 600;
+            text-decoration: underline dashed #b0a8a0;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+        }
+        .kw-equiv {
+            color: #78716c;
+            font-size: 0.9em;
+        }
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem 0.75rem;
+            }
+            .q-block {
+                padding: 0.5rem 0.75rem;
+                padding-top: 2rem;
+            }
+            .book-text {
+                padding: 0.75rem 1rem;
+            }
+            h1 {
+                font-size: 1.4rem;
+            }
+            h2 {
+                font-size: 1.2rem;
+            }
+            h3 {
+                font-size: 1.05rem;
+            }
+            .star-btn {
+                font-size: 1.4rem;
+                top: 0.2rem;
+                left: 0.2rem;
+                width: 1.8rem;
+                height: 1.8rem;
+            }
+        }
+        .toggle-all {
+            display: inline-block;
+            background: #1c1917;
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin: 1rem 0 0.5rem;
+            font-family: inherit;
+            transition: background 0.2s;
+        }
+        .toggle-all:hover {
+            background: #3d3a37;
+        }
+        .stats-bar {
+            font-size: 0.85rem;
+            color: #57534e;
+            background: #f0edea;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        .header-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.2rem;
+            background: #f0edea;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        .header-brand .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+            color: #1c1917;
+        }
+        .header-brand .channel-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #1c1917;
+            color: #fff;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        .header-brand .channel-link:hover {
+            background: #3d3a37;
+        }
+        .header-brand .channel-link svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1.5rem 0 1rem;
+            border-bottom: 2px solid #e7e5e4;
+            padding-bottom: 0.2rem;
+        }
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #78716c;
+            cursor: pointer;
+            border-radius: 30px 30px 0 0;
+            transition: background 0.2s, color 0.2s;
+            font-family: inherit;
+            position: relative;
+        }
+        .tab-btn:hover {
+            background: #f0edea;
+            color: #1c1917;
+        }
+        .tab-btn.active {
+            background: #1c1917;
+            color: #fff;
+        }
+        .tab-btn .badge {
+            background: #d4edda;
+            color: #155724;
+            font-size: 0.7rem;
+            padding: 0.05rem 0.5rem;
+            border-radius: 12px;
+            margin-right: 0.4rem;
+            font-weight: 700;
+        }
+        .tab-btn .badge.star-badge {
+            background: #fef9e7;
+            color: #b7950b;
+        }
+        .q-block.hidden-by-filter {
+            display: none !important;
+        }
+        .footer-brand {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem 0;
+            border-top: 2px solid #e7e5e4;
+            font-size: 0.9rem;
+            color: #57534e;
+        }
+        .footer-brand .logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .footer-brand a {
+            color: #1c1917;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .footer-brand a:hover {
+            text-decoration: underline;
+        }
+        .ref {
+            font-size: 0.8rem;
+            color: #78716c;
+            margin-top: 0.3rem;
+        }
+        .click-hint {
+            font-size: 0.7rem;
+            color: #a8a29e;
+            display: block;
+            margin-top: 0.2rem;
+        }
+        .book-original {
+            background: #fcfaf8;
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin: 1rem 0 0.5rem 0;
+            border-right: 4px solid #d6d3d1;
+            font-size: 0.98rem;
+        }
+        .book-original strong {
+            font-weight: 700;
+        }
+        .book-quote {
+            font-style: normal;
+            background: #f5f3f0;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            margin: 0.5rem 0;
+            border-right: 4px solid #d6d3d1;
+        }
+        .footnote-note {
+            font-size: 0.85rem;
+            color: #78716c;
+            border-top: 1px solid #e7e5e4;
+            padding-top: 0.75rem;
+            margin-top: 1rem;
+        }
+        .subhead {
+            text-align: center;
+            color: #57534e;
+            font-size: 0.95rem;
+            margin-top: -0.5rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+<link rel="stylesheet" href="skin.css"><script defer src="skin.js"></script></head>
+<body>
+    <div class="container" id="app">
+<h1>📘 بانک جامع سوالات درس ۱ — تفکر و اندیشهٔ الهی</h1>
+        <div style="text-align:center;margin-bottom:1.5rem;">
+            <span class="stats-bar">📚 بر اساس کتاب درسی + امتحانات نهایی ۱۳۹۸–۱۴۰۴ (خرداد، شهریور، دی)</span>
+            <button class="toggle-all" onclick="toggleAllAnswers()">🔓 نمایش / پنهان کردن همهٔ پاسخ‌ها</button>
+        </div>
+
+        <!-- ===== TABS ===== -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="all" onclick="switchTab('all')">
+                📋 همه سوالات <span class="badge" id="allCount">0</span>
+            </button>
+            <button class="tab-btn" data-tab="starred" onclick="switchTab('starred')">
+                ⭐ ستاره‌دار <span class="badge star-badge" id="starredCount">0</span>
+            </button>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- بخش مقدماتی: تفکر و اندیشه -->
+        <!-- ============================================================ -->
+
+        <h2>🔹 تفکّر و اندیشه دربارهٔ خدا</h2>
+
+        <div class="book-text">
+            <p>اندیشه مانند بذری است که در ذهن جوانه می‌زند، در دل و قلب ریشه می‌دواند و برگ و بار آن به‌صورت اعمال ظاهر می‌گردد.</p>
+            <p>اندیشه، بهار جوانی را پرطراوت و زیبا می‌سازد، استعدادها را شکوفا می‌کند و امید به آینده‌ای زیباتر را نوید می‌بخشد. علاوه بر آن می‌تواند برترین عبادت‌ها باشد.</p>
+            <div class="book-quote">
+                پیامبر اکرم ﷺ می‌فرماید: <strong>«أَفَضَّلُ الْعِبَادَةِ إِدَمانُ التَّفَكُّرِ فِي اللَّهِ وَ فِي قُدْرَتِهِ»</strong> — برترین عبادت، اندیشیدن مداوم دربارهٔ خدا و قدرت اوست.
+            </div>
+        </div>
+
+        <!-- سوال ۱ -->
+        <div class="q-block" data-qid="1">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱</div>
+            <div class="q-text">«برترین عبادت، اندیشیدن مداوم دربارهٔ خدا و قدرت اوست.» این سخن از کیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · دی ۱۳۹۹ · شهریور ۱۳۹۹</div>
+            <div class="answer" onclick="reveal(this)">
+                این سخن از <span class="kw-tested">پیامبر اکرم ﷺ</span> است.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">مقدمه درس</div>
+        </div>
+
+        <!-- سوال ۲ -->
+        <div class="q-block" data-qid="2">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲</div>
+            <div class="q-text">اندیشه چه تأثیری بر جوانی دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span></div>
+            <div class="answer" onclick="reveal(this)">
+                اندیشه، <span class="kw-untested">بهار جوانی را پرطراوت و زیبا می‌سازد، استعدادها را شکوفا می‌کند و امید به آینده‌ای زیباتر را نوید می‌بخشد.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">مقدمه درس</div>
+        </div>
+
+        <!-- سوال ۳ -->
+        <div class="q-block" data-qid="3">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳</div>
+            <div class="q-text">اندیشه به چه چیزی تشبیه شده است؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span></div>
+            <div class="answer" onclick="reveal(this)">
+                اندیشه مانند <span class="kw-untested">بذری</span> است که در ذهن جوانه می‌زند، در دل و قلب ریشه می‌دواند و برگ و بار آن به‌صورت اعمال ظاهر می‌گردد.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">مقدمه درس</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <h3>🔹 جهان و تفکر دربارهٔ آن</h3>
+
+        <div class="book-text">
+            <p>آیا تاکنون برایتان پیش آمده است که در فضایی آرام نشسته و به دور از هیجان و هیاهوی زندگی دربارهٔ این جهان پرجنب‌وجوش تفکر کرده باشید؟ تفکر دربارهٔ جهان دوردست؛ یعنی آسمان با کهکشان‌ها، منظومه‌ها، خورشید و سیارگان؛ و تفکر دربارهٔ همین جهان نزدیک، یعنی زمین با جنگل‌ها، دریاها، بیابان‌ها، جانوران، گیاهان و گل‌های زیبایش.</p>
+            <p>آیا هرگز دربارهٔ آغاز و پایان این هستی پهناور فکر کرده‌اید؟ به راستی این میلیاردها میلیارد کهکشان و ستاره و سیّاره، با میلیاردها موجود متنوع از کجا آمده‌اند؟ موجودات جهان، هستی خود را وامدار چه کسی هستند؟!</p>
+        </div>
+
+        <!-- سوال ۴ -->
+        <div class="q-block" data-qid="4">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴</div>
+            <div class="q-text">تفکر دربارهٔ جهان دوردست شامل چه چیزهایی می‌شود؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span></div>
+            <div class="answer" onclick="reveal(this)">
+                تفکر دربارهٔ جهان دوردست شامل <span class="kw-untested">آسمان با کهکشان‌ها، منظومه‌ها، خورشید و سیارگان</span> می‌شود.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">مقدمه درس</div>
+        </div>
+
+        <!-- سوال ۵ -->
+        <div class="q-block" data-qid="5">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵</div>
+            <div class="q-text">تفکر دربارهٔ جهان نزدیک شامل چه چیزهایی می‌شود؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span></div>
+            <div class="answer" onclick="reveal(this)">
+                تفکر دربارهٔ جهان نزدیک شامل <span class="kw-untested">زمین با جنگل‌ها، دریاها، بیابان‌ها، جانوران، گیاهان و گل‌های زیبایش</span> می‌شود.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">مقدمه درس</div>
+        </div>
+
+        <!-- سوال ۶ -->
+        <div class="q-block" data-qid="6">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶</div>
+            <div class="q-text">سؤال اساسی که دربارهٔ موجودات جهان مطرح می‌شود چیست؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span></div>
+            <div class="answer" onclick="reveal(this)">
+                سؤال اساسی این است که <span class="kw-untested">موجودات جهان، هستی خود را وامدار چه کسی هستند؟!</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">مقدمه درس</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ============================================================ -->
+        <!-- بخش: نیازمندی جهان به خدا در پیدایش -->
+        <!-- ============================================================ -->
+
+        <h2>🔹 نیازمندی جهان به خدا در پیدایش</h2>
+
+        <div class="book-text">
+            <p>هر کدام از ما، براساس <span class="kw-tested">فطرت خویش</span>، خدا را می‌یابیم و حضورش را درک می‌کنیم. به روشنی می‌دانیم در جهانی زندگی می‌کنیم که آفریننده‌ای حکیم آن را هدایت و پشتیبانی می‌کند و به موجودات مدد می‌رساند. با وجود این‌شناخت اوّلیه، قرآن کریم ما را به معرفت عمیق‌تر دربارهٔ خداوند فرامی‌خواند و راه‌های گوناگونی را برای درک وجود او و نیز شناخت صفات و افعال او به ما نشان می‌دهد. یکی از این راه‌ها، تفکر دربارهٔ نیازمند بودن جهان، در پیدایش خود، به آفریننده است.</p>
+        </div>
+
+        <!-- سوال ۷ -->
+        <div class="q-block" data-qid="7">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۷</div>
+            <div class="q-text">انسان براساس چه چیزی خدا را می‌یابد و حضورش را درک می‌کند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۲ · دی ۱۴۰۱ · شهریور ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                انسان براساس <span class="kw-tested">فطرت خویش</span> خدا را می‌یابد و حضورش را درک می‌کند.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در پیدایش</div>
+        </div>
+
+        <!-- سوال ۸ -->
+        <div class="q-block" data-qid="8">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۸</div>
+            <div class="q-text">یکی از راه‌های درک وجود خداوند و شناخت صفات و افعال او چیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۲ · شهریور ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                یکی از راه‌ها، <span class="kw-tested">تفکر دربارهٔ نیازمند بودن جهان، در پیدایش خود، به آفریننده</span> است.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در پیدایش</div>
+        </div>
+
+        <!-- سوال ۹ -->
+        <div class="q-block" data-qid="9">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۹</div>
+            <div class="q-text">قرآن کریم ما را به چه چیزی فرامی‌خواند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span></div>
+            <div class="answer" onclick="reveal(this)">
+                قرآن کریم ما را به <span class="kw-untested">معرفت عمیق‌تر دربارهٔ خداوند</span> فرامی‌خواند.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در پیدایش</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <h3>🔸 مقدمهٔ اول</h3>
+
+        <div class="book-text">
+            <p><strong>مقدمهٔ اول:</strong> اگر به خود نظر کنیم، خود را <span class="kw-tested">پدیده‌ای</span> می‌یابیم که وجود و هستی‌مان از خودمان نیست. در اشیای پیرامون نیز که بیندیشیم، آنها را همین‌گونه می‌بینیم؛ حیوانات، گیاهان، جمادات، زمین، ستاره‌ها و کهکشان‌ها، همه را <span class="kw-tested">پدیده‌هایی</span> می‌یابیم که وجودشان از خودشان نبوده و نیست.</p>
+        </div>
+
+        <!-- سوال ۱۰ -->
+        <div class="q-block" data-qid="10">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۰</div>
+            <div class="q-text">مقدمهٔ اول استدلال نیازمندی جهان به خدا در پیدایش را بنویسید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · دی ۱۳۹۹ · شهریور ۱۳۹۹ · خرداد ۱۳۹۸</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">اگر به خود نظر کنیم، خود را پدیده‌ای می‌یابیم که وجود و هستی‌مان از خودمان نیست. در اشیای پیرامون نیز که بیندیشیم، آنها را همین‌گونه می‌بینیم؛ حیوانات، گیاهان، جمادات، زمین، ستاره‌ها و کهکشان‌ها، همه را پدیده‌هایی می‌یابیم که وجودشان از خودشان نبوده و نیست.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در پیدایش</div>
+        </div>
+
+        <!-- سوال ۱۱ -->
+        <div class="q-block" data-qid="11">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۱</div>
+            <div class="q-text">«ما و این جهان پدیده هستیم، یعنی وجودمان از خودمان نیست.» این جمله مربوط به کدام مقدمه است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۱ · خرداد ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                این جمله مربوط به <span class="kw-tested">مقدمهٔ اول</span> استدلال نیازمندی جهان به خدا در پیدایش است.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در پیدایش</div>
+        </div>
+
+        <!-- سوال ۱۲ -->
+        <div class="q-block" data-qid="12">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۲</div>
+            <div class="q-text">پدیده در اینجا به چه معناست؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span></div>
+            <div class="answer" onclick="reveal(this)">
+                پدیده در اینجا به معنای <span class="kw-untested">موجودی است که وجود و هستی‌اش از خودش نیست</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در پیدایش</div>
+        </div>
+
+        <!-- سوال ۱۳ -->
+        <div class="q-block" data-qid="13">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۳</div>
+            <div class="q-text">بر اساس مقدمهٔ اول، چه چیزهایی پدیده محسوب می‌شوند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span></div>
+            <div class="answer" onclick="reveal(this)">
+                بر اساس مقدمهٔ اول، <span class="kw-untested">حیوانات، گیاهان، جمادات، زمین، ستاره‌ها و کهکشان‌ها</span> همگی پدیده محسوب می‌شوند.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در پیدایش</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <h3>🔸 مقدمهٔ دوم</h3>
+
+        <div class="book-text">
+            <p><strong>مقدمهٔ دوم:</strong> پدیده‌ها، که وجودشان از خودشان نیست، برای موجود شدن نیازمند به <span class="kw-tested">پدیدآورنده‌ای</span> هستند که خودش پدیده نباشد، بلکه وجودش از خودش باشد؛ همان‌طور که چیزهایی که شیرین نیستند، برای شیرین شدن نیازمند به چیزی هستند که خودش شیرین باشد.</p>
+            <div class="book-quote">
+                عبدالرحمان جامی این معنا را در دو بیت چنین بیان می‌کند:<br>
+                «چون تواند که بود هستی‌بخش / ذات نایافته از هستی، بخش»<br>
+                «ناید از وی صفت آب‌دهی / خشک ابری که بود ز آب تهی»
+            </div>
+            <p>آری در آفرینش نیز، یک موجود فقط در صورتی در وجود خود نیازمند به دیگری نیست که خودش <span class="kw-tested">ذاتاً موجود</span> باشد. در این صورت، چنین چیزی دیگر پدیده نیست و نیاز به پدیدآورنده نخواهد داشت؛ <span class="kw-tested">همواره بوده است و همواره خواهد بود.</span></p>
+        </div>
+
+        <!-- سوال ۱۴ -->
+        <div class="q-block" data-qid="14">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۴</div>
+            <div class="q-text">مقدمهٔ دوم استدلال نیازمندی جهان به خدا در پیدایش را بنویسید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۱ · خرداد ۱۴۰۰ · دی ۱۳۹۹ · شهریور ۱۳۹۹</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">پدیده‌ها، که وجودشان از خودشان نیست، برای موجود شدن نیازمند به پدیدآورنده‌ای هستند که خودش پدیده نباشد، بلکه وجودش از خودش باشد.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در پیدایش</div>
+        </div>
+
+        <!-- سوال ۱۵ -->
+        <div class="q-block" data-qid="15">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۵</div>
+            <div class="q-text">«پدیده‌ها، که وجودشان از خودشان نیست، برای موجود شدن نیازمند به پدیدآورنده‌ای هستند که خودش پدیده نباشد، بلکه وجودش از خودش باشد.» این جمله بیانگر چیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · شهریور ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                این جمله بیانگر <span class="kw-tested">مقدمهٔ دوم</span> استدلال نیازمندی جهان به خدا در پیدایش است.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در پیدایش</div>
+        </div>
+
+        <!-- سوال ۱۶ -->
+        <div class="q-block" data-qid="16">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۶</div>
+            <div class="q-text">یک موجود در چه صورتی در وجود خود نیازمند به دیگری نیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۳۹۹ · شهریور ۱۳۹۹</div>
+            <div class="answer" onclick="reveal(this)">
+                یک موجود در صورتی در وجود خود نیازمند به دیگری نیست که <span class="kw-tested">خودش ذاتاً موجود باشد</span>.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در پیدایش</div>
+        </div>
+
+        <!-- سوال ۱۷ -->
+        <div class="q-block" data-qid="17">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۷</div>
+            <div class="q-text">موجودی که ذاتاً موجود باشد، چه ویژگی‌هایی دارد؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · دی ۱۳۹۹</div>
+            <div class="answer" onclick="reveal(this)">
+                موجودی که ذاتاً موجود باشد، <span class="kw-tested">دیگر پدیده نیست و نیاز به پدیدآورنده نخواهد داشت؛ همواره بوده است و همواره خواهد بود.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در پیدایش</div>
+        </div>
+
+        <!-- سوال ۱۸ -->
+        <div class="q-block" data-qid="18">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۸</div>
+            <div class="q-text">عبدالرحمان جامی این معنا را در چه عبارتی بیان کرده است؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span></div>
+            <div class="answer" onclick="reveal(this)">
+                عبدالرحمان جامی این معنا را در دو بیت چنین بیان کرده است: <span class="kw-untested">«چون تواند که بود هستی‌بخش / ذات نایافته از هستی، بخش» و «ناید از وی صفت آب‌دهی / خشک ابری که بود ز آب تهی»</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در پیدایش</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <h3>🔸 نتیجه</h3>
+
+        <div class="book-text">
+            <p><strong>نتیجه:</strong> با توجه به دو مقدمۀ فوق می‌توانیم نتیجه بگیریم که ما و همۀ پدیده‌های جهان، در پدیدآمدن و هست شدنِ خود به آفریننده‌ای نیازمندیم که خودش پدیده نباشد و سرچشمه هستی باشد. این وجود برتر و متعالی <span class="kw-tested">«خدا»</span> نامیده می‌شود.</p>
+        </div>
+
+        <!-- سوال ۱۹ -->
+        <div class="q-block" data-qid="19">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۱۹</div>
+            <div class="q-text">نتیجهٔ استدلال نیازمندی جهان به خدا در پیدایش را بنویسید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۱ · خرداد ۱۴۰۰ · دی ۱۳۹۹ · شهریور ۱۳۹۹ · خرداد ۱۳۹۸</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">ما و همۀ پدیده‌های جهان، در پدیدآمدن و هست شدنِ خود به آفریننده‌ای نیازمندیم که خودش پدیده نباشد و سرچشمه هستی باشد. این وجود برتر و متعالی «خدا» نامیده می‌شود.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در پیدایش</div>
+        </div>
+
+        <!-- سوال ۲۰ -->
+        <div class="q-block" data-qid="20">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۰</div>
+            <div class="q-text">نیازمندی جهان به خدا در پیدایش را با ذکر دو مقدمه و یک نتیجه استدلال کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · دی ۱۳۹۹</div>
+            <div class="answer" onclick="reveal(this)">
+                <strong>مقدمه اول:</strong> <span class="kw-tested">اگر به خود نظر کنیم، خود را پدیده‌ای می‌یابیم که وجود و هستی‌مان از خودمان نیست. در اشیای پیرامون نیز که بیندیشیم، آنها را همین‌گونه می‌بینیم؛ حیوانات، گیاهان، جمادات، زمین، ستاره‌ها و کهکشان‌ها، همه را پدیده‌هایی می‌یابیم که وجودشان از خودشان نبوده و نیست.</span><br>
+                <strong>مقدمه دوم:</strong> <span class="kw-tested">پدیده‌ها، که وجودشان از خودشان نیست، برای موجود شدن نیازمند به پدیدآورنده‌ای هستند که خودش پدیده نباشد، بلکه وجودش از خودش باشد.</span><br>
+                <strong>نتیجه:</strong> <span class="kw-tested">ما و همۀ پدیده‌های جهان، در پدیدآمدن و هست شدنِ خود به آفریننده‌ای نیازمندیم که خودش پدیده نباشد و سرچشمه هستی باشد. این وجود برتر و متعالی «خدا» نامیده می‌شود.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در پیدایش</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <h3>🔸 پاسخ به شبهه (تسلسل)</h3>
+
+        <div class="book-text">
+            <p>برخی می‌پرسند: چرا موجودات این جهان باید به آفریننده نیاز داشته باشند امّا خود آفریننده به خالق نیاز نداشته باشد؟!</p>
+            <p>در پاسخ می‌گوییم: اگر با دقت بیشتر استدلال بیان شده را مرور کنیم، متوجه می‌شویم که جایی برای طرح این سؤال باقی نمی‌ماند. آن استدلال نمی‌گوید که «هر موجودی به آفریننده نیاز دارد». بلی، اگر کسی این را بگوید، باید نتیجه بگیرد که خدا هم به آفریننده نیازمند است. نتیجهٔ چنین حرفی این است که هیچ چیزی وجود پیدا نکند، زیرا هر موجودی را که ما فرض کنیم، باید قبل از آن موجودی باشد تا آن را پدید آورد و این سلسله تا بی‌نهایت پیش خواهد رفت و هیچ‌گاه، هیچ موجودی پدید نخواهد آمد.</p>
+            <p>این همان مفهوم <span class="kw-tested">«تسلسل علل»</span> است، یعنی اینکه سلسلهٔ علت و معلول تا بی‌نهایت ادامه یابد و به علتی نخستین ختم نشود، و این مطلب از نظر عقلی محال است.</p>
+            <p>با توجه به این نکته، عقل انسان نمی‌گوید که هر موجودی به آفریننده نیاز دارد، همان‌طور که نمی‌گوید تمام چیزهای شیرین، حتی شکر و قند، نیازمند به یک شیرین‌کننده هستند، بلکه ذهن ما اگر موجودی را ببیند که قبلاً نبوده و بعد پدید آمده، در اینجا می‌گوید «پدیده» نمی‌تواند خود به خود پدید آید و حتماً آفریننده‌ای آن را پدید آورده است.</p>
+            <p>همان‌طور که ذهن ما نمی‌پذیرد که یک پدیده بدون پدیدآورنده باشد همان‌طور هم، برعکس، نمی‌پذیرد وجودی که ذاتاً موجود است نیازی به پدیدآورنده داشته باشد.</p>
+        </div>
+
+        <!-- سوال ۲۱ -->
+        <div class="q-block" data-qid="21">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۱</div>
+            <div class="q-text">مفهوم «تسلسل علل» را توضیح دهید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · دی ۱۳۹۹</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">تسلسل علل</span> یعنی اینکه <span class="kw-tested">سلسلهٔ علت و معلول تا بی‌نهایت ادامه یابد و به علتی نخستین ختم نشود، و این مطلب از نظر عقلی محال است.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در پیدایش</div>
+        </div>
+
+        <!-- سوال ۲۲ -->
+        <div class="q-block" data-qid="22">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۲</div>
+            <div class="q-text">چرا عقل انسان نمی‌پذیرد که هر موجودی به آفریننده نیاز داشته باشد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span></div>
+            <div class="answer" onclick="reveal(this)">
+                عقل انسان نمی‌پذیرد که هر موجودی به آفریننده نیاز داشته باشد، <span class="kw-untested">زیرا در این صورت باید نتیجه بگیرد که خدا هم به آفریننده نیازمند است و این به تسلسل و عدم پیدایش هیچ موجودی می‌انجامد.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در پیدایش</div>
+        </div>
+
+        <!-- سوال ۲۳ -->
+        <div class="q-block" data-qid="23">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۳</div>
+            <div class="q-text">تشبیه چرخ‌دنده‌ها در ساعت برای توضیح چه مطلبی به کار رفته است؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span></div>
+            <div class="answer" onclick="reveal(this)">
+                تشبیه چرخ‌دنده‌ها در ساعت برای توضیح <span class="kw-untested">مفهوم تسلسل</span> به کار رفته است؛ اینکه یک سلسله از چرخ‌دنده‌ها بدون موتور محرک نمی‌توانند حرکت کنند، همان‌طور که سلسلهٔ علل بدون علت نخستین محال است.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در پیدایش</div>
+        </div>
+
+        <!-- سوال ۲۴ -->
+        <div class="q-block" data-qid="24">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۴</div>
+            <div class="q-text">ذهن ما دربارهٔ پدیده‌ای که قبلاً نبوده و بعد پدید آمده، چه حکمی می‌کند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span></div>
+            <div class="answer" onclick="reveal(this)">
+                ذهن ما اگر موجودی را ببیند که قبلاً نبوده و بعد پدید آمده، <span class="kw-untested">می‌گوید «پدیده» نمی‌تواند خود به خود پدید آید و حتماً آفریننده‌ای آن را پدید آورده است.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در پیدایش</div>
+        </div>
+
+        <!-- سوال ۲۵ -->
+        <div class="q-block" data-qid="25">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۵</div>
+            <div class="q-text">تشبیه شیرینی و شیرین‌کننده برای توضیح چه مطلبی به کار رفته است؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span></div>
+            <div class="answer" onclick="reveal(this)">
+                تشبیه شیرینی و شیرین‌کننده برای توضیح <span class="kw-untested">مقدمهٔ دوم</span> به کار رفته است: همان‌طور که چیزهایی که شیرین نیستند برای شیرین شدن نیازمند به چیزی هستند که خودش شیرین باشد، پدیده‌ها نیز برای موجود شدن نیازمند به پدیدآورنده‌ای هستند که خودش پدیده نباشد.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در پیدایش</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ============================================================ -->
+        <!-- بخش: نیازمندی جهان به خدا در بقا -->
+        <!-- ============================================================ -->
+
+        <h2>🔹 نیازمندی جهان به خدا در بقا</h2>
+
+        <div class="book-text">
+            <p>شما حتماً نام مسجد گوهرشاد را که در جوار حرم مطهر امام رضا ﷺ است، شنیده‌اید. شاید بارها آن را دیده و در آن نماز خوانده‌اید. این مسجد یکی از شاهکارهای هنر ایرانی بازمانده از دوره تیموریان است و جاذبه‌ زیادی برای گردشگران و زائران دارد. این مسجد باشکوه همچنان باقی است اما از معمار و بنا و کارگرانی که آن را با عشق و هنر بنا کرده‌اند خبری نیست. آیا رابطه خدا با جهان نیز مانند رابطه بنا با مسجد است؟</p>
+            <p>اگر اندکی دقت کنیم، درمی‌یابیم که یک تفاوت بنیادین میان این دو رابطه وجود دارد. مسجد گوهرشاد از مصالح ساختمانی مانند خاک و سنگ و گچ و چوب و کاشی و... تشکیل شده که هیچ‌کدام از آنها را بنا به‌وجود نیاورده است. هر یک از این مصالح نیز خواصی دارند که بنا آن را ایجاد نمی‌کند. بنا نه چسبندگی گچ را ایجاد می‌کند و نه سختی و استحکام سنگ را؛ به‌عبارت دیگر بنا نه اجزای ساختمان را پدید آورده و نه خواص آن اجزا را. کار بنا فقط جابه‌جا کردن مواد و چینش آنها است. اما خداوند، <span class="kw-tested">خالق سنگ و گچ و چوب، و خواص آنها و حتی خالق خود بنا</span> است. بر این اساس وجود بنا و نیز وجود مصالح و خواص آنها، همه وابسته به خداست و خداوند هر لحظه اراده کند، آنها از بین می‌روند و ساختمان متلاشی می‌گردد.</p>
+            <p>به همین جهت، <span class="kw-tested">جهان همواره و در هر «آن» به خداوند نیازمند است و این نیاز هیچ‌گاه قطع یا کم نمی‌شود.</span></p>
+            <p>به‌عنوان مثال می‌توان گفت که رابطه خداوند با جهان، تا حدّی شبیه رابطه <span class="kw-untested">مولدِ برق با جریان برق</span> است؛ همین که مولد متوقف شود جریان برق هم قطع می‌گردد و لامپ‌های متصل به آن نیز خاموش می‌شوند.</p>
+            <p>بنابراین، مسجد با ساخته شدن، از بنا بی‌نیاز می‌شود اما موجودات چنین نیستند و <span class="kw-tested">پس از پیدایش نیز همچنان، مانند لحظة نخستِ خلق شدن، به خداوند نیازمند هستند.</span> از این‌رو دائماً با زبان حال، به پیشگاه الهی عرض نیاز می‌کنند.</p>
+        </div>
+
+        <!-- سوال ۲۶ -->
+        <div class="q-block" data-qid="26">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۶</div>
+            <div class="q-text">رابطهٔ خداوند با جهان را تا حدّی می‌توان به چه چیزی تشبیه نمود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۲ · خرداد ۱۴۰۰ · دی ۱۳۹۹</div>
+            <div class="answer" onclick="reveal(this)">
+                رابطهٔ خداوند با جهان را تا حدّی می‌توان به <span class="kw-tested">رابطه مولدِ برق با جریان برق</span> تشبیه نمود.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در بقا</div>
+        </div>
+
+        <!-- سوال ۲۷ -->
+        <div class="q-block" data-qid="27">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۷</div>
+            <div class="q-text">«جهان همواره و در هر «آن» به خداوند نیازمند است و این نیاز هیچ‌گاه قطع یا کم نمی‌شود.» این جمله مربوط به کدام نیاز است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۲ · خرداد ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                این جمله مربوط به <span class="kw-tested">نیازمندی جهان به خدا در بقا</span> است.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در بقا</div>
+        </div>
+
+        <!-- سوال ۲۸ -->
+        <div class="q-block" data-qid="28">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۸</div>
+            <div class="q-text">درستی یا نادرستی: «مسجد با ساخته شدن، از بنا بی‌نیاز می‌شود اما موجودات چنین نیستند و پس از پیدایش نیز همچنان به خداوند نیازمند هستند.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> شهریور ۱۴۰۱ · خرداد ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">صحیح</span> است. مسجد با ساخته شدن از بنا بی‌نیاز می‌شود اما موجودات پس از پیدایش نیز همچنان به خداوند نیازمند هستند.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در بقا</div>
+        </div>
+
+        <!-- سوال ۲۹ -->
+        <div class="q-block" data-qid="29">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۲۹</div>
+            <div class="q-text">تفاوت بنیادین میان رابطهٔ بنا با مسجد و رابطهٔ خداوند با جهان چیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۲ · خرداد ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                تفاوت بنیادین این است که <span class="kw-tested">بنا نه اجزای ساختمان را پدید آورده و نه خواص آن اجزا را؛ کار بنا فقط جابه‌جا کردن مواد و چینش آنها است. اما خداوند، خالق سنگ و گچ و چوب، و خواص آنها و حتی خالق خود بنا است.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در بقا</div>
+        </div>
+
+        <!-- سوال ۳۰ -->
+        <div class="q-block" data-qid="30">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۰</div>
+            <div class="q-text">«زبان حال دائمی موجودات، عرض نیاز به خداوند هم در مرحلهٔ پیدایش و هم در مرحلهٔ بقاست.» این گزاره صحیح است یا غلط؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · دی ۱۳۹۹</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">صحیح</span> است.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در بقا</div>
+        </div>
+
+        <!-- سوال ۳۱ -->
+        <div class="q-block" data-qid="31">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۱</div>
+            <div class="q-text">«هر چه معرفت انسان به خود و رابطه‌اش با خداوند بیشتر شود، احساس نیاز او به خداوند نیز بیشتر می‌گردد.» این گزاره صحیح است یا غلط؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> شهریور ۱۴۰۱ · خرداد ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">صحیح</span> است.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در بقا</div>
+        </div>
+
+        <!-- سوال ۳۲ -->
+        <div class="q-block" data-qid="32">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۲</div>
+            <div class="q-text">چرا موجودات دائماً با زبان حال به پیشگاه الهی عرض نیاز می‌کنند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span></div>
+            <div class="answer" onclick="reveal(this)">
+                موجودات دائماً با زبان حال به پیشگاه الهی عرض نیاز می‌کنند <span class="kw-untested">زیرا پس از پیدایش نیز همچنان، مانند لحظة نخستِ خلق شدن، به خداوند نیازمند هستند.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در بقا</div>
+        </div>
+
+        <!-- سوال ۳۳ -->
+        <div class="q-block" data-qid="33">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۳</div>
+            <div class="q-text">مولوی زبان حال موجودات را چگونه بیان کرده است؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span></div>
+            <div class="answer" onclick="reveal(this)">
+                مولوی زبان حال موجودات را این گونه بیان کرده است: <span class="kw-untested">«ما چو ناییم و نوا در ما ز توست / ما چو کوهیم و صدا در ما ز توست / ما که باشیم ای تو ما را جانِ جان / تا که ما باشیم با تو در میان / های ما هایی‌ایم و هستی ما عدم / تو وجود مطلقی، فانی نما / ما همه شیران ولی شیر عَلَم / حمله‌مان از باد باشد دم به دم»</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نیازمندی جهان به خدا در بقا</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ============================================================ -->
+        <!-- بخش: آگاهی، سرچشمه بندگی -->
+        <!-- ============================================================ -->
+
+        <h2>🔹 آگاهی، سرچشمه بندگی</h2>
+
+        <div class="book-text">
+            <p>انسان‌های ناآگاه نسبت به نیاز دائمی انسان به خداوند، بی‌توجه هستند؛ امّا انسان‌های آگاه دائماً سایهٔ لطف و رحمت خدا را احساس می‌کنند و خود را نیازمند عنایات پیوستهٔ او می‌دانند. هرچه معرفت انسان به خود و رابطه‌اش با خدا بیشتر شود، نیاز به او را بیشتر احساس و ناتوانی و بندگی خود را بیشتر ابراز می‌کند.</p>
+            <p><span class="kw-tested">افزایش خودشناسی ← درک بیشتر فقر و نیاز ← افزایش بندگی</span></p>
+        </div>
+
+        <!-- سوال ۳۴ -->
+        <div class="q-block" data-qid="34">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۴</div>
+            <div class="q-text">«آگاهی سرچشمه بندگی است» این جمله را تبیین کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۳ · دی ۱۴۰۱ · خرداد ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">انسان‌های ناآگاه نسبت به نیاز دائمی انسان به خداوند، بی‌توجه هستند؛ امّا انسان‌های آگاه دائماً سایهٔ لطف و رحمت خدا را احساس می‌کنند و خود را نیازمند عنایات پیوستهٔ او می‌دانند. هرچه معرفت انسان به خود و رابطه‌اش با خدا بیشتر شود، نیاز به او را بیشتر احساس و ناتوانی و بندگی خود را بیشتر ابراز می‌کند.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">آگاهی، سرچشمه بندگی</div>
+        </div>
+
+        <!-- سوال ۳۵ -->
+        <div class="q-block" data-qid="35">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۵</div>
+            <div class="q-text">با توجه به روایت «اللَّهُمَّ لَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ أَبَدًا»، چه چیزی موجب افزایش بندگی می‌شود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۳ · دی ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">افزایش خودشناسی موجب درک بیشتر فقر و نیازمندی انسان، و در نتیجه سبب احساس نیاز دائمی به خدا و افزایش بندگی انسان می‌شود.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">آگاهی، سرچشمه بندگی</div>
+        </div>
+
+        <!-- سوال ۳۶ -->
+        <div class="q-block" data-qid="36">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۶</div>
+            <div class="q-text">چرا پیامبر اسلام (ص) عاجزانه از خداوند می‌خواهد که او را به حال خود واگذار نکند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۰ · خرداد ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">هر چه معرفت انسان به خود و رابطه‌اش با خدا بیش‌تر شود، نیاز به او را بیش‌تر احساس و ناتوانی و بندگی خود را بیش‌تر ابراز می‌کند.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">آگاهی، سرچشمه بندگی</div>
+        </div>
+
+        <!-- سوال ۳۷ -->
+        <div class="q-block" data-qid="37">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۷</div>
+            <div class="q-text">عبارت قرآنی «یَا أَیُّهَا النَّاسُ أَنْتُمُ الْفُقَرَاءُ إِلَى اللَّهِ وَ اللَّهُ هُوَ الْغَنِیُّ الْحَمِیدُ» را ترجمه کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">ای مردم شما به خداوند نیازمند هستید و خداوند بی‌نیاز و ستوده است.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">آگاهی، سرچشمه بندگی</div>
+        </div>
+
+        <!-- سوال ۳۸ -->
+        <div class="q-block" data-qid="38">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۸</div>
+            <div class="q-text">نیاز انسان به خدا شامل چه چیزهایی می‌شود؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · دی ۱۳۹۹</div>
+            <div class="answer" onclick="reveal(this)">
+                نیاز انسان به خدا شامل <span class="kw-tested">نیاز در پیدایش و بقا</span> می‌شود.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">آگاهی، سرچشمه بندگی</div>
+        </div>
+
+        <!-- سوال ۳۹ -->
+        <div class="q-block" data-qid="39">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۳۹</div>
+            <div class="q-text">رابطهٔ افزایش خودشناسی با بندگی را توضیح دهید.</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span></div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-untested">افزایش خودشناسی ← درک بیشتر فقر و نیاز ← افزایش بندگی</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">آگاهی، سرچشمه بندگی</div>
+        </div>
+
+        <!-- سوال ۴۰ -->
+        <div class="q-block" data-qid="40">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۰</div>
+            <div class="q-text">طبق آیهٔ قرآن، خداوند چه صفتی دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span></div>
+            <div class="answer" onclick="reveal(this)">
+                طبق آیهٔ قرآن، خداوند <span class="kw-untested">بی‌نیاز و ستوده</span> است.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">آگاهی، سرچشمه بندگی</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ============================================================ -->
+        <!-- بخش: نور هستی -->
+        <!-- ============================================================ -->
+
+        <h2>🔹 نور هستی</h2>
+
+        <div class="book-text">
+            <p>قرآن کریم، رابطۀ میان خداوند و جهان هستی را با کلمه‌ای بیان می‌کند که در نظر اوّل برای ما شگفت‌انگیز می‌نماید. اما پس از تفکر دقیق به‌معنای آن پی می‌بریم؛ قرآن کریم می‌فرماید:</p>
+            <div class="book-quote">
+                <strong>«اللَّهُ نُورُ السَّمَاوَاتِ وَ الْأَرْضِ»</strong> — خداوند نور آسمان‌ها و زمین است.
+            </div>
+            <p>ما با نور خورشید، نور لامپ و انواع نورهای دیگر آشنا هستیم و می‌دانیم که خداوند از نورهایی نیست که از اجسام ناشی می‌شوند، یعنی منشأ مادی دارند. پس، نور بودن خداوند به چه معناست؟</p>
+            <p>نور آن چیزی است که خودش پیدا و آشکار است و سبب پیدایی و آشکار شدن چیزهای دیگر نیز می‌شود. نورهای معمولی هم این خاصیت را دارند که خودشان آشکارند و سبب آشکارشدن اشیای دیگر هم می‌شوند.</p>
+            <p><span class="kw-tested">خداوند نور هستی است. یعنی تمام موجودات، «وجود» خود را از او می‌گیرند، به سبب او پیدا و آشکار شده و پا به عرصة هستی می‌گذارند و وجودشان به وجود او وابسته است.</span> به همین جهت، هر چیزی در این جهان، بیانگر وجود خالق و آیه‌ای از آیات الهی محسوب می‌شود. درواقع، هر موجودی در حدّ خودش تجلّی خداوند و نشانگر حکمت، قدرت، رحمت و سایر صفات الهی است. از همین رو آنان که به دقت و اندیشه در جهان هستی می‌نگردند، در هر چیزی خدا را مشاهده می‌کنند و علم و قدرت او را می‌بینند.</p>
+        </div>
+
+        <div class="book-original">
+            <strong>شعر:</strong><br>
+            «دلی کز معرفت نور و صفا دید / به هر چیزی که دید اول خدا دید»<br>
+            — شیخ محمود شبستری، گلشن راز
+        </div>
+
+        <div class="book-original">
+            <strong>بابا طاهر:</strong><br>
+            «به هر جا بنگرم کوه و در و دشت / نشانی از قامت رعنا تو بینم<br>
+            به دریا بنگرم دریا تو بینم / به صحرا بنگرم صحرا تو بینم»
+        </div>
+
+        <div class="book-original">
+            <strong>امیرالمؤمنین امام علی ﷺ می‌فرماید:</strong><br>
+            «ما رَأَيْتُ شَيْئًا إِلَّا وَ رَأَيْتُ اللَّهَ قَبْلَهُ وَ بَعْدَهُ وَ مَعَهُ»<br>
+            — هیچ چیزی را ندیدم مگر اینکه خداوند را قبل و بعد و با آن دیدم.
+        </div>
+
+        <!-- سوال ۴۱ -->
+        <div class="q-block" data-qid="41">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۱</div>
+            <div class="q-text">منظور از «نور هستی» بودن خداوند، در آیه شریفه «اللَّهُ نُورُ السَّمَاوَاتِ وَ الْأَرْضِ» چیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۲ · خرداد ۱۴۰۰ · دی ۱۳۹۹ · شهریور ۱۳۹۹</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">خداوند نور هستی است. یعنی تمام موجودات، «وجود» خود را از او می‌گیرند، به سبب او پیدا و آشکار شده و پا به عرصة هستی می‌گذارند و وجودشان به وجود او وابسته است.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نور هستی</div>
+        </div>
+
+        <!-- سوال ۴۲ -->
+        <div class="q-block" data-qid="42">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۲</div>
+            <div class="q-text">«خداوند نور هستی است، یعنی تمام موجودات ...... خود را از او می‌گیرند.» جای خالی را پر کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۰ · خرداد ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">وجود</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نور هستی</div>
+        </div>
+
+        <!-- سوال ۴۳ -->
+        <div class="q-block" data-qid="43">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۳</div>
+            <div class="q-text">با توجه به آیه «اللَّهُ نُورُ السَّمَاوَاتِ وَ الْأَرْضِ»، نور بودن خداوند به چه معناست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰ · دی ۱۳۹۹</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">یعنی تمام موجودات، «وجود» خود را از او می‌گیرند. به سبب او پیدا و آشکار شده و پا به عرصة هستی می‌گذارند و وجودشان به وجود او وابسته است.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نور هستی</div>
+        </div>
+
+        <!-- سوال ۴۴ -->
+        <div class="q-block" data-qid="44">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۴</div>
+            <div class="q-text">بیت «دلی کز معرفت نور و صفا دید / به هر چیزی که دید اول خدا دید» چه شناختی را ممکن می‌داند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۲ · شهریور ۱۴۰۲</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">«خدا در هر چیزی دیدن» که یک شناخت عمیق و والا است.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نور هستی</div>
+        </div>
+
+        <!-- سوال ۴۵ -->
+        <div class="q-block" data-qid="45">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۵</div>
+            <div class="q-text">«خدا را با هر چیزی دیدن» برای انسان، چگونه معرفتی است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۲</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">معرفتی عمیق و والاست که در نگاه نخست، مشکل به نظر می‌آید امّا هدفی قابل دسترس است.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نور هستی</div>
+        </div>
+
+        <!-- سوال ۴۶ -->
+        <div class="q-block" data-qid="46">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۶</div>
+            <div class="q-text">با توجه به بیت «دلی کز معرفت نور و صفا دید / به هر چیزی که دید اول خدا دید»: «در هر چیزی، اول خدا را دیدن» مشروط به چیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> شهریور ۱۴۰۲</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">دل آدمی به نور و صفای معرفت و شناخت رسیده باشد.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نور هستی</div>
+        </div>
+
+        <!-- سوال ۴۷ -->
+        <div class="q-block" data-qid="47">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۷</div>
+            <div class="q-text">چرا رسیدن به معرفت عمیق «خدا را با هر چیزی دیدن» هدفی قابل دسترس به ویژه برای نوجوانان و جوانان است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۱ · خرداد ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">زیرا از پاکی و صفای قلب برخوردارند.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نور هستی</div>
+        </div>
+
+        <!-- سوال ۴۸ -->
+        <div class="q-block" data-qid="48">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۸</div>
+            <div class="q-text">امام علی (ع) در حدیث «ما رَأَيْتُ شَيْئًا إِلَّا وَ رَأَيْتُ اللَّهَ قَبْلَهُ وَ بَعْدَهُ وَ مَعَهُ» به چه مطلبی اشاره دارد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span></div>
+            <div class="answer" onclick="reveal(this)">
+                امام علی (ع) در این حدیث به <span class="kw-untested">اینکه انسان بتواند با هر چیزی خدا را ببیند</span> اشاره دارد؛ معرفتی که قبل و بعد و همراه هر چیزی خدا را مشاهده می‌کند.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نور هستی</div>
+        </div>
+
+        <!-- سوال ۴۹ -->
+        <div class="q-block" data-qid="49">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۴۹</div>
+            <div class="q-text">هر موجودی در حدّ خودش چه چیزی را نشان می‌دهد؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span></div>
+            <div class="answer" onclick="reveal(this)">
+                هر موجودی در حدّ خودش <span class="kw-untested">تجلّی خداوند و نشانگر حکمت، قدرت، رحمت و سایر صفات الهی</span> است.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نور هستی</div>
+        </div>
+
+        <!-- سوال ۵۰ -->
+        <div class="q-block" data-qid="50">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۰</div>
+            <div class="q-text">آنان که به دقت و اندیشه در جهان هستی می‌نگردند، چه چیزی را مشاهده می‌کنند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span></div>
+            <div class="answer" onclick="reveal(this)">
+                آنان که به دقت و اندیشه در جهان هستی می‌نگردند، <span class="kw-untested">در هر چیزی خدا را مشاهده می‌کنند و علم و قدرت او را می‌بینند.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">نور هستی</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ============================================================ -->
+        <!-- بخش: ناتوانی در شناخت ذات و چیستی خداوند -->
+        <!-- ============================================================ -->
+
+        <h2>🔹 ناتوانی در شناخت ذات و چیستی خداوند</h2>
+
+        <div class="book-text">
+            <p>اکنون ممکن است برای شما این سؤال پیش آید که آیا می‌توان به ذات خداوند پی برد و چیستی او را مشخص کرد؟</p>
+            <p>در پاسخ می‌گوییم: موضوعاتی که می‌خواهیم دربارهٔ آنها شناخت پیدا کنیم، دو دسته‌اند:</p>
+            <p><strong>دستهٔ اول:</strong> موضوعاتی هستند که در محدودهٔ شناخت ما قرار می‌گیرند، مانند گیاهان، حیوان‌ها، ستارگان و کهکشان‌ها؛ حتی کهکشان‌های بسیار دور هم ممکن است روزی شناسایی شوند و انسان بتواند به ماهیت و ذات آنها دست یابد. در حقیقت، ذهن ما توان و گنجایش فهم چیستی و ذات چنین موضوعاتی را دارد، زیرا همهٔ آنها اموری محدود هستند.</p>
+            <p><strong>دستهٔ دوم:</strong> موضوعاتی هستند که نامحدودند و ذهن ما گنجایش درک آنها را ندارد؛ زیرا <span class="kw-tested">لازمة شناخت هر چیزی احاطه و دسترسی به آن است.</span> در واقع، ما به دلیل محدود بودن ذهن خود نمی‌توانیم ذات امور نامحدود را تصوّر کنیم و چگونگی وجودشان را دریابیم. <span class="kw-tested">خداوند حقیقتی نامحدود دارد؛ در نتیجه، ذهن ما نمی‌تواند به حقیقت او احاطه پیدا کند و ذاتش را شناسایی نماید.</span> بنابراین، با اینکه ما به وجود خداوند به عنوان آفریدگار جهان پی می‌بریم و صفات او را می‌شناسیم، اما نمی‌توانیم <span class="kw-tested">ذات و چیستی</span> او را دریابیم.</p>
+        </div>
+
+        <!-- سوال ۵۱ -->
+        <div class="q-block" data-qid="51">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۱</div>
+            <div class="q-text">چرا انسان در شناخت ذات و چیستی خداوند ناتوان است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۲ · دی ۱۴۰۱ · شهریور ۱۴۰۱ · خرداد ۱۴۰۰ · دی ۱۳۹۹ · شهریور ۱۳۹۹</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">خداوند حقیقتی نامحدود دارد؛ در نتیجه، ذهن ما نمی‌تواند به حقیقت او احاطه پیدا کند و ذاتش را شناسایی نماید. زیرا لازمه شناخت هر چیزی احاطه و دسترسی به آن است و ما به دلیل محدود بودن ذهن خود نمی‌توانیم ذات امور نامحدود را تصور کنیم.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">ناتوانی در شناخت ذات</div>
+        </div>
+
+        <!-- سوال ۵۲ -->
+        <div class="q-block" data-qid="52">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۲</div>
+            <div class="q-text">جای خالی گزاره را با کلمه مناسب کامل کنید: «گر چه ما به وجود خداوند به عنوان آفریدگار جهان پی می‌بریم اما نمی‌توانیم ...... او را دریابیم.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۱ · شهریور ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">ذات (چیستی)</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">ناتوانی در شناخت ذات</div>
+        </div>
+
+        <!-- سوال ۵۳ -->
+        <div class="q-block" data-qid="53">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۳</div>
+            <div class="q-text">درستی یا نادرستی: «ما، می‌توانیم به وجود خداوند پی ببریم و صفات او را بشناسیم اما نمی‌توانیم چیستی او را دریابیم.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> شهریور ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">صحیح</span> است.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">ناتوانی در شناخت ذات</div>
+        </div>
+
+        <!-- سوال ۵۴ -->
+        <div class="q-block" data-qid="54">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۴</div>
+            <div class="q-text">درستی یا نادرستی: «فقط پیامبران و امامان، می‌توانند ذات خداوند را بشناسند و درک کنند.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> شهریور ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">غلط</span> است.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">ناتوانی در شناخت ذات</div>
+        </div>
+
+        <!-- سوال ۵۵ -->
+        <div class="q-block" data-qid="55">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۵</div>
+            <div class="q-text">چرایی عجز انسان در پی بردن به ذات باریتعالی را تحلیل کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۳</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">لازمة شناخت هر چیز احاطه و دسترسی به آن است. ما به دلیل محدود بودن ذهن خود نمی‌توانیم ذات امور نامحدود را تصور کنیم و بر آن‌ها احاطه داشته باشیم و چگونگی وجودشان را دریابیم. خداوند حقیقتی نامحدود دارد و ما نمی‌توانیم با ذهن محدود خود به حقیقت او احاطه داشته باشیم و ذاتش را شناسایی نماییم.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">ناتوانی در شناخت ذات</div>
+        </div>
+
+        <!-- سوال ۵۶ -->
+        <div class="q-block" data-qid="56">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۶</div>
+            <div class="q-text">با ذکر استدلال، اثبات کنید که ذات و چیستی خداوند قابل شناخت نیست.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۳</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">لازمه شناخت هر چیزی احاطه و دسترسی به آن است، از آنجا که ذات خداوند حقیقتی نامحدود و ذهن انسان‌ها محدود است. بنابراین ما نمی‌توانیم به ذات او احاطه پیدا کرده و او را بشناسیم.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">ناتوانی در شناخت ذات</div>
+        </div>
+
+        <!-- سوال ۵۷ -->
+        <div class="q-block" data-qid="57">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۷</div>
+            <div class="q-text">علت نهی پیامبر (ص) در حدیث «در همه‌چیز تفکر کنید ولی در ذات خداوند تفکر نکنید.» چیست؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۳</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">چون خداوند حقیقتی نامحدود دارد و ذهن ما نمی‌تواند آن را تصور کرده و به چیستی و ذات او پی ببرد.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">ناتوانی در شناخت ذات</div>
+        </div>
+
+        <!-- سوال ۵۸ -->
+        <div class="q-block" data-qid="58">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۸</div>
+            <div class="q-text">«خداوند حقیقتی نامحدود دارد؛ در نتیجه ذهن ما نمی‌تواند به حقیقت او احاطه پیدا کند.» این گزاره صحیح است یا غلط؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۳</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">صحیح</span> است.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">ناتوانی در شناخت ذات</div>
+        </div>
+
+        <!-- سوال ۵۹ -->
+        <div class="q-block" data-qid="59">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۵۹</div>
+            <div class="q-text">موضوعاتی که در محدودهٔ شناخت ما قرار می‌گیرند، چه ویژگی‌ای دارند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span></div>
+            <div class="answer" onclick="reveal(this)">
+                موضوعاتی که در محدودهٔ شناخت ما قرار می‌گیرند، <span class="kw-untested">همگی اموری محدود هستند</span> و ذهن ما توان و گنجایش فهم چیستی و ذات آنها را دارد.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">ناتوانی در شناخت ذات</div>
+        </div>
+
+        <!-- سوال ۶۰ -->
+        <div class="q-block" data-qid="60">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۰</div>
+            <div class="q-text">چرا ذهن ما نمی‌تواند ذات امور نامحدود را تصور کند؟</div>
+            <div class="q-meta"><span class="untested-badge">بکر</span></div>
+            <div class="answer" onclick="reveal(this)">
+                ذهن ما نمی‌تواند ذات امور نامحدود را تصور کند <span class="kw-untested">زیرا لازمه شناخت هر چیزی احاطه و دسترسی به آن است و ذهن ما محدود است.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">ناتوانی در شناخت ذات</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ============================================================ -->
+        <!-- بخش: سوالات ترکیبی / تعاریف -->
+        <!-- ============================================================ -->
+
+        <h2>🔹 تعاریف و مفاهیم کلیدی</h2>
+
+        <!-- سوال ۶۱ -->
+        <div class="q-block" data-qid="61">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۱</div>
+            <div class="q-text">واژه «پدیده» را تعریف کنید.</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۳ · خرداد ۱۴۰۲</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">پدیده موجودی است که وجودش از خودش نیست و نیازمند به پدیدآورنده است.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">تعاریف</div>
+        </div>
+
+        <!-- سوال ۶۲ -->
+        <div class="q-block" data-qid="62">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۲</div>
+            <div class="q-text">در چه صورتی، خداوند، لذّت معرفت عمیق و والا را به انسان خواهد چشاند؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۳</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">اگر قدم پیش گذارد و با عزم و تصمیم قوی حرکت کند.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">تعاریف</div>
+        </div>
+
+        <!-- سوال ۶۳ -->
+        <div class="q-block" data-qid="63">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۳</div>
+            <div class="q-text">«در چه صورتی، وجودی همواره بوده و خواهد بود؟»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> دی ۱۴۰۳</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">در صورتی‌که وجودش از خودش باشد / پدیده نباشد / پدیدآورنده باشد.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">تعاریف</div>
+        </div>
+
+        <!-- سوال ۶۴ -->
+        <div class="q-block" data-qid="64">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۴</div>
+            <div class="q-text">چرا معرفت عمیق و والا برای جوانان و نوجوانان آسان‌تر است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۲</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">دستیابی به معرفت عمیق و والا برای نوجوانان و جوانان آسان‌تر است زیرا پاکی و صفای قلب دارند.</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">تعاریف</div>
+        </div>
+
+        <!-- سوال ۶۵ -->
+        <div class="q-block" data-qid="65">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۵</div>
+            <div class="q-text">درستی یا نادرستی: «هر وجودی نیازمند پدیدآورنده است.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۲</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">غلط</span> است. (زیرا وجودی که ذاتاً موجود باشد، نیازمند پدیدآورنده نیست.)
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">تعاریف</div>
+        </div>
+
+        <!-- سوال ۶۶ -->
+        <div class="q-block" data-qid="66">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۶</div>
+            <div class="q-text">درستی یا نادرستی: «همچنان که یک مدرسه پس از ساخته شدن بی‌نیاز از بنا است، موجودات نیز پس از پیدایش، بی‌نیاز از خدایند.»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> شهریور ۱۴۰۱</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">غلط</span> است. موجودات پس از پیدایش نیز همچنان به خداوند نیازمند هستند.
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">تعاریف</div>
+        </div>
+
+        <!-- سوال ۶۷ -->
+        <div class="q-block" data-qid="67">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۷</div>
+            <div class="q-text">کدام گزینه بیانگر نیازمندی انسان به خداوند است؟ (الف) «اللَّهُمَّ لَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ أَبَدًا» (ب) «تَفَكَّرُوا فِي كُلِّ شَيْءٍ وَ لَا تَفَكَّرُوا فِي ذَاتِ اللَّهِ»</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">گزینه الف</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">تعاریف</div>
+        </div>
+
+        <!-- سوال ۶۸ -->
+        <div class="q-block" data-qid="68">
+            <button class="star-btn" onclick="toggleStar(this)" aria-label="ستاره">⭐</button>
+            <div class="q-label">📌 سوال ۶۸</div>
+            <div class="q-text">براساس حدیث پیامبر (ص) «تَفَكَّرُوا فِي كُلِّ شَيْءٍ وَ لَا تَفَكَّرُوا فِي ذَاتِ اللَّهِ» چرا انسان از تفکر در ذات الهی نهی شده است؟</div>
+            <div class="q-meta"><span class="tested-badge">آزمون‌شده</span> خرداد ۱۴۰۰</div>
+            <div class="answer" onclick="reveal(this)">
+                <span class="kw-tested">به دلیل محدود بودن ذهن انسان (نامحدود بودن ذات الهی).</span>
+                <span class="click-hint">🔍 برای دیدن پاسخ کلیک کنید</span>
+            </div>
+            <div class="ref">تعاریف</div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ============================================================ -->
+        <!-- بخش پاورقی: توضیحات پایانی -->
+        <!-- ============================================================ -->
+
+        <div class="footnote-note">
+            <strong>📌 نکته:</strong> تمام پاسخ‌ها بر اساس <strong>کتاب درسی</strong> و <strong>پاسخنامه‌های کلیدی امتحانات نهایی</strong> (خرداد، شهریور، دی ماه ۱۳۹۸ تا ۱۴۰۴) تدوین شده است.
+            <br>
+            <span style="display:inline-block;margin-top:0.25rem;">
+                <span style="background:#e7e5e4;padding:0.05rem 0.5rem;border-radius:3px;font-weight:700;">پررنگ + زیرخط ممتد</span> = کلیدواژه‌های آزمون‌شده (نمره‌آور در امتحانات نهایی)
+                &nbsp;&nbsp;|&nbsp;&nbsp;
+                <span style="background:#f1efec;padding:0.05rem 0.5rem;border-radius:3px;font-weight:600;">نیمه‌پررنگ + زیرخط چین‌دار</span> = مفاهیم بکر (احتمال طراحی سوال)
+            </span>
+        </div>
+
+        <div style="margin-top:2rem;text-align:center;font-size:0.85rem;color:#a8a29e;border-top:1px solid #e7e5e4;padding-top:1.5rem;">
+            بانک سوالات درس ۱ · دین و زندگی ۲ · پایه دوازدهم · تمامی سوالات امتحانات نهایی ۱۳۹۸–۱۴۰۴
+        </div>
+</div>
+
+    <script>
+        // ----- Reveal answer -----
+        function reveal(el) {
+            el.classList.toggle('revealed');
+            const hint = el.querySelector('.click-hint');
+            if (hint) {
+                if (el.classList.contains('revealed')) {
+                    hint.textContent = '✅ پاسخ نمایان است — برای مخفی کردن دوباره کلیک کنید';
+                } else {
+                    hint.textContent = '🔍 برای دیدن پاسخ کلیک کنید';
+                }
+            }
+        }
+
+        function toggleAllAnswers() {
+            const answers = document.querySelectorAll('.answer');
+            const allRevealed = Array.from(answers).every(a => a.classList.contains('revealed'));
+            answers.forEach(a => {
+                if (allRevealed) {
+                    a.classList.remove('revealed');
+                    const hint = a.querySelector('.click-hint');
+                    if (hint) hint.textContent = '🔍 برای دیدن پاسخ کلیک کنید';
+                } else {
+                    a.classList.add('revealed');
+                    const hint = a.querySelector('.click-hint');
+                    if (hint) hint.textContent = '✅ پاسخ نمایان است — برای مخفی کردن دوباره کلیک کنید';
+                }
+            });
+        }
+
+        // ----- Star functionality -----
+        function toggleStar(btn) {
+            const block = btn.closest('.q-block');
+            if (!block) return;
+            block.classList.toggle('starred');
+            const qid = block.dataset.qid;
+            if (qid) {
+                const starred = block.classList.contains('starred');
+                const storage = JSON.parse(localStorage.getItem('starredQuestions') || '{}');
+                storage[qid] = starred;
+                localStorage.setItem('starredQuestions', JSON.stringify(storage));
+            }
+            updateCounts();
+            const activeTab = document.querySelector('.tab-btn.active');
+            if (activeTab && activeTab.dataset.tab === 'starred') {
+                filterQuestions('starred');
+            }
+        }
+
+        function loadStars() {
+            const storage = JSON.parse(localStorage.getItem('starredQuestions') || '{}');
+            document.querySelectorAll('.q-block').forEach(block => {
+                const qid = block.dataset.qid;
+                if (qid && storage[qid]) {
+                    block.classList.add('starred');
+                } else {
+                    block.classList.remove('starred');
+                }
+            });
+            updateCounts();
+        }
+
+        function updateCounts() {
+            const all = document.querySelectorAll('.q-block');
+            const starred = document.querySelectorAll('.q-block.starred');
+            document.getElementById('allCount').textContent = all.length;
+            document.getElementById('starredCount').textContent = starred.length;
+        }
+
+        // ----- Tabs & Filtering -----
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.tab === tab) {
+                    btn.classList.add('active');
+                }
+            });
+            filterQuestions(tab);
+        }
+
+        function filterQuestions(tab) {
+            const blocks = document.querySelectorAll('.q-block');
+            if (tab === 'all') {
+                blocks.forEach(b => b.classList.remove('hidden-by-filter'));
+            } else if (tab === 'starred') {
+                blocks.forEach(b => {
+                    if (b.classList.contains('starred')) {
+                        b.classList.remove('hidden-by-filter');
+                    } else {
+                        b.classList.add('hidden-by-filter');
+                    }
+                });
+            }
+        }
+
+        // ----- Initialize -----
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStars();
+            filterQuestions('all');
+        });
+    </script>
+
+</body>
+</html>

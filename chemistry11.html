@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>عامل نارنجی 🧪 | شیمی ۲ (یازدهم)</title>
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+  /* ============ RESET & BASE ============ */
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Vazirmatn","Tahoma",sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    transition:background .35s ease, color .35s ease;
+    padding-bottom:78px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  body.no-anim, body.no-anim *{
+    transition:none !important;
+    animation:none !important;
+  }
+  button, input{font-family:inherit;}
+  button{cursor:pointer;}
+  ::-webkit-scrollbar{width:8px; height:8px;}
+  ::-webkit-scrollbar-thumb{background:var(--border); border-radius:10px;}
+
+  /* ============ THEME VARIABLES ============ */
+  /* Dark: amber/orange (default — matches "عامل نارنجی") */
+  :root, [data-theme="dark-amber"]{
+    --bg: radial-gradient(circle at 20% 0%, #3a2008 0%, #1f1206 45%, #100a04 100%);
+    --bg-solid:#1f1206;
+    --card-bg: rgba(255,255,255,0.045);
+    --card-border: rgba(255,255,255,0.09);
+    --text:#fdf1e2;
+    --muted:#c2a487;
+    --primary:#ff8a3d;
+    --primary2:#e6631a;
+    --accent:#ffd166;
+    --danger:#ff6b6b;
+    --border: rgba(255,255,255,0.09);
+    --shadow: 0 8px 30px rgba(0,0,0,.4);
+    --chip-bg: rgba(255,138,61,.16);
+    --input-bg: rgba(255,255,255,0.06);
+    --mark-bg: rgba(255,209,102,.24);
+    --mark-text:#ffd873;
+  }
+  [data-theme="dark-forest"]{
+    --bg: radial-gradient(circle at 80% 0%, #0f2b1c 0%, #0a1a11 45%, #050d08 100%);
+    --bg-solid:#0a1a11;
+    --card-bg: rgba(255,255,255,0.045);
+    --card-border: rgba(255,255,255,0.09);
+    --text:#ecfaf1;
+    --muted:#8fb5a0;
+    --primary:#3ed17f;
+    --primary2:#1fa35c;
+    --accent:#c9e94c;
+    --danger:#ff6b6b;
+    --border: rgba(255,255,255,0.09);
+    --shadow: 0 8px 30px rgba(0,0,0,.4);
+    --chip-bg: rgba(62,209,127,.16);
+    --input-bg: rgba(255,255,255,0.06);
+    --mark-bg: rgba(201,233,76,.22);
+    --mark-text:#e1f28a;
+  }
+  [data-theme="dark-ruby"]{
+    --bg: radial-gradient(circle at 15% 10%, #3a0f1a 0%, #220a10 45%, #120508 100%);
+    --bg-solid:#220a10;
+    --card-bg: rgba(255,255,255,0.05);
+    --card-border: rgba(255,255,255,0.1);
+    --text:#fdeef0;
+    --muted:#cfa0a8;
+    --primary:#ff5c7a;
+    --primary2:#d6294f;
+    --accent:#ffb24c;
+    --danger:#ff6b6b;
+    --border: rgba(255,255,255,0.1);
+    --shadow: 0 8px 34px rgba(0,0,0,.42);
+    --chip-bg: rgba(255,92,122,.16);
+    --input-bg: rgba(255,255,255,0.07);
+    --mark-bg: rgba(255,178,76,.22);
+    --mark-text:#ffcf94;
+  }
+  [data-theme="dark-ocean"]{
+    --bg: radial-gradient(circle at 50% 0%, #0c2740 0%, #081a2c 45%, #050f1c 100%);
+    --bg-solid:#081a2c;
+    --card-bg: rgba(255,255,255,0.045);
+    --card-border: rgba(255,255,255,0.09);
+    --text:#e8f4ff;
+    --muted:#89a3bd;
+    --primary:#3ea8ff;
+    --primary2:#1c74c9;
+    --accent:#ffb15c;
+    --danger:#ff6b6b;
+    --border: rgba(255,255,255,0.09);
+    --shadow: 0 8px 30px rgba(0,0,0,.35);
+    --chip-bg: rgba(62,168,255,.16);
+    --input-bg: rgba(255,255,255,0.06);
+    --mark-bg: rgba(255,177,92,.22);
+    --mark-text:#ffcf9f;
+  }
+  [data-theme="light-citrus"]{
+    --bg: radial-gradient(circle at 20% 0%, #fff2df 0%, #fffaf3 45%, #ffffff 100%);
+    --bg-solid:#fffaf3;
+    --card-bg: rgba(255,255,255,0.72);
+    --card-border: rgba(150,80,10,0.08);
+    --text:#3a2408;
+    --muted:#8f7350;
+    --primary:#e6822a;
+    --primary2:#bd5f14;
+    --accent:#2f9e6b;
+    --danger:#d64545;
+    --border: rgba(150,80,10,0.1);
+    --shadow: 0 8px 26px rgba(120,70,10,.1);
+    --chip-bg: rgba(230,130,42,.12);
+    --input-bg: rgba(150,80,10,0.05);
+    --mark-bg: rgba(47,158,107,.16);
+    --mark-text:#1f6e4a;
+  }
+  [data-theme="light-mint"]{
+    --bg: radial-gradient(circle at 80% 0%, #e8fff3 0%, #f4fdf8 45%, #ffffff 100%);
+    --bg-solid:#f4fdf8;
+    --card-bg: rgba(255,255,255,0.72);
+    --card-border: rgba(10,110,70,0.08);
+    --text:#0f3324;
+    --muted:#5c8371;
+    --primary:#149863;
+    --primary2:#0c7a4d;
+    --accent:#e0692b;
+    --danger:#d64545;
+    --border: rgba(10,110,70,0.1);
+    --shadow: 0 8px 26px rgba(10,90,60,.1);
+    --chip-bg: rgba(20,152,99,.1);
+    --input-bg: rgba(10,110,70,0.05);
+    --mark-bg: rgba(224,105,43,.18);
+    --mark-text:#a3480f;
+  }
+  [data-theme="light-sky"]{
+    --bg: radial-gradient(circle at 20% 0%, #eaf6ff 0%, #f4fafd 45%, #ffffff 100%);
+    --bg-solid:#f4fafd;
+    --card-bg: rgba(255,255,255,0.7);
+    --card-border: rgba(20,70,110,0.08);
+    --text:#0f2a3d;
+    --muted:#5a7488;
+    --primary:#1a7fd6;
+    --primary2:#125fa3;
+    --accent:#e0692b;
+    --danger:#d64545;
+    --border: rgba(20,70,110,0.1);
+    --shadow: 0 8px 26px rgba(20,60,90,.1);
+    --chip-bg: rgba(26,127,214,.1);
+    --input-bg: rgba(20,70,110,0.05);
+    --mark-bg: rgba(224,105,43,.18);
+    --mark-text:#a3480f;
+  }
+  [data-theme="light-blossom"]{
+    --bg: radial-gradient(circle at 80% 0%, #fff0f5 0%, #fdf6f9 45%, #ffffff 100%);
+    --bg-solid:#fdf6f9;
+    --card-bg: rgba(255,255,255,0.72);
+    --card-border: rgba(140,30,80,0.08);
+    --text:#3a1526;
+    --muted:#93677f;
+    --primary:#d6528f;
+    --primary2:#b23370;
+    --accent:#e6822a;
+    --danger:#d64545;
+    --border: rgba(140,30,80,0.1);
+    --shadow: 0 8px 26px rgba(120,20,70,.1);
+    --chip-bg: rgba(214,82,143,.12);
+    --input-bg: rgba(140,30,80,0.05);
+    --mark-bg: rgba(230,130,42,.18);
+    --mark-text:#a35617;
+  }
+
+  /* ============ FONT SIZE SCALES ============ */
+  [data-fontsize="sm"]{ font-size:14px; }
+  [data-fontsize="md"]{ font-size:16px; }
+  [data-fontsize="lg"]{ font-size:18px; }
+  [data-fontsize="xl"]{ font-size:20px; }
+
+  /* ============ LAYOUT ============ */
+  #app{max-width:640px; margin:0 auto; min-height:100vh; position:relative;}
+  .main-content{padding:12px 14px 24px;}
+
+  /* ============ TOP BAR ============ */
+  .topbar{
+    position:sticky; top:0; z-index:60;
+    background:var(--bg-solid);
+    background:color-mix(in srgb, var(--bg-solid) 88%, transparent);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+    padding:10px 14px;
+  }
+  .topbar-row{display:flex; align-items:center; justify-content:space-between; max-width:640px; margin:0 auto;}
+  .brand{font-weight:800; font-size:1.05em; display:flex; align-items:center; gap:6px;}
+  .brand span{background:linear-gradient(90deg,var(--primary),var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .timer-box{
+    display:flex; align-items:center; gap:6px; background:var(--card-bg); border:1px solid var(--border);
+    border-radius:999px; padding:4px 6px 4px 10px;
+  }
+  .timer-display{font-size:.8em; font-weight:700; color:var(--muted); min-width:46px; text-align:center; font-variant-numeric:tabular-nums;}
+  .timer-btn{
+    width:26px; height:26px; border-radius:50%; border:none; background:var(--chip-bg); color:var(--primary);
+    font-size:.8em; display:flex; align-items:center; justify-content:center;
+  }
+
+  /* ============ GENERIC CARD ============ */
+  .glass-card{
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+  }
+
+  /* ============ BREADCRUMB ============ */
+  .breadcrumb{
+    font-size:.78em; color:var(--muted); margin-bottom:10px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+  }
+  .breadcrumb b{color:var(--primary); font-weight:700;}
+
+  /* ============ CHAPTER SELECTOR ============ */
+  .chapter-scroller{
+    display:flex; gap:9px; overflow-x:auto; padding-bottom:10px; margin-bottom:12px;
+    scrollbar-width:none;
+  }
+  .chapter-scroller::-webkit-scrollbar{display:none;}
+  .chapter-chip{
+    flex:none; min-width:128px; padding:12px 14px; border-radius:16px; cursor:pointer;
+    background:var(--card-bg); border:1.5px solid var(--card-border); position:relative; overflow:hidden;
+  }
+  .chapter-chip.active{border-color:var(--primary); box-shadow:0 0 0 3px var(--chip-bg);}
+  .chapter-chip .cc-num{font-size:.7em; font-weight:800; color:var(--primary); margin-bottom:3px; display:block;}
+  .chapter-chip .cc-title{font-size:.78em; font-weight:700; line-height:1.5; display:block;}
+  .chapter-chip .cc-bar{height:4px; border-radius:4px; background:var(--border); margin-top:8px; overflow:hidden;}
+  .chapter-chip .cc-bar-fill{height:100%; background:linear-gradient(90deg,var(--primary),var(--primary2));}
+
+  /* ============ CATEGORY FILTER CHIPS ============ */
+  .filter-row{display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;}
+  .filter-chip{
+    padding:7px 15px; border-radius:999px; font-size:.78em; font-weight:700;
+    background:var(--card-bg); border:1.5px solid var(--card-border); color:var(--muted);
+  }
+  .filter-chip.active{background:var(--primary); border-color:var(--primary); color:#08140f;}
+
+  /* ============ STUDY CARD ============ */
+  .study-card{padding:26px 20px 20px; margin-bottom:16px; position:relative; min-height:170px;}
+  .study-card .status-badge{
+    position:absolute; top:14px; left:14px; font-size:.68em; font-weight:800; padding:3px 10px; border-radius:999px;
+  }
+  .status-badge.learned{background:rgba(31,210,140,.18); color:var(--primary);}
+  .status-badge.review{background:rgba(255,111,97,.18); color:var(--danger);}
+  .item-text{font-size:1.08em; line-height:2.05; font-weight:500;}
+  .item-text mark.hl{
+    background:var(--mark-bg); color:var(--mark-text); border-radius:6px; padding:1px 5px; font-weight:800;
+    box-decoration-break:clone; -webkit-box-decoration-break:clone;
+  }
+  .item-cat-tag{
+    display:inline-block; font-size:.68em; font-weight:700; color:var(--muted); margin-top:14px;
+    background:var(--input-bg); padding:3px 10px; border-radius:999px;
+  }
+
+  .action-row{display:flex; gap:10px; margin-bottom:14px;}
+  .action-btn{
+    flex:1; padding:13px 10px; border-radius:14px; border:1.5px solid var(--card-border);
+    background:var(--card-bg); font-size:.86em; font-weight:800; color:var(--text);
+    display:flex; align-items:center; justify-content:center; gap:6px;
+  }
+  .action-btn.learn.active{background:linear-gradient(135deg,var(--primary),var(--primary2)); color:#08140f; border-color:transparent;}
+  .action-btn.flag.active{background:linear-gradient(135deg,#ff8a7a,var(--danger)); color:#2a0505; border-color:transparent;}
+
+  .nav-row{display:flex; gap:10px;}
+  .nav-arrow-btn{
+    flex:1; padding:13px; border-radius:14px; border:none;
+    background:var(--card-bg); border:1.5px solid var(--card-border); color:var(--text); font-weight:800; font-size:.86em;
+  }
+  .nav-arrow-btn:disabled{opacity:.35;}
+  .nav-arrow-btn.primary{background:linear-gradient(135deg,var(--primary),var(--primary2)); color:#08140f; border-color:transparent;}
+
+  /* ============ PROGRESS RING (settings) ============ */
+  .ring-wrap{display:flex; flex-direction:column; align-items:center; gap:10px; padding:22px 10px;}
+  .ring-percent{font-size:1.7em; font-weight:900;}
+  .ring-label{font-size:.78em; color:var(--muted);}
+
+  /* ============ STATS GRID ============ */
+  .stats-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin:14px 0;}
+  .stat-box{padding:14px 8px; text-align:center; border-radius:14px;}
+  .stat-box .sv{font-size:1.3em; font-weight:900;}
+  .stat-box .sl{font-size:.68em; color:var(--muted); margin-top:3px;}
+
+  /* ============ HEATMAP ============ */
+  .heatmap-row{display:flex; flex-direction:column; gap:10px; margin:14px 0;}
+  .heat-item{padding:13px 15px; display:flex; align-items:center; gap:12px;}
+  .heat-badge{
+    width:38px; height:38px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    font-weight:900; font-size:.85em; flex:none; color:#08140f;
+  }
+  .heat-info{flex:1; min-width:0;}
+  .heat-title{font-size:.85em; font-weight:700; margin-bottom:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .heat-bar-bg{height:7px; border-radius:7px; background:var(--border); overflow:hidden;}
+  .heat-bar-fill{height:100%; border-radius:7px;}
+  .heat-pct{font-size:.78em; font-weight:800; flex:none; min-width:34px; text-align:left;}
+
+  /* ============ SECTION TITLE ============ */
+  .section-h{font-size:1.02em; font-weight:800; margin:20px 4px 10px; display:flex; align-items:center; gap:7px;}
+
+  /* ============ THEME GRID ============ */
+  .theme-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:6px;}
+  .theme-swatch{
+    aspect-ratio:1; border-radius:14px; cursor:pointer; position:relative; border:2px solid transparent;
+    display:flex; align-items:flex-end; justify-content:center; padding-bottom:6px; overflow:hidden;
+  }
+  .theme-swatch.active{border-color:var(--text); box-shadow:0 0 0 3px var(--chip-bg);}
+  .theme-swatch .tsw-check{
+    position:absolute; top:5px; left:5px; width:18px; height:18px; border-radius:50%; background:#fff;
+    color:#111; font-size:.65em; display:flex; align-items:center; justify-content:center; font-weight:900;
+  }
+  .theme-swatch .tsw-name{font-size:.6em; font-weight:800; background:rgba(0,0,0,.35); color:#fff; padding:1px 6px; border-radius:999px;}
+
+  /* ============ SEGMENTED CONTROL (font size / toggles) ============ */
+  .segmented{display:flex; background:var(--input-bg); border-radius:12px; padding:4px; gap:4px;}
+  .segmented button{
+    flex:1; padding:9px 4px; border:none; background:transparent; border-radius:9px; font-size:.8em; font-weight:700; color:var(--muted);
+  }
+  .segmented button.active{background:var(--primary); color:#08140f;}
+
+  .toggle-row{display:flex; align-items:center; justify-content:space-between; padding:14px 4px;}
+  .toggle-row .tr-label{font-size:.88em; font-weight:700;}
+  .toggle-row .tr-desc{font-size:.72em; color:var(--muted); margin-top:2px;}
+  .switch{position:relative; width:46px; height:26px; flex:none;}
+  .switch input{opacity:0; width:0; height:0;}
+  .slider-switch{
+    position:absolute; inset:0; background:var(--border); border-radius:999px; cursor:pointer; transition:.25s;
+  }
+  .slider-switch::before{
+    content:""; position:absolute; width:20px; height:20px; right:3px; top:3px; background:#fff; border-radius:50%; transition:.25s;
+  }
+  .switch input:checked + .slider-switch{background:var(--primary);}
+  .switch input:checked + .slider-switch::before{transform:translateX(-20px);}
+
+  /* ============ SEARCH ============ */
+  .search-input-wrap{
+    display:flex; align-items:center; gap:9px; padding:12px 16px; margin-bottom:14px;
+  }
+  .search-input-wrap input{
+    flex:1; border:none; outline:none; background:transparent; color:var(--text); font-size:.92em;
+  }
+  .search-result-item{padding:13px 15px; margin-bottom:9px; cursor:pointer;}
+  .search-result-item .sr-chapter{font-size:.68em; font-weight:800; color:var(--primary); margin-bottom:5px;}
+  .search-result-item .sr-text{font-size:.86em; line-height:1.85;}
+  .search-result-item .sr-text b{color:var(--accent); font-weight:800;}
+
+  /* ============ REVIEW LIST ============ */
+  .review-row{padding:14px 15px; margin-bottom:10px; display:flex; align-items:flex-start; gap:12px;}
+  .review-row .rr-chip{
+    font-size:.65em; font-weight:800; color:var(--primary); background:var(--chip-bg); padding:2px 8px; border-radius:999px; flex:none;
+  }
+  .review-row .rr-text{flex:1; font-size:.84em; line-height:1.8;}
+  .review-row .rr-actions{display:flex; flex-direction:column; gap:6px; flex:none;}
+  .rr-mini-btn{
+    width:34px; height:34px; border-radius:10px; border:1px solid var(--card-border); background:var(--input-bg); font-size:.9em;
+  }
+
+  /* ============ QUIZ ============ */
+  .quiz-setup-card{padding:20px; margin-bottom:14px;}
+  .quiz-setup-label{font-size:.82em; font-weight:800; margin:14px 0 9px;}
+  .chip-select-row{display:flex; gap:8px; flex-wrap:wrap;}
+  .chip-select{
+    padding:8px 14px; border-radius:999px; font-size:.78em; font-weight:700; background:var(--input-bg);
+    border:1.5px solid var(--card-border); color:var(--muted);
+  }
+  .chip-select.active{background:var(--primary); color:#08140f; border-color:var(--primary);}
+  .start-quiz-btn{
+    width:100%; padding:15px; border:none; border-radius:16px; margin-top:20px;
+    background:linear-gradient(135deg,var(--primary),var(--primary2)); color:#08140f; font-weight:900; font-size:.95em;
+    box-shadow:var(--shadow);
+  }
+  .start-quiz-btn:disabled{opacity:.4;}
+
+  .quiz-progress-bar{height:8px; border-radius:8px; background:var(--border); overflow:hidden; margin-bottom:6px;}
+  .quiz-progress-fill{height:100%; background:linear-gradient(90deg,var(--primary),var(--accent)); transition:width .25s;}
+  .quiz-meta-row{display:flex; justify-content:space-between; font-size:.74em; color:var(--muted); margin-bottom:16px; font-weight:700;}
+  .quiz-timer-ring{font-weight:900; color:var(--accent);}
+  .quiz-q-card{padding:22px 18px; margin-bottom:16px;}
+  .quiz-q-text{font-size:1.02em; font-weight:700; line-height:1.9; margin-bottom:6px;}
+  .quiz-blank{color:var(--primary); font-weight:900; border-bottom:2px dashed var(--primary); padding:0 4px;}
+  .quiz-opts{display:flex; flex-direction:column; gap:9px; margin-top:16px;}
+  .quiz-opt-btn{
+    padding:13px 15px; border-radius:13px; border:1.5px solid var(--card-border); background:var(--input-bg);
+    text-align:right; font-size:.88em; font-weight:700; color:var(--text);
+  }
+  .quiz-opt-btn.correct{background:rgba(31,210,140,.2); border-color:var(--primary); color:var(--primary);}
+  .quiz-opt-btn.wrong{background:rgba(255,107,107,.18); border-color:var(--danger); color:var(--danger);}
+  .quiz-opt-btn.disabled{pointer-events:none; opacity:.75;}
+
+  .quiz-result-card{padding:28px 20px; text-align:center; margin-bottom:16px;}
+  .quiz-result-emoji{font-size:2.6em; margin-bottom:8px;}
+  .quiz-result-score{font-size:2.1em; font-weight:900;}
+  .quiz-result-sub{font-size:.82em; color:var(--muted); margin-top:5px;}
+  .quiz-result-actions{display:flex; gap:9px; margin-top:18px;}
+  .qr-btn{flex:1; padding:12px; border:none; border-radius:13px; font-weight:800; font-size:.84em;}
+  .qr-btn.primary{background:linear-gradient(135deg,var(--primary),var(--primary2)); color:#08140f;}
+  .qr-btn.ghost{background:var(--input-bg); color:var(--text); border:1.5px solid var(--card-border);}
+
+  .review-answer-item{padding:12px 14px; margin-bottom:9px; font-size:.82em; line-height:1.8;}
+  .review-answer-item.wrong{border-color:var(--danger);}
+  .review-answer-item .ra-q{font-weight:700; margin-bottom:6px;}
+  .review-answer-item .ra-line{margin-top:3px;}
+  .review-answer-item .ra-correct{color:var(--primary); font-weight:700;}
+  .review-answer-item .ra-wrong{color:var(--danger); font-weight:700;}
+
+  /* ============ BOTTOM NAV ============ */
+  .bottom-nav{
+    position:fixed; bottom:0; left:0; right:0; z-index:70;
+    display:flex; justify-content:space-around;
+    background:var(--bg-solid);
+    background:color-mix(in srgb, var(--bg-solid) 90%, transparent);
+    backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    border-top:1px solid var(--border);
+    padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+    max-width:640px; margin:0 auto;
+  }
+  .nav-btn{
+    flex:1; background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:3px;
+    padding:5px 2px; color:var(--muted); border-radius:12px;
+  }
+  .nav-btn.active{color:var(--primary);}
+  .nav-icon{font-size:1.25em;}
+  .nav-label{font-size:.63em; font-weight:700;}
+
+  /* ============ EMPTY STATE ============ */
+  .empty-state{text-align:center; padding:50px 20px; color:var(--muted);}
+  .empty-state .es-emoji{font-size:2.6em; margin-bottom:10px;}
+  .empty-state .es-text{font-size:.88em; line-height:1.9;}
+
+  /* ============ DANGER BUTTON ============ */
+  .danger-btn{
+    width:100%; padding:13px; border-radius:13px; border:1.5px solid rgba(255,107,107,.4);
+    background:rgba(255,107,107,.08); color:var(--danger); font-weight:800; font-size:.85em; margin-top:8px;
+  }
+
+  /* ============ TOAST ============ */
+  .toast{
+    position:fixed; bottom:92px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--card-bg); backdrop-filter:blur(14px); border:1px solid var(--card-border);
+    color:var(--text); padding:11px 20px; border-radius:999px; font-size:.82em; font-weight:700;
+    box-shadow:var(--shadow); opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; z-index:100;
+    max-width:88%; text-align:center;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  /* ============ ANIMATIONS ============ */
+  @keyframes fadeSlideIn{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+  .anim-in{animation:fadeSlideIn .32s ease;}
+
+  @keyframes popIn{ from{opacity:0; transform:scale(.9);} to{opacity:1; transform:scale(1);} }
+  .anim-pop{animation:popIn .28s ease;}
+
+  /* ============ RESPONSIVE ============ */
+  @media(min-width:480px){
+    .theme-grid{grid-template-columns:repeat(4,1fr);}
+  }
+
+  /* extensions */
+  .nav-btn .nav-label{font-size:.62em;}
+  .daily-bar{font-size:.8em;margin:2px 0 10px;color:var(--muted);}
+  .db-track,.an-track{height:7px;border-radius:99px;background:var(--chip-bg);overflow:hidden;margin-top:5px;}
+  .db-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--primary2));border-radius:99px;transition:width .4s;}
+  .note-box{width:100%;box-sizing:border-box;margin:10px 0 4px;padding:10px 12px;border-radius:14px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:.86em;resize:vertical;}
+  .mark-btn{display:block;margin:12px auto 0;background:var(--chip-bg);border:1px solid var(--border);color:var(--text);padding:6px 14px;border-radius:99px;font-family:inherit;font-size:.78em;cursor:pointer;}
+  .mark-btn.on{border-color:var(--primary);color:var(--primary);}
+  .rr-note{font-size:.78em;color:var(--muted);margin-top:6px;}
+  .q-img{display:block;max-width:100%;margin:12px auto 0;border-radius:10px;background:#fff;}
+  .q-img{cursor:zoom-in;}
+  #zoomBox{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.92);display:none;overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 52px) 0 24px;}
+  #zoomBox.on{display:block;}
+  #zoomBox img{display:block;width:230%;max-width:none;margin:0 0 0 auto;background:#fff;}
+  #zoomClose{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:12px;z-index:10000;display:none;border:0;border-radius:12px;padding:10px 16px;font:700 14px Vazirmatn,sans-serif;background:#ff7a3d;color:#fff;}
+  #zoomBox.on + #zoomClose{display:block;}
+
+  .quiz-q-text{line-height:2;}
+  .quiz-term{color:var(--primary);font-weight:700;border-bottom:2px solid var(--primary);}
+  .tf-lab{font-size:.78em;color:var(--muted);margin-bottom:8px;}
+  .box-row{display:flex;justify-content:space-around;align-items:flex-end;gap:6px;margin-top:8px;}
+  .box-col{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;font-size:.8em;}
+  .box-col small{color:var(--muted);font-size:.7em;}
+  .box-bar{width:70%;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--primary),var(--primary2));}
+  .an-row{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:.8em;}
+  .an-l{flex:0 0 42%;}
+  .an-track{flex:1;margin:0;}
+  .an-fill{height:100%;border-radius:99px;background:var(--muted);}
+  .an-fill.bad{background:#ef5350;} .an-fill.mid{background:#ffb300;} .an-fill.good{background:#43c383;}
+  .an-v{flex:0 0 38px;text-align:left;}
+  .an-hist{display:flex;justify-content:space-between;font-size:.8em;padding:6px 0;border-bottom:1px dashed var(--border);}
+</style>
+<style>@font-face{font-family:Vazirmatn;src:url(fa.woff2);font-weight:100 900}body,button,input,select{font-family:Vazirmatn,Arial,sans-serif!important}button:focus-visible{outline:3px solid #899aff}</style><script>onkeydown=e=>{if(e.key==='Escape'&&!e.defaultPrevented&&parent!==window)parent.location.hash=''}</script><style>button:active{transform:scale(.97)}@media(prefers-reduced-motion:no-preference){button{transition:background-color .18s,transform .14s}body{animation:enterLesson .22s ease-out}@keyframes enterLesson{from{opacity:.45}}}</style><link rel="stylesheet" href="skin.css"><script defer src="skin.js"></script></head>
+<body>
+
+<div id="app">
+
+  <!-- ===== Top bar ===== -->
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">🧪 <span>عامل نارنجی</span></div>
+      <div class="timer-box" id="timerBox">
+        <span class="timer-display" id="timerDisplay">۰۰:۰۰</span>
+        <button class="timer-btn" id="timerToggleBtn" title="شروع/توقف تایمر">▶</button>
+        <button class="timer-btn" id="timerResetBtn" title="ریست تایمر">↺</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Main content ===== -->
+  <main id="mainContent" class="main-content"></main>
+
+  <!-- ===== Bottom nav ===== -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="study"><span class="nav-icon">📖</span><span class="nav-label">مطالعه</span></button>
+    <button class="nav-btn" data-tab="review"><span class="nav-icon">🔁</span><span class="nav-label">مرور</span></button>
+    <button class="nav-btn" data-tab="search"><span class="nav-icon">🔍</span><span class="nav-label">جستجو</span></button>
+    <button class="nav-btn" data-tab="quiz"><span class="nav-icon">🎮</span><span class="nav-label">کوییز</span></button>
+    <button class="nav-btn" data-tab="bank"><span class="nav-icon">🗂️</span><span class="nav-label">بانک</span></button>
+    <button class="nav-btn" data-tab="flash"><span class="nav-icon">🃏</span><span class="nav-label">فلش</span></button>
+    <button class="nav-btn" data-tab="settings"><span class="nav-icon">⚙️</span><span class="nav-label">تنظیمات</span></button>
+  </nav>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+/* ============================================================
+   عامل نارنجی — اپلیکیشن مطالعه و تمرین (تک‌فایل، بدون بک‌اند)
+   ============================================================ */
+(function(){
+"use strict";
+
+/* ---------------- DATA ---------------- */
+const CHAPTERS = [{"id": "ch1", "title": "قدر هدایای زمینی را بدانیم", "subtitle": "رفتار عنصرها، واکنش‌پذیری فلزها، نفت و هیدروکربن‌ها", "color": "#ff7a3d", "items": [{"id": "ch1_1", "text": "زمین سرشار از نعمت‌ها و هدایای پیدا و ناپیدای گوناگونی است که هر یک اندازۀ معینی دارد.", "highlights": ["نعمت‌ها", "اندازۀ معینی"], "category": "concept"}, {"id": "ch1_2", "text": "مواد در زندگی ما نقشی شگرف و مؤثر دارند به‌طوری که صنایع گوناگون مانند غذا، پوشاک، حمل‌و‌نقل، ساختمان، ارتباطات و هر بخش از زندگی ما کم‌و‌بیش تحت تأثیر مواد قرار دارند.", "highlights": ["صنایع گوناگون"], "category": "concept"}, {"id": "ch1_3", "text": "با این روند، آنها به توانایی انتخاب مناسب‌ترین ماده برای یک کاربرد معین دست یافتند تا جایی که می‌توانند موادی نو با ویژگی‌های منحصر به‌فرد و دلخواه طراحی کنند.", "highlights": ["مناسب‌ترین ماده", "کاربرد معین"], "category": "concept"}, {"id": "ch1_4", "text": "دریافتید که زندگی روزانۀ ما به منابع شیمیایی وابسته است.", "highlights": ["منابع شیمیایی"], "category": "concept"}, {"id": "ch1_5", "text": "شیمی‌دان‌ها با مشاهدۀ مواد و انجام آزمایش‌های گوناگون، آنها را دقیق بررسی می‌کنند.", "highlights": ["مشاهدۀ مواد", "آزمایش‌های گوناگون"], "category": "concept"}, {"id": "ch1_6", "text": "شبه فلزها همانند مرزی بین فلزها و نافلزها قرار دارند.", "highlights": ["شبه فلزها", "مرزی"], "category": "concept"}, {"id": "ch1_7", "text": "خواص فیزیکی شبه فلزها بیشتر به فلزها شبیه بوده در حالی‌که رفتار شیمیایی آنها همانند نافلزها است.", "highlights": ["خواص فیزیکی", "رفتار شیمیایی"], "category": "concept"}, {"id": "ch1_8", "text": "شیمیایی فلزها به میزان توانایی اتم آنها به‌از دست دادن الکترون وابسته است.", "highlights": ["توانایی اتم", "الکترون"], "category": "concept"}, {"id": "ch1_9", "text": "نافلزها در واکنش‌های شیمیایی برخلاف فلزها تمایل دارند با گرفتن الکترون به آنیون تبدیل شوند.", "highlights": ["آنیون", "گرفتن الکترون"], "category": "process"}, {"id": "ch1_10", "text": "آهن فلزی است که در سطح جهان بیشترین مصرف سالانه را در بین صنایع گوناگون دارد.", "highlights": ["آهن", "بیشترین مصرف سالانه"], "category": "concept"}, {"id": "ch1_11", "text": "یکی از حوزه‌های پرکاربرد و اقتصادی علم شیمی، یافتن راه‌های گوناگون و مناسب برای استخراج و تولید عنصرها از طبیعت است.", "highlights": ["استخراج", "تولید عنصرها"], "category": "process"}, {"id": "ch1_12", "text": "واکنش‌پذیری هر عنصر به معنای تمایل اتم آن به انجام واکنش شیمیایی است.", "highlights": ["واکنش‌پذیری", "تمایل اتم"], "category": "process"}, {"id": "ch1_13", "text": "اغلب کارخانه‌های تولید فولاد در جهان، برای استخراج آهن از کربن استفاده می‌شود.", "highlights": ["فولاد", "استخراج آهن"], "category": "process"}, {"id": "ch1_14", "text": "واکنش‌های شیمیایی همیشه مطابق آنچه انتظار می‌رود پیش نمی‌روند، زیرا ممکن است واکنش‌دهنده‌ها ناخالص باشند یا ممکن است واکنش به‌طور کامل انجام نشود، حتی گاهی نیز هم‌زمان با آن، واکنش‌های ناخواستۀ دیگری انجام می‌شود.", "highlights": ["واکنش‌دهنده‌ها", "ناخالص"], "category": "process"}, {"id": "ch1_15", "text": "با این توصیف مقدار واقعی فراورده از مقدار مورد انتظار کمتر است.", "highlights": ["مقدار واقعی فراورده", "مقدار مورد انتظار"], "category": "concept"}, {"id": "ch1_16", "text": "در واقع بازده درصدی واکنش‌های شیمیایی از صد کمتر است.", "highlights": ["بازده درصدی"], "category": "process"}, {"id": "ch1_17", "text": "استخراج فلز از سنگ معدن آن یکی از این روش‌ها است.", "highlights": ["استخراج فلز", "سنگ معدن"], "category": "process"}, {"id": "ch1_18", "text": "امروزه این هدیۀ زمینی ارزشمند را طلای سیاه می‌نامند.", "highlights": ["طلای سیاه"], "category": "concept"}, {"id": "ch1_19", "text": "پژوهش‌ها و یافته‌های تجربی نشان می‌دهد که نفت‌خام، مخلوطی از هزاران ترکیب شیمیایی است که بخش‌عمدۀ آن را هیدروکربن‌های گوناگون تشکیل می‌دهند.", "highlights": ["نفت‌خام", "هیدروکربن‌های گوناگون"], "category": "concept"}, {"id": "ch1_20", "text": "از آنجا که عنصر اصلی سازندۀ نفت خام کربن است، برای پی بردن به ویژگی‌ها و خواص مواد سازندۀ نفت‌خام ، نخست باید با رفتارها و ویژگی‌های اتم کربن آشنا شد.", "highlights": ["نفت خام", "کربن"], "category": "concept"}, {"id": "ch1_21", "text": "در برخی از آنها، بین اتم‌های کربن فقط پیوندهای یگانه وجود دارد، در‌حالی‌که برخی دیگر دارای یک پیوند سه‌گانه یا دارای یک یا چند پیوند دوگانه هستند.", "highlights": ["پیوندهای یگانه", "پیوند سه‌گانه"], "category": "concept"}, {"id": "ch1_22", "text": "آلکان‌ها دسته‌ای از هیدروکربن‌ها هستند که در آنها هر اتم کربن با چهار پیوند یگانه به اعضای دیگر این خانواده شامل مولکول‌هایی است که شمار اتم‌های کربن آنها از دو تا ده‌ها کربن متغیر است.", "highlights": ["آلکان‌ها", "چهار پیوند یگانه"], "category": "concept"}, {"id": "ch1_23", "text": "شمار اتم‌های کربن نقش مهمی در رفتار هیدروکربن‌ها دارد.", "highlights": ["شمار اتم‌های کربن", "رفتار هیدروکربن‌ها"], "category": "concept"}, {"id": "ch1_24", "text": "اتم کربن با چهار پیوند اشتراکی به چهار اتم دیگر متصل بوده و به اصطلاح سیرشده هستند.", "highlights": ["چهار پیوند اشتراکی", "سیرشده"], "category": "concept"}, {"id": "ch1_25", "text": "تجربه نشان می‌دهد که گشتاور دو قطبی مولکول‌های سازندۀ چربی‌ها حدودصفر است.", "highlights": ["گشتاور دو قطبی", "چربی‌ها"], "category": "concept"}, {"id": "ch1_26", "text": "اتن آزاد شده از یک موز یا گوجه فرنگی رسیده به نوبه خود موجب رسیدن سریع‌تر میوه‌های نارس می‌شود.", "highlights": ["اتن", "رسیدن سریع‌تر"], "category": "process"}, {"id": "ch1_27", "text": "رفتار آلکن‌ها همانند همۀ مواد به ساختار آنها وابسته است.", "highlights": ["رفتار آلکن‌ها", "ساختار"], "category": "concept"}, {"id": "ch1_28", "text": "وجود پیوند دوگانه در آلکن‌ها سبب شده است تا رفتار آنها با آلکان‌ها تفاوت زیادی پیدا کند.", "highlights": ["پیوند دوگانه", "آلکن‌ها"], "category": "concept"}, {"id": "ch1_29", "text": "به گونه‌ای که آلکن‌ها برخلاف آلکان‌ها، واکنش‌پذیری بیشتری دارند و در واکنش‌های گوناگونی شرکت می‌کنند.", "highlights": ["واکنش‌پذیری بیشتری", "آلکن‌ها"], "category": "process"}, {"id": "ch1_30", "text": "گاز اتن سنگ بنای صنایع پتروشیمی است؛ زیرا در این صنایع با استفاده از اتن حجم انبوهی از مواد گوناگون تولید می‌شود.", "highlights": ["گاز اتن", "صنایع پتروشیمی"], "category": "process"}, {"id": "ch1_31", "text": "برای نمونه با وارد‌کردن گاز اتن در مخلوط آب و اسید در شرایط مناسب، اتانول را در مقیاس صنعتی تولید می‌کنند.", "highlights": ["اتانول", "مقیاس صنعتی"], "category": "process"}, {"id": "ch1_32", "text": "از دیگر واکنش‌های گاز اتن،‌ ترکیب‌شدن آن با برم مایع است.", "highlights": ["برم مایع", "اتن"], "category": "process"}, {"id": "ch1_33", "text": "همۀ آلکن‌ها در این واکنش شرکت می‌کنند به‌گونه‌ای که این واکنش یکی از روش‌های شناسایی آنها از هیدروکربن‌های سیر‌شده است.", "highlights": ["آلکن‌ها", "سیر‌شده"], "category": "process"}, {"id": "ch1_34", "text": "پلیمری شدن دستۀ دیگری از واکنش آلکن‌هاست که با استفاده از آن می‌توان انواع لاستیک‌ها، پلاستیک‌ها، الیاف و پلیمرهای سودمند را تهیه کرد.", "highlights": ["پلیمری شدن", "لاستیک‌ها"], "category": "process"}, {"id": "ch1_35", "text": "به هیدروکربن‌های سیر نشده با یک پیوند سه گانۀ کربن ــ کربن، آلکین گفته می‌شود.", "highlights": ["آلکین", "سیر نشده"], "category": "process"}, {"id": "ch1_36", "text": "آلکین‌ها نیز واکنش‌پذیری زیادی دارند و با مواد شیمیایی مختلف واکنش می‌دهند.", "highlights": ["آلکین‌ها", "واکنش‌پذیری"], "category": "process"}, {"id": "ch1_37", "text": "بنزن، هیدروکربنی سیرنشده با فرمول ساختاری زیر، سرگروه خانوادۀ مهمی از هیدروکربن‌ها به نام آروماتیک است.", "highlights": ["بنزن", "آروماتیک"], "category": "concept"}, {"id": "ch1_38", "text": "مخلوط‌هایی با نقطۀ جوش نزدیک به‌هم از نفت خام جداسازی می‌شوند.", "highlights": ["نقطۀ جوش", "نفت خام"], "category": "process"}, {"id": "ch1_39", "text": "دستیابی به دانش و فناوری پالایش نفت خام،‌ سبب ایجاد تحولی بزرگ در صنعت حمل‌ونقل، پتروشیمی و دیگر صنایع شد.", "highlights": ["پالایش نفت خام", "حمل‌ونقل"], "category": "concept"}, {"id": "ch1_40", "text": "سوخت هواپیما از پالایش نفت خام در برج‌های تقطیر پالایشگاه‌ها تولید می‌شود.", "highlights": ["سوخت هواپیما", "برج‌های تقطیر"], "category": "process"}]}, {"id": "ch2", "title": "در پی غذای سالم", "subtitle": "انرژی و گرما، آنتالپی، قانون هس، سرعت واکنش", "color": "#3ed17f", "items": [{"id": "ch2_1", "text": "دانشمندان اجزای بنیادی جهان مادی را ماده و انرژی می‌دانند.", "highlights": ["اجزای بنیادی", "ماده و انرژی"], "category": "concept"}, {"id": "ch2_2", "text": "غذا همواره نقش محوری در رشد، تندرستی و زندگی انسان داشته است.", "highlights": ["غذا", "تندرستی"], "category": "concept"}, {"id": "ch2_3", "text": "غذا به عنوان معجونی از مواد شیمیایی، محتوی ذره‌های گوناگون است.", "highlights": ["معجونی از مواد شیمیایی", "ذره‌های گوناگون"], "category": "concept"}, {"id": "ch2_4", "text": "بخش عمدۀ اتم‌ها، مولکول‌ها و یون‌های موجود در بدن شما از غذایی که می‌خورید، تأمین می‌شود.", "highlights": ["اتم‌ها", "مولکول‌ها", "یون‌ها"], "category": "process"}, {"id": "ch2_5", "text": "بدیهی است که افزایش نامتناسب برخی مولکول‌ها و یون‌ها در وعده‌های غذایی سبب افزایش وزن و دیگر بیماری‌ها خواهد شد.", "highlights": ["مولکول‌ها و یون‌ها", "افزایش وزن"], "category": "concept"}, {"id": "ch2_6", "text": "یکی از راه‌های آزادشدن انرژی مواد، سوزاندن آنهاست.", "highlights": ["آزادشدن انرژی", "سوزاندن"], "category": "concept"}, {"id": "ch2_7", "text": "بنزین، الکل و زغال هنگام سوختن انرژی آزاد می‌کنند و این انرژی برای گرم‌کردن خانه، پخت و پز و نیز به حرکت درآوردن خودروها مصرف می‌شود.", "highlights": ["بنزین", "سوختن", "انرژی آزاد"], "category": "process"}, {"id": "ch2_8", "text": "در واقع هر مادۀ غذایی انرژی دارد و میزان انرژی آن به جرمی بستگی دارد که می‌سوزد، انرژی‌ای که می‌تواند باعث تغییر دما شود.", "highlights": ["مادۀ غذایی", "جرمی"], "category": "concept"}, {"id": "ch2_9", "text": "با بررسی این تجربه اینک می‌پذیرید که در دمای معین یک ویژگی مشترک مواد با هر حالت فیزیکی، وجود جنبش‌های نامنظم ذره‌های سازندة آنها است.", "highlights": ["جنبش‌های نامنظم", "دمای معین"], "category": "concept"}, {"id": "ch2_10", "text": "هر چه دمای ماده بالاتر باشد، میانگین تندی و میانگین انرژی جنبشی ذره‌های سازندة آن بیشتر است.", "highlights": ["میانگین تندی", "انرژی جنبشی"], "category": "concept"}, {"id": "ch2_11", "text": "به دیگر سخن دمای یک ماده، معیاری برای توصیف میانگین تندی و میانگین انرژی جنبشی ذره‌های سازندة آن است.", "highlights": ["دمای یک ماده", "معیاری"], "category": "concept"}, {"id": "ch2_12", "text": "آب‌پز کردن روشی ساده و مفید برای تهیۀ بسیاری غذاها از جمله پختن تخم‌مرغ است.", "highlights": ["آب‌پز کردن", "تخم‌مرغ"], "category": "concept"}, {"id": "ch2_13", "text": "در حالی که گرمای ویژه در این شرایط، تنها به نوع ماده وابسته است.", "highlights": ["گرمای ویژه", "نوع ماده"], "category": "concept"}, {"id": "ch2_14", "text": "می‌دانید که هر واکنش‌شیمیایی ممکن است با تغییر رنگ، تولید رسوب، آزاد شدن گاز و ایجاد نور و صدا همراه باشد اما یک ویژگی بنیادی در همۀ آنها داد و ستد گرما با محیط را بر مبنای مفاهیم فیزیکی و پیرامون است.", "highlights": ["تغییر رنگ", "تولید رسوب", "آزاد شدن گاز"], "category": "process"}, {"id": "ch2_15", "text": "بدیهی است که هر یک از این واکنش‌ها می تواند گرماده یا گرماگیر باشد؛ واکنش‌هایی که برای انجام شدن باید گرما از دست بدهند یا جذب کنند.", "highlights": ["گرماده", "گرماگیر"], "category": "process"}, {"id": "ch2_16", "text": "با انجام واکنش میان آنها افزون بر گاز هیدروژن‌کلرید، گرمای زیادی نیز تولید می‌شود.", "highlights": ["هیدروژن‌کلرید", "گرمای زیادی"], "category": "process"}, {"id": "ch2_17", "text": "شیمی‌دان‌ها گرمای جذب یا آزاد‌شده در هر واکنش شیمیایی را به طور عمده وابسته به تفاوت میان انرژی پتانسیل مواد واکنش‌دهنده و فراورده می‌دانند.", "highlights": ["انرژی پتانسیل", "واکنش‌دهنده", "فراورده"], "category": "process"}, {"id": "ch2_18", "text": "نمونه ماده افزون بر انرژی جنبشی، دارای انرژی پتانسیل نیز هستند.", "highlights": ["انرژی جنبشی", "انرژی پتانسیل"], "category": "concept"}, {"id": "ch2_19", "text": "شیمی‌دان‌ها انرژی کل چنین سامانه‌ای را هم‌ارز با محتوای انرژی یا آنتالپی آن می‌دانند.", "highlights": ["سامانه", "آنتالپی"], "category": "concept"}, {"id": "ch2_20", "text": "با این توصیف هر سامانه در دما و فشار ثابت، آنتالپی معینی دارد.", "highlights": ["دما و فشار ثابت", "آنتالپی معینی"], "category": "concept"}, {"id": "ch2_21", "text": "انجام یک واکنش شیمیایی نشانه‌ای از تغییر در شیوۀ اتصال اتم‌ها به یکدیگر است که به تغییر در ساختار و خواص مواد منجر می‌شود.", "highlights": ["شیوۀ اتصال اتم‌ها", "ساختار و خواص مواد"], "category": "process"}, {"id": "ch2_22", "text": "یکی از خواصی که در واکنش‌های شیمیایی تغییر می‌کند، محتوای انرژی مواد است.", "highlights": ["محتوای انرژی", "واکنش‌های شیمیایی"], "category": "process"}, {"id": "ch2_23", "text": "یک نمونه گاز هیدروژن، مجموعه‌ای از شمار بسیار زیادی مولکول‌های دواتمی بوده و هر مولکول شامل دو اتم هیدروژن با یک پیوند اشتراکی است.", "highlights": ["مولکول‌های دواتمی", "پیوند اشتراکی"], "category": "concept"}, {"id": "ch2_24", "text": "تجربه نشان می‌دهد گرمای تولید یا مصرف شده در واکنش‌های شیمیایی قابل پیش‌بینی و محاسبه بوده و یکی از هدف‌هایی است که در ترموشیمی دنبال می‌شود.", "highlights": ["ترموشیمی", "گرمای تولید یا مصرف شده"], "category": "process"}, {"id": "ch2_25", "text": "شیمی‌دان‌ها به‌کار بردن آنتالپی پیوند و میانگین آن را روشی برای تعیین آنتالپی یک واکنش می‌دانند.", "highlights": ["آنتالپی پیوند", "آنتالپی یک واکنش"], "category": "process"}, {"id": "ch2_26", "text": "شواهد تجربی نشان می‌دهد که تفاوت در خواص ادویه‌ها به‌دلیل تفاوت در ساختار این مواد آلی است.", "highlights": ["ساختار این مواد آلی", "خواص ادویه‌ها"], "category": "concept"}, {"id": "ch2_27", "text": "بررسی مواد آلی موجود در آنها نشان می‌دهد که وجود آرایش ویژه‌ای از اتم‌ها به نام گروه عاملی نقش تعیین‌کننده‌ای در خواص آنها دارد.", "highlights": ["گروه عاملی", "آرایش ویژه‌ای از اتم‌ها"], "category": "concept"}, {"id": "ch2_28", "text": "کباب‌کردن انواع گوشت، نمونه‌ای کاربردی و خوشایند از ترموشیمی به ویژه آنتالپی سوختن در زندگی است.", "highlights": ["ترموشیمی", "آنتالپی سوختن"], "category": "process"}, {"id": "ch2_29", "text": "در این میان تنها کربوهیدرات‌ها هستند که در بدن به گلوکز شکسته شده و گلوکز حاصل از آنها در خون حل می‌شود.", "highlights": ["کربوهیدرات‌ها", "گلوکز"], "category": "process"}, {"id": "ch2_30", "text": "امروزه از این نتیجه با نام قانون هس یاد می‌شود، قانونی که به جمع‌پذیری گرمای واکنش‌ها معروف است.", "highlights": ["قانون هس", "جمع‌پذیری گرمای واکنش‌ها"], "category": "process"}, {"id": "ch2_31", "text": "تجربه نشان می‌دهد که محیط سرد، خشک و تاریک برای نگهداری انواع مواد غذایی مناسب‌تر از محیط گرم، روشن و مرطوب است.", "highlights": ["محیط سرد، خشک و تاریک", "نگهداری"], "category": "concept"}, {"id": "ch2_32", "text": "در محیط مرطوب، میکروب‌ها شروع به رشد و تکثیر نموده تا جایی که مادۀ غذایی کپک زده و سرانجام فاسد می‌شود.", "highlights": ["میکروب‌ها", "کپک"], "category": "process"}, {"id": "ch2_33", "text": "در شیمی دهم آموختید که اکسیژن گازی واکنش‌پذیر است و تمایل زیادی برای انجام واکنش با دیگر مواد دارد.", "highlights": ["اکسیژن", "واکنش‌پذیر"], "category": "process"}, {"id": "ch2_34", "text": "وجود پوست و پوشش میوه‌ها و خشکبار یک عامل طبیعی برای افزایش زمان ماندگاری است زیرا مانع از ورود اکسیژن و جانداران ذره‌بینی به درون آنها می‌شود.", "highlights": ["زمان ماندگاری", "اکسیژن"], "category": "process"}, {"id": "ch2_35", "text": "بررسی‌ها نشان می‌دهد که زمان انجام واکنش‌ها به عوامل گوناگونی وابسته است.", "highlights": ["زمان انجام واکنش‌ها", "عوامل گوناگونی"], "category": "process"}, {"id": "ch2_36", "text": "به گونه‌ای که برای کاهش یا افزایش سرعت انجام واکنش‌ها می‌توان عواملی مانند دما، غلظت، نوع مواد واکنش‌دهنده، کاتالیزگر و سطح تماس واکنش‌دهنده‌ها را تغییر داد.", "highlights": ["غلظت", "کاتالیزگر", "سطح تماس"], "category": "process"}, {"id": "ch2_37", "text": "افزون بر این فناوری‌ها، استفاده از مواد شیمیایی با ویژگی‌های خاص به عنوان افزودنی‌ها سبب افزایش زمان ماندگاری و کیفیت مواد غذایی شد.", "highlights": ["افزودنی‌ها", "زمان ماندگاری"], "category": "concept"}, {"id": "ch2_38", "text": "برای نمونه نگهدارنده‌ها، سرعت واکنش‌های شیمیایی که منجر به فساد مادۀ غذایی می‌شود را کاهش می‌دهند.", "highlights": ["نگهدارنده‌ها", "فساد مادۀ غذایی"], "category": "process"}, {"id": "ch2_39", "text": "شیمی‌دان‌ها برای درک آسان پیشرفت واکنش در واحد زمان، از یک مفهوم کاربردی به نام سرعت واکنش استفاده می‌کنند.", "highlights": ["سرعت واکنش"], "category": "process"}, {"id": "ch2_40", "text": "اساس کار این بسته‌ها، انحلال برخی ترکیب‌های یونی در آب است.", "highlights": ["انحلال", "ترکیب‌های یونی"], "category": "concept"}]}, {"id": "ch3", "title": "پوشاک، نیازی پایان‌ناپذیر", "subtitle": "پلیمرها، الکل‌ها، استرها و پوشاک", "color": "#3ea8ff", "items": [{"id": "ch3_1", "text": "انسان با بهره‌مندی از هوش و تجربه‌های برگرفته از طبیعت توانست نخستین پوشش خود را از پشم، مو و پوست جانوران تهیه کند.", "highlights": ["پشم", "نخستین پوشش"], "category": "process"}, {"id": "ch3_2", "text": "او با گذشت زمان از بافت‌های گیاهی نیز برای پوشش خود استفاده کرد.", "highlights": ["بافت‌های گیاهی"], "category": "concept"}, {"id": "ch3_3", "text": "انسان در طول تاریخ، همواره به دنبال تهیۀ پوشاک مناسب بوده است.", "highlights": ["تهیۀ پوشاک"], "category": "concept"}, {"id": "ch3_4", "text": "با رشد جمعیت جهان، مصرف پوشاک به میزان چشمگیری افزایش یافت، به طوری‌که روش‌های سنتی تولید پوشاک دیگر پاسخگوی نیازهای جامعه نبود.", "highlights": ["مصرف پوشاک", "روش‌های سنتی"], "category": "process"}, {"id": "ch3_5", "text": "گویی زمان آن رسیده بود که شیمی‌دان‌ها طلای سیاه را به‌کار بگیرند و الیافی جدید تولید کرده و راهی شرکت‌های نساجی کنند.", "highlights": ["طلای سیاه", "الیافی جدید"], "category": "process"}, {"id": "ch3_6", "text": "الیاف ساختگی، الیافی هستند که در طبیعت یافت نمی‌شود بلکه از واکنش بین مواد شیمیایی در شرکت‌های پتروشیمی‌تولید می‌شوند.", "highlights": ["الیاف ساختگی", "پتروشیمی"], "category": "process"}, {"id": "ch3_7", "text": "پنبه یکی از الیاف طبیعی است که در تولید پوشاک سهم قابل توجهی دارد.", "highlights": ["پنبه", "الیاف طبیعی"], "category": "process"}, {"id": "ch3_8", "text": "آمارها نشان می‌دهد که حدود نیمی‌از لباس‌های تولیدی در جهان از پنبه تهیه می‌شود.", "highlights": ["لباس‌های تولیدی", "پنبه"], "category": "process"}, {"id": "ch3_9", "text": "می‌دانید که الیاف پنبه از سلولز تشکیل شده، زنجیری بسیار بلند که از اتصال شمار بسیار است.", "highlights": ["سلولز", "زنجیری بسیار بلند"], "category": "concept"}, {"id": "ch3_10", "text": "با این توصیف شمار اتم‌های سازندۀ هر مولکول سلولز، بسیار زیاد بوده و اندازۀ مولکول آن بزرگ است.", "highlights": ["سلولز", "اندازۀ مولکول"], "category": "concept"}, {"id": "ch3_11", "text": "می‌دانید که مادۀ مولکولی، ماده‌ای است که ذره‌های سازندۀ آن مولکول‌ها هستند.", "highlights": ["مادۀ مولکولی", "مولکول‌ها"], "category": "concept"}, {"id": "ch3_12", "text": "پلیمری شدن واکنشی است که در آن مولکول‌های کوچک در شرایط مناسب به یکدیگر متصل می‌شوند و مولکول‌هایی با زنجیرهای بلند و جرم مولی زیاد تولید می‌کنند.", "highlights": ["پلیمری شدن", "جرم مولی زیاد"], "category": "process"}, {"id": "ch3_13", "text": "بررسی‌ها نشان می‌دهد که جرم مولی این فراورده، اغلب ده‌ها هزار گرم بر مول است.", "highlights": ["جرم مولی", "ده‌ها هزار گرم بر مول"], "category": "concept"}, {"id": "ch3_14", "text": "زیاد بودن جرم مولی بیانگر این است که در ساختار هر مولکول آن هزاران اتم کربن و هیدروژن وجود دارد.", "highlights": ["جرم مولی", "هزاران اتم کربن"], "category": "concept"}, {"id": "ch3_15", "text": "از پیوندهای دوگانه در اتن شکسته شده و مولکول‌های اتن از سوی اتم‌های کربن به یکدیگر متصل می‌شوند.", "highlights": ["پیوندهای دوگانه", "اتن"], "category": "process"}, {"id": "ch3_16", "text": "با دقت در ساختار پلی‌اتن در می‌یابید که این ترکیب از تکرار مجموعه‌ای از اتم‌های کربن و هیدروژن به نام واحد تکرارشونده پدید آمده است.", "highlights": ["پلی‌اتن", "واحد تکرارشونده"], "category": "concept"}, {"id": "ch3_17", "text": "یکی از گازهایی که آنها مصرف می‌کردند، تترافلوئورواتن بود.", "highlights": ["تترافلوئورواتن"], "category": "concept"}, {"id": "ch3_18", "text": "بررسی دقیق‌تر نشان داد که این مادۀ جامد از پلیمری شدن تترافلوئورواتن به دست آمده است.", "highlights": ["تترافلوئورواتن", "پلیمری شدن"], "category": "process"}, {"id": "ch3_19", "text": "تفلون، نقطۀ ذوب بالایی دارد و در برابر گرما مقاوم است.", "highlights": ["تفلون", "نقطۀ ذوب بالایی"], "category": "concept"}, {"id": "ch3_20", "text": "نوعی پلی‌اتن، چگالی کمتری داشته و شفاف است، از این‌رو به پلی‌اتن سبک معروف است در‌حالی‌که پلی‌اتن سنگین، چگالی بیشتری داشته و کدر است.", "highlights": ["پلی‌اتن سبک", "پلی‌اتن سنگین"], "category": "concept"}, {"id": "ch3_21", "text": "مولکول‌های اتن در شرایط معین پشت سرهم به یکدیگر متصل شده و زنجیرهای بلند و بدون شاخه ایجاد می‌شود.", "highlights": ["زنجیرهای بلند و بدون شاخه", "اتن"], "category": "process"}, {"id": "ch3_22", "text": "نیاز به تولید پوشاک بیشتر و با کاربردهای گسترده‌تر، شیمی‌دان‌ها را برای یافتن پلیمرهای جدید تشویق می‌کرد.", "highlights": ["تولید پوشاک", "شیمی‌دان‌ها"], "category": "process"}, {"id": "ch3_23", "text": "برای نمونه، بو و طعم خوش آناناس به دلیل وجود متیل‌‌بوتانوات در آن است.", "highlights": ["متیل‌‌بوتانوات", "آناناس"], "category": "concept"}, {"id": "ch3_24", "text": "دریافتید که مولکول الکل‌ها دو بخش قطبی و ناقطبی دارد.", "highlights": ["الکل‌ها", "قطبی و ناقطبی"], "category": "concept"}, {"id": "ch3_25", "text": "زنجیر هیدروکربنی، بخش ناقطبی مولکول و گروه عاملی هیدروکسیل، بخش قطبی مولکول را تشکیل می‌دهد.", "highlights": ["گروه عاملی هیدروکسیل", "زنجیر هیدروکربنی"], "category": "concept"}, {"id": "ch3_26", "text": "در الکل‌ها دو نوع نیروی بین مولکولی هیدروژنی و وان‌دروالسی وجود دارد.", "highlights": ["نیروی بین مولکولی", "هیدروژنی", "وان‌دروالسی"], "category": "concept"}, {"id": "ch3_27", "text": "الکل‌های کوچک و تا پنج کربن، بخش قطبی بر ناقطبی غلبه دارد و الکل در آب محلول است.", "highlights": ["الکل‌های کوچک", "محلول"], "category": "concept"}, {"id": "ch3_28", "text": "به همین ترتیب می‌توان متیل بوتانوات را در مقیاس صنعتی تولید و از آن برای تولید شوینده با بوی آناناس استفاده کرد.", "highlights": ["متیل بوتانوات", "شوینده"], "category": "process"}, {"id": "ch3_29", "text": "نشاسته، پلی‌ساکاریدی است که از اتصال مولکول‌های گلوکز به یکدیگر تشکیل شده است.", "highlights": ["نشاسته", "پلی‌ساکاریدی", "گلوکز"], "category": "concept"}, {"id": "ch3_30", "text": "استرها نیز در شرایط مناسب با آب واکنش می‌دهند و به الکل و اسید آلی سازنده تبدیل می‌شوند. این واکنش به آبکافت استر‌ها معروف است.", "highlights": ["آبکافت استر‌ها", "الکل و اسید آلی"], "category": "process"}, {"id": "ch3_31", "text": "با شکستن این پیوندها، استحکام الیاف پارچه کم شده و تار و پود آن به سادگی گسسته می‌شود.", "highlights": ["استحکام الیاف", "پیوندها"], "category": "process"}, {"id": "ch3_32", "text": "بدیهی است که هرچه آهنگ شکستن این پیوند‌ها سریع‌تر باشد، فرایند پوسیده شدن پارچه سریع‌تر رخ می‌دهد.", "highlights": ["آهنگ شکستن", "پوسیده شدن"], "category": "process"}, {"id": "ch3_33", "text": "اگر سفید‌کننده‌ها را به‌طور مستقیم روی لباس بریزند، رنگ لباس در محل تماس به سرعت از بین می‌رود.", "highlights": ["سفید‌کننده‌ها", "رنگ لباس"], "category": "concept"}, {"id": "ch3_34", "text": "تجربه نشان می‌دهد که به‌طور کلی واکنش آبکافت پلی‌استرها و پلی‌آمید‌ها کند است.", "highlights": ["آبکافت", "پلی‌استرها"], "category": "process"}, {"id": "ch3_35", "text": "به همین دلیل لباس‌های تهیه شده از این نوع پارچه‌ها برای مدت‌های طولانی قابل استفاده است زیرا استحکام خود را حفظ می‌کنند.", "highlights": ["لباس‌های تهیه شده", "استحکام"], "category": "process"}, {"id": "ch3_36", "text": "علت این است که این پلیمرها، ساختاری شبیه به آلکان‌ها دارند و سیر شده هستند.", "highlights": ["ساختاری شبیه به آلکان‌ها", "سیر شده"], "category": "concept"}, {"id": "ch3_37", "text": "بدیهی است بازیافت این مواد یکی از راهکارهای عملی است که به حفظ و بهره‌برداری بهینه از منابع منجر خواهد شد.", "highlights": ["بازیافت", "بهره‌برداری بهینه"], "category": "process"}, {"id": "ch3_38", "text": "هرگاه این پلیمرها و کالاهای ساخته شده از آنها در طبیعت رها شوند، پس از چند ماه به مولکول‌های ساده مانند آب و کربن دی اکسید تبدیل می‌شوند.", "highlights": ["کربن دی اکسید", "طبیعت"], "category": "process"}, {"id": "ch3_39", "text": "شیمی‌دان‌ها همچنان در جستجوی پلیمرهای جدید با کاربردهای ویژه‌ای هستند.", "highlights": ["پلیمرهای جدید"], "category": "concept"}, {"id": "ch3_40", "text": "تجربه نشان می‌دهد که جرم مولی میانگین به مقدار کاتالیزگرهای واکنش بستگی دارد.", "highlights": ["جرم مولی میانگین", "کاتالیزگرهای واکنش"], "category": "process"}]}];
+
+const BANK = [{"n": 1, "ch": 1, "src": "سراسری 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/481d640069ab93.jpg"}, {"n": 2, "ch": 1, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/b5ae4fece64fc0.jpg"}, {"n": 3, "ch": 1, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/3a707671dfa669.jpg"}, {"n": 4, "ch": 1, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/d4e695f4dcd001.jpg"}, {"n": 5, "ch": 1, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/1ee2ef39668622.jpg"}, {"n": 6, "ch": 1, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/86d8060e738ed8.jpg"}, {"n": 7, "ch": 1, "src": "خارج از کشور 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/747d845688166f.jpg"}, {"n": 8, "ch": 1, "src": "خارج از کشور 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/caa201b90da9f3.jpg"}, {"n": 9, "ch": 1, "src": "سراسری 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/18d7682722545a.jpg"}, {"n": 10, "ch": 1, "src": "سراسری 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/49fdbe28038a69.jpg"}, {"n": 11, "ch": 1, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/b17fca27f81572.jpg"}, {"n": 12, "ch": 1, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/4e6162ced9236f.jpg"}, {"n": 13, "ch": 1, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/31c1ec4f762d5d.jpg"}, {"n": 14, "ch": 1, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/52023f0e3f0ee3.jpg"}, {"n": 15, "ch": 1, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/292e82542adb83.jpg"}, {"n": 16, "ch": 1, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/d0c7a58f0b388f.jpg"}, {"n": 17, "ch": 1, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/9438867074b40f.jpg"}, {"n": 18, "ch": 1, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/4b45109b30f129.jpg"}, {"n": 19, "ch": 1, "src": "خارج از کشور 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/0dfa768122b18b.jpg"}, {"n": 20, "ch": 1, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/927d2a62ef7e9f.jpg"}, {"n": 21, "ch": 1, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/ce565cfed46255.jpg"}, {"n": 22, "ch": 1, "src": "خارج از کشور 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/0a040e2049fa8e.jpg"}, {"n": 23, "ch": 1, "src": "خارج از کشور 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/7792d7512affda.jpg"}, {"n": 24, "ch": 1, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/f50138799bd520.jpg"}, {"n": 25, "ch": 1, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/6940f9a5eb5d65.jpg"}, {"n": 26, "ch": 1, "src": "خارج از کشور 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/b9e7c72fe23835.jpg"}, {"n": 27, "ch": 1, "src": "خارج از کشور 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/b9fff512de2e34.jpg"}, {"n": 28, "ch": 1, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/9f18472cce05be.jpg"}, {"n": 29, "ch": 1, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/a79c497d6000ca.jpg"}, {"n": 30, "ch": 1, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/20fad72df89a22.jpg"}, {"n": 31, "ch": 1, "src": "خارج از کشور 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/b492c5071e96d6.jpg"}, {"n": 32, "ch": 1, "src": "خارج از کشور 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/bb18a959a12698.jpg"}, {"n": 33, "ch": 1, "src": "خارج از کشور 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/6e31f0cf05b995.jpg"}, {"n": 34, "ch": 1, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/1e8e54f87465eb.jpg"}, {"n": 35, "ch": 1, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/8f0d347f7e4ac1.jpg"}, {"n": 36, "ch": 1, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/562db5862c56b8.jpg"}, {"n": 37, "ch": 1, "src": "خارج از کشور 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/b05fb0642a1281.jpg"}, {"n": 38, "ch": 1, "src": "خارج از کشور 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/bb6300853de883.jpg"}, {"n": 39, "ch": 1, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/5e457a2e336465.jpg"}, {"n": 40, "ch": 1, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/456cce092279fc.jpg"}, {"n": 41, "ch": 1, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/e6913491111e04.jpg"}, {"n": 42, "ch": 1, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/99ee2f0e96c2b4.jpg"}, {"n": 43, "ch": 1, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/386b7332c620a8.jpg"}, {"n": 44, "ch": 1, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/dcb05b93569f61.jpg"}, {"n": 45, "ch": 1, "src": "سراسری 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/9a0ab80e000765.jpg"}, {"n": 46, "ch": 1, "src": "سراسری 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/03275eb6a1e96d.jpg"}, {"n": 47, "ch": 1, "src": "سراسری 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/3236a7fc328c0b.jpg"}, {"n": 48, "ch": 1, "src": "خارج از کشور 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/f552610b2d2221.jpg"}, {"n": 49, "ch": 1, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/5a672cddea5503.jpg"}, {"n": 50, "ch": 1, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/8a00a1d5980c85.jpg"}, {"n": 51, "ch": 1, "src": "سراسری 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/90de231e0d24d2.jpg"}, {"n": 52, "ch": 1, "src": "سراسری 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/10ca3812a8d406.jpg"}, {"n": 53, "ch": 1, "src": "خارج از کشور 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/38e46c0aa8e023.jpg"}, {"n": 54, "ch": 1, "src": "سراسری 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/0c1537fdd850a8.jpg"}, {"n": 55, "ch": 1, "src": "سراسری 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/308e8e18bcc62f.jpg"}, {"n": 56, "ch": 1, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/82703aa224b91f.jpg"}, {"n": 57, "ch": 1, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/d9c6a8779c0c68.jpg"}, {"n": 58, "ch": 1, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/ee0af143db72a1.jpg"}, {"n": 59, "ch": 1, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/33e6cd0e7fdcec.jpg"}, {"n": 60, "ch": 1, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/d231546be0e2fd.jpg"}, {"n": 61, "ch": 1, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/f32abb05b1a568.jpg"}, {"n": 62, "ch": 1, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/9542438595278b.jpg"}, {"n": 63, "ch": 1, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/96d084cc3d176e.jpg"}, {"n": 64, "ch": 1, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/fdf1a6ff3bcbaa.jpg"}, {"n": 65, "ch": 1, "src": "خارج از کشور 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/d0b6a9d23e6df0.jpg"}, {"n": 66, "ch": 1, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/f257d46b7122ff.jpg"}, {"n": 67, "ch": 1, "src": "سراسری 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/59174cb54732d2.jpg"}, {"n": 68, "ch": 1, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/c86387f5f44c88.jpg"}, {"n": 69, "ch": 1, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/0e984497659830.jpg"}, {"n": 70, "ch": 1, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/2473be0a8fa38e.jpg"}, {"n": 71, "ch": 1, "src": "خارج از کشور 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/f3c576277d6cef.jpg"}, {"n": 72, "ch": 1, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/85d8c924352f9a.jpg"}, {"n": 73, "ch": 1, "src": "خارج از کشور 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/f5ce519f8174cc.jpg"}, {"n": 74, "ch": 1, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/244ebfd8364716.jpg"}, {"n": 75, "ch": 1, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/30d97af0d7e0b1.jpg"}, {"n": 76, "ch": 1, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/08054dca1dff60.jpg"}, {"n": 77, "ch": 1, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/afa43d04ebb268.jpg"}, {"n": 78, "ch": 1, "src": "خارج از کشور 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/27c732ba4b27eb.jpg"}, {"n": 79, "ch": 1, "src": "خارج از کشور 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/c7a969078658ab.jpg"}, {"n": 80, "ch": 1, "src": "خارج از کشور 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/5cdf079f03c6e6.jpg"}, {"n": 81, "ch": 1, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/b9366e98dea141.jpg"}, {"n": 82, "ch": 1, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/7053db1fbf82f0.jpg"}, {"n": 83, "ch": 1, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/9615cdd9782b81.jpg"}, {"n": 84, "ch": 1, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/619f1c2b87ea02.jpg"}, {"n": 85, "ch": 1, "src": "خارج از کشور 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/ca1e8d47af5eb7.jpg"}, {"n": 86, "ch": 1, "src": "خارج از کشور 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/7b63e23147105c.jpg"}, {"n": 87, "ch": 1, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/c39a21e2907fa4.jpg"}, {"n": 88, "ch": 1, "src": "سراسری 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/edebd22a701e2b.jpg"}, {"n": 89, "ch": 1, "src": "خارج از کشور 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/e6f884354475ee.jpg"}, {"n": 90, "ch": 1, "src": "خارج از کشور 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/c388ff94b377d8.jpg"}, {"n": 91, "ch": 1, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/566a2f20171bd1.jpg"}, {"n": 92, "ch": 1, "src": "خارج از کشور 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/d6798867905826.jpg"}, {"n": 93, "ch": 1, "src": "خارج از کشور 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/36049b5518f0cf.jpg"}, {"n": 94, "ch": 1, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/dbff2b3c694cf3.jpg"}, {"n": 95, "ch": 1, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/76dab75588a99d.jpg"}, {"n": 96, "ch": 1, "src": "خارج از کشور 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/5e72bc35d60abd.jpg"}, {"n": 97, "ch": 1, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/26f186f0c64cab.jpg"}, {"n": 98, "ch": 1, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/6f3972dbe89969.jpg"}, {"n": 99, "ch": 1, "src": "خارج از کشور 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/031a513a80bb78.jpg"}, {"n": 100, "ch": 1, "src": "خارج از کشور 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/2f49fa00274034.jpg"}, {"n": 101, "ch": 1, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/3733c3fb76eb70.jpg"}, {"n": 102, "ch": 1, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/01aa4ed6449175.jpg"}, {"n": 103, "ch": 1, "src": "خارج از کشور 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/2dc4d6a38c0621.jpg"}, {"n": 104, "ch": 1, "src": "خارج از کشور 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/91790b0059128c.jpg"}, {"n": 105, "ch": 1, "src": "خارج از کشور 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/58e8c0a16398ad.jpg"}, {"n": 106, "ch": 1, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/34a15c9576cadb.jpg"}, {"n": 107, "ch": 1, "src": "خارج از کشور 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/d964d04539bdc7.jpg"}, {"n": 108, "ch": 1, "src": "خارج از کشور 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/04d2c91e8f6a7f.jpg"}, {"n": 109, "ch": 1, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/2a66d341393f08.jpg"}, {"n": 110, "ch": 1, "src": "سراسری 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/9fb432de69e4f6.jpg"}, {"n": 111, "ch": 1, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/da6e04ed292cba.jpg"}, {"n": 112, "ch": 1, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/3de567c685ee06.jpg"}, {"n": 113, "ch": 1, "src": "خارج از کشور 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/613068fdaae697.jpg"}, {"n": 114, "ch": 1, "src": "خارج از کشور 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/bf7116ddb3243a.jpg"}, {"n": 115, "ch": 1, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/d8752def9ff902.jpg"}, {"n": 116, "ch": 1, "src": "سراسری 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/5713fc5574b577.jpg"}, {"n": 117, "ch": 1, "src": "خارج از کشور 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/9382f57b8c79e3.jpg"}, {"n": 118, "ch": 1, "src": "سراسری 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/792cefb0d6a075.jpg"}, {"n": 119, "ch": 1, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/1e3b5b9e27f034.jpg"}, {"n": 120, "ch": 1, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/9f3106da5e03f7.jpg"}, {"n": 121, "ch": 1, "src": "خارج از کشور 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/73a3262682db86.jpg"}, {"n": 122, "ch": 1, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/e0f99e06d4a307.jpg"}, {"n": 123, "ch": 1, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/630396c74ee123.jpg"}, {"n": 124, "ch": 1, "src": "سراسری 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/6c6a4e3d4d68b1.jpg"}, {"n": 125, "ch": 1, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/8a9b1d54a9de90.jpg"}, {"n": 126, "ch": 1, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/bda8074a7e07b1.jpg"}, {"n": 127, "ch": 1, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/c514197cade0d4.jpg"}, {"n": 128, "ch": 1, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/30c1156e1eccdc.jpg"}, {"n": 129, "ch": 1, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/741c6c34c49ba4.jpg"}, {"n": 130, "ch": 1, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/f52b29cd55ea1a.jpg"}, {"n": 131, "ch": 1, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/d6f48a898177bd.jpg"}, {"n": 132, "ch": 1, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/85ced0869a052f.jpg"}, {"n": 133, "ch": 1, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/5ddecfe788f8ce.jpg"}, {"n": 134, "ch": 1, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/6a97e6a9752604.jpg"}, {"n": 135, "ch": 1, "src": "خارج از کشور 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/01d2f4b63626f1.jpg"}, {"n": 136, "ch": 1, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/536758786c8832.jpg"}, {"n": 137, "ch": 1, "src": "سراسری 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/8e920d29306eb0.jpg"}, {"n": 138, "ch": 1, "src": "خارج از کشور 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/aa2525caaef5df.jpg"}, {"n": 139, "ch": 2, "src": "سراسری 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/cbe2a238093dd9.jpg"}, {"n": 140, "ch": 2, "src": "خارج از کشور 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/d62850b7cce360.jpg"}, {"n": 141, "ch": 2, "src": "سراسری 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/bfe9ee002c835d.jpg"}, {"n": 142, "ch": 2, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/4338a3058f8201.jpg"}, {"n": 143, "ch": 2, "src": "خارج از کشور 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/3fba54d87d83f3.jpg"}, {"n": 144, "ch": 2, "src": "خارج از کشور 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/297b684b9acc6f.jpg"}, {"n": 145, "ch": 2, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/d98356007086b1.jpg"}, {"n": 146, "ch": 2, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/97e219b5383a35.jpg"}, {"n": 147, "ch": 2, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/ab3f227a1988cb.jpg"}, {"n": 148, "ch": 2, "src": "خارج از کشور 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/8299f63684afb3.jpg"}, {"n": 149, "ch": 2, "src": "سراسری 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/6486ff4c028031.jpg"}, {"n": 150, "ch": 2, "src": "خارج از کشور 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/f09609c80d5c8d.jpg"}, {"n": 151, "ch": 2, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/b94262427b0cc7.jpg"}, {"n": 152, "ch": 2, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/d7bc3b37ec3808.jpg"}, {"n": 153, "ch": 2, "src": "سراسری 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/c944c5fae93f6f.jpg"}, {"n": 154, "ch": 2, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/51165f2679ce9a.jpg"}, {"n": 155, "ch": 2, "src": "خارج از کشور 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/0d6e6a7bc17fe1.jpg"}, {"n": 156, "ch": 2, "src": "خارج از کشور 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/5a18b5625af0a0.jpg"}, {"n": 157, "ch": 2, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/1fbfb17329748e.jpg"}, {"n": 158, "ch": 2, "src": "خارج از کشور 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/51b292217b0758.jpg"}, {"n": 159, "ch": 2, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/6d3b02753e2950.jpg"}, {"n": 160, "ch": 2, "src": "خارج از کشور 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/5aa08b1a028fa5.jpg"}, {"n": 161, "ch": 2, "src": "سراسری 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/6965cc6caf3e39.jpg"}, {"n": 162, "ch": 2, "src": "سراسری 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/44613b8dcf5079.jpg"}, {"n": 163, "ch": 2, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/16d157f7b62e18.jpg"}, {"n": 164, "ch": 2, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/12f02e812344ef.jpg"}, {"n": 165, "ch": 2, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/7d0f488c28c061.jpg"}, {"n": 166, "ch": 2, "src": "خارج از کشور 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/521f28cb93e0ec.jpg"}, {"n": 167, "ch": 2, "src": "خارج از کشور 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/ea9ef91651f332.jpg"}, {"n": 168, "ch": 2, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/544d55d8893e0d.jpg"}, {"n": 169, "ch": 2, "src": "سراسری 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/1e9318756c0a1e.jpg"}, {"n": 170, "ch": 2, "src": "خارج از کشور 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/63da40a24772f3.jpg"}, {"n": 171, "ch": 2, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/9c499ce5facae7.jpg"}, {"n": 172, "ch": 2, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/0062790fc3dab9.jpg"}, {"n": 173, "ch": 2, "src": "خارج از کشور 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/2e9eca9e05d1bf.jpg"}, {"n": 174, "ch": 2, "src": "خارج از کشور 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/4db19791cbaeb3.jpg"}, {"n": 175, "ch": 2, "src": "خارج از کشور 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/671c985d2abd2b.jpg"}, {"n": 176, "ch": 2, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/1e918daa43623e.jpg"}, {"n": 177, "ch": 2, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/cafed71ba7414e.jpg"}, {"n": 178, "ch": 2, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/43639c9d563180.jpg"}, {"n": 179, "ch": 2, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/cf8768e8f1176a.jpg"}, {"n": 180, "ch": 2, "src": "خارج از کشور 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/41d660988054e3.jpg"}, {"n": 181, "ch": 2, "src": "سراسری 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/1fca4a56ec1fed.jpg"}, {"n": 182, "ch": 2, "src": "سراسری 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/374d44da8dd9ec.jpg"}, {"n": 183, "ch": 2, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/7f79e02aa70043.jpg"}, {"n": 184, "ch": 2, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/236d9245aff55a.jpg"}, {"n": 185, "ch": 2, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/c3db4295ce5625.jpg"}, {"n": 186, "ch": 2, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/5aa745629109bf.jpg"}, {"n": 187, "ch": 2, "src": "خارج از کشور 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/3b0fb776cf7d88.jpg"}, {"n": 188, "ch": 2, "src": "خارج از کشور 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/d78ae0713c0d5b.jpg"}, {"n": 189, "ch": 2, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/2a053004e79b96.jpg"}, {"n": 190, "ch": 2, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/e39eaced7b6259.jpg"}, {"n": 191, "ch": 2, "src": "خارج از کشور 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/79c1cf31cf7b99.jpg"}, {"n": 192, "ch": 2, "src": "خارج از کشور 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/d5c0a184ec7b0f.jpg"}, {"n": 193, "ch": 2, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/8db48f663d71bd.jpg"}, {"n": 194, "ch": 2, "src": "خارج از کشور 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/8e1bf5874003b5.jpg"}, {"n": 195, "ch": 2, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/246aa1f4d2d590.jpg"}, {"n": 196, "ch": 2, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/7454874c06a6ef.jpg"}, {"n": 197, "ch": 2, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/c3697e77336d26.jpg"}, {"n": 198, "ch": 2, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/d91166fecc0df8.jpg"}, {"n": 199, "ch": 2, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/72eca4215861a0.jpg"}, {"n": 200, "ch": 2, "src": "سراسری 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/c8bc34ea64dfb7.jpg"}, {"n": 201, "ch": 2, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/c9480b3b2546a4.jpg"}, {"n": 202, "ch": 2, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/acc0c07393b1b6.jpg"}, {"n": 203, "ch": 2, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/0181e2e9fc72eb.jpg"}, {"n": 204, "ch": 2, "src": "خارج از کشور 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/80b4249958dcb1.jpg"}, {"n": 205, "ch": 2, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/9c0406e9e3ac95.jpg"}, {"n": 206, "ch": 2, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/a05539f3c30a4e.jpg"}, {"n": 207, "ch": 2, "src": "خارج از کشور 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/d39e87ce051d27.jpg"}, {"n": 208, "ch": 2, "src": "خارج از کشور 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/8083882cb7dc7f.jpg"}, {"n": 209, "ch": 2, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/98f9f2871dda32.jpg"}, {"n": 210, "ch": 2, "src": "خارج از کشور 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/266cc4fdba5900.jpg"}, {"n": 211, "ch": 2, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/b3410dfa618bbd.jpg"}, {"n": 212, "ch": 2, "src": "سراسری 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/0b1b30ed573b76.jpg"}, {"n": 213, "ch": 2, "src": "سراسری 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/e6772aeb5d2762.jpg"}, {"n": 214, "ch": 2, "src": "خارج از کشور 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/b093a50e8374df.jpg"}, {"n": 215, "ch": 2, "src": "سراسری 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/637f66c538a5f1.jpg"}, {"n": 216, "ch": 2, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/2f832126ff3926.jpg"}, {"n": 217, "ch": 2, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/5a598856ac62e4.jpg"}, {"n": 218, "ch": 2, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/bcdf7a059bce07.jpg"}, {"n": 219, "ch": 2, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/fe2cf6115fa088.jpg"}, {"n": 220, "ch": 2, "src": "خارج از کشور 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/d94c297b3cb73e.jpg"}, {"n": 221, "ch": 2, "src": "خارج از کشور 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/cdbdc39b1e54e5.jpg"}, {"n": 222, "ch": 2, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/381d3526eb164e.jpg"}, {"n": 223, "ch": 2, "src": "خارج از کشور 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/7e462538ca3f97.jpg"}, {"n": 224, "ch": 2, "src": "خارج از کشور 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/b08df52a79f5fc.jpg"}, {"n": 225, "ch": 2, "src": "خارج از کشور 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/09c394c85a1405.jpg"}, {"n": 226, "ch": 2, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/6fb5767d739226.jpg"}, {"n": 227, "ch": 2, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/9b8f732ad3188e.jpg"}, {"n": 228, "ch": 2, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/3049b24e469f37.jpg"}, {"n": 229, "ch": 2, "src": "خارج از کشور 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/51ea2eebdbebdc.jpg"}, {"n": 230, "ch": 2, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/18bcead3fd2c8a.jpg"}, {"n": 231, "ch": 2, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/2dcd0e2e2ec60b.jpg"}, {"n": 232, "ch": 2, "src": "خارج از کشور 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/466492fde2f535.jpg"}, {"n": 233, "ch": 2, "src": "خارج از کشور 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/97ca738adb7a18.jpg"}, {"n": 234, "ch": 2, "src": "سراسری 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/3e30e2c64b9a0a.jpg"}, {"n": 235, "ch": 2, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/83441d2669e585.jpg"}, {"n": 236, "ch": 2, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/7b93ea1548e877.jpg"}, {"n": 237, "ch": 2, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/931c8c6aba39f2.jpg"}, {"n": 238, "ch": 2, "src": "خارج از کشور 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/d49d738adcfe2e.jpg"}, {"n": 239, "ch": 2, "src": "سراسری 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/9e45bc9f79bffe.jpg"}, {"n": 240, "ch": 2, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/58f5d76417d5a9.jpg"}, {"n": 241, "ch": 2, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/3001b204f13379.jpg"}, {"n": 242, "ch": 2, "src": "خارج از کشور 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/3b2e37c09f4f57.jpg"}, {"n": 243, "ch": 2, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/c94b56eae4c62b.jpg"}, {"n": 244, "ch": 2, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/3d1fbf8b97e549.jpg"}, {"n": 245, "ch": 2, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/b5cbdb2d84313b.jpg"}, {"n": 246, "ch": 2, "src": "سراسری 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/8cfb3c92806008.jpg"}, {"n": 247, "ch": 2, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/17e9b532dc82d4.jpg"}, {"n": 248, "ch": 2, "src": "خارج از کشور 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/33ceab5bb1bf44.jpg"}, {"n": 249, "ch": 2, "src": "خارج از کشور 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/8232afd657c5bf.jpg"}, {"n": 250, "ch": 2, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/6aee9e3c2e2141.jpg"}, {"n": 251, "ch": 2, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/261ddd3b56e34c.jpg"}, {"n": 252, "ch": 2, "src": "خارج از کشور 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/bec4ab91f7ead4.jpg"}, {"n": 253, "ch": 2, "src": "سراسری 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/799af14c6515ae.jpg"}, {"n": 254, "ch": 2, "src": "خارج از کشور 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/16496cecefac33.jpg"}, {"n": 255, "ch": 2, "src": "سراسری 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/e210669b34f73f.jpg"}, {"n": 256, "ch": 2, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/92fe911dd783d5.jpg"}, {"n": 257, "ch": 2, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/6fadba7cd6555a.jpg"}, {"n": 258, "ch": 2, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/4aba90e3ba0df0.jpg"}, {"n": 259, "ch": 2, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/2f9e563f603d65.jpg"}, {"n": 260, "ch": 2, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/f11e1fec81cd5d.jpg"}, {"n": 261, "ch": 2, "src": "خارج از کشور 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/e2e91a04917a10.jpg"}, {"n": 262, "ch": 2, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/273ec324e3c499.jpg"}, {"n": 263, "ch": 2, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/5cb67c5f3991e9.jpg"}, {"n": 264, "ch": 2, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/110e26753de14c.jpg"}, {"n": 265, "ch": 2, "src": "خارج از کشور 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/c4162d8143e57c.jpg"}, {"n": 266, "ch": 2, "src": "خارج از کشور 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/3644910b11e0e3.jpg"}, {"n": 267, "ch": 2, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/65df5cd845b1f4.jpg"}, {"n": 268, "ch": 2, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/0191207aa88b57.jpg"}, {"n": 269, "ch": 2, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/e7646f0d808f6c.jpg"}, {"n": 270, "ch": 2, "src": "خارج از کشور 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/931c68fc3cd36a.jpg"}, {"n": 271, "ch": 2, "src": "خارج از کشور 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/7ba5cb369a55cc.jpg"}, {"n": 272, "ch": 2, "src": "سراسری 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/f665f39a86c7aa.jpg"}, {"n": 273, "ch": 2, "src": "خارج از کشور 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/557df71681f5d1.jpg"}, {"n": 274, "ch": 2, "src": "خارج از کشور 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/5a98fbf9802a9c.jpg"}, {"n": 275, "ch": 2, "src": "خارج از کشور 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/35adc8f75dd542.jpg"}, {"n": 276, "ch": 2, "src": "خارج از کشور 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/a28d3e3baae1d0.jpg"}, {"n": 277, "ch": 3, "src": "سراسری 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/08d74a30150970.jpg"}, {"n": 278, "ch": 3, "src": "سراسری 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/45c569cde49d03.jpg"}, {"n": 279, "ch": 3, "src": "سراسری 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/b91a0a1d78efe8.jpg"}, {"n": 280, "ch": 3, "src": "خارج از کشور 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/e07dd494ae4c15.jpg"}, {"n": 281, "ch": 3, "src": "خارج از کشور 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/1f4904bfe6ac21.jpg"}, {"n": 282, "ch": 3, "src": "خارج از کشور 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/62185332982c9f.jpg"}, {"n": 283, "ch": 3, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/00bca6d58cc574.jpg"}, {"n": 284, "ch": 3, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/e8f1471eefa29b.jpg"}, {"n": 285, "ch": 3, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/6d83985e7da27d.jpg"}, {"n": 286, "ch": 3, "src": "خارج از کشور 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/35d09308845b64.jpg"}, {"n": 287, "ch": 3, "src": "سراسری 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/8f91a1444b93d1.jpg"}, {"n": 288, "ch": 3, "src": "سراسری 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/a574ae31f04914.jpg"}, {"n": 289, "ch": 3, "src": "خارج از کشور 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/abd0dab42f603f.jpg"}, {"n": 290, "ch": 3, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/c9f181fd34f482.jpg"}, {"n": 291, "ch": 3, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/c9312fe1bc79f9.jpg"}, {"n": 292, "ch": 3, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/ce185a7871c785.jpg"}, {"n": 293, "ch": 3, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/6ff416a86a4f6a.jpg"}, {"n": 294, "ch": 3, "src": "خارج از کشور 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/afd5fc19d3cb16.jpg"}, {"n": 295, "ch": 3, "src": "خارج از کشور 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/701ae635ec6588.jpg"}, {"n": 296, "ch": 3, "src": "سراسری 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/3ada2cd2343ef4.jpg"}, {"n": 297, "ch": 3, "src": "سراسری 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/e0f5ff0a7120ef.jpg"}, {"n": 298, "ch": 3, "src": "خارج از کشور 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/58304c6b1acf70.jpg"}, {"n": 299, "ch": 3, "src": "خارج از کشور 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/6b40d0cecefba6.jpg"}, {"n": 300, "ch": 3, "src": "خارج از کشور 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/a8d86b55fea61a.jpg"}, {"n": 301, "ch": 3, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/2fa3dce5b985a5.jpg"}, {"n": 302, "ch": 3, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/9831ce67b78855.jpg"}, {"n": 303, "ch": 3, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/8bd7c6110c8977.jpg"}, {"n": 304, "ch": 3, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/a1b92e8fcb52e7.jpg"}, {"n": 305, "ch": 3, "src": "خارج از کشور 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/6e35d5212c0f68.jpg"}, {"n": 306, "ch": 3, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/72c3a58e5c05e9.jpg"}, {"n": 307, "ch": 3, "src": "خارج از کشور 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/02d85b68f11150.jpg"}, {"n": 308, "ch": 3, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/6ce93d51df9747.jpg"}, {"n": 309, "ch": 3, "src": "خارج از کشور 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/391f42c363912c.jpg"}, {"n": 310, "ch": 3, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/323de273d28581.jpg"}, {"n": 311, "ch": 3, "src": "خارج از کشور 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/78b254e91cdaef.jpg"}, {"n": 312, "ch": 3, "src": "سراسری 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/f1531c18b898d9.jpg"}, {"n": 313, "ch": 3, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/74852beec2976e.jpg"}, {"n": 314, "ch": 3, "src": "خارج از کشور 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/f43b781e44438d.jpg"}, {"n": 315, "ch": 3, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/3f963681ab2b99.jpg"}, {"n": 316, "ch": 3, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/68f0c274b8e5e7.jpg"}, {"n": 317, "ch": 3, "src": "سراسری 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/541ba1cb7705b4.jpg"}, {"n": 318, "ch": 3, "src": "خارج از کشور 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/a2b4baafdb3cb7.jpg"}, {"n": 319, "ch": 3, "src": "خارج از کشور 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/10081af9d713cc.jpg"}, {"n": 320, "ch": 3, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/90c35b6a059d8d.jpg"}, {"n": 321, "ch": 3, "src": "سراسری 1402", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/49e675a1c1cfff.jpg"}, {"n": 322, "ch": 3, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/a429ae71b471a0.jpg"}, {"n": 323, "ch": 3, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/3f2a97579b21bc.jpg"}, {"n": 324, "ch": 3, "src": "خارج از کشور 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/37f63ef52c922f.jpg"}, {"n": 325, "ch": 3, "src": "سراسری 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/4ef1c15c86a817.jpg"}, {"n": 326, "ch": 3, "src": "خارج از کشور 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/79d799cc0daf7c.jpg"}, {"n": 327, "ch": 3, "src": "خارج از کشور 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/aec19900a037dc.jpg"}, {"n": 328, "ch": 3, "src": "سراسری 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/eafea4e2de8d1d.jpg"}, {"n": 329, "ch": 3, "src": "سراسری 1400", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/eac5ba3226d0f9.jpg"}, {"n": 330, "ch": 3, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/b455774620fb9f.jpg"}, {"n": 331, "ch": 3, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/f5eeb02b54b249.jpg"}, {"n": 332, "ch": 3, "src": "سراسری 1403", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/3fc059c6fde7a4.jpg"}, {"n": 333, "ch": 3, "src": "خارج از کشور 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/07fb618585cfcd.jpg"}, {"n": 334, "ch": 3, "src": "سراسری 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 1, "img": "q/bcebf52c0edf2b.jpg"}, {"n": 335, "ch": 3, "src": "خارج از کشور 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/b298736b64aa43.jpg"}, {"n": 336, "ch": 3, "src": "خارج از کشور 1401", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/571293c6155642.jpg"}, {"n": 337, "ch": 3, "src": "خارج از کشور 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/9d4fde55c4a2cb.jpg"}, {"n": 338, "ch": 3, "src": "خارج از کشور 1398", "q": "", "o": ["1", "2", "3", "4"], "a": 2, "img": "q/ab9023c5854537.jpg"}, {"n": 339, "ch": 3, "src": "سراسری 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 3, "img": "q/b2d4546f8b7e77.jpg"}, {"n": 340, "ch": 3, "src": "سراسری 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/716e75b18fc50a.jpg"}, {"n": 341, "ch": 3, "src": "خارج از کشور 1399", "q": "", "o": ["1", "2", "3", "4"], "a": 0, "img": "q/b8409885397326.jpg"}];
+const THEMES = [
+  {key:"dark-amber",    name:"نارنجی تیره",   dark:true,  c1:"#1f1206", c2:"#ff8a3d"},
+  {key:"dark-forest",   name:"جنگلی تیره",    dark:true,  c1:"#0a1a11", c2:"#3ed17f"},
+  {key:"dark-ruby",     name:"یاقوتی تیره",   dark:true,  c1:"#220a10", c2:"#ff5c7a"},
+  {key:"dark-ocean",    name:"اقیانوسی تیره", dark:true,  c1:"#081a2c", c2:"#3ea8ff"},
+  {key:"light-citrus",  name:"مرکباتی روشن",  dark:false, c1:"#fffaf3", c2:"#e6822a"},
+  {key:"light-mint",    name:"نعنایی روشن",   dark:false, c1:"#f4fdf8", c2:"#149863"},
+  {key:"light-sky",     name:"آسمانی روشن",   dark:false, c1:"#f4fafd", c2:"#1a7fd6"},
+  {key:"light-blossom", name:"شکوفه‌ای روشن", dark:false, c1:"#fdf6f9", c2:"#d6528f"},
+];
+
+const FA_DIGITS = ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
+function toFa(n){ return String(n).split('').map(d => /[0-9]/.test(d) ? FA_DIGITS[+d] : d).join(''); }
+
+/* ---------------- STATE ---------------- */
+const STORAGE_KEY = "amelNaranji_shimi11_v1";
+
+function defaultState(){
+  return {
+    progress: {},              // itemId -> 'learned' | 'review'
+    settings: {
+      theme: "dark-amber",
+      fontSize: "md",
+      animations: true,
+    },
+    timerElapsed: 0,           // seconds, persisted while paused
+    lastChapter: CHAPTERS[0].id,
+    lastItemIndex: {},         // chapterId -> index
+  };
+}
+
+let state = loadState();
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    return Object.assign(defaultState(), parsed, {
+      settings: Object.assign(defaultState().settings, parsed.settings || {}),
+      progress: parsed.progress || {},
+      lastItemIndex: parsed.lastItemIndex || {},
+    });
+  }catch(e){
+    return defaultState();
+  }
+}
+
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){/* ignore */}
+}
+
+/* ---------------- HELPERS ---------------- */
+function escapeHtml(str){
+  return str.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function renderHighlighted(text, highlights){
+  let escaped = escapeHtml(text);
+  // sort highlights by length desc to avoid partial overlap issues
+  const sorted = [...highlights].sort((a,b)=> b.length - a.length);
+  sorted.forEach(h => {
+    const esc = escapeHtml(h);
+    if(!esc) return;
+    // replace only first occurrence per highlight term (avoid double-wrapping)
+    const idx = escaped.indexOf(esc);
+    if(idx === -1) return;
+    // make sure this segment isn't already inside a <mark> tag
+    const before = escaped.slice(0, idx);
+    const openCount = (before.match(/<mark/g)||[]).length;
+    const closeCount = (before.match(/<\/mark>/g)||[]).length;
+    if(openCount !== closeCount) return; // inside existing mark, skip
+    escaped = before + '<mark class="hl">' + esc + '</mark>' + escaped.slice(idx+esc.length);
+  });
+  return escaped;
+}
+
+function allItems(){
+  return CHAPTERS.flatMap(c => c.items.map(it => ({...it, chapterId:c.id, chapterTitle:c.title})));
+}
+
+function getChapter(id){ return CHAPTERS.find(c=>c.id===id); }
+
+function itemStatus(id){ return state.progress[id] || "new"; }
+
+function setItemStatus(id, status){
+  if(status === "new"){ delete state.progress[id]; }
+  else{ state.progress[id] = status; }
+  saveState();
+}
+
+function chapterStats(chapter){
+  const total = chapter.items.length;
+  let learned=0, review=0;
+  chapter.items.forEach(it=>{
+    const s = itemStatus(it.id);
+    if(s==="learned") learned++;
+    else if(s==="review") review++;
+  });
+  return {total, learned, review, remaining: total-learned-review, pct: total? Math.round(learned/total*100):0};
+}
+
+function globalStats(){
+  const items = allItems();
+  const total = items.length;
+  let learned=0, review=0;
+  items.forEach(it=>{
+    const s = itemStatus(it.id);
+    if(s==="learned") learned++;
+    else if(s==="review") review++;
+  });
+  return {total, learned, review, remaining: total-learned-review, pct: total? Math.round(learned/total*100):0};
+}
+
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast._tm);
+  toast._tm = setTimeout(()=> t.classList.remove("show"), 1700);
+}
+
+/* ---------------- ROUTER / TABS ---------------- */
+let currentTab = "study";
+let studyState = { chapterId: state.lastChapter || CHAPTERS[0].id, index: 0, category: "all" };
+let quizState = null; // set when quiz running
+
+function switchTab(tab){
+  currentTab = tab;
+  document.querySelectorAll(".nav-btn").forEach(b=>{
+    b.classList.toggle("active", b.dataset.tab === tab);
+  });
+  render();
+  document.getElementById("mainContent").scrollTop = 0;
+  window.scrollTo({top:0, behavior: state.settings.animations ? "smooth":"auto"});
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn=>{
+  btn.addEventListener("click", ()=> switchTab(btn.dataset.tab));
+});
+
+function render(){
+  const main = document.getElementById("mainContent");
+  let html = "";
+  if(currentTab === "study") html = renderStudyTab();
+  else if(currentTab === "review") html = renderReviewTab();
+  else if(currentTab === "search") html = renderSearchTab();
+  else if(currentTab === "quiz") html = renderQuizTab();
+  else if(currentTab === "bank") html = renderBankTab();
+  else if(currentTab === "flash") html = renderFlashTab();
+  else if(currentTab === "settings") html = renderSettingsTab();
+  main.innerHTML = `<div class="${state.settings.animations?'anim-in':''}">${html}</div>`;
+  bindTabEvents();
+  document.querySelectorAll("[data-exam]").forEach(el=>el.addEventListener("click",()=>{
+    const id=el.dataset.exam;
+    if(id==="all"){ quizSetup.chapters=CHAPTERS.map(c=>c.id); quizSetup.count=100; }
+    else { quizSetup.chapters=[id]; quizSetup.count=1000; }
+    startQuiz();
+  }));
+}
+
+/* ================= STUDY TAB ================= */
+function renderStudyTab(){
+  const chapter = getChapter(studyState.chapterId) || CHAPTERS[0];
+  const catList = ["all", ...new Set(chapter.items.map(i=>i.category))];
+  let items = chapter.items;
+  if(studyState.category !== "all") items = items.filter(i=>i.category===studyState.category);
+  if(items.length === 0) items = chapter.items;
+  if(studyState.index >= items.length) studyState.index = 0;
+  const item = items[studyState.index];
+  const status = itemStatus(item.id);
+
+  const chapterChips = CHAPTERS.map(c=>{
+    const st = chapterStats(c);
+    return `<div class="chapter-chip ${c.id===chapter.id?'active':''}" data-chapter="${c.id}">
+      <span class="cc-num">فصل ${toFa(CHAPTERS.indexOf(c)+1)}</span>
+      <span class="cc-title">${c.title}</span>
+      <div class="cc-bar"><div class="cc-bar-fill" style="width:${st.pct}%"></div></div>
+    </div>`;
+  }).join("");
+
+  const catNames = {all:"همه", concept:"مفاهیم", process:"فرآیندها و مکانیسم‌ها", formula:"نمادها و اصطلاحات فنی"};
+  const filterChips = catList.map(cat=>{
+    return `<button class="filter-chip ${studyState.category===cat?'active':''}" data-cat="${cat}">${catNames[cat]||cat}</button>`;
+  }).join("");
+
+  return `
+    <div class="chapter-scroller">${chapterChips}</div>
+    <div class="breadcrumb">📖 <b>${chapter.title}</b> ‹ نکتهٔ ${toFa(studyState.index+1)} از ${toFa(items.length)}</div>
+    ${catList.length>1 ? `<div class="filter-row">${filterChips}</div>` : ""}
+    <div class="glass-card study-card anim-pop" id="studyCard">
+      ${status!=="new" ? `<span class="status-badge ${status}">${status==='learned'?'✅ یاد گرفته‌شده':'🔁 نیاز به مرور'}</span>` : ""}
+      <div class="item-text">${renderHighlighted(item.text, item.highlights)}</div>
+      <span class="item-cat-tag">${item.category==='formula' ? '🧪 نماد / اصطلاح فنی' : item.category==='process' ? '🔄 فرآیند / مکانیسم' : '💡 مفهوم'}</span>
+    </div>
+    <div class="action-row">
+      <button class="action-btn learn ${status==='learned'?'active':''}" id="btnLearn" data-id="${item.id}">✅ یاد گرفتم</button>
+      <button class="action-btn flag ${status==='review'?'active':''}" id="btnFlag" data-id="${item.id}">🔁 نیاز به مرور</button>
+    </div>
+    <div class="nav-row">
+      <button class="nav-arrow-btn" id="btnPrev" ${studyState.index===0?'disabled':''}>▶ قبلی</button>
+      <button class="nav-arrow-btn primary" id="btnNext" ${studyState.index>=items.length-1?'disabled':''}>بعدی ◀</button>
+    </div>
+  `;
+}
+
+function bindStudyEvents(){
+  document.querySelectorAll("[data-chapter]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      studyState.chapterId = el.dataset.chapter;
+      studyState.index = 0;
+      studyState.category = "all";
+      state.lastChapter = studyState.chapterId;
+      saveState();
+      render();
+    });
+  });
+  document.querySelectorAll("[data-cat]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      studyState.category = el.dataset.cat;
+      studyState.index = 0;
+      render();
+    });
+  });
+  const btnLearn = document.getElementById("btnLearn");
+  const btnFlag = document.getElementById("btnFlag");
+  if(btnLearn) btnLearn.addEventListener("click", ()=>{
+    const id = btnLearn.dataset.id;
+    const cur = itemStatus(id);
+    setItemStatus(id, cur==="learned" ? "new" : "learned");
+    toast(cur==="learned" ? "از فهرست یادگرفته‌ها خارج شد" : "عالی! به فهرست یادگرفته‌ها اضافه شد ✅");
+    render();
+  });
+  if(btnFlag) btnFlag.addEventListener("click", ()=>{
+    const id = btnFlag.dataset.id;
+    const cur = itemStatus(id);
+    setItemStatus(id, cur==="review" ? "new" : "review");
+    toast(cur==="review" ? "از فهرست مرور خارج شد" : "به فهرست مرور اضافه شد 🔁");
+    render();
+  });
+  const btnPrev = document.getElementById("btnPrev");
+  const btnNext = document.getElementById("btnNext");
+  if(btnPrev) btnPrev.addEventListener("click", ()=>{ if(studyState.index>0){ studyState.index--; render(); }});
+  if(btnNext) btnNext.addEventListener("click", ()=>{ studyState.index++; render(); });
+}
+
+/* ================= REVIEW TAB ================= */
+function renderReviewTab(){
+  const items = allItems().filter(it => itemStatus(it.id) === "review");
+  if(items.length === 0){
+    return `<div class="section-h">🔁 نکات نیازمند مرور</div>
+      <div class="glass-card empty-state">
+        <div class="es-emoji">🎉</div>
+        <div class="es-text">هنوز نکته‌ای برای مرور علامت نزده‌ای.<br>در تب «مطالعه» روی دکمهٔ «نیاز به مرور 🔁» بزن تا اینجا نمایش داده شود.</div>
+      </div>`;
+  }
+  const rows = items.map(it=>{
+    return `<div class="glass-card review-row">
+      <div class="rr-actions">
+        <button class="rr-mini-btn" data-learn="${it.id}" title="یاد گرفتم">✅</button>
+        <button class="rr-mini-btn" data-remove="${it.id}" title="حذف از مرور">✖</button>
+      </div>
+      <div class="rr-text">
+        <span class="rr-chip">${it.chapterTitle}</span><br><br>
+        ${renderHighlighted(it.text, it.highlights)}
+      </div>
+    </div>`;
+  }).join("");
+  return `<div class="section-h">🔁 نکات نیازمند مرور <span style="color:var(--muted); font-weight:700; font-size:.8em;">(${toFa(items.length)})</span></div>${rows}`;
+}
+
+function bindReviewEvents(){
+  document.querySelectorAll("[data-learn]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      setItemStatus(el.dataset.learn, "learned");
+      toast("عالی! یاد گرفته‌شده علامت خورد ✅");
+      render();
+    });
+  });
+  document.querySelectorAll("[data-remove]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      setItemStatus(el.dataset.remove, "new");
+      render();
+    });
+  });
+}
+
+/* ================= SEARCH TAB ================= */
+let searchQuery = "";
+function renderSearchTab(){
+  const box = `<div class="glass-card search-input-wrap">
+    <span>🔍</span>
+    <input type="text" id="searchInput" placeholder="در همهٔ نکات جست‌وجو کن..." value="${escapeHtml(searchQuery)}">
+  </div>`;
+  const q = searchQuery.trim();
+  if(!q){
+    return box + `<div class="empty-state"><div class="es-emoji">🔎</div><div class="es-text">عبارت موردنظرت را تایپ کن تا در تمام فصل‌ها جست‌وجو شود.</div></div>`;
+  }
+  const results = allItems().filter(it => it.text.includes(q));
+  if(results.length===0){
+    return box + `<div class="empty-state"><div class="es-emoji">🙁</div><div class="es-text">نتیجه‌ای برای «${escapeHtml(q)}» پیدا نشد.</div></div>`;
+  }
+  const rows = results.map(it=>{
+    const highlighted = escapeHtml(it.text).split(escapeHtml(q)).join(`<b>${escapeHtml(q)}</b>`);
+    return `<div class="glass-card search-result-item" data-jump-chapter="${it.chapterId}" data-jump-id="${it.id}">
+      <div class="sr-chapter">${it.chapterTitle}</div>
+      <div class="sr-text">${highlighted}</div>
+    </div>`;
+  }).join("");
+  return box + `<div style="font-size:.76em; color:var(--muted); font-weight:700; margin-bottom:10px;">${toFa(results.length)} نتیجه یافت شد</div>` + rows;
+}
+
+function bindSearchEvents(){
+  const input = document.getElementById("searchInput");
+  if(input){
+    input.addEventListener("input", ()=>{ searchQuery = input.value; render(); setTimeout(()=>{ const i=document.getElementById("searchInput"); if(i){ i.focus(); i.selectionStart=i.selectionEnd=i.value.length; }},0); });
+  }
+  document.querySelectorAll("[data-jump-id]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const chId = el.dataset.jumpChapter;
+      const itemId = el.dataset.jumpId;
+      const chapter = getChapter(chId);
+      const idx = chapter.items.findIndex(i=>i.id===itemId);
+      studyState = {chapterId: chId, index: Math.max(idx,0), category:"all"};
+      state.lastChapter = chId;
+      saveState();
+      switchTab("study");
+    });
+  });
+}
+
+/* ================= QUIZ TAB ================= */
+let quizSetup = { chapters: CHAPTERS.map(c=>c.id), count: 10, timer: false };
+
+function quizPool(){
+  return allItems().filter(it => it.highlights && it.highlights.length>0 && quizSetup.chapters.includes(it.chapterId));
+}
+
+function renderQuizTab(){
+  if(quizState && quizState.finished) return renderQuizResult();
+  if(quizState) return renderQuizRunner();
+  return renderQuizSetup();
+}
+
+function renderQuizSetup(){
+  const pool = quizPool();
+  const chapChips = CHAPTERS.map(c=>{
+    const active = quizSetup.chapters.includes(c.id);
+    return `<button class="chip-select ${active?'active':''}" data-qchap="${c.id}">${c.title}</button>`;
+  }).join("");
+  const counts = [5,10,15,20];
+  const countChips = counts.map(n=>{
+    return `<button class="chip-select ${quizSetup.count===n?'active':''}" data-qcount="${n}">${toFa(n)} سؤال</button>`;
+  }).join("");
+
+  return `
+    <div class="section-h">🎮 راه‌اندازی کوییز</div>
+    <div class="glass-card quiz-setup-card">
+      <div class="quiz-setup-label">📚 فصل‌های موردنظر</div>
+      <div class="chip-select-row">${chapChips}</div>
+
+      <div class="quiz-setup-label">🔢 تعداد سؤال</div>
+      <div class="chip-select-row">${countChips}</div>
+
+      <div class="toggle-row">
+        <div>
+          <div class="tr-label">⏱ تایمر کوییز</div>
+          <div class="tr-desc">۲۰ ثانیه برای هر سؤال</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="quizTimerToggle" ${quizSetup.timer?'checked':''}>
+          <span class="slider-switch"></span>
+        </label>
+      </div>
+
+      <div style="font-size:.76em; color:var(--muted); margin-top:8px;">🎯 تعداد سؤال قابل‌ساخت از فصل‌های انتخابی: ${toFa(pool.length)}</div>
+
+      <div class="quiz-setup-label" style="margin-top:18px;">📝 آزمون جامع</div>
+      <div class="chip-select-row">
+        <button class="chip-select" data-exam="all">🏁 آزمون جامع کل کتاب (۱۰۰ سؤال)</button>
+        ${CHAPTERS.map((c,i)=>`<button class="chip-select" data-exam="${c.id}">آزمون جامع فصل ${toFa(i+1)}</button>`).join("")}
+      </div>
+      <button class="start-quiz-btn" id="startQuizBtn" ${pool.length===0?'disabled':''}>🚀 شروع کوییز</button>
+    </div>
+  `;
+}
+
+function buildQuizQuestions(){
+  const pool = [...quizPool()];
+  // shuffle
+  for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
+  const chosen = pool.slice(0, Math.min(quizSetup.count, pool.length));
+
+  const globalHighlightPool = allItems().flatMap(it=>it.highlights);
+
+  return chosen.map(it=>{
+    const correct = it.highlights[Math.floor(Math.random()*it.highlights.length)];
+    // distractors: prefer same-chapter highlights, fallback to global
+    const sameChapterPool = getChapter(it.chapterId).items
+      .flatMap(i2=>i2.highlights)
+      .filter(h => h && h !== correct);
+    let distractorSource = sameChapterPool.length >= 3 ? sameChapterPool : globalHighlightPool.filter(h=>h!==correct);
+    const uniqueDistractors = [...new Set(distractorSource)].filter(h=>h!==correct);
+    // shuffle distractor pool
+    for(let i=uniqueDistractors.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [uniqueDistractors[i],uniqueDistractors[j]]=[uniqueDistractors[j],uniqueDistractors[i]]; }
+    const distractors = uniqueDistractors.slice(0,3);
+    while(distractors.length < 3){ distractors.push("—"); } // ultra-fallback, unlikely
+    const options = [correct, ...distractors];
+    for(let i=options.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [options[i],options[j]]=[options[j],options[i]]; }
+    const blankedText = escapeHtml(it.text).replace(escapeHtml(correct), '<span class="quiz-blank">______</span>');
+    return {
+      itemId: it.id,
+      chapterTitle: it.chapterTitle,
+      questionHtml: blankedText,
+      correct, options,
+      picked: undefined,
+    };
+  });
+}
+
+function startQuiz(){
+  const questions = buildQuizQuestions();
+  quizState = {
+    questions, current:0, finished:false,
+    timerOn: quizSetup.timer, timeLeft: 20, timerHandle: null,
+  };
+  render();
+  if(quizState.timerOn) startQuestionTimer();
+}
+
+function startQuestionTimer(){
+  clearInterval(quizState.timerHandle);
+  quizState.timeLeft = 20;
+  updateTimerUI();
+  quizState.timerHandle = setInterval(()=>{
+    quizState.timeLeft--;
+    if(quizState.timeLeft <= 0){
+      clearInterval(quizState.timerHandle);
+      const q = quizState.questions[quizState.current];
+      if(q.picked === undefined){ q.picked = null; /* timed out, counts wrong */ }
+      goNextQuestion();
+    } else {
+      updateTimerUI();
+    }
+  }, 1000);
+}
+
+function updateTimerUI(){
+  const el = document.getElementById("quizTimeLeft");
+  if(el) el.textContent = toFa(quizState.timeLeft) + "s";
+}
+
+function renderQuizRunner(){
+  const q = quizState.questions[quizState.current];
+  const total = quizState.questions.length;
+  const pct = Math.round((quizState.current)/total*100);
+  const answered = q.picked !== undefined;
+
+  const optsHtml = q.options.map(opt=>{
+    let cls = "quiz-opt-btn";
+    if(answered){
+      cls += " disabled";
+      if(opt === q.correct) cls += " correct";
+      else if(opt === q.picked) cls += " wrong";
+    }
+    return `<button class="${cls}" data-opt="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`;
+  }).join("");
+
+  return `
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+    <div class="quiz-meta-row">
+      <span>سؤال ${toFa(quizState.current+1)} از ${toFa(total)} — ${q.chapterTitle}</span>
+      ${quizState.timerOn ? `<span class="quiz-timer-ring" id="quizTimeLeft">${toFa(quizState.timeLeft)}s</span>` : ""}
+    </div>
+    <div class="glass-card quiz-q-card anim-pop">
+      <div class="quiz-q-text">${q.questionHtml}</div>
+    </div>
+    <div class="quiz-opts">${optsHtml}</div>
+    ${answered ? `<button class="start-quiz-btn" id="nextQBtn" style="margin-top:20px;">${quizState.current<total-1 ? 'سؤال بعدی ◀' : 'مشاهدهٔ نتیجه 🏁'}</button>` : ""}
+  `;
+}
+
+function goNextQuestion(){
+  clearInterval(quizState.timerHandle);
+  if(quizState.current < quizState.questions.length-1){
+    quizState.current++;
+    render();
+    if(quizState.timerOn) startQuestionTimer();
+  } else {
+    quizState.finished = true;
+    render();
+  }
+}
+
+function renderQuizResult(){
+  const qs = quizState.questions;
+  const correctCount = qs.filter(q=>q.picked === q.correct).length;
+  const pct = Math.round(correctCount/qs.length*100);
+  let emoji = "🌱", msg="شروع خوبی بود، ادامه بده!";
+  if(pct>=90){ emoji="🏆"; msg="فوق‌العاده! تسلط کامل داری 💪"; }
+  else if(pct>=70){ emoji="🎉"; msg="آفرین! عملکرد خیلی خوبی داشتی"; }
+  else if(pct>=50){ emoji="👍"; msg="خوب بود، با یک مرور دیگه عالی می‌شه"; }
+
+  const reviewRows = qs.map(q=>{
+    const isCorrect = q.picked === q.correct;
+    return `<div class="glass-card review-answer-item ${isCorrect?'':'wrong'}">
+      <div class="ra-q">${q.questionHtml}</div>
+      <div class="ra-line ra-correct">✔ پاسخ درست: ${escapeHtml(q.correct)}</div>
+      ${!isCorrect ? `<div class="ra-line ra-wrong">✘ پاسخ تو: ${q.picked ? escapeHtml(q.picked) : "بدون پاسخ (اتمام زمان)"}</div>` : ""}
+    </div>`;
+  }).join("");
+
+  return `
+    <div class="glass-card quiz-result-card anim-pop">
+      <div class="quiz-result-emoji">${emoji}</div>
+      <div class="quiz-result-score">${toFa(correctCount)} / ${toFa(qs.length)}</div>
+      <div class="quiz-result-sub">${msg} (${toFa(pct)}٪)</div>
+      <div class="quiz-result-actions">
+        <button class="qr-btn primary" id="retryQuizBtn">تلاش دوباره 🔁</button>
+        <button class="qr-btn ghost" id="newQuizBtn">کوییز جدید ⚙️</button>
+      </div>
+    </div>
+    <div class="section-h">📋 مرور پاسخ‌ها</div>
+    ${reviewRows}
+  `;
+}
+
+function bindQuizEvents(){
+  document.querySelectorAll("[data-qchap]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const id = el.dataset.qchap;
+      const idx = quizSetup.chapters.indexOf(id);
+      if(idx>-1){
+        if(quizSetup.chapters.length>1) quizSetup.chapters.splice(idx,1);
+      } else {
+        quizSetup.chapters.push(id);
+      }
+      render();
+    });
+  });
+  document.querySelectorAll("[data-qcount]").forEach(el=>{
+    el.addEventListener("click", ()=>{ quizSetup.count = +el.dataset.qcount; render(); });
+  });
+  const timerToggle = document.getElementById("quizTimerToggle");
+  if(timerToggle) timerToggle.addEventListener("change", ()=>{ quizSetup.timer = timerToggle.checked; });
+
+  const startBtn = document.getElementById("startQuizBtn");
+  if(startBtn) startBtn.addEventListener("click", startQuiz);
+
+  document.querySelectorAll("[data-opt]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const q = quizState.questions[quizState.current];
+      if(q.picked !== undefined) return;
+      clearInterval(quizState.timerHandle);
+      q.picked = el.dataset.opt;
+      render();
+    });
+  });
+  const nextBtn = document.getElementById("nextQBtn");
+  if(nextBtn) nextBtn.addEventListener("click", goNextQuestion);
+
+  const retryBtn = document.getElementById("retryQuizBtn");
+  if(retryBtn) retryBtn.addEventListener("click", ()=>{ quizState=null; startQuiz(); });
+  const newQuizBtn = document.getElementById("newQuizBtn");
+  if(newQuizBtn) newQuizBtn.addEventListener("click", ()=>{ quizState=null; render(); });
+}
+
+/* ================= SETTINGS TAB ================= */
+function renderSettingsTab(){
+  const stats = globalStats();
+  const circumference = 2*Math.PI*46;
+  const dash = circumference * (stats.pct/100);
+
+  const themeSwatches = THEMES.map(t=>{
+    const active = state.settings.theme===t.key;
+    return `<div class="theme-swatch ${active?'active':''}" data-theme-pick="${t.key}"
+      style="background:linear-gradient(135deg,${t.c1},${t.c2});">
+      ${active ? '<span class="tsw-check">✓</span>' : ''}
+      <span class="tsw-name">${t.name}</span>
+    </div>`;
+  }).join("");
+
+  const heatRows = CHAPTERS.map((c,idx)=>{
+    const st = chapterStats(c);
+    const hue = st.pct>=80 ? 'var(--primary)' : st.pct>=40 ? 'var(--accent)' : 'var(--danger)';
+    return `<div class="glass-card heat-item">
+      <div class="heat-badge" style="background:${hue};">${toFa(idx+1)}</div>
+      <div class="heat-info">
+        <div class="heat-title">${c.title}</div>
+        <div class="heat-bar-bg"><div class="heat-bar-fill" style="width:${st.pct}%; background:${hue};"></div></div>
+      </div>
+      <div class="heat-pct">${toFa(st.pct)}٪</div>
+    </div>`;
+  }).join("");
+
+  return `
+    <div class="section-h">📊 آمار کلی</div>
+    <div class="glass-card ring-wrap">
+      <svg width="120" height="120" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="46" fill="none" stroke="var(--border)" stroke-width="10"/>
+        <circle cx="60" cy="60" r="46" fill="none" stroke="var(--primary)" stroke-width="10"
+          stroke-linecap="round" stroke-dasharray="${dash} ${circumference}"
+          transform="rotate(-90 60 60)"/>
+      </svg>
+      <div class="ring-percent">${toFa(stats.pct)}٪</div>
+      <div class="ring-label">پیشرفت کلی مطالعه</div>
+    </div>
+    <div class="stats-grid">
+      <div class="glass-card stat-box"><div class="sv" style="color:var(--muted);">${toFa(stats.remaining)}</div><div class="sl">باقی‌مانده</div></div>
+      <div class="glass-card stat-box"><div class="sv" style="color:var(--danger);">${toFa(stats.review)}</div><div class="sl">نیاز به مرور</div></div>
+      <div class="glass-card stat-box"><div class="sv" style="color:var(--primary);">${toFa(stats.learned)}</div><div class="sl">یادگرفته‌شده</div></div>
+    </div>
+
+    <div class="section-h">🗺️ وضعیت فصل‌ها</div>
+    <div class="heatmap-row">${heatRows}</div>
+
+    <div class="section-h">🎨 تم رنگی</div>
+    <div class="glass-card" style="padding:16px;">
+      <div class="theme-grid">${themeSwatches}</div>
+    </div>
+
+    <div class="section-h">🔠 اندازهٔ فونت</div>
+    <div class="glass-card" style="padding:10px;">
+      <div class="segmented">
+        <button data-fontsize="sm" class="${state.settings.fontSize==='sm'?'active':''}">کوچک</button>
+        <button data-fontsize="md" class="${state.settings.fontSize==='md'?'active':''}">متوسط</button>
+        <button data-fontsize="lg" class="${state.settings.fontSize==='lg'?'active':''}">بزرگ</button>
+        <button data-fontsize="xl" class="${state.settings.fontSize==='xl'?'active':''}">خیلی بزرگ</button>
+      </div>
+    </div>
+
+    <div class="glass-card" style="padding:6px 16px;">
+      <div class="toggle-row">
+        <div>
+          <div class="tr-label">✨ انیمیشن‌ها</div>
+          <div class="tr-desc">جلوه‌های ورود و گذار بین صفحات</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="animToggle" ${state.settings.animations?'checked':''}>
+          <span class="slider-switch"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="section-h">🗑️ داده‌ها</div>
+    <div class="glass-card" style="padding:16px;">
+      <div style="font-size:.78em; color:var(--muted); margin-bottom:8px;">همهٔ پیشرفت مطالعه، وضعیت نکات و تنظیمات این دستگاه پاک می‌شود. این کار غیرقابل بازگشت است.</div>
+      <button class="danger-btn" id="resetProgressBtn">پاک‌کردن کامل پیشرفت</button>
+    </div>
+  `;
+}
+
+function bindSettingsEvents(){
+  document.querySelectorAll("[data-theme-pick]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      state.settings.theme = el.dataset.themePick;
+      applySettings();
+      saveState();
+      render();
+    });
+  });
+  document.querySelectorAll("#mainContent [data-fontsize]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      state.settings.fontSize = el.dataset.fontsize;
+      applySettings();
+      saveState();
+      render();
+    });
+  });
+  const animToggle = document.getElementById("animToggle");
+  if(animToggle) animToggle.addEventListener("change", ()=>{
+    state.settings.animations = animToggle.checked;
+    applySettings();
+    saveState();
+  });
+  const resetBtn = document.getElementById("resetProgressBtn");
+  if(resetBtn) resetBtn.addEventListener("click", ()=>{
+    if(confirm("آیا مطمئنی می‌خواهی همهٔ پیشرفت مطالعه پاک شود؟ این کار قابل بازگشت نیست.")){
+      state = defaultState();
+      applySettings();
+      saveState();
+      studyState = { chapterId: CHAPTERS[0].id, index:0, category:"all" };
+      toast("پیشرفت با موفقیت پاک شد");
+      render();
+    }
+  });
+}
+
+/* ================= APPLY SETTINGS ================= */
+function applySettings(){
+  document.documentElement.setAttribute("data-theme", state.settings.theme);
+  document.documentElement.setAttribute("data-fontsize", state.settings.fontSize);
+  document.body.classList.toggle("no-anim", !state.settings.animations);
+}
+
+/* ================= BIND EVENTS DISPATCH ================= */
+function bindTabEvents(){
+  if(currentTab === "study"){ bindStudyEvents(); enhanceStudy(); }
+  else if(currentTab === "review") bindReviewEvents();
+  else if(currentTab === "search") bindSearchEvents();
+  else if(currentTab === "quiz") bindQuizEvents();
+  else if(currentTab === "bank") bindBankEvents();
+  else if(currentTab === "flash") bindFlashEvents();
+  else if(currentTab === "settings") bindSettingsEvents();
+}
+
+/* ================= STUDY SESSION TIMER (top bar) ================= */
+let timerRunning = false;
+let timerHandle = null;
+
+function formatTimer(sec){
+  const m = Math.floor(sec/60), s = sec%60;
+  return toFa(String(m).padStart(2,'0')) + ":" + toFa(String(s).padStart(2,'0'));
+}
+
+function updateTimerDisplay(){
+  document.getElementById("timerDisplay").textContent = formatTimer(state.timerElapsed);
+}
+
+document.getElementById("timerToggleBtn").addEventListener("click", ()=>{
+  timerRunning = !timerRunning;
+  document.getElementById("timerToggleBtn").textContent = timerRunning ? "⏸" : "▶";
+  if(timerRunning){
+    timerHandle = setInterval(()=>{
+      state.timerElapsed++;
+      updateTimerDisplay();
+      if(state.timerElapsed % 10 === 0) saveState();
+    }, 1000);
+  } else {
+    clearInterval(timerHandle);
+    saveState();
+  }
+});
+
+document.getElementById("timerResetBtn").addEventListener("click", ()=>{
+  state.timerElapsed = 0;
+  updateTimerDisplay();
+  saveState();
+});
+
+/* ================= INIT ================= */
+function init(){
+  applySettings();
+  updateTimerDisplay();
+  render();
+}
+
+/* ================= EXTENSIONS: bank, leitner, notes, stats ================= */
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+function ensureState(){
+  ["notes","marks","leit","bankAns","stats"].forEach(k=>{ if(!state[k] || typeof state[k] !== "object") state[k] = {}; });
+  if(!Array.isArray(state.history)) state.history = [];
+  const t = todayStr();
+  if(!state.daily || typeof state.daily !== "object") state.daily = {date:t, done:0, goal:20};
+  if(state.daily.date !== t){ state.daily.date = t; state.daily.done = 0; }
+  state.daily.goal = state.daily.goal || 20;
+}
+function bump(){ ensureState(); state.daily.done++; saveState(); }
+function shuffleArr(a){ a = [...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+function itemById(id){ return allItems().find(i=>i.id===id); }
+function addStat(chId, ok){ ensureState(); const s = state.stats[chId] || [0,0]; s[1]++; if(ok) s[0]++; state.stats[chId] = s; }
+
+const _sis = setItemStatus;
+setItemStatus = function(id, st){ _sis(id, st); if(st === "learned") bump(); };
+
+/* ---------- study: daily goal, bookmark, personal note ---------- */
+function enhanceStudy(){
+  ensureState();
+  const b = document.getElementById("btnLearn"); if(!b) return;
+  const id = b.dataset.id, card = document.getElementById("studyCard");
+  const sc = document.querySelector(".chapter-scroller");
+  const d = state.daily, pct = Math.min(100, Math.round(d.done/d.goal*100));
+  if(sc) sc.insertAdjacentHTML("beforebegin", `<div class="daily-bar"><span>🎯 هدف امروز: ${toFa(d.done)} از ${toFa(d.goal)}</span><div class="db-track"><div class="db-fill" style="width:${pct}%"></div></div></div>`);
+  if(card) card.insertAdjacentHTML("beforeend", `<button class="mark-btn ${state.marks[id]?'on':''}" id="markBtn">${state.marks[id]?'⭐ نشان‌شده':'☆ نشان کردن'}</button>`);
+  const ar = document.querySelector(".action-row");
+  if(ar) ar.insertAdjacentHTML("beforebegin", `<textarea class="note-box" id="noteBox" rows="2" placeholder="✍️ یادداشت شخصی برای این نکته...">${escapeHtml(state.notes[id]||"")}</textarea>`);
+  const mb = document.getElementById("markBtn");
+  if(mb) mb.addEventListener("click", ()=>{ if(state.marks[id]) delete state.marks[id]; else state.marks[id] = 1; saveState(); render(); });
+  const nb = document.getElementById("noteBox");
+  if(nb) nb.addEventListener("input", ()=>{ const v = nb.value.trim(); if(v) state.notes[id] = nb.value; else delete state.notes[id]; saveState(); });
+}
+
+/* ---------- review tab extras ---------- */
+const _rrt = renderReviewTab;
+renderReviewTab = function(){
+  ensureState();
+  const base = _rrt();
+  const marked = allItems().filter(it=>state.marks[it.id]);
+  const wrong = BANK.filter(b=>state.bankAns[b.n] && !state.bankAns[b.n].ok);
+  let ex = "";
+  if(wrong.length) ex += `<div class="section-h">❌ سؤال‌های اشتباه بانک (${toFa(wrong.length)})</div><div class="glass-card" style="text-align:center"><button class="start-quiz-btn" id="wrongPracBtn">تمرین سؤال‌های اشتباه 🎯</button></div>`;
+  if(marked.length) ex += `<div class="section-h">⭐ نشان‌شده‌ها (${toFa(marked.length)})</div>` + marked.map(it=>`<div class="glass-card review-row"><div class="rr-text">${renderHighlighted(it.text, it.highlights)}${state.notes[it.id]?`<div class="rr-note">✍️ ${escapeHtml(state.notes[it.id])}</div>`:""}<div style="font-size:.72em;color:var(--muted);margin-top:6px">${it.chapterTitle}</div></div><div class="rr-actions"><button class="rr-mini-btn" data-goto="${it.id}" title="برو به نکته">📖</button></div></div>`).join("");
+  return base + ex;
+};
+const _bre = bindReviewEvents;
+bindReviewEvents = function(){
+  _bre();
+  document.querySelectorAll("[data-goto]").forEach(el=>el.addEventListener("click", ()=>{
+    const it = itemById(el.dataset.goto); if(!it) return;
+    const ch = getChapter(it.chapterId); studyState.chapterId = ch.id; studyState.category = "all";
+    studyState.index = ch.items.findIndex(x=>x.id===it.id); state.lastChapter = ch.id; saveState(); switchTab("study");
+  }));
+  const w = document.getElementById("wrongPracBtn");
+  if(w) w.addEventListener("click", ()=>{ quizSetup.mode="bank"; quizSetup.only="wrong"; quizSetup.chapters=CHAPTERS.map(c=>c.id); quizSetup.count=999; switchTab("quiz"); startQuiz(); });
+};
+
+/* ---------- leitner flashcards ---------- */
+const LDAYS = [0,1,2,4,8,16];
+let flashUI = {ch:"all", queue:null, i:0, rev:false, ok:0, retried:{}};
+function flashItems(){ return allItems().filter(it=>it.highlights && it.highlights.length && (flashUI.ch==="all" || it.chapterId===flashUI.ch)); }
+function buildFlashQueue(){
+  const now = Date.now(), items = flashItems();
+  const due = items.filter(it=>state.leit[it.id] && state.leit[it.id].due<=now).sort((a,b)=>state.leit[a.id].box-state.leit[b.id].box);
+  const fresh = items.filter(it=>!state.leit[it.id]);
+  return [...due, ...fresh].slice(0, Math.max(state.daily.goal, 10)).map(it=>it.id);
+}
+function blankText(it){
+  let t = escapeHtml(it.text);
+  it.highlights.forEach(h=>{ t = t.replace(escapeHtml(h), '<span class="quiz-blank">______</span>'); });
+  return t;
+}
+function renderFlashTab(){
+  ensureState();
+  const chips = [["all","همه"], ...CHAPTERS.map((c,i)=>[c.id, `فصل ${toFa(i+1)}`])].map(([k,l])=>`<button class="chip-select ${flashUI.ch===k?'active':''}" data-fch="${k}">${l}</button>`).join("");
+  if(flashUI.queue && flashUI.i >= flashUI.queue.length){
+    return `<div class="section-h">🃏 فلش‌کارت لایتنر</div><div class="glass-card quiz-result-card"><div class="quiz-result-emoji">🎉</div><div class="quiz-result-score">${toFa(flashUI.ok)} / ${toFa(flashUI.queue.length)}</div><div class="quiz-result-sub">جلسه تمام شد؛ کارت‌های دشوار زودتر برمی‌گردند</div><div class="quiz-result-actions"><button class="qr-btn primary" id="flashBack">بازگشت</button></div></div>`;
+  }
+  if(flashUI.queue){
+    const it = itemById(flashUI.queue[flashUI.i]); const rec = state.leit[it.id];
+    return `<div class="section-h">🃏 فلش‌کارت لایتنر</div>
+      <div class="quiz-meta-row"><span>کارت ${toFa(flashUI.i+1)} از ${toFa(flashUI.queue.length)} — ${it.chapterTitle}</span><span>جعبهٔ ${toFa(rec?rec.box:0)}</span></div>
+      <div class="glass-card study-card"><div class="item-text">${flashUI.rev ? renderHighlighted(it.text, it.highlights) : blankText(it)}</div></div>
+      ${flashUI.rev ? `<div class="action-row"><button class="action-btn learn" data-fans="1">✅ می‌دونستم</button><button class="action-btn flag" data-fans="0">❌ نمی‌دونستم</button></div>` : `<button class="start-quiz-btn" id="flashReveal">نمایش پاسخ 👁</button>`}
+      <button class="qr-btn ghost" id="flashBack" style="margin-top:14px">پایان جلسه</button>`;
+  }
+  const now = Date.now(), items = flashItems();
+  const boxes = [1,2,3,4,5].map(b=>items.filter(it=>state.leit[it.id] && state.leit[it.id].box===b).length);
+  const due = items.filter(it=>state.leit[it.id] && state.leit[it.id].due<=now).length;
+  const fresh = items.filter(it=>!state.leit[it.id]).length;
+  const mx = Math.max(1, ...boxes);
+  const goalChips = [10,20,30,50].map(g=>`<button class="chip-select ${state.daily.goal===g?'active':''}" data-fgoal="${g}">${toFa(g)}</button>`).join("");
+  const q = buildFlashQueue();
+  return `<div class="section-h">🃏 فلش‌کارت لایتنر</div>
+    <div class="chip-select-row">${chips}</div>
+    <div class="glass-card"><div class="quiz-setup-label">📦 جعبه‌ها</div>
+      <div class="box-row">${boxes.map((n,i)=>`<div class="box-col"><div class="box-bar" style="height:${8+Math.round(n/mx*52)}px"></div><b>${toFa(n)}</b><small>جعبهٔ ${toFa(i+1)}</small></div>`).join("")}</div>
+      <div style="font-size:.8em;color:var(--muted);margin-top:8px">🔔 موعدرسیده: ${toFa(due)} · 🆕 جدید: ${toFa(fresh)}</div>
+      <div class="quiz-setup-label" style="margin-top:14px">🎯 هدف روزانه (کارت)</div><div class="chip-select-row">${goalChips}</div>
+      <button class="start-quiz-btn" id="flashStart" ${q.length?'':'disabled'}>🚀 شروع جلسه (${toFa(q.length)} کارت)</button>
+    </div>`;
+}
+function bindFlashEvents(){
+  document.querySelectorAll("[data-fch]").forEach(el=>el.addEventListener("click", ()=>{ flashUI.ch = el.dataset.fch; render(); }));
+  document.querySelectorAll("[data-fgoal]").forEach(el=>el.addEventListener("click", ()=>{ state.daily.goal = +el.dataset.fgoal; saveState(); render(); }));
+  const st = document.getElementById("flashStart");
+  if(st) st.addEventListener("click", ()=>{ flashUI.queue = buildFlashQueue(); flashUI.i = 0; flashUI.rev = false; flashUI.ok = 0; flashUI.retried = {}; render(); });
+  const rv = document.getElementById("flashReveal");
+  if(rv) rv.addEventListener("click", ()=>{ flashUI.rev = true; render(); });
+  const bk = document.getElementById("flashBack");
+  if(bk) bk.addEventListener("click", ()=>{ flashUI.queue = null; render(); });
+  document.querySelectorAll("[data-fans]").forEach(el=>el.addEventListener("click", ()=>{
+    const id = flashUI.queue[flashUI.i], ok = el.dataset.fans === "1";
+    const rec = state.leit[id] || {box:0};
+    const box = ok ? Math.min(5, rec.box+1) : 1;
+    state.leit[id] = {box, due: Date.now() + (ok ? LDAYS[box]*864e5 : 0)};
+    if(ok) flashUI.ok++; else if(!flashUI.retried[id]){ flashUI.retried[id] = 1; flashUI.queue.push(id); }
+    bump(); flashUI.i++; flashUI.rev = false; render();
+  }));
+}
+
+/* ---------- bank tab ---------- */
+let bankUI = {ch:0, yr:"all", st:"all", page:0};
+const BANK_PAGE = 8;
+function optLabel(t, i){ return (/^(\d|یک|دو|سه|چهار)$/.test(t) || /مورد$/.test(t)) ? t : `${toFa(i+1)}) ${t}`; }
+function bankQHtml(b){ return escapeHtml(b.q).replace(/\n/g, "<br>") + (b.img ? `<img loading="lazy" decoding="async" class="q-img" alt="شکل" src="${b.img}">` : ""); }
+function bankList(){
+  return BANK.filter(b=>{
+    const a = state.bankAns[b.n];
+    if(bankUI.ch && b.ch !== bankUI.ch) return false;
+    if(bankUI.yr !== "all" && !b.src.endsWith(bankUI.yr)) return false;
+    if(bankUI.st === "new") return !a;
+    if(bankUI.st === "wrong") return a && !a.ok;
+    if(bankUI.st === "ok") return a && a.ok;
+    return true;
+  });
+}
+function renderBankTab(){
+  ensureState();
+  const chips = ["همه", ...CHAPTERS.map((c,i)=>`فصل ${toFa(i+1)}`)].map((t,i)=>`<button class="chip-select ${bankUI.ch===i?'active':''}" data-bch="${i}">${t}</button>`).join("");
+  const years = ["all","1398","1399","1400","1401","1402","1403"].map(y=>`<button class="chip-select ${bankUI.yr===y?'active':''}" data-byr="${y}">${y==="all"?"همه سال‌ها":toFa(y)}</button>`).join("");
+  const sts = [["all","همه"],["new","بی‌پاسخ"],["wrong","❌ اشتباه"],["ok","✅ درست"]].map(([k,l])=>`<button class="chip-select ${bankUI.st===k?'active':''}" data-bst="${k}">${l}</button>`).join("");
+  const list = bankList(), pages = Math.max(1, Math.ceil(list.length/BANK_PAGE));
+  if(bankUI.page >= pages) bankUI.page = 0;
+  const answered = BANK.filter(b=>state.bankAns[b.n]).length, okc = BANK.filter(b=>state.bankAns[b.n] && state.bankAns[b.n].ok).length;
+  const rows = list.slice(bankUI.page*BANK_PAGE, (bankUI.page+1)*BANK_PAGE).map(b=>{
+    const a = state.bankAns[b.n];
+    const opts = b.o.map((t,i)=>{ let c = "quiz-opt-btn"; if(a){ c += " disabled"; if(i===b.a) c += " correct"; else if(i===a.p) c += " wrong"; } return `<button class="${c}" data-bq="${b.n}" data-bo="${i}">${escapeHtml(optLabel(t,i))}</button>`; }).join("");
+    return `<div class="glass-card quiz-q-card"><div class="quiz-meta-row"><span>${toFa(b.n)} · ${CHAPTERS[b.ch-1].title}</span><span>${b.src.replace(/\d+/, m=>toFa(m))}</span></div><div class="quiz-q-text">${bankQHtml(b)}</div></div><div class="quiz-opts">${opts}</div>${a?`<button class="qr-btn ghost" data-bre="${b.n}" style="margin:6px 0 16px">↺ پاک کردن پاسخ</button>`:""}<div style="height:10px"></div>`;
+  }).join("") || `<div class="glass-card empty-state"><div class="es-text">سؤالی با این فیلتر نیست.</div></div>`;
+  return `<div class="section-h">🗂️ بانک سؤال کنکور</div>
+    <div class="chip-select-row">${chips}</div><div class="chip-select-row">${years}</div><div class="chip-select-row">${sts}</div>
+    <div style="font-size:.78em;color:var(--muted);margin:10px 0">${toFa(list.length)} سؤال · پاسخ‌داده‌شده ${toFa(answered)} از ${toFa(BANK.length)} · درست ${toFa(okc)}</div>
+    ${list.length?`<button class="start-quiz-btn" id="bankExamBtn" style="margin-bottom:14px">🎯 آزمون تایمردار از این فهرست</button>`:""}
+    ${rows}
+    <div class="nav-row"><button class="nav-arrow-btn" id="bankPrev" ${bankUI.page===0?'disabled':''}>▶ قبلی</button><span style="align-self:center;font-size:.8em">${toFa(bankUI.page+1)} / ${toFa(pages)}</span><button class="nav-arrow-btn primary" id="bankNext" ${bankUI.page>=pages-1?'disabled':''}>بعدی ◀</button></div>`;
+}
+function bindBankEvents(){
+  const set = (attr, key, num)=>document.querySelectorAll(`[data-${attr}]`).forEach(el=>el.addEventListener("click", ()=>{ const v = el.dataset[attr]; bankUI[key] = num ? +v : v; bankUI.page = 0; render(); }));
+  set("bch","ch",true); set("byr","yr",false); set("bst","st",false);
+  document.querySelectorAll("[data-bq]").forEach(el=>el.addEventListener("click", ()=>{
+    const n = +el.dataset.bq, i = +el.dataset.bo; if(state.bankAns[n]) return;
+    const b = BANK.find(x=>x.n===n), ok = i===b.a;
+    state.bankAns[n] = {p:i, ok}; addStat("ch"+b.ch, ok); saveState(); render();
+  }));
+  document.querySelectorAll("[data-bre]").forEach(el=>el.addEventListener("click", ()=>{ delete state.bankAns[+el.dataset.bre]; saveState(); render(); }));
+  const pv = document.getElementById("bankPrev"), nx = document.getElementById("bankNext");
+  if(pv) pv.addEventListener("click", ()=>{ bankUI.page--; render(); window.scrollTo(0,0); });
+  if(nx) nx.addEventListener("click", ()=>{ bankUI.page++; render(); window.scrollTo(0,0); });
+  const ex = document.getElementById("bankExamBtn");
+  if(ex) ex.addEventListener("click", ()=>{ quizSetup.mode="bank"; quizSetup.nums = bankList().map(b=>b.n); quizSetup.count = 999; quizSetup.timer = true; switchTab("quiz"); startQuiz(); });
+}
+
+/* ---------- quiz: modes, question types, history ---------- */
+quizSetup.mode = "notes"; quizSetup.qtype = "cloze"; quizSetup.only = null; quizSetup.nums = null;
+const _buildCloze = buildQuizQuestions;
+function termHtml(text, term){ return escapeHtml(text).replace(escapeHtml(term), `<span class="quiz-term">${escapeHtml(term)}</span>`); }
+function falseVersion(it){
+  const h = it.highlights[Math.floor(Math.random()*it.highlights.length)];
+  const others = shuffleArr(getChapter(it.chapterId).items.flatMap(x=>x.highlights).filter(x=>x && x!==h && !it.text.includes(x)));
+  if(!others.length) return null;
+  return {h, w: others[0], text: it.text.replace(h, others[0])};
+}
+function tfQuestion(it){
+  const fv = falseVersion(it), isTrue = !fv || Math.random() < 0.5;
+  const text = isTrue ? it.text : fv.text, term = isTrue ? (fv ? fv.h : it.highlights[0]) : fv.w;
+  return {kind:"note", itemId:it.id, chId:it.chapterId, chapterTitle:it.chapterTitle, questionHtml:`<div class="tf-lab">این عبارت درست است یا نادرست؟</div>${termHtml(text, term)}`, correct: isTrue ? "درست" : "نادرست", options:["درست","نادرست"], picked:undefined};
+}
+function oddQuestion(it){
+  const fv = falseVersion(it); if(!fv) return tfQuestion(it);
+  const trues = shuffleArr(getChapter(it.chapterId).items.filter(x=>x.id!==it.id)).slice(0,3).map(x=>x.text);
+  if(trues.length < 3) return tfQuestion(it);
+  return {kind:"note", itemId:it.id, chId:it.chapterId, chapterTitle:it.chapterTitle, questionHtml:"کدام عبارت <b>نادرست</b> است؟", correct: fv.text, options: shuffleArr([fv.text, ...trues]), picked:undefined};
+}
+function buildNoteQs(){
+  const base = _buildCloze();
+  return base.map(q=>{
+    const it = itemById(q.itemId); q.chId = it.chapterId; q.kind = "note";
+    const t = quizSetup.qtype === "mix" ? ["cloze","tf","odd"][Math.floor(Math.random()*3)] : quizSetup.qtype;
+    return t === "tf" ? tfQuestion(it) : t === "odd" ? oddQuestion(it) : q;
+  });
+}
+function buildBankQs(){
+  let pool = BANK.filter(b=>quizSetup.chapters.includes("ch"+b.ch));
+  if(quizSetup.nums) pool = BANK.filter(b=>quizSetup.nums.includes(b.n));
+  if(quizSetup.only === "wrong") pool = BANK.filter(b=>state.bankAns[b.n] && !state.bankAns[b.n].ok);
+  quizSetup.nums = null; quizSetup.only = null;
+  return shuffleArr(pool).slice(0, quizSetup.count).map(b=>{
+    const opts = b.o.map((t,i)=>optLabel(t,i));
+    return {kind:"bank", n:b.n, itemId:"b"+b.n, chId:"ch"+b.ch, chapterTitle:`${CHAPTERS[b.ch-1].title} · ${b.src.replace(/\d+/, m=>toFa(m))}`, questionHtml:bankQHtml(b), correct:opts[b.a], options:opts, picked:undefined};
+  });
+}
+buildQuizQuestions = function(){ ensureState(); return quizSetup.mode === "bank" ? buildBankQs() : buildNoteQs(); };
+startQuiz = function(){
+  const questions = buildQuizQuestions();
+  if(!questions.length){ toast("سؤالی برای این انتخاب وجود ندارد"); return; }
+  quizState = {questions, current:0, finished:false, timerOn:quizSetup.timer, timeLeft:0, timerHandle:null, secs: quizSetup.mode==="bank" ? 90 : 20};
+  render();
+  if(quizState.timerOn) startQuestionTimer();
+};
+startQuestionTimer = function(){
+  clearInterval(quizState.timerHandle);
+  quizState.timeLeft = quizState.secs; updateTimerUI();
+  quizState.timerHandle = setInterval(()=>{
+    quizState.timeLeft--;
+    if(quizState.timeLeft <= 0){ clearInterval(quizState.timerHandle); const q = quizState.questions[quizState.current]; if(q.picked === undefined) q.picked = null; goNextQuestion(); }
+    else updateTimerUI();
+  }, 1000);
+};
+function recordQuiz(){
+  ensureState();
+  const qs = quizState.questions, ch = {}; let c = 0, wrongNotes = 0;
+  qs.forEach(q=>{
+    const ok = q.picked === q.correct; if(ok) c++;
+    ch[q.chId] = ch[q.chId] || [0,0]; ch[q.chId][1]++; if(ok) ch[q.chId][0]++;
+    addStat(q.chId, ok);
+    if(q.kind === "bank") state.bankAns[q.n] = {p:q.options.indexOf(q.picked), ok};
+    else if(!ok){ state.progress[q.itemId] = "review"; wrongNotes++; }
+  });
+  state.history.unshift({t:Date.now(), mode:quizSetup.mode, c, n:qs.length, ch});
+  state.history = state.history.slice(0,40); saveState();
+  if(wrongNotes) toast(`${toFa(wrongNotes)} نکتهٔ اشتباه به «مرور» اضافه شد 🔁`);
+}
+const _gnq = goNextQuestion;
+goNextQuestion = function(){ const last = quizState.current >= quizState.questions.length-1; _gnq(); if(last && quizState.finished) recordQuiz(); };
+
+function renderAnalytics(){
+  ensureState();
+  const rows = CHAPTERS.map((c,i)=>{ const s = state.stats[c.id] || [0,0]; const p = s[1] ? Math.round(s[0]/s[1]*100) : null;
+    return `<div class="an-row"><span class="an-l">${toFa(i+1)}. ${c.title}</span><div class="an-track"><div class="an-fill ${p===null?'':p<50?'bad':p<75?'mid':'good'}" style="width:${p||0}%"></div></div><span class="an-v">${p===null?'—':toFa(p)+'٪'}</span></div>`; }).join("");
+  const ranked = CHAPTERS.map(c=>({c, s:state.stats[c.id]||[0,0]})).filter(x=>x.s[1]>=3).sort((a,b)=>a.s[0]/a.s[1]-b.s[0]/b.s[1]);
+  const weak = ranked.length ? `<div style="font-size:.8em;margin:8px 0">⚠️ ضعیف‌ترین فصل: <b>${ranked[0].c.title}</b> (${toFa(Math.round(ranked[0].s[0]/ranked[0].s[1]*100))}٪)</div>` : "";
+  const hist = state.history.slice(0,8).map(h=>`<div class="an-hist"><span>${new Date(h.t).toLocaleDateString("fa-IR")} · ${h.mode==="bank"?"بانک کنکور":"نکات کتاب"}</span><b>${toFa(h.c)} / ${toFa(h.n)} (${toFa(Math.round(h.c/h.n*100))}٪)</b></div>`).join("") || `<div style="font-size:.8em;color:var(--muted)">هنوز آزمونی ثبت نشده.</div>`;
+  return `<div class="section-h">📊 تحلیل نقاط ضعف</div><div class="glass-card">${rows}${weak}</div><div class="section-h">🕘 تاریخچهٔ آزمون‌ها</div><div class="glass-card">${hist}</div>`;
+}
+renderQuizSetup = function(){
+  ensureState();
+  const bank = quizSetup.mode === "bank";
+  const pool = bank ? BANK.filter(b=>quizSetup.chapters.includes("ch"+b.ch)) : quizPool();
+  const chip = (attr, k, cur, l)=>`<button class="chip-select ${cur===k?'active':''}" data-${attr}="${k}">${l}</button>`;
+  const modes = [["notes","📝 نکات کتاب"],["bank","🗂️ بانک کنکور"]].map(([k,l])=>chip("qmode",k,quizSetup.mode,l)).join("");
+  const types = [["cloze","جای‌خالی"],["tf","درست/نادرست"],["odd","کدام نادرست است؟"],["mix","ترکیبی"]].map(([k,l])=>chip("qtype",k,quizSetup.qtype,l)).join("");
+  const chapChips = CHAPTERS.map(c=>`<button class="chip-select ${quizSetup.chapters.includes(c.id)?'active':''}" data-qchap="${c.id}">${c.title}</button>`).join("");
+  const countChips = [10,20,40,60].map(n=>`<button class="chip-select ${quizSetup.count===n?'active':''}" data-qcount="${n}">${toFa(n)} سؤال</button>`).join("");
+  const exams = `<button class="chip-select" data-xm="all">🏁 جامع کل کتاب (${toFa(bank?60:100)} سؤال)</button>` + CHAPTERS.map((c,i)=>`<button class="chip-select" data-xm="${c.id}">جامع فصل ${toFa(i+1)}</button>`).join("");
+  return `<div class="section-h">🎮 راه‌اندازی کوییز</div>
+    <div class="glass-card quiz-setup-card">
+      <div class="quiz-setup-label">🧭 منبع سؤال</div><div class="chip-select-row">${modes}</div>
+      ${bank ? "" : `<div class="quiz-setup-label">🧩 نوع سؤال</div><div class="chip-select-row">${types}</div>`}
+      <div class="quiz-setup-label">📚 فصل‌های موردنظر</div><div class="chip-select-row">${chapChips}</div>
+      <div class="quiz-setup-label">🔢 تعداد سؤال</div><div class="chip-select-row">${countChips}</div>
+      <div class="toggle-row"><div><div class="tr-label">⏱ تایمر کوییز</div><div class="tr-desc">${bank?"۹۰":"۲۰"} ثانیه برای هر سؤال</div></div>
+        <label class="switch"><input type="checkbox" id="quizTimerToggle" ${quizSetup.timer?'checked':''}><span class="slider-switch"></span></label></div>
+      <div style="font-size:.76em;color:var(--muted);margin-top:8px">🎯 تعداد سؤال قابل‌ساخت: ${toFa(pool.length)}</div>
+      <div class="quiz-setup-label" style="margin-top:18px">📝 آزمون جامع (${bank?"بانک کنکور":"نکات کتاب"})</div><div class="chip-select-row">${exams}</div>
+      <button class="start-quiz-btn" id="startQuizBtn" ${pool.length===0?'disabled':''}>🚀 شروع کوییز</button>
+    </div>` + renderAnalytics();
+};
+const _bqe = bindQuizEvents;
+bindQuizEvents = function(){
+  _bqe();
+  document.querySelectorAll("[data-qmode]").forEach(el=>el.addEventListener("click", ()=>{ quizSetup.mode = el.dataset.qmode; render(); }));
+  document.querySelectorAll("[data-qtype]").forEach(el=>el.addEventListener("click", ()=>{ quizSetup.qtype = el.dataset.qtype; render(); }));
+  document.querySelectorAll("[data-xm]").forEach(el=>el.addEventListener("click", ()=>{
+    const v = el.dataset.xm;
+    if(v === "all"){ quizSetup.chapters = CHAPTERS.map(c=>c.id); quizSetup.count = quizSetup.mode==="bank" ? 60 : 100; }
+    else { quizSetup.chapters = [v]; quizSetup.count = 999; }
+    startQuiz();
+  }));
+};
+ensureState();
+
+init();
+
+
+document.addEventListener("click",function(e){
+  var t=e.target, zb=document.getElementById("zoomBox");
+  if(t && t.classList && t.classList.contains("q-img")){ zb.innerHTML='<img loading="lazy" decoding="async" alt="شکل" src="'+t.src+'">'; zb.classList.add("on"); zb.scrollLeft=0; zb.scrollTop=0; return; }
+  if(t && (t.id==="zoomClose" || t.id==="zoomBox")){ zb.classList.remove("on"); zb.innerHTML=""; }
+});
+})();
+
+</script>
+<div id="zoomBox"></div><button id="zoomClose" type="button">✕ بستن</button>
+</body>
+</html>
