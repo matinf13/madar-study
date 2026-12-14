@@ -49,10 +49,12 @@ function draw(){
 $('#count').textContent=fa(done.length)+' از '+fa(cards.length)+' نکته را یاد گرفتی'
 $('progress').value=done.length/cards.length
 const area=$('main')
+if(tab===3){practice(area);return}
 if(tab===0){
 area.innerHTML='<input type="search" placeholder="جست‌وجو در نکته‌ها" aria-label="جست‌وجو">'+cards.map(([a,b],n)=>'<article class="glass-card"><small>نکتهٔ '+fa(n+1)+'</small><h2 dir="auto">'+a+'</h2><p>'+b+'</p><button data-n="'+n+'">'+(done.includes(n)?'✓ یاد گرفتم · لغو':'یاد گرفتم')+'</button></article>').join('')+'<p hidden>نتیجه‌ای پیدا نشد.</p>'
 $('input').oninput=e=>{let found=false;document.querySelectorAll('article').forEach((a,n)=>{a.hidden=!fold(cards[n].join(' ')).includes(fold(e.target.value));if(!a.hidden)found=true});$('main>p').hidden=found}
 area.querySelectorAll('button').forEach((b,n)=>{b.setAttribute('aria-pressed',done.includes(n));b.onclick=()=>{done=done.includes(n)?done.filter(x=>x!==n):done.concat(n);try{localStorage[key]=JSON.stringify(done)}catch{}b.setAttribute('aria-pressed',done.includes(n));b.textContent=done.includes(n)?'✓ یاد گرفتم · لغو':'یاد گرفتم';$('progress').value=done.length/cards.length;$('#count').textContent=fa(done.length)+' از '+fa(cards.length)+' نکته را یاد گرفتی'}})
+if(typeof chapters!=="undefined")notesPanel(area)
 return}
 if(tab===2){quiz(area);return}
 if(i===cards.length){area.innerHTML='<article class="glass-card"><h2>'+(tab===1?'مرور تمام شد':fa(score)+' پاسخ درست از '+fa(i))+'</h2><button>شروع دوباره</button></article>';area.querySelector('button').onclick=()=>{flashSession=null;i=0;locked=false;seq=order(seq);draw()};return}

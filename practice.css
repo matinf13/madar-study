@@ -1,0 +1,15 @@
+section nav .tab{padding-inline:2px;min-width:0;font-size:clamp(11px,3.2vw,14px);white-space:nowrap}
+.moreNotes,.moreNotes details{background:var(--raised,#2b3154);border:1px solid var(--line,#ffffff30);border-radius:16px;margin:10px 0;padding:0 12px}
+.moreNotes summary{cursor:pointer;padding:12px 0;font-weight:700}
+.moreNotes ul{padding-inline-start:18px}
+.moreNotes li{margin:10px 0}
+.practice,.moreNotes{overflow-wrap:anywhere}
+.modes,.turn{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;justify-content:space-between}
+.modes button{flex:1 1 28%;font-size:13px;padding-inline:3px}
+.choices button{width:100%;margin:4px 0}
+.choices .right{outline:2px solid #35b793}
+.turn button{min-width:35%}
+.practice button:disabled{cursor:default;opacity:.72}
+.practice .feedback,.practice .totals{font-size:14px;margin:10px 0}
+.practice h2{font-size:17px;margin-block:12px}
+@media(max-width:380px){section nav{gap:3px}section nav button.tab{padding:9px 0!important;font-size:11px!important}}
