@@ -1,4 +1,4 @@
-<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="reader.css"><title>مدار | کتابخانهٔ یازدهم و دوازدهم</title>
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="reader.css?v=compact2"><title>مدار | کتابخانهٔ یازدهم و دوازدهم</title>
 <style>
 @font-face{font-family:v;src:url(fa.woff2);font-weight:100 900}
 *{box-sizing:border-box}body{margin:auto;background:#f5f6fc;color:#181b39;font:16px v,Arial}main{width:min(1140px,92%);margin:auto}header,nav,section,aside,a,button{display:flex;align-items:center;gap:10px}header,section{justify-content:space-between}header{height:84px}strong{font-size:25px;display:flex;align-items:center;gap:9px}time,small,footer{color:#626780;font-size:14px}
@@ -68,7 +68,23 @@ article em{animation:comet 9s linear infinite}
 @media(max-width:420px){article,[data-mode=light] article{background-position:center,-115px center;background-size:cover,auto 100%;background-color:#171238;background-repeat:no-repeat}}
 @media(prefers-reduced-motion:reduce){#reader.busy:before{animation:none;width:100%}}
 </style><style>strong{font-size:30px;font-weight:900;letter-spacing:-1px}strong img{filter:drop-shadow(0 4px 10px #8565ff4d)}@media(max-width:720px){strong{font-size:23px;gap:6px}strong img{width:42px;height:42px}}</style><main><header><strong><img width="52" height="52" src="mark.svg" alt="">مدار</strong><time></time><button id="theme"></button></header>
-<article><em></em><em></em><em></em>
+<style>html body main article.live{background:linear-gradient(90deg,transparent 35%,#110e3c77 71%),url(nebula.webp) left center/cover}
+.sky{position:absolute;inset:0;pointer-events:none;z-index:-1;direction:ltr}
+.saturn{position:absolute;height:65%;aspect-ratio:1;top:16%;left:24%;transform:translateX(-50%) rotate(-21deg);isolation:isolate}
+.saturn canvas{width:100%;height:100%;border-radius:50%;position:absolute;inset:0;box-shadow:0 0 36px #ff909469,0 0 85px #f585b360}
+.orbitBand{position:absolute;width:426%;height:88%;left:-163%;top:6%;background:repeating-radial-gradient(ellipse closest-side,#ffecdbbb 0%,#e5a5d555 1.2%,#ffbf9d88 1.8%,#fff4c999 2.6%,transparent 3.4%);mask-image:radial-gradient(ellipse closest-side,transparent 28%,black 29% 40%,transparent 41%,black 42% 49%,transparent 51%);transform:scaleY(.98)}
+.near{clip-path:inset(50% 0 0)}
+.moon{position:absolute;top:49%;left:48%;width:8%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 18%,#fff,#c4a1ff 40%,#34277c 79%);animation:moonTrip 17s linear infinite}
+@keyframes moonTrip{0%,100%{transform:translate(-1540%,0)}25%{transform:translate(0,380%)}50%{transform:translate(1540%,0)}50.1%,99.9%{z-index:-1}75%{transform:translate(0,-380%)}}
+.sparks{position:absolute;left:-20px;top:-8px;width:2px;height:2px;border-radius:50%;animation:glitter 6s ease-in-out infinite alternate}
+@keyframes glitter{from{opacity:.12;transform:translate(0,0)}to{opacity:1;transform:translate(19px,12px)}}
+@media(max-width:720px){.saturn{height:min(54%,28vw);left:22%;top:20%}.sky{mask-image:linear-gradient(90deg,black 32%,transparent 52%)}article.live em:first-child{animation:comet 12s linear infinite}}
+@media(prefers-reduced-motion:reduce){.sky *,article.live em{animation:none!important}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+@media(min-width:721px){html body main article{padding-block:22px}article h1{font-size:clamp(30px,3.3vw,40px);line-height:1.45}article p{margin-bottom:14px}.saturn{height:min(69%,19vw);top:15%;left:24%}}
+@media(max-width:720px){html body main article{padding-block:18px}article p{margin-bottom:14px}}
+</style><article><em></em><em></em><em></em>
 <h1>کهکشان مطالعه</h1><p>درس‌نامه، فلش‌کارت و آزمون برای یازدهم و دوازدهم</p><a id="go" href="#library">انتخاب درس　←</a></article>
 <section id="library"><nav><button>هر دو پایه</button><button>یازدهم</button><button>دوازدهم</button></nav><input type="search" placeholder="جست‌وجوی درس…" aria-label="جست‌وجوی درس"></section><style>#branches{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 16px}#branches button,#books a{border:1px solid var(--edge);background:var(--glass);border-radius:14px;color:inherit;padding:8px 14px;font-size:14px}#branches button[aria-pressed=true]{background:#5643bc;color:white}#books{margin:0 0 22px}summary{cursor:pointer;font-size:14px}#links{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}#grid a{animation-delay:0s!important}</style><style>#grid h2{grid-column:1/-1;display:flex;align-items:center;gap:12px;font-size:19px;margin:12px 0 0}#grid h2:after{content:"";height:1px;background:var(--edge);flex:1}#grid h2 small{font-size:12px;margin:0}#branches button{font-size:13px;padding:8px 11px}#branches{gap:5px}#branches strong{font-size:14px;margin-left:8px}#grid a b{font-size:17px}#books summary{color:var(--sub)}@media(max-width:580px){#branches strong{width:100%}#branches button{padding:8px 3px;font-size:12px}#grid a b{font-size:15px}#grid h2{font-size:16px}#grid{gap:11px}}</style><div id="branches"><strong>رشتهٔ یازدهم</strong><button>علوم تجربی</button><button>ریاضی و فیزیک</button><button>علوم انسانی</button></div><details id="books"><summary></summary><div id="links"></div></details><div id="grid"></div><footer>تهیه شده با ♥ توسط <a href="https://t.me/Nikn123" target="_blank" rel="noopener noreferrer">Nikan ↗</a><a href="https://t.me/matinf13" target="_blank" rel="noopener noreferrer">Matin ↗</a></footer></main>
 <div id="reader" hidden><style>
@@ -172,6 +188,6 @@ let frame=document.createElement('iframe');$('#reader').classList.add('busy');fr
 $('#go').href='#'+last;$('#go').textContent='ادامهٔ '+courses.find(c=>c.id===last).title+'　←'
 }}
 onhashchange=route;draw();route()
-</script><script src="challenge.js"></script><link rel="stylesheet" href="motion.css"><script src="motion.js"></script><script src="sky.js"></script></html>
+</script><script src="challenge.js"></script><link rel="stylesheet" href="motion.css"><script src="motion.js"></script><script src="sky.js?v=compact2"></script></html>
 
 
