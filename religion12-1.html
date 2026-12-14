@@ -413,7 +413,7 @@
             margin-bottom: 1rem;
         }
     </style>
-<link rel="stylesheet" href="skin.css"><script defer src="skin.js"></script></head>
+<link rel="stylesheet" href="skin.css"><script>try{if(localStorage.getItem('madar_stars_lesson1')===null&&localStorage.getItem('starredQuestions')!==null)localStorage.setItem('madar_stars_lesson1',localStorage.getItem('starredQuestions'))}catch{}</script><script defer src="skin.js"></script></head>
 <body>
     <div class="container" id="app">
 <h1>📘 بانک جامع سوالات درس ۱ — تفکر و اندیشهٔ الهی</h1>
@@ -1542,9 +1542,9 @@
             const qid = block.dataset.qid;
             if (qid) {
                 const starred = block.classList.contains('starred');
-                const storage = JSON.parse(localStorage.getItem('starredQuestions') || '{}');
+                const storage = JSON.parse(localStorage.getItem('madar_stars_lesson1') || '{}');
                 storage[qid] = starred;
-                localStorage.setItem('starredQuestions', JSON.stringify(storage));
+                localStorage.setItem('madar_stars_lesson1', JSON.stringify(storage));
             }
             updateCounts();
             const activeTab = document.querySelector('.tab-btn.active');
@@ -1554,7 +1554,7 @@
         }
 
         function loadStars() {
-            const storage = JSON.parse(localStorage.getItem('starredQuestions') || '{}');
+            const storage = JSON.parse(localStorage.getItem('madar_stars_lesson1') || '{}');
             document.querySelectorAll('.q-block').forEach(block => {
                 const qid = block.dataset.qid;
                 if (qid && storage[qid]) {

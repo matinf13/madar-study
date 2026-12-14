@@ -389,7 +389,7 @@
             margin-bottom: 0.3rem;
         }
     </style>
-<link rel="stylesheet" href="skin.css"><script defer src="skin.js"></script></head>
+<link rel="stylesheet" href="skin.css"><script>try{if(localStorage.getItem('madar_stars_lesson8')===null&&localStorage.getItem('starredQuestions')!==null)localStorage.setItem('madar_stars_lesson8',localStorage.getItem('starredQuestions'))}catch{}</script><script defer src="skin.js"></script></head>
 <body>
     <div class="container" id="app">
 <h1>📘 بانک جامع سوالات درس هشتم: حکمت احکام و زندگی در شرایط ویژه</h1>
@@ -1752,9 +1752,9 @@
             const qid = block.dataset.qid;
             if (qid) {
                 const starred = block.classList.contains('starred');
-                const storage = JSON.parse(localStorage.getItem('starredQuestions') || '{}');
+                const storage = JSON.parse(localStorage.getItem('madar_stars_lesson8') || '{}');
                 storage[qid] = starred;
-                localStorage.setItem('starredQuestions', JSON.stringify(storage));
+                localStorage.setItem('madar_stars_lesson8', JSON.stringify(storage));
             }
             updateCounts();
             const activeTab = document.querySelector('.tab-btn.active');
@@ -1764,7 +1764,7 @@
         }
 
         function loadStars() {
-            const storage = JSON.parse(localStorage.getItem('starredQuestions') || '{}');
+            const storage = JSON.parse(localStorage.getItem('madar_stars_lesson8') || '{}');
             document.querySelectorAll('.q-block').forEach(block => {
                 const qid = block.dataset.qid;
                 if (qid && storage[qid]) {

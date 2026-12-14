@@ -2381,7 +2381,7 @@ input, select, textarea {
 }
 /* ============== end NIKAN GLASS BOOST ============== */
 </style>
-<link rel="stylesheet" href="skin.css"><script defer src="skin.js"></script></head>
+<link rel="stylesheet" href="skin.css"><script>try{if(localStorage.getItem('madar_theme_physics12-1')===null&&localStorage.getItem('bomb_theme')!==null)localStorage.setItem('madar_theme_physics12-1',localStorage.getItem('bomb_theme'))}catch{}</script><script defer src="skin.js"></script></head>
 <body>
 <!-- ===== App ===== -->
     <div class="app" id="app">
@@ -2488,12 +2488,12 @@ input, select, textarea {
         // ================================================================
         // 0. ورود + تم
         // ================================================================
-var currentTheme = localStorage.getItem('bomb_theme') || 'green-dark';
+var currentTheme = localStorage.getItem('madar_theme_physics12-1') || 'green-dark';
 
         function setTheme(theme) {
             currentTheme = theme;
             document.documentElement.setAttribute('data-theme', theme);
-            localStorage.setItem('bomb_theme', theme);
+            localStorage.setItem('madar_theme_physics12-1', theme);
             document.querySelectorAll('.theme-option').forEach(function(el) {
                 el.classList.toggle('active', el.dataset.theme === theme);
             });

@@ -77,7 +77,7 @@ aside select{background:var(--glass);border:1px solid var(--edge);border-radius:
 aside option{background:var(--bar);color:var(--ink)}
 aside span{font-weight:800}
 @media(max-width:480px){aside{font-size:13px}aside select{font-size:12px;padding:6px;max-width:98px}}
-</style><aside><a href="#library" aria-label="بازگشت به کتابخانه" title="بازگشت به کتابخانه"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"><path d="M3 10L12 3 21 10V21H15V14H9V21H3Z"/></svg></a><div class="identity"></div><select aria-label="تم درس" title="تم درس"><option value="cosmic">✦ کهکشان</option><option value="jade">☘ یشمی</option><option value="rose">❀ رز</option><option value="paper">☀ روشن</option><option value="original">طرح اصلی</option></select></aside></div>
+</style><aside><a href="#library" aria-label="بازگشت به کتابخانه" title="بازگشت به کتابخانه"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"><path d="M3 10L12 3 21 10V21H15V14H9V21H3Z"/></svg></a><div class="identity"></div><select aria-label="تم درس" title="تم درس"><option value="auto">همگام</option><option value="cosmic">✦ کهکشان</option><option value="jade">☘ یشمی</option><option value="rose">❀ رز</option><option value="paper">☀ روشن</option><option value="original">طرح اصلی</option></select></aside></div>
 <script src="icons.js"></script><script>
 const $=s=>document.querySelector(s),buttons=[...document.querySelectorAll('nav button')],names=['زیست‌شناسی','شیمی','فیزیک','زبان انگلیسی','دین و زندگی','فارسی','زمین‌لرزه'],colors=['00977c','df6324','3477da','8050d2','b18020','cb4774','566287'],keys=['biology','chemistry','physics','english','religion','farsi','earthquake']
 function mode(m){
@@ -94,7 +94,7 @@ $('time').textContent=new Date().toLocaleDateString('fa-IR',{weekday:'long',day:
 
 let grade=1,last='',courses=[11,12].flatMap(g=>keys.slice(0,g===11?3:7).map((k,i)=>({id:k+g,k,i,g,title:names[i]+' '+buttons[g-10].textContent})))
 const catalog=[["math", "ریاضی ۲", "e", 5], ["calc", "حسابان ۱", "m", 23], ["geometry", "هندسه ۲", "m", 34], ["stats", "آمار و احتمال", "m", 22], ["mphysics", "فیزیک ۲ ریاضی", "m", 28], ["earth", "زمین‌شناسی", "em", 15], ["lab", "آزمایشگاه علوم تجربی ۲", "em", 7], ["history", "تاریخ معاصر ایران", "em", 13], ["farsi", "فارسی ۲", "emh", 0], ["writing", "نگارش ۲", "emh", 1], ["english", "زبان انگلیسی ۲", "emh", 9], ["environment", "انسان و محیط زیست", "emh", 12], ["art", "هنر", "emh", 14], ["arabic", "عربی ۲", "em", 3], ["harabic", "عربی ۲ انسانی", "h", 40], ["religion", "دین و زندگی ۲", "em", 2], ["hreligion", "دین و زندگی ۲ انسانی", "h", 39], ["literature", "علوم و فنون ادبی ۲", "h", 38], ["hmath", "ریاضی و آمار ۲", "h", 41], ["geo", "جغرافیا ۲", "h", 42], ["hhistory", "تاریخ ۲ انسانی", "h", 43], ["society", "جامعه‌شناسی ۲", "h", 44], ["psychology", "روان‌شناسی", "h", 45], ["philosophy", "فلسفه ۱", "h", 46]]
-let branch='e';try{branch=localStorage.orbitField||'e'}catch{}
+let branch='e';try{branch=localStorage.orbitField||'e';if(!['e','m','h'].includes(branch))branch='e'}catch{}
 const tracks=[...document.querySelectorAll('#branches button')]
 tracks.forEach((b,i)=>b.onclick=()=>{branch='emh'[i];try{localStorage.orbitField=branch}catch{}draw()})
 courses[0].groups='e';courses[1].groups='em';courses[2].groups='e'
@@ -105,7 +105,7 @@ catalog.forEach(([k,name,groups,u],n)=>{
 })
 const pdfs=["https://dl.novingam.com/ketab/11/tajrobi/farsi-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/negaresh-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/dini-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/arabi-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/shimi-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/ryazi-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/zist-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/az-olom-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/dini-aghaliyat-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/zaban-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/zaban-kar-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/fizik-tajrobi-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/mohitzist-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/tarikh-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/honar-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/zamin-yazdahom.pdf", "https://dl.novingam.com/ketab/11/tajrobi/dini-soni-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/farsi-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/negaresh-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/dini-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/arabi-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/shimi-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/amarehtemal-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/hesaban-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/az-olom-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/dini-aghaliyat-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/zaban-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/zaban-kar-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/fizik-ryazi-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/mohitzist-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/tarikh-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/honar-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/zamin-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/dini-soni-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ryazi/hendese-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/honar-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/farsi-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/negaresh-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/olomfonon-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/dini-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/arabi-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/ryaziamar-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/joghrafiya-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/tarikh-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/jameshenasi-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/ravanshenasi-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/falsafe-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/dini-aghaliyat-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/zaban-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/zaban-kar-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/dini-soni-yazdahom.pdf", "https://dl.novingam.com/ketab/11/ensani/mohitzist-yazdahom.pdf"]
 try{last=localStorage.madar}catch{}
-const clean=s=>s.replace(/[\s‌]/g,'').replaceAll('ي','ی').replaceAll('ك','ک')
+const clean=s=>s.replace(/[۰-۹]/g,x=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(x)).replace(/[\s‌]/g,'').replaceAll('ي','ی').replaceAll('ك','ک')
 const labels={biology11:'زیست‌شناسی ۲',chemistry11:'شیمی ۲',physics11:'فیزیک ۲ تجربی',arabic11:'عربی، زبان قرآن ۲',harabic11:'عربی ۲ انسانی',history11:'تاریخ معاصر ایران',hhistory11:'تاریخ ۲',geo11:'جغرافیا ۲',lab11:'آزمایشگاه علوم ۲',earthquake12:'زمین‌لرزه',english12:'زبان انگلیسی ۳',chemistry12:'شیمی ۳',biology12:'زیست‌شناسی ۳',physics12:'فیزیک ۳',farsi12:'فارسی ۳',religion12:'دین و زندگی ۳'}
 courses.forEach(c=>{c.display=labels[c.id]||names[c.i];c.title=c.display+' · '+buttons[c.g-10].textContent})
 const sections=['درس‌های تخصصی یازدهم','درس‌های عمومی یازدهم','درس‌های تکمیلی یازدهم','درس‌های تخصصی دوازدهم','درس‌های عمومی دوازدهم','موضوعات تکمیلی دوازدهم']
@@ -137,29 +137,35 @@ const r=a.getBoundingClientRect()
 a.style.setProperty('--rx',(0.5-(e.clientY-r.top)/r.height)*9+'deg')
 a.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*10+'deg')
 }
-buttons.forEach((b,i)=>b.onclick=()=>{grade=i;draw()})
+try{const v=localStorage.getItem('madarGrade');if(['0','1','2'].includes(v))grade=Number(v)}catch{}
+buttons.forEach((b,i)=>b.onclick=()=>{grade=i;try{localStorage.madarGrade=i}catch{}draw()})
 $('input').oninput=draw
 const picker=$('aside select')
 function paint(){
  const c=courses.find(c=>c.id===location.hash.slice(1))
  if(!c)return
- $('iframe')?.contentWindow.postMessage({madarSkin:picker.value,color:'#'+colors[c.i]},'*')
+ $('iframe')?.contentWindow.postMessage({madarSkin:picker.value==='auto'?(document.documentElement.dataset.mode==='light'?'paper':'cosmic'):picker.value,color:'#'+colors[c.i]},'*')
 }
 addEventListener('message',e=>{if(e.source===$('iframe')?.contentWindow&&e.data==='orbit-ready')paint()})
+addEventListener('message',e=>{
+ if(e.source===$('iframe')?.contentWindow&&e.data==='orbit-native'){picker.value='original';picker.onchange()}
+})
 picker.onchange=()=>{try{localStorage['theme-'+location.hash]=picker.value}catch{}paint()}
 function route(){
 let c=courses.find(c=>c.id===location.hash.slice(1))
 $('iframe')?.remove()
-$('main').hidden=!!c
+document.title='مدار | کتابخانهٔ یازدهم و دوازدهم';$('main').hidden=!!c
 $('#reader').hidden=!c
 if(c){
-picker.value=document.documentElement.dataset.mode==='light'?'paper':'cosmic'
-try{picker.value=localStorage['theme-'+location.hash]||picker.value}catch{}
-if(c.groups&&!c.groups.includes(branch)){branch=c.groups[0];draw()}
+picker.value='auto'
+try{picker.value=localStorage['theme-'+location.hash]||picker.value;if(!picker.value)picker.value='auto'}catch{}
+if(c.groups&&!c.groups.includes(branch))branch=c.groups[0]
+if(grade&&grade!==c.g-10)grade=c.g-10
+draw()
 last=c.id
 try{localStorage.madar=last}catch{}
 $('#reader').style.setProperty('--hue','#'+colors[c.i])
-$('.identity').innerHTML=ICONS[c.k].replace(/<animateMotion[\s\S]*?<\/animateMotion>|<animate[^>]*\/>/g,'').replace(/id="|href="#|url\(#/g,m=>m+'header')+'<div><span>'+c.display+'</span><small>پایهٔ '+buttons[c.g-10].textContent+'</small></div>'
+document.title=c.title+' | مدار';$('.identity').innerHTML=ICONS[c.k].replace(/<animateMotion[\s\S]*?<\/animateMotion>|<animate[^>]*\/>/g,'').replace(/id="|href="#|url\(#/g,m=>m+'header')+'<div><span>'+c.display+'</span><small>پایهٔ '+buttons[c.g-10].textContent+'</small></div>'
 
 let frame=document.createElement('iframe');$('#reader').classList.add('busy');frame.onload=()=>$('#reader').classList.remove('busy');frame.title=c.title;frame.src=c.id+'.html';$('#reader').append(frame)
 }else if(last&&courses.some(c=>c.id===last)){

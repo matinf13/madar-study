@@ -25,3 +25,15 @@ aside .identity{display:flex;align-items:center;gap:11px}
 #bonus #advance,#bonus #repeat{background:#5942c7;color:white}
 #closeBonus{float:left}
 @media(max-width:480px){#reader aside:has(#challenge:not([hidden])) .identity>svg{display:none}#reader aside:has(#challenge:not([hidden])) .identity span{font-size:13px}#challenge{font-size:12px;padding:7px}}
+#reader aside .identity small{color:#edeaff}
+#reader aside .identity{min-width:0}
+#reader aside .identity span{line-height:1.4;display:block}
+#reader aside :is(a,select,#challenge){min-height:40px;flex-shrink:0}
+#reader aside select{max-width:110px}
+#reader aside a{min-width:38px}
+#reader aside #challenge{flex:none}
+#reader aside select:focus-visible,#reader aside a:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #76baee;outline-offset:2px}
+#bonus div button:disabled{opacity:1;color:var(--sub)}
+#grid a:active{transform:scale(.98)}
+@media(max-width:420px){#reader aside{gap:6px}#reader aside select{font-size:12px;max-width:92px}#reader aside .identity span{font-size:13px}#reader aside .identity small{font-size:10px}#reader aside .identity>svg{width:32px;height:32px}#grid a b{line-height:1.55}}
+@media(max-width:350px){#reader aside{padding-inline:6px}#reader aside .identity span{font-size:12px}#reader aside select{max-width:82px}#reader aside .identity>svg{display:none}#reader aside #challenge{padding-inline:4px}}

@@ -442,7 +442,7 @@
             display: none !important;
         }
     </style>
-<link rel="stylesheet" href="skin.css"><script defer src="skin.js"></script></head>
+<link rel="stylesheet" href="skin.css"><script>try{if(localStorage.getItem('madar_stars_lesson7')===null&&localStorage.getItem('starredQuestions')!==null)localStorage.setItem('madar_stars_lesson7',localStorage.getItem('starredQuestions'))}catch{}</script><script defer src="skin.js"></script></head>
 <body>
     <div class="container" id="app">
 <!-- ============================================================ -->
@@ -1574,9 +1574,9 @@
             const qid = block.dataset.qid;
             if (qid) {
                 const starred = block.classList.contains('starred');
-                const storage = JSON.parse(localStorage.getItem('starredQuestions') || '{}');
+                const storage = JSON.parse(localStorage.getItem('madar_stars_lesson7') || '{}');
                 storage[qid] = starred;
-                localStorage.setItem('starredQuestions', JSON.stringify(storage));
+                localStorage.setItem('madar_stars_lesson7', JSON.stringify(storage));
             }
             updateCounts();
             // If we're in starred tab, re-filter
@@ -1587,7 +1587,7 @@
         }
 
         function loadStars() {
-            const storage = JSON.parse(localStorage.getItem('starredQuestions') || '{}');
+            const storage = JSON.parse(localStorage.getItem('madar_stars_lesson7') || '{}');
             document.querySelectorAll('.q-block').forEach(block => {
                 const qid = block.dataset.qid;
                 if (qid && storage[qid]) {

@@ -1,4 +1,11 @@
 const source=window.parent
+// Forward only explicit choices from this lesson's native palette.
+document.addEventListener('click',event=>{
+ if(event.target.closest('.theme-swatch,.theme-btn,.theme-option')&&source!==window)source.postMessage('orbit-native','*')
+},true)
+addEventListener('message',e=>{
+ if(e.data==='orbit-native'&&source!==window&&Array.from(document.querySelectorAll('iframe')).some(f=>f.contentWindow===e.source))source.postMessage('orbit-native','*')
+})
 addEventListener('message',e=>{
  if(e.source!==source||!e.data?.madarSkin)return
  const {madarSkin:m,color:c}=e.data
@@ -22,7 +29,8 @@ const paths=[
 'M3 7L16 3L20 16L7 20ZM9 8L14 7M10 12L15 11',
 'M3 6H21M3 12H21M3 18H21M7 4V8M16 10V14M9 16V20']
 document.querySelectorAll('.bottom-nav .nav-icon').forEach((el,i)=>{
- if(!paths[i])return
+ i=['study','review','search','quiz','bank','flash','settings'].indexOf(el.closest('button')?.dataset.tab)
+if(!paths[i])return
  el.classList.add('orbitIcon')
  el.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[i]+'"/></svg>')
 })

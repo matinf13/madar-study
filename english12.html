@@ -1254,7 +1254,7 @@ input, select, textarea {
 }
 /* ============== end NIKAN GLASS BOOST ============== */
 </style>
-<style>@font-face{font-family:Vazirmatn;src:url(fa.woff2);font-weight:100 900}body,button,input,select{font-family:Vazirmatn,Arial,sans-serif!important}button:focus-visible{outline:3px solid #899aff}</style><script>onkeydown=e=>{if(e.key==='Escape'&&!e.defaultPrevented&&parent!==window)parent.location.hash=''}</script><style>button:active{transform:scale(.97)}@media(prefers-reduced-motion:no-preference){button{transition:background-color .18s,transform .14s}body{animation:enterLesson .22s ease-out}@keyframes enterLesson{from{opacity:.45}}}</style><link rel="stylesheet" href="skin.css"><script defer src="skin.js"></script></head>
+<style>@font-face{font-family:Vazirmatn;src:url(fa.woff2);font-weight:100 900}body,button,input,select{font-family:Vazirmatn,Arial,sans-serif!important}button:focus-visible{outline:3px solid #899aff}</style><script>onkeydown=e=>{if(e.key==='Escape'&&!e.defaultPrevented&&parent!==window)parent.location.hash=''}</script><style>button:active{transform:scale(.97)}@media(prefers-reduced-motion:no-preference){button{transition:background-color .18s,transform .14s}body{animation:enterLesson .22s ease-out}@keyframes enterLesson{from{opacity:.45}}}</style><link rel="stylesheet" href="skin.css"><script>try{if(localStorage.getItem('madar_theme_english12')===null&&localStorage.getItem('bomb_theme')!==null)localStorage.setItem('madar_theme_english12',localStorage.getItem('bomb_theme'))}catch{}</script><script defer src="skin.js"></script></head>
 <body>
 
     <!-- ===== Splash ===== -->
@@ -1563,12 +1563,12 @@ input, select, textarea {
             document.getElementById('splashOverlay').classList.add('hidden');
         }
 
-        var currentTheme = localStorage.getItem('bomb_theme') || 'glass';
+        var currentTheme = localStorage.getItem('madar_theme_english12') || 'glass';
 
         function setTheme(theme) {
             currentTheme = theme;
             document.documentElement.setAttribute('data-theme', theme);
-            localStorage.setItem('bomb_theme', theme);
+            localStorage.setItem('madar_theme_english12', theme);
             document.querySelectorAll('.theme-btn').forEach(function(b) {
                 b.classList.toggle('active', b.dataset.theme === theme);
             });

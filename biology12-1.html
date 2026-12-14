@@ -499,7 +499,7 @@ input, select, textarea {
 }
 /* ============== end NIKAN GLASS BOOST ============== */
 </style>
-<link rel="stylesheet" href="skin.css"><script defer src="skin.js"></script></head>
+<link rel="stylesheet" href="skin.css"><script>try{if(localStorage.getItem('madar_biology12_v2')===null&&localStorage.getItem('bombeShimiaei_v1')!==null)localStorage.setItem('madar_biology12_v2',localStorage.getItem('bombeShimiaei_v1'))}catch{}</script><script defer src="skin.js"></script></head>
 <body>
 
 <div id="app">
@@ -523,8 +523,8 @@ input, select, textarea {
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="study"><span class="nav-icon">📖</span><span class="nav-label">مطالعه</span></button>
     <button class="nav-btn" data-tab="review"><span class="nav-icon">🔁</span><span class="nav-label">مرور</span></button>
-    <button class="nav-btn" data-tab="search"><span class="nav-icon">🔍</span><span class="nav-label">جستجو</span></button>
-    <button class="nav-btn" data-tab="quiz"><span class="nav-icon">🎮</span><span class="nav-label">کوییز</span></button>
+    <button class="nav-btn" data-tab="search"><span class="nav-icon">🔍</span><span class="nav-label">جست‌وجو</span></button>
+    <button class="nav-btn" data-tab="quiz"><span class="nav-icon">🎮</span><span class="nav-label">آزمون</span></button>
     <button class="nav-btn" data-tab="settings"><span class="nav-icon">⚙️</span><span class="nav-label">تنظیمات</span></button>
   </nav>
 
@@ -557,7 +557,7 @@ const FA_DIGITS = ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
 function toFa(n){ return String(n).split('').map(d => /[0-9]/.test(d) ? FA_DIGITS[+d] : d).join(''); }
 
 /* ---------------- STATE ---------------- */
-const STORAGE_KEY = "bombeShimiaei_v1";
+const STORAGE_KEY = "madar_biology12_v2";
 
 function defaultState(){
   return {

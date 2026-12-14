@@ -105,3 +105,36 @@ html[data-orbit=paper] body{--frost:#ffffffdc;background:radial-gradient(ellipse
 html[data-orbit] #bar .sp{display:none}
 html[data-orbit] #bar .tb{flex:1;justify-content:center}
 @media(pointer:coarse),(max-width:800px){[data-orbit] .anim-in{animation:none!important;opacity:1!important;transform:none!important}}
+/* Shared interaction states and contrast across lesson types */
+html[data-orbit] :is(.app,.app-header,.timer-display,.brand,.music-player-mini,.player-left,.song-name,.top-tabs,.main-tabs,.bottom-tabs,.tab-content,.timer-wrap,.card,.filter-bar,.reverse-toggle,.stats,.progress-ring-label,.sub){transition-duration:0s!important}
+html[data-orbit] .app:has(.app-header){background:var(--panel)!important;color:var(--ink)!important;box-shadow:var(--depth)!important}
+html[data-orbit] :is(.app-header,.app-header h1,.timer-display,.timer-display span,.song-name,.top-tab,.main-tab,.bottom-tab,.stats,.progress-ring-label,.chapter-title,.lesson-title,.quiz-setup-label,.quiz-q,.q-text,.word,.hint,.splash-box h1){color:var(--ink)!important;text-shadow:none!important;-webkit-text-fill-color:currentColor!important}
+html[data-orbit] :is(.app-header h1,.timer-display,.timer-display span,.filter-bar,.reverse-toggle,.sub,.progress-ring-label,.stats){background:transparent!important}
+html[data-orbit] :is(.top-tab,.main-tab,.bottom-tab,.tab,.filter-btn,.rt-btn,.tb,.scope-btn,.chip-select,.chip,.nav-btn,.theme-option,.fbtn,.st):is(.on,.active,.selected),html[data-orbit] :is(.start-quiz-btn,.qr-btn.primary,.big-btn,.btn-enter,.nav-arrow-btn.primary,button[data-n][aria-pressed=true],#next){
+background:linear-gradient(120deg,var(--deep),color-mix(in srgb,var(--deep) 68%,#362094))!important;border-color:var(--rim)!important;color:white!important;-webkit-text-fill-color:white!important;box-shadow:inset 0 1px #ffffff33,0 3px 8px var(--shade)!important}
+html[data-orbit] :is(.chip-select,.fbtn,.st,.scope-btn,.quiz-opt,.opt-btn,.qr-btn,.fs-btn,.mini,.o):not(.on,.active,.selected,.correct,.wrong,.ok,.bad,.primary,.right,.danger){background:var(--raised)!important;color:var(--ink)!important;border-color:var(--line)!important}
+html[data-orbit] .action-btn:is(.learn,.flag):not(.active){background:var(--raised)!important;color:var(--ink)!important}
+html[data-orbit] .action-btn.active{color:#fff!important;outline:2px solid var(--tone);outline-offset:1px}
+html[data-orbit] :is(.action-btn,.nav-arrow-btn,.start-quiz-btn,.qr-btn,.tab-btn,.filter-chip,.tb,.chip-select,.filter-btn,.timer-btn,.mark-btn,.fbtn,.scope-btn,.theme-option,.nav-btn,.btn,.act-btn){min-height:38px;cursor:pointer}
+html[data-orbit] button:disabled{cursor:default}
+html[data-orbit] #answers button:disabled{opacity:1;color:var(--ink)}
+html[data-orbit] .bottom-nav .nav-label{font-size:clamp(9px,2.8vw,12px)!important;white-space:nowrap;letter-spacing:0}
+html[data-orbit] :is(.quiz-opt,.opt-btn,.o,.btn).correct{color:white!important;background:#00694f!important}
+html[data-orbit] :is(.quiz-opt,.opt-btn,.o,.btn).wrong{color:white!important;background:#a02c44!important}
+html[data-orbit] :is(textarea,input)::placeholder{color:var(--dim);opacity:1}
+html[data-orbit] :is(.theme-selector,.theme-grid){gap:8px}
+html[data-orbit] .theme-selector:has(.theme-btn){display:none!important}
+html[data-orbit] .theme-grid:before{content:"با انتخاب رنگ، طرح اصلی این درس فعال می‌شود.";grid-column:1/-1;color:var(--dim);font-size:13px}
+html[data-orbit] :is(.chapter-chip,.chip-select,.filter-chip,.theme-swatch,.theme-option,.nav-btn,.tab,.theme-btn,.main-tab,.top-tab,.bottom-tab,button){touch-action:manipulation}
+@media(max-width:480px){html[data-orbit] .bottom-nav{padding-inline:3px}html[data-orbit] .bottom-nav .nav-btn{padding-inline:0!important}html[data-orbit] .app:has(.app-header){padding:10px 7px!important}html[data-orbit] body:has(.app-header){padding:8px!important}}
+@media(prefers-reduced-motion:reduce){html[data-orbit] *{scroll-behavior:auto!important;transition:none!important}}
+html[data-orbit] #qb :is(.parts button,.gc,.btn,.mini,.o,.chip,#jump),html[data-orbit] :is(.quiz-opt-btn,.q-opt,.opt-btn){background:var(--raised)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:13px!important;min-height:40px}
+html[data-orbit] #qb :is(.parts button.on,.gc.cur,.o.sel,.btn:not(.ghost),.chip.on){background:var(--deep)!important;color:#fff!important;border:1px solid var(--tone)!important}
+html[data-orbit] #qb .gc.done{box-shadow:inset 0 -3px #21ba90!important}
+html[data-orbit] #qb .o.ok,html[data-orbit] :is(.quiz-opt-btn,.opt-btn,.q-opt).correct{background:#006550!important;color:#fff!important}
+html[data-orbit] #qb .o.bad,html[data-orbit] :is(.quiz-opt-btn,.opt-btn,.q-opt).wrong{background:#9d2545!important;color:#fff!important}
+html[data-orbit] .app-header .badge{background:var(--deep)!important;color:white!important}
+html[data-orbit] .bottom-nav .nav-btn .nav-label{line-height:1.55}
+html[data-orbit] #qb .gc{min-width:0;padding:2px!important}
+html[data-orbit] .quiz-opt-btn:disabled{opacity:1}
+html[data-orbit] .app .btn:not(.correct,.wrong,.danger,.primary,.success,.active){background:var(--raised)!important;color:var(--ink)!important}
