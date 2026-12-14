@@ -86,7 +86,13 @@ body{font-family:'Vazirmatn','IRANSans',Tahoma,sans-serif;background:var(--bg);c
 [hidden]{display:none!important}
 @media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}#bar .tt{display:none}}
 </style>
-<style>@font-face{font-family:Vazirmatn;src:url(fa.woff2);font-weight:100 900}body,button,input,select{font-family:Vazirmatn,Arial,sans-serif!important}button:focus-visible{outline:3px solid #899aff}</style><script>onkeydown=e=>{if(e.key==='Escape'&&!e.defaultPrevented&&parent!==window)parent.location.hash=''}</script><style>button:active{transform:scale(.97)}@media(prefers-reduced-motion:no-preference){button{transition:background-color .18s,transform .14s}body{animation:enterLesson .22s ease-out}@keyframes enterLesson{from{opacity:.45}}}</style><link rel="stylesheet" href="skin.css"><script defer src="skin.js"></script></head>
+<style>@font-face{font-family:Vazirmatn;src:url(fa.woff2);font-weight:100 900}body,button,input,select{font-family:Vazirmatn,Arial,sans-serif!important}button:focus-visible{outline:3px solid #899aff}</style><script>onkeydown=e=>{
+ if(e.key!=='Escape'||e.defaultPrevented)return
+ const image=document.querySelector('#lb:not([hidden]),#zoomBox.on')
+ if(image){image.click();e.preventDefault();return}
+ if(e.target.closest('input,textarea,select')){e.target.blur();return}
+ if(parent!==window)parent.postMessage('orbit-library','*')
+}</script><style>button:active{transform:scale(.97)}@media(prefers-reduced-motion:no-preference){button{transition:background-color .18s,transform .14s}body{animation:enterLesson .22s ease-out}@keyframes enterLesson{from{opacity:.45}}}</style><link rel="stylesheet" href="skin.css"><script defer src="skin.js?v=grades3"></script></head>
 <body>
 <div id="bar">
   <button class="tb" id="tStudy">📖 مطالعه</button>
@@ -150,7 +156,8 @@ $('#tStudy').onclick = () => showTab('study');
 $('#tQb').onclick = () => showTab('qb');
 
 /* ---------- ui state ---------- */
-const ui = {mode:'list', sec:'all', f:'all', lim:10, setup:{scope:'all', pool:'all', cnt:20, tpq:0, neg:true}, ex:null};
+const dimensions={"chem1":[[804,238],[804,87],[804,153],[804,168],[804,168],[804,164],[804,474],[804,266],[804,135],[804,159],[804,168],[804,242],[804,133],[804,132],[804,168],[804,114],[804,114],[804,52],[804,132],[804,133],[804,145],[804,78],[804,224],[804,134],[804,198],[804,132],[804,84],[804,150],[804,254],[804,166],[804,168],[804,81],[804,489],[804,126],[804,206],[804,79],[804,52],[804,79],[804,108],[804,81],[804,200],[804,369],[804,191],[804,164],[804,132],[804,195],[804,108],[804,159],[804,164],[804,132],[804,195],[804,197],[804,168],[804,133],[804,81],[804,101],[804,81],[804,99],[804,102],[804,81],[804,167],[804,227],[804,137],[804,81],[804,111],[804,137],[804,81],[804,81],[804,81],[804,141],[804,81],[804,82],[804,186],[804,110],[804,155],[804,164],[804,162],[804,83],[804,165],[804,87],[804,87],[804,168],[804,136],[804,162],[804,108],[804,83],[804,111],[804,137],[804,111],[804,81],[804,139],[804,228],[804,174],[804,132],[804,132],[804,222],[804,198],[804,137],[804,112],[804,166],[804,140],[804,81],[804,117],[804,117],[804,78],[804,229],[804,112],[804,111],[804,216],[804,126],[804,168],[804,198],[804,162],[804,183],[804,462],[804,138],[804,137],[804,102],[804,164],[804,191],[804,137],[804,224],[804,192],[804,191],[804,190],[804,239],[804,253],[804,186],[804,168],[804,387],[804,224],[804,110],[804,226],[804,371],[804,511],[804,201],[804,81],[804,230],[804,492],[804,164],[804,256],[804,132],[804,140],[804,198],[804,132],[804,111],[804,159],[804,164],[804,228],[804,197],[804,110],[804,195],[804,82],[804,197],[804,197],[804,197],[804,139],[804,197],[804,197],[804,52],[804,210],[804,52],[804,275],[804,255],[804,252],[804,402],[804,190],[804,108],[804,168],[804,255],[804,195],[804,199],[804,222],[804,138],[804,224],[804,225],[804,111],[804,132],[804,284],[804,184],[804,79],[804,162],[804,108],[804,132],[804,198],[804,139],[804,168],[804,243],[804,159],[804,197],[804,197],[804,108],[804,132],[804,108],[804,52],[804,163],[804,309],[804,168],[804,161],[804,195],[804,133],[804,229],[804,195],[804,270],[804,111],[804,291],[804,117],[804,197],[804,168],[804,168],[804,132]],"chem2":[[804,159],[804,162],[804,79],[804,79],[804,79],[804,110],[804,189],[804,106],[804,78],[804,132],[804,79],[804,79],[804,133],[804,54],[804,224],[804,79],[804,189],[804,168],[804,169],[804,163],[804,168],[804,223],[804,79],[804,132],[804,106],[804,320],[804,106],[804,273],[804,197],[804,112],[804,168],[804,81],[804,236],[804,81],[804,69],[804,57],[804,79],[804,259],[804,161],[804,249],[804,52],[804,198],[804,160],[804,197],[804,432],[804,447],[804,160],[804,132],[804,79],[804,237],[804,133],[804,105],[804,51],[804,197],[804,354],[804,321],[804,79],[804,117],[804,222],[804,78],[804,334],[804,192],[804,79],[804,162],[804,87],[804,117],[804,159],[804,168],[804,133],[804,78],[804,202],[804,213],[804,354],[804,365],[804,336],[804,134],[804,222],[804,231],[804,162],[804,207],[804,164],[804,287],[804,198],[804,132],[804,168],[804,159],[804,168],[804,52],[804,204],[804,261],[804,111],[804,111],[804,110],[804,192],[804,345],[804,110],[804,205],[804,81],[804,81],[804,81],[804,81],[804,111],[804,228],[804,113],[804,112],[804,111],[804,81],[804,111],[804,232],[804,134],[804,78],[804,79],[804,349],[804,372],[804,224],[804,111],[804,194],[804,190],[804,189],[804,81],[804,316],[804,159],[804,133],[804,108],[804,168],[804,192],[804,163],[804,135],[804,207],[804,184],[804,218],[804,191],[804,135],[804,52],[804,78],[804,133],[804,105],[804,339],[804,79],[804,223],[804,183],[804,186],[804,133],[804,187],[804,266],[804,132],[804,132],[804,159]]};
+const ui = {offset:0,mode:'list', sec:'all', f:'all', lim:10, setup:{scope:'all', pool:'all', cnt:20, tpq:0, neg:true}, ex:null};
 let timer = null;
 
 function visible(){
@@ -184,7 +191,7 @@ function cardHTML(n){
   return '<div class="q" id="q'+n+'" data-n="'+n+'">'
    +'<div class="qh"><span class="num">'+fa(n)+'</span><span class="secl">'+esc(sc.title)+'</span>'
    +'<button class="st'+(s.s[n]?' on':'')+'" data-act="star" aria-label="ستاره">★</button></div>'
-   +'<img loading="lazy" decoding="async" class="qi" data-act="zoom" alt="سوال '+n+'" src="'+imgSrc(p.id,n)+'">'
+   +'<img loading="lazy" decoding="async" class="qi" width="'+dimensions[p.id][n-1][0]+'" height="'+dimensions[p.id][n-1][1]+'" data-act="zoom"  alt="سوال '+n+'" src="'+imgSrc(p.id,n)+'">'
    +'<div class="opts">'+ob+'</div>'
    +'<div class="qf"><span class="msg '+mc+'">'+msg+'</span>'
    +(done?'':'<button class="mini" data-act="reveal">نمایش پاسخ</button>')
@@ -219,7 +226,9 @@ function render(){
 function renderList(){
   const L=visible(), box=$('#list');
   if(!L.length){ box.innerHTML='<div class="empty">سوالی با این فیلتر پیدا نشد 🌱</div>'; return; }
-  let h=L.slice(0,ui.lim).map(cardHTML).join('');
+  ui.offset=Math.max(0,Math.min(ui.offset,L.length-1))
+  let h=ui.offset?'<button class="btn ghost more" data-act="previous">نمایش سؤال‌های قبلی</button>':''
+  h+=L.slice(ui.offset,ui.lim).map(cardHTML).join('');
   if(L.length>ui.lim) h+='<button class="btn ghost more" data-act="more">نمایش سوال‌های بعدی ('+fa(L.length-ui.lim)+' مانده)</button>';
   box.innerHTML=h;
 }
@@ -235,6 +244,7 @@ function renderStats(){
   $('#pbar').style.width=(ans*100/p.n)+'%';
 }
 function refreshCard(n){
+  if(ui.f==='star'&&!visible().includes(n)){renderList();renderStats();return}
   const old=document.getElementById('q'+n); if(!old) return;
   const t=document.createElement('div'); t.innerHTML=cardHTML(n); old.replaceWith(t.firstChild);
   renderStats();
@@ -244,9 +254,9 @@ function refreshCard(n){
 qb.addEventListener('click', e=>{
   const t=e.target;
   const pb=t.closest('[data-part]');
-  if(pb){ pid=pb.dataset.part; store.set('qb:part:'+CFG.key,pid); ui.sec='all'; ui.f='all'; ui.lim=10; qb.innerHTML=''; render(); return; }
+  if(pb){ pid=pb.dataset.part; store.set('qb:part:'+CFG.key,pid); ui.sec='all'; ui.f='all'; ui.offset=0;ui.lim=10; qb.innerHTML=''; render(); return; }
   const fb=t.closest('[data-f]');
-  if(fb){ ui.f=fb.dataset.f; ui.lim=10; render(); return; }
+  if(fb){ ui.f=fb.dataset.f; ui.offset=0;ui.lim=10; render(); return; }
   if(t.closest('#exBtn')){ ui.mode='setup'; render(); return; }
   const act=t.closest('[data-act]'); if(!act) return;
   const card=act.closest('.q'); const n=card?+card.dataset.n:0;
@@ -257,19 +267,36 @@ qb.addEventListener('click', e=>{
     case 'clear': delete s.a[n]; delete s.r[n]; save(); refreshCard(n); break;
     case 'star': if(s.s[n]) delete s.s[n]; else s.s[n]=1; save(); refreshCard(n); break;
     case 'zoom': $('#lb img').src=act.src; $('#lb').hidden=false; break;
-    case 'more': ui.lim+=10; renderList(); break;
+    case 'previous':{
+      const previous=visible().slice(Math.max(0,ui.offset-10),ui.offset)
+      ui.offset-=previous.length
+      act.insertAdjacentHTML('afterend',previous.map(cardHTML).join(''))
+      if(!ui.offset)act.remove()
+      break
+    }
+    case 'more':{
+      const current=visible(),next=current.slice(ui.lim,ui.lim+10)
+      act.insertAdjacentHTML('beforebegin',next.map(cardHTML).join(''))
+      ui.lim+=10
+      if(current.length<=ui.lim)act.remove()
+      else act.textContent='نمایش سؤال‌های بعدی ('+fa(current.length-ui.lim)+' مانده)'
+      break
+    }
     case 'resetall': break;
   }
 });
 qb.addEventListener('change', e=>{
-  if(e.target.id==='secSel'){ ui.sec=e.target.value; ui.lim=10; renderList(); }
+  if(e.target.id==='secSel'){ ui.sec=e.target.value; ui.offset=0;ui.lim=10; renderList(); }
 });
 qb.addEventListener('keydown', e=>{
   if(e.target.id==='jump' && e.key==='Enter'){
-    const n=parseInt(e.target.value.replace(/[۰-۹]/g,d=>FA.indexOf(d)),10), p=P();
-    if(!(n>=1&&n<=p.n)) return;
-    ui.sec='all'; ui.f='all'; ui.lim=Math.max(ui.lim,n+2); render();
-    const el=document.getElementById('q'+n);
+    const field=e.target,p=P(),n=Number(field.value.trim().replace(/[۰-۹٠-٩]/g,d=>d.charCodeAt(0)&15))
+    if(!Number.isInteger(n)||n<1||n>p.n){
+      field.setCustomValidity('عدد بین ۱ و '+fa(p.n)+' وارد کن')
+      field.reportValidity();field.oninput=()=>field.setCustomValidity('');return
+    }
+    ui.sec='all';ui.f='all';ui.offset=n-1;ui.lim=n+9;render()
+        const el=document.getElementById('q'+n);
     if(el){ el.scrollIntoView({block:'start'}); el.classList.add('flash'); }
   }
 });
@@ -347,7 +374,7 @@ function renderExam(){
    +(ex.endAt?'<span class="tm" id="tm">'+fmt(ex.endAt-Date.now())+'</span>':'')
    +'<button class="mini" data-nav="end">پایان</button></div>'
    +'<div class="q"><div class="qh"><span class="num">'+fa(ex.i+1)+'</span><span class="secl">'+esc(p.secOf(n).title)+'</span></div>'
-   +'<img loading="lazy" decoding="async" class="qi" data-act="zoom" src="'+imgSrc(p.id,n)+'"><div class="opts">'+ob+'</div>'
+   +'<img loading="lazy" decoding="async" class="qi" width="'+dimensions[p.id][n-1][0]+'" height="'+dimensions[p.id][n-1][1]+'" data-act="zoom"  src="'+imgSrc(p.id,n)+'"><div class="opts">'+ob+'</div>'
    +'<div class="nav"><button class="btn ghost" data-nav="prev">قبلی</button><button class="btn ghost" data-nav="skip">پاک‌کردن</button><button class="btn" data-nav="next">بعدی</button></div></div>'
    +'<div class="grid">'+gr+'</div></div>';
   clearInterval(timer);
@@ -367,7 +394,7 @@ function renderResult(){
   let rv='';
   ex.ids.forEach((n,i)=>{
     const a=ex.picks[n], k=p.key[n-1]; if(a===k) return;
-    rv+='<div class="rv"><div class="t">سوال '+fa(n)+' — '+(a==null?'⚪ بی‌پاسخ':'❌ پاسخ شما: '+fa(a))+' | ✅ درست: '+fa(k)+'</div><img loading="lazy" decoding="async" class="qi" data-act="zoom" src="'+imgSrc(p.id,n)+'"></div>';
+    rv+='<div class="rv"><div class="t">سوال '+fa(n)+' — '+(a==null?'⚪ بی‌پاسخ':'❌ پاسخ شما: '+fa(a))+' | ✅ درست: '+fa(k)+'</div><img loading="lazy" decoding="async" class="qi" width="'+dimensions[p.id][n-1][0]+'" height="'+dimensions[p.id][n-1][1]+'" data-act="zoom"  src="'+imgSrc(p.id,n)+'"></div>';
   });
   qb.innerHTML='<div class="wrap"><div class="panel res"><h3>🏁 نتیجهٔ آزمون</h3><div class="big">'+fa(pct).replace('.','٫')+'٪</div>'
    +'<div class="sub"><span>✅ درست: '+fa(r.ok)+'</span><span>❌ غلط: '+fa(r.bad)+'</span><span>⚪ نزده: '+fa(r.blank)+'</span></div>'

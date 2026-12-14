@@ -18,7 +18,15 @@ function glint(e){
  if(e.pointerType==='mouse')shine.style.opacity='1'
  else shine.animate([{opacity:0},{opacity:1,offset:.18},{opacity:0}],{duration:560})
 }
-host.addEventListener('pointermove',glint,{passive:true})
+let nextFrame=0,latest
+host.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||reduced.matches)return
+ latest=e
+ if(!nextFrame)nextFrame=requestAnimationFrame(()=>{
+ nextFrame=0
+ if(latest.target.isConnected&&latest.target.matches(':hover'))glint(latest)
+ })
+},{passive:true})
 host.addEventListener('pointerdown',glint,{passive:true})
 if(host!==document)return
 let prev=0
@@ -52,21 +60,26 @@ if(progress&&count){
  if(row){let fn=()=>gauge(row,parseFloat(f.style.width));new MutationObserver(fn).observe(f,{attributes:true});fn()}
 }
 document.addEventListener('click',e=>{
+ document.querySelectorAll('[data-orbit-copy]').forEach(x=>x.remove())
  const reveal=e.target.closest('#flashReveal,#answers button')
  if(!reveal||reduced.matches||(!reveal.id&&!reveal.textContent.includes('نمایش پاسخ')))return
  const selector=reveal.id?'.study-card':'main article'
  const card=document.querySelector(selector);if(!card)return
  const front=card.cloneNode(true)
+ front.dataset.orbitCopy='true'
+ front.querySelectorAll('[role]').forEach(x=>x.removeAttribute('role'))
  front.inert=true;front.setAttribute('aria-hidden','true')
  front.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'))
  front.querySelectorAll('.madarLight').forEach(x=>x.remove())
  requestAnimationFrame(()=>{
- const back=document.querySelector(selector);if(!back)return
+ const back=document.querySelector(selector);if(!back||(!reveal.id&&back!==card)||reveal.id&&!document.querySelector('[data-fans]'))return
  const r=back.getBoundingClientRect()
  Object.assign(front.style,{position:'fixed',top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px',zIndex:90,pointerEvents:'none',overflow:'hidden'})
  front.style.setProperty('margin','0','important');document.body.append(front)
  const anim=front.animate([{transform:'perspective(950px) rotateY(0deg)'},{transform:'perspective(950px) rotateY(-90deg)',filter:'brightness(.72)'}],{duration:205,easing:'ease-in',fill:'forwards'})
- anim.onfinish=()=>front.remove()
+ const clear=()=>front.remove()
+ anim.onfinish=anim.oncancel=clear
+ setTimeout(clear,330)
  back.animate([{transform:'perspective(950px) rotateY(90deg)',filter:'brightness(.72)'},{transform:'perspective(950px) rotateY(0deg)',filter:'brightness(1)'}],{delay:204,duration:285,fill:'backwards',easing:'ease-out'})
  })
 },true)

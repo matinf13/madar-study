@@ -160,7 +160,13 @@ input, select, textarea {
 }
 /* ============== end NIKAN GLASS BOOST ============== */
 </style>
-<style>@font-face{font-family:Vazirmatn;src:url(fa.woff2);font-weight:100 900}body,button,input,select{font-family:Vazirmatn,Arial,sans-serif!important}button:focus-visible{outline:3px solid #899aff}</style><script>onkeydown=e=>{if(e.key==='Escape'&&!e.defaultPrevented&&parent!==window)parent.location.hash=''}</script><style>button:active{transform:scale(.97)}@media(prefers-reduced-motion:no-preference){button{transition:background-color .18s,transform .14s}body{animation:enterLesson .22s ease-out}@keyframes enterLesson{from{opacity:.45}}}</style><link rel="stylesheet" href="skin.css"><script defer src="skin.js"></script></head>
+<style>@font-face{font-family:Vazirmatn;src:url(fa.woff2);font-weight:100 900}body,button,input,select{font-family:Vazirmatn,Arial,sans-serif!important}button:focus-visible{outline:3px solid #899aff}</style><script>onkeydown=e=>{
+ if(e.key!=='Escape'||e.defaultPrevented)return
+ const image=document.querySelector('#lb:not([hidden]),#zoomBox.on')
+ if(image){image.click();e.preventDefault();return}
+ if(e.target.closest('input,textarea,select')){e.target.blur();return}
+ if(parent!==window)parent.postMessage('orbit-library','*')
+}</script><style>button:active{transform:scale(.97)}@media(prefers-reduced-motion:no-preference){button{transition:background-color .18s,transform .14s}body{animation:enterLesson .22s ease-out}@keyframes enterLesson{from{opacity:.45}}}</style><link rel="stylesheet" href="skin.css"><script defer src="skin.js?v=grades3"></script></head>
 <body>
 
 <div id="sidebar">

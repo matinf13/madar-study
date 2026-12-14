@@ -499,7 +499,13 @@
   .an-v{flex:0 0 38px;text-align:left;}
   .an-hist{display:flex;justify-content:space-between;font-size:.8em;padding:6px 0;border-bottom:1px dashed var(--border);}
 </style>
-<style>@font-face{font-family:Vazirmatn;src:url(fa.woff2);font-weight:100 900}body,button,input,select{font-family:Vazirmatn,Arial,sans-serif!important}button:focus-visible{outline:3px solid #899aff}</style><script>onkeydown=e=>{if(e.key==='Escape'&&!e.defaultPrevented&&parent!==window)parent.location.hash=''}</script><style>button:active{transform:scale(.97)}@media(prefers-reduced-motion:no-preference){button{transition:background-color .18s,transform .14s}body{animation:enterLesson .22s ease-out}@keyframes enterLesson{from{opacity:.45}}}</style><link rel="stylesheet" href="skin.css"><link rel="stylesheet" href="motion.css"><script defer src="motion.js"></script><script defer src="skin.js"></script></head>
+<style>@font-face{font-family:Vazirmatn;src:url(fa.woff2);font-weight:100 900}body,button,input,select{font-family:Vazirmatn,Arial,sans-serif!important}button:focus-visible{outline:3px solid #899aff}</style><script>onkeydown=e=>{
+ if(e.key!=='Escape'||e.defaultPrevented)return
+ const image=document.querySelector('#lb:not([hidden]),#zoomBox.on')
+ if(image){image.click();e.preventDefault();return}
+ if(e.target.closest('input,textarea,select')){e.target.blur();return}
+ if(parent!==window)parent.postMessage('orbit-library','*')
+}</script><style>button:active{transform:scale(.97)}@media(prefers-reduced-motion:no-preference){button{transition:background-color .18s,transform .14s}body{animation:enterLesson .22s ease-out}@keyframes enterLesson{from{opacity:.45}}}</style><link rel="stylesheet" href="skin.css"><link rel="stylesheet" href="motion.css"><script defer src="motion.js?v=grades3"></script><script defer src="skin.js?v=grades3"></script></head>
 <body>
 
 <div id="app">
@@ -834,6 +840,8 @@ function bindReviewEvents(){
 
 /* ================= SEARCH TAB ================= */
 let searchQuery = "";
+let resultLimit=30
+const foldSearch=t=>t.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[۰-۹٠-٩]/g,x=>String(x.charCodeAt(0)&15)).replace(/[‌\s]+/g,'')
 function renderSearchTab(){
   const box = `<div class="glass-card search-input-wrap">
     <span>🔍</span>
@@ -843,25 +851,43 @@ function renderSearchTab(){
   if(!q){
     return box + `<div class="empty-state"><div class="es-emoji">🔎</div><div class="es-text">عبارت موردنظرت را تایپ کن تا در تمام فصل‌ها جست‌وجو شود.</div></div>`;
   }
-  const results = allItems().filter(it => it.text.includes(q));
+  const term=foldSearch(q); const results=term?allItems().filter(it=>foldSearch(it.text).includes(term)):[];
   if(results.length===0){
     return box + `<div class="empty-state"><div class="es-emoji">🙁</div><div class="es-text">نتیجه‌ای برای «${escapeHtml(q)}» پیدا نشد.</div></div>`;
   }
-  const rows = results.map(it=>{
+  const rows = results.slice(0,resultLimit).map(it=>{
     const highlighted = escapeHtml(it.text).split(escapeHtml(q)).join(`<b>${escapeHtml(q)}</b>`);
     return `<div class="glass-card search-result-item" data-jump-chapter="${it.chapterId}" data-jump-id="${it.id}">
       <div class="sr-chapter">${it.chapterTitle}</div>
       <div class="sr-text">${highlighted}</div>
     </div>`;
   }).join("");
-  return box + `<div style="font-size:.76em; color:var(--muted); font-weight:700; margin-bottom:10px;">${toFa(results.length)} نتیجه یافت شد</div>` + rows;
+  return box + `<div style="font-size:.76em; color:var(--muted); font-weight:700; margin-bottom:10px;">${toFa(results.length)} نتیجه یافت شد</div>` + rows + (results.length>resultLimit?'<button type="button" class="start-quiz-btn" id="moreSearch">نمایش نتایج بیشتر</button>':'');
 }
 
 function bindSearchEvents(){
   const input = document.getElementById("searchInput");
-  if(input){
-    input.addEventListener("input", ()=>{ searchQuery = input.value; render(); setTimeout(()=>{ const i=document.getElementById("searchInput"); if(i){ i.focus(); i.selectionStart=i.selectionEnd=i.value.length; }},0); });
+  if(!input)return
+  const box=input.closest('.search-input-wrap')
+  function refresh(){
+    if(!input.isConnected)return
+    const tmp=document.createElement('template')
+    tmp.innerHTML=renderSearchTab()
+    tmp.content.firstElementChild.remove()
+    while(box.nextSibling)box.nextSibling.remove()
+    box.after(tmp.content)
+    bindSearchEvents()
   }
+  let delay
+  input.oninput=e=>{
+    clearTimeout(delay)
+    searchQuery=input.value
+    resultLimit=30
+    if(!e.isComposing)delay=setTimeout(refresh,125)
+  }
+  input.oncompositionend=()=>input.oninput({})
+  const more=document.getElementById('moreSearch')
+  if(more)more.onclick=()=>{resultLimit+=30;refresh()}
   document.querySelectorAll("[data-jump-id]").forEach(el=>{
     el.addEventListener("click", ()=>{
       const chId = el.dataset.jumpChapter;
@@ -980,6 +1006,7 @@ function startQuestionTimer(){
   quizState.timeLeft = 20;
   updateTimerUI();
   quizState.timerHandle = setInterval(()=>{
+    if(currentTab!=='quiz'||document.hidden)return;
     quizState.timeLeft--;
     if(quizState.timeLeft <= 0){
       clearInterval(quizState.timerHandle);
@@ -1518,6 +1545,7 @@ startQuestionTimer = function(){
   clearInterval(quizState.timerHandle);
   quizState.timeLeft = quizState.secs; updateTimerUI();
   quizState.timerHandle = setInterval(()=>{
+    if(currentTab!=='quiz'||document.hidden)return;
     quizState.timeLeft--;
     if(quizState.timeLeft <= 0){ clearInterval(quizState.timerHandle); const q = quizState.questions[quizState.current]; if(q.picked === undefined) q.picked = null; goNextQuestion(); }
     else updateTimerUI();

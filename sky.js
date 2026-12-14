@@ -36,15 +36,16 @@ function spin(ms){
  }
  ctx.putImageData(frame,0,0)
 }
-let visible=false,timer
+let visible=false,timer,frameId
 function run(){
- clearTimeout(timer)
+ clearTimeout(timer);cancelAnimationFrame(frameId)
  if(!visible||document.hidden||reduce.matches)return
  spin(performance.now())
- timer=setTimeout(run,small?100:68)
+ timer=setTimeout(()=>{frameId=requestAnimationFrame(run)},small?115:68)
 }
 spin(0);hero.classList.add('live')
-new IntersectionObserver(([e])=>{visible=e.isIntersecting;run()}).observe(hero)
+if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;run()}).observe(hero)
+else{visible=true;run()}
 document.addEventListener('visibilitychange',run);reduce.addEventListener('change',run)
 }
 for(let n=0;n<3;n++){
@@ -53,12 +54,15 @@ for(let n=0;n<3;n++){
  scene.append(layer)
 }
 const toggle=document.querySelector('#theme')
+let changing=false
 toggle.onclick=()=>{
+ if(changing)return
  const change=()=>mode(document.documentElement.dataset.mode==='dark'?'light':'dark')
  if(reduce.matches||!document.startViewTransition)return change()
  const r=toggle.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2
  const radius=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))
  const transition=document.startViewTransition(change)
+ changing=true;transition.finished.finally(()=>{changing=false}).catch(()=>{})
  transition.ready.then(()=>document.documentElement.animate({clipPath:[0,radius].map(v=>'circle('+v+'px at '+x+'px '+y+'px)')},{duration:520,easing:'cubic-bezier(.22,.7,.34,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})
 }
 })()

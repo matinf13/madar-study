@@ -499,7 +499,7 @@ input, select, textarea {
 }
 /* ============== end NIKAN GLASS BOOST ============== */
 </style>
-<link rel="stylesheet" href="skin.css"><script>try{if(localStorage.getItem('madar_chemistry12_v2')===null&&localStorage.getItem('bombeShimiaei_v1')!==null)localStorage.setItem('madar_chemistry12_v2',localStorage.getItem('bombeShimiaei_v1'))}catch{}</script><link rel="stylesheet" href="motion.css"><script defer src="motion.js"></script><script defer src="skin.js"></script></head>
+<link rel="stylesheet" href="skin.css"><script>try{if(localStorage.getItem('madar_chemistry12_v2')===null&&localStorage.getItem('bombeShimiaei_v1')!==null)localStorage.setItem('madar_chemistry12_v2',localStorage.getItem('bombeShimiaei_v1'))}catch{}</script><link rel="stylesheet" href="motion.css"><script defer src="motion.js?v=grades3"></script><script defer src="skin.js?v=grades3"></script></head>
 <body>
 
 <div id="app">
@@ -823,6 +823,8 @@ function bindReviewEvents(){
 
 /* ================= SEARCH TAB ================= */
 let searchQuery = "";
+let resultLimit=30
+const foldSearch=t=>t.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[۰-۹٠-٩]/g,x=>String(x.charCodeAt(0)&15)).replace(/[‌\s]+/g,'')
 function renderSearchTab(){
   const box = `<div class="glass-card search-input-wrap">
     <span>🔍</span>
@@ -832,25 +834,43 @@ function renderSearchTab(){
   if(!q){
     return box + `<div class="empty-state"><div class="es-emoji">🔎</div><div class="es-text">عبارت موردنظرت را تایپ کن تا در تمام فصل‌ها جست‌وجو شود.</div></div>`;
   }
-  const results = allItems().filter(it => it.text.includes(q));
+  const term=foldSearch(q); const results=term?allItems().filter(it=>foldSearch(it.text).includes(term)):[];
   if(results.length===0){
     return box + `<div class="empty-state"><div class="es-emoji">🙁</div><div class="es-text">نتیجه‌ای برای «${escapeHtml(q)}» پیدا نشد.</div></div>`;
   }
-  const rows = results.map(it=>{
+  const rows = results.slice(0,resultLimit).map(it=>{
     const highlighted = escapeHtml(it.text).split(escapeHtml(q)).join(`<b>${escapeHtml(q)}</b>`);
     return `<div class="glass-card search-result-item" data-jump-chapter="${it.chapterId}" data-jump-id="${it.id}">
       <div class="sr-chapter">${it.chapterTitle}</div>
       <div class="sr-text">${highlighted}</div>
     </div>`;
   }).join("");
-  return box + `<div style="font-size:.76em; color:var(--muted); font-weight:700; margin-bottom:10px;">${toFa(results.length)} نتیجه یافت شد</div>` + rows;
+  return box + `<div style="font-size:.76em; color:var(--muted); font-weight:700; margin-bottom:10px;">${toFa(results.length)} نتیجه یافت شد</div>` + rows + (results.length>resultLimit?'<button type="button" class="start-quiz-btn" id="moreSearch">نمایش نتایج بیشتر</button>':'');
 }
 
 function bindSearchEvents(){
   const input = document.getElementById("searchInput");
-  if(input){
-    input.addEventListener("input", ()=>{ searchQuery = input.value; render(); setTimeout(()=>{ const i=document.getElementById("searchInput"); if(i){ i.focus(); i.selectionStart=i.selectionEnd=i.value.length; }},0); });
+  if(!input)return
+  const box=input.closest('.search-input-wrap')
+  function refresh(){
+    if(!input.isConnected)return
+    const tmp=document.createElement('template')
+    tmp.innerHTML=renderSearchTab()
+    tmp.content.firstElementChild.remove()
+    while(box.nextSibling)box.nextSibling.remove()
+    box.after(tmp.content)
+    bindSearchEvents()
   }
+  let delay
+  input.oninput=e=>{
+    clearTimeout(delay)
+    searchQuery=input.value
+    resultLimit=30
+    if(!e.isComposing)delay=setTimeout(refresh,125)
+  }
+  input.oncompositionend=()=>input.oninput({})
+  const more=document.getElementById('moreSearch')
+  if(more)more.onclick=()=>{resultLimit+=30;refresh()}
   document.querySelectorAll("[data-jump-id]").forEach(el=>{
     el.addEventListener("click", ()=>{
       const chId = el.dataset.jumpChapter;
@@ -1007,6 +1027,7 @@ function startQuestionTimer(){
   quizState.timeLeft = 20;
   updateTimerUI();
   quizState.timerHandle = setInterval(()=>{
+    if(currentTab!=='quiz'||document.hidden)return;
     quizState.timeLeft--;
     if(quizState.timeLeft <= 0){
       clearInterval(quizState.timerHandle);

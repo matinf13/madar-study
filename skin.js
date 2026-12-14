@@ -35,3 +35,7 @@ if(!paths[i])return
  el.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[i]+'"/></svg>')
 })
 })()
+
+addEventListener('message',e=>{
+ if(e.data==='orbit-library'&&source!==window&&Array.from(document.querySelectorAll('iframe')).some(f=>f.contentWindow===e.source))source.postMessage('orbit-library','*')
+})
