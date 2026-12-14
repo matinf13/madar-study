@@ -37,3 +37,16 @@ aside .identity{display:flex;align-items:center;gap:11px}
 #grid a:active{transform:scale(.98)}
 @media(max-width:420px){#reader aside{gap:6px}#reader aside select{font-size:12px;max-width:92px}#reader aside .identity span{font-size:13px}#reader aside .identity small{font-size:10px}#reader aside .identity>svg{width:32px;height:32px}#grid a b{line-height:1.55}}
 @media(max-width:350px){#reader aside{padding-inline:6px}#reader aside .identity span{font-size:12px}#reader aside select{max-width:82px}#reader aside .identity>svg{display:none}#reader aside #challenge{padding-inline:4px}}
+html body main article.live{background:linear-gradient(90deg,transparent 35%,#110e3c77 71%),url(nebula.webp) left center/cover}
+.sky{position:absolute;inset:0;pointer-events:none;z-index:-1;direction:ltr}
+.saturn{position:absolute;height:65%;aspect-ratio:1;top:16%;left:24%;transform:translateX(-50%) rotate(-21deg);isolation:isolate}
+.saturn canvas{width:100%;height:100%;border-radius:50%;position:absolute;inset:0;box-shadow:0 0 36px #ff909469,0 0 85px #f585b360}
+.orbitBand{position:absolute;width:426%;height:88%;left:-163%;top:6%;background:repeating-radial-gradient(ellipse closest-side,#ffecdbbb 0%,#e5a5d555 1.2%,#ffbf9d88 1.8%,#fff4c999 2.6%,transparent 3.4%);mask-image:radial-gradient(ellipse closest-side,transparent 28%,black 29% 40%,transparent 41%,black 42% 49%,transparent 51%);transform:scaleY(.98)}
+.near{clip-path:inset(50% 0 0)}
+.moon{position:absolute;top:49%;left:48%;width:8%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 18%,#fff,#c4a1ff 40%,#34277c 79%);animation:moonTrip 17s linear infinite}
+@keyframes moonTrip{0%,100%{transform:translate(-1540%,0)}25%{transform:translate(0,380%)}50%{transform:translate(1540%,0)}50.1%,99.9%{z-index:-1}75%{transform:translate(0,-380%)}}
+.sparks{position:absolute;left:-20px;top:-8px;width:2px;height:2px;border-radius:50%;animation:glitter 6s ease-in-out infinite alternate}
+@keyframes glitter{from{opacity:.12;transform:translate(0,0)}to{opacity:1;transform:translate(19px,12px)}}
+@media(max-width:720px){.saturn{height:min(54%,28vw);left:22%;top:20%}.sky{mask-image:linear-gradient(90deg,black 32%,transparent 52%)}article.live em:first-child{animation:comet 12s linear infinite}}
+@media(prefers-reduced-motion:reduce){.sky *,article.live em{animation:none!important}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
